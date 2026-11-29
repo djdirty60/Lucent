@@ -8107,29 +8107,44 @@ def viewrevert_test():
 
 def trailerzoom_test():
     """3.0.25: Lucent Trailers zooms in (lucent.trailers.zoom 1.33): the trailer window on Home is made that much bigger
-    in every mode (window, hero with and without full backdrop, expand)."""
+    in every mode (window, hero with and without full backdrop, expand). A new card per mode (a title plays once)."""
     out = []
-    for mode, full in (("window", False), ("hero", False), ("hero", True), ("expand", False)):
-        xbmc.executebuiltin("Skin.SetBool(nuvio.trailers.menu)")
+    W = "plugin://plugin.video.fakeseren/?list="
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(1.5)
+    for k, v in (("label", "Series"), ("w1.label", "Nieuw"), ("w1.path", W + "ss"), ("w1.style", "poster"),
+                 ("w2.label", "Binnenkort"), ("w2.path", W + "sm"), ("w2.style", "poster")):
+        xbmc.executebuiltin(f"Skin.SetString(nuvio.tab3.{k},{v})")
+    xbmc.executebuiltin("Skin.SetBool(nuvio.trailers.menu)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.trailer.delay,1)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.posterfocus,window)")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/trailers.py)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("Control.SetFocus(9000,2)")
+    mon.waitForAbort(6)
+    for n, (mode, full) in enumerate((("window", False), ("hero", False), ("hero", True), ("expand", False)), start=1):
+        xbmc.executebuiltin("PlayerControl(Stop)")
+        mon.waitForAbort(2)
         xbmc.executebuiltin(f"Skin.SetString(nuvio.posterfocus,{mode})")
         xbmc.executebuiltin("Skin.SetBool(nuvio.fullbackdrop)" if full else "Skin.Reset(nuvio.fullbackdrop)")
-        xbmc.executebuiltin("RunScript(special://skin/scripts/trailers.py)")
+        xbmc.executebuiltin(f"SetFocus(8101,{n},absolute)")
         name = f"zoom-{mode}{'-full' if full else ''}"
-        import threading as _th
-        seen = []
-        def _watch():
-            for _ in range(40):
-                z = HOME.getProperty("lucent.trailer.zoom")
-                if z and z not in seen:
-                    seen.append(z)
-                mon.waitForAbort(0.5)
-        _th.Thread(target=_watch, daemon=True).start()
-        _idle_on_series(name, 0.5, 18)
-        out.append(f"{name} zoom seen={seen}")
-        out.append(f"{name}: lt.zoom={HOME.getProperty('lucent.trailers.zoom')!r} skin.zoom={HOME.getProperty('lucent.trailer.zoom')!r}")
+        zoom = ""
+        for _ in range(40):
+            mon.waitForAbort(0.5)
+            zoom = HOME.getProperty("lucent.trailer.zoom")
+            if zoom and HOME.getProperty("nuvio.trailer.playing"):
+                break
+        mon.waitForAbort(2)
+        out.append(f"{name}: card={lab('Container(8101).ListItem.Label')!r} playing={HOME.getProperty('nuvio.trailer.playing')!r} skin.zoom={zoom!r}")
+        shot(name)
+    xbmc.executebuiltin("PlayerControl(Stop)")
     xbmc.executebuiltin("Skin.Reset(nuvio.trailers.menu)")
     xbmc.executebuiltin("Skin.Reset(nuvio.posterfocus)")
     xbmc.executebuiltin("Skin.Reset(nuvio.fullbackdrop)")
+    xbmc.executebuiltin("Skin.Reset(nuvio.trailer.delay)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab3.label,Streaming)")
     log("trailerzoom: " + " || ".join(out))
 
 
