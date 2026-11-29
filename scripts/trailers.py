@@ -28,6 +28,7 @@ QUIET = 10                          # seconds after a film (or another video) be
 TICK = 0.25
 YT = "plugin://plugin.video.youtube/play/?video_id="
 TYPES = ["Trailer", "Teaser", "Clip"]
+ZOOM_STEPS = (105, 110, 115, 120, 125, 130, 133, 135, 140, 145, 150, 160, 170, 180)   # the zoom steps of the skin
 
 
 def log(text):
@@ -306,8 +307,28 @@ class Trailers(xbmc.Player):
         self.stop_ours()
         HOME.clearProperty(RUNNING)
         HOME.clearProperty(ACTIVE)
+        HOME.clearProperty("lucent.trailer.zoom")
+
+    def zoom(self):
+        """3.0.25: Lucent Trailers zooms a trailer in (lucent.trailers.zoom, e.g. 1.33) to hide burnt-in black bars, but
+        Kodi only zooms full screen. The skin makes its trailer window that much bigger instead (Home.xml and the cards,
+        conditional zoom on lucent.trailer.zoom); the background around the window covers what sticks out."""
+        want = ""
+        if HOME.getProperty(PLAYING):
+            try:
+                factor = float(HOME.getProperty("lucent.trailers.zoom") or 0)
+            except ValueError:
+                factor = 0
+            if factor > 1.02:
+                want = str(min(ZOOM_STEPS, key=lambda s: abs(s - factor * 100)))
+        if want != HOME.getProperty("lucent.trailer.zoom"):
+            if want:
+                HOME.setProperty("lucent.trailer.zoom", want)
+            else:
+                HOME.clearProperty("lucent.trailer.zoom")
 
     def tick(self):
+        self.zoom()
         mode = skin("nuvio.posterfocus")
         if self.stopping_since and (not self.isPlaying() or time.time() - self.stopping_since > 10):
             self.stopping_since = 0.0

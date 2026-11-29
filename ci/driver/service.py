@@ -8105,6 +8105,24 @@ def viewrevert_test():
     log("viewrevert: " + " || ".join(out))
 
 
+def trailerzoom_test():
+    """3.0.25: Lucent Trailers zooms in (lucent.trailers.zoom 1.33): the trailer window on Home is made that much bigger
+    in every mode (window, hero with and without full backdrop, expand)."""
+    out = []
+    for mode, full in (("window", False), ("hero", False), ("hero", True), ("expand", False)):
+        xbmc.executebuiltin("Skin.SetBool(nuvio.trailers.menu)")
+        xbmc.executebuiltin(f"Skin.SetString(nuvio.posterfocus,{mode})")
+        xbmc.executebuiltin("Skin.SetBool(nuvio.fullbackdrop)" if full else "Skin.Reset(nuvio.fullbackdrop)")
+        xbmc.executebuiltin("RunScript(special://skin/scripts/trailers.py)")
+        name = f"zoom-{mode}{'-full' if full else ''}"
+        _idle_on_series(name, 0.5, 18)
+        out.append(f"{name}: lt.zoom={HOME.getProperty('lucent.trailers.zoom')!r} skin.zoom={HOME.getProperty('lucent.trailer.zoom')!r}")
+    xbmc.executebuiltin("Skin.Reset(nuvio.trailers.menu)")
+    xbmc.executebuiltin("Skin.Reset(nuvio.posterfocus)")
+    xbmc.executebuiltin("Skin.Reset(nuvio.fullbackdrop)")
+    log("trailerzoom: " + " || ".join(out))
+
+
 def ssorder_test():
     """3.0.20: the new order of Skin settings. Every category on screen, and Down walks every row of a panel and
     comes back round (no dead ends)."""
@@ -14127,6 +14145,7 @@ def main():
     safe(ssorder_test)
     safe(lttrailer_test)
     safe(viewrevert_test)
+    safe(trailerzoom_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)
