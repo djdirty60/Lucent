@@ -8076,6 +8076,35 @@ def lttrailer_test():
     log("lttrailer: " + " || ".join(out))
 
 
+def viewrevert_test():
+    """3.0.24: Kodi setting its own view again (no key press) does not overwrite the remembered view; a view you pick
+    after a key press is remembered."""
+    rpc = lambda m, p=None: xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p or {}}))  # noqa: E731
+    out = []
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/startup.py)")
+        mon.waitForAbort(31)
+    xbmc.executebuiltin("Skin.SetString(lucent.view.videos.movies,52)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    rpc("Input.Down")
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://plugin.video.fakeseren/?list=fast,return)")
+    mon.waitForAbort(4)
+    out.append(f"opened view={lab('Container.Viewmode')!r} saved={lab('Skin.String(lucent.view.videos.movies)')!r}")
+    xbmc.executebuiltin("Container.SetViewMode(50)")          # Kodi sets a view by itself: no key press
+    mon.waitForAbort(3)
+    out.append(f"after kodi 50: 50vis={cond('Control.IsVisible(50)')} 52vis={cond('Control.IsVisible(52)')} saved={lab('Skin.String(lucent.view.videos.movies)')!r}")
+    shot("viewrevert-1")
+    rpc("Input.Down")                                          # you press a key and pick another view
+    xbmc.executebuiltin("Container.SetViewMode(51)")
+    mon.waitForAbort(3)
+    out.append(f"after your 51: 51vis={cond('Control.IsVisible(51)')} saved={lab('Skin.String(lucent.view.videos.movies)')!r}")
+    xbmc.executebuiltin("Skin.Reset(lucent.view.videos.movies)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    log("viewrevert: " + " || ".join(out))
+
+
 def ssorder_test():
     """3.0.20: the new order of Skin settings. Every category on screen, and Down walks every row of a panel and
     comes back round (no dead ends)."""
@@ -14097,6 +14126,7 @@ def main():
     safe(studiolog_test)
     safe(ssorder_test)
     safe(lttrailer_test)
+    safe(viewrevert_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)

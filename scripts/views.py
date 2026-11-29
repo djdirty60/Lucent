@@ -57,7 +57,7 @@ def tick():
         if not int(label("Container.NumItems") or 0):
             return                                            # #44: not filled yet, so its kind is not known yet
         # a new folder: bring the view chosen for this kind, once
-        STATE.update(path=path, key=key, since=now, view=view, applied=0, until=0.0,
+        STATE.update(path=path, key=key, since=now, view=view, applied=0, until=0.0, again=0,
                      restore=POSITIONS.get(path) if opened else None)
         saved = label(f"Skin.String({key})")
         if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window]:
@@ -78,9 +78,22 @@ def tick():
             STATE["view"] = view                              # our own change
             return
         STATE["view"] = view
-        if now - STATE["since"] > 0.8:                        # the user picked another view: remember it for this kind
+        if now - STATE["since"] <= 0.8:
+            return
+        # 3.0.24: only a view you picked yourself is remembered: a key press after the folder opened. Kodi itself
+        # sometimes sets its own view again on a slow add-on list (it loads in steps or refreshes); that was saved as
+        # "your choice" and your view became List (50) again. Then bring the remembered view back instead.
+        pressed = not cond(f"System.IdleTime({max(1, int(now - STATE['since']))})")
+        if pressed:
             xbmc.executebuiltin(f"Skin.SetString({key},{view})")
             xbmc.log(f"[skin.lucent] views: {key} = {view}", xbmc.LOGINFO)
+            return
+        saved = label(f"Skin.String({key})")
+        if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window] and STATE.get("again", 0) < 3:
+            STATE["again"] = STATE.get("again", 0) + 1
+            xbmc.executebuiltin(f"Container.SetViewMode({saved})")
+            STATE.update(applied=int(saved), until=now + 2.0)
+            xbmc.log(f"[skin.lucent] views: Kodi set {view} by itself, back to {saved}", xbmc.LOGINFO)
 
 
 def done(path):
