@@ -8115,7 +8115,17 @@ def trailerzoom_test():
         xbmc.executebuiltin("Skin.SetBool(nuvio.fullbackdrop)" if full else "Skin.Reset(nuvio.fullbackdrop)")
         xbmc.executebuiltin("RunScript(special://skin/scripts/trailers.py)")
         name = f"zoom-{mode}{'-full' if full else ''}"
+        import threading as _th
+        seen = []
+        def _watch():
+            for _ in range(40):
+                z = HOME.getProperty("lucent.trailer.zoom")
+                if z and z not in seen:
+                    seen.append(z)
+                mon.waitForAbort(0.5)
+        _th.Thread(target=_watch, daemon=True).start()
         _idle_on_series(name, 0.5, 18)
+        out.append(f"{name} zoom seen={seen}")
         out.append(f"{name}: lt.zoom={HOME.getProperty('lucent.trailers.zoom')!r} skin.zoom={HOME.getProperty('lucent.trailer.zoom')!r}")
     xbmc.executebuiltin("Skin.Reset(nuvio.trailers.menu)")
     xbmc.executebuiltin("Skin.Reset(nuvio.posterfocus)")
