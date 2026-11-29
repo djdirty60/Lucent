@@ -3,7 +3,7 @@
 
 Runs inside the skin's helper (helper.py, since 2.1.20) while the setting is on. When a widget card stays focused for a few seconds, it
 looks up the YouTube trailer (ListItem.Trailer, or TMDB) and plays it in a window
-on the Home screen through the YouTube add-on. Home.xml shows the video according
+on the Home screen through Lucent Trailers (3.0.24, when installed) or the YouTube add-on. Home.xml shows the video according
 to Skin.String(nuvio.posterfocus): window | hero | expand.
 
 Safety: it only ever stops a video it started itself, and only while you are still
@@ -74,6 +74,7 @@ class Focus:
         self.trailer = label(prefix + "Trailer")
         self.tmdb = label(prefix + "UniqueID(tmdb)") or label(prefix + "Property(tmdb_id)")
         self.show_tmdb = label(prefix + "Property(tvshow.tmdb_id)")
+        self.season = label(prefix + "Season")
         self.key = f"{self.row}|{self.label}|{self.tmdb}|{self.dbtype}"
 
     def valid(self):
@@ -94,11 +95,17 @@ def youtube_id(path):
     return ""
 
 
-def tmdb_trailers(focus):
+def title_ids(focus):
+    """(kind, tmdb id) of the card: the series for a season or an episode."""
     kind = "movie" if focus.dbtype == "movie" else "tv" if focus.dbtype in ("tvshow", "season", "episode") else ""
     tmdb_id = focus.tmdb
     if focus.dbtype in ("season", "episode") and focus.show_tmdb:
         tmdb_id = focus.show_tmdb
+    return kind, tmdb_id
+
+
+def tmdb_trailers(focus):
+    kind, tmdb_id = title_ids(focus)
     if not kind or not tmdb_id.isdigit():
         return []
     lang = "nl" if xbmc.getLanguage(xbmc.ISO_639_1) == "nl" else "en"
@@ -221,8 +228,12 @@ class Trailers(xbmc.Player):
         return False
 
     def is_youtube(self):
+        """A trailer plays: through the YouTube add-on, or (3.0.24) through Lucent Trailers."""
+        if HOME.getProperty("lucent.trailers.playing"):
+            return True
         text = " ".join([label("Player.Filenameandpath"), label("Player.Folderpath")]).lower()
-        return "plugin.video.youtube" in text or "googlevideo.com" in text
+        return ("plugin.video.youtube" in text or "googlevideo.com" in text
+                or info.LT_ID in text or "/m/yt_" in text)
 
     def let_go(self):
         self.ours = False
@@ -265,7 +276,7 @@ class Trailers(xbmc.Player):
                 found.append(key)
         return found
 
-    def start(self, video_id, label_text):
+    def start(self, video_id, label_text, focus=None):
         log(f"play {video_id} for {label_text}")
         self.video_id = video_id
         self.started_at = time.time()
@@ -275,7 +286,10 @@ class Trailers(xbmc.Player):
         HOME.setProperty(ACTIVE, "1")
         item = xbmcgui.ListItem(label_text)
         item.setProperty("nuvio.trailer", "1")
-        self.play(YT + video_id, item, windowed=True)
+        kind, tmdb_id = title_ids(focus) if focus else ("", "")
+        season = focus.season if focus and focus.dbtype in ("season", "episode") else ""
+        url = info.trailer_url(video_id, tmdb_id, kind, season) or YT + video_id
+        self.play(url, item, windowed=True)
 
     # -- main loop
     def run(self):
@@ -438,8 +452,10 @@ class Trailers(xbmc.Player):
             if not epg.play_windowed(found[0]["channelid"]):
                 epg.play(found[0]["channelid"])
             return
-        self.spare, self.spare_label = list(found[1:]), focus.label
-        self.start(video_id, focus.label)
+        # 3.0.24: Lucent Trailers tries the next trailer of the title itself; the spares are only for the YouTube add-on
+        self.spare = [] if info.has_lucent_trailers() else list(found[1:])
+        self.spare_label = focus.label
+        self.start(video_id, focus.label, focus)
 
 
 def running():

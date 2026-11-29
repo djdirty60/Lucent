@@ -335,7 +335,7 @@ def pick_posterfocus():
     set_bool("nuvio.trailers.menu", True)          # poster trailers are back (they were switched off while they did not work on CoreELEC)
     pick_option("nuvio.posterfocus", POSTERFOCUS, tr(("Trailer on focus", "Trailer bij focus")))
     if skin_string("nuvio.posterfocus"):
-        if not xbmc.getCondVisibility("System.HasAddon(plugin.video.youtube)"):
+        if not xbmc.getCondVisibility("System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)"):
             xbmc.executebuiltin("InstallAddon(plugin.video.youtube)", True)
         # the trailers run inside the skin's helper: it starts them by itself within a second (2.1.20)
 

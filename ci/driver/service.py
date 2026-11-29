@@ -8056,6 +8056,26 @@ def viewflash_test():
     log("viewflash: " + " || ".join(out))
 
 
+def lttrailer_test():
+    """3.0.24: with Lucent Trailers installed the skin plays trailers through it (poster trailers on Home, the
+    Trailers tab of the info page, the services pop-up), with video_id + tmdb + type (+ season)."""
+    import sys as _sys
+    _sys.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
+    import info
+    out = [f"has={info.has_lucent_trailers()}",
+           "movie=" + info.trailer_url("abc123", "27205", "movie"),
+           "season=" + info.trailer_url("def456", "1399", "tv", "2"),
+           "noid=" + info.trailer_url("", "1399", "tv")]
+    xbmc.executebuiltin("Skin.SetBool(nuvio.trailers.menu)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.posterfocus,window)")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/trailers.py)")
+    _idle_on_series("lttrailer", 0.5, 30)
+    out.append(f"after home trailer: lt-prop={HOME.getProperty('lucent.trailers.playing')!r}")
+    xbmc.executebuiltin("Skin.Reset(nuvio.trailers.menu)")
+    xbmc.executebuiltin("Skin.Reset(nuvio.posterfocus)")
+    log("lttrailer: " + " || ".join(out))
+
+
 def ssorder_test():
     """3.0.20: the new order of Skin settings. Every category on screen, and Down walks every row of a panel and
     comes back round (no dead ends)."""
@@ -14076,6 +14096,7 @@ def main():
     safe(ctxdialog_test)
     safe(studiolog_test)
     safe(ssorder_test)
+    safe(lttrailer_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)

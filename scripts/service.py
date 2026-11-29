@@ -120,7 +120,8 @@ class Service(xbmcgui.WindowXMLDialog):
             xbmcgui.Dialog().notification(self.name or "Lucent", t("No trailer found", "Geen trailer gevonden"), xbmcgui.NOTIFICATION_INFO, 3000)
             return
         self.close()
-        xbmc.executebuiltin(f"PlayMedia(plugin://plugin.video.youtube/play/?video_id={key})")
+        import info
+        xbmc.executebuiltin(f"PlayMedia({info.trailer_url(key, tmdb_id, kind)})")   # 3.0.24: Lucent Trailers when installed
 
     def watch(self):
         """While the pop-up is open: when a title page opened from it is left with Play, the pop-up goes away.

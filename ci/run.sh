@@ -68,6 +68,7 @@ printf '<settings version="2">\n    <setting id="host">127.0.0.1</setting>\n    
 python3 ci/fakesolis.py > /tmp/ci/fakesolis.txt 2>&1 &
 cp -r ci/fakeseren $K/addons/plugin.video.fakeseren
 cp -r ci/addons/plugin.video.youtube $K/addons/
+cp -r ci/addons/plugin.video.lucent.trailers $K/addons/
 cp -r ci/driver $K/addons/service.lucent.cidriver
 python3 ci/updtest/make.py
 # a long test list split over the runs: ci/driver/only-<run>.txt is the list of that run

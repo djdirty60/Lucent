@@ -63,7 +63,7 @@ def main():
     monitor = xbmc.Monitor()
     player = xbmc.Player()
     waited = 0.0
-    while not player.isPlayingVideo():
+    while not player.isPlayingVideo():     # YouTube add-on and Lucent Trailers (3.0.24) alike: wait for the video
         if monitor.waitForAbort(0.1):
             return
         waited += 0.1
