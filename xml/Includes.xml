@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+    <!-- 3.0.24: trailers play through Lucent Trailers when it is installed, else through the YouTube add-on -->
+    <variable name="LucentTrailerAddonName">
+        <value condition="System.HasAddon(plugin.video.lucent.trailers)">$LOCALIZE[31951]</value>
+        <value>$LOCALIZE[31223]</value>
+    </variable>
+    <variable name="LucentTrailerAddonSub">
+        <value condition="System.HasAddon(plugin.video.lucent.trailers)">$LOCALIZE[31952]</value>
+        <value>$LOCALIZE[31430]</value>
+    </variable>
+    <variable name="LucentTrailerAddonNote">
+        <value condition="System.HasAddon(plugin.video.lucent.trailers)">$LOCALIZE[31953]</value>
+        <value>$LOCALIZE[31222]</value>
+    </variable>
     <!-- one way of scrolling long text everywhere: wait 6 s, scroll slowly, start over 8 s after the end -->
     <include name="TextAutoScroll">
         <autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>

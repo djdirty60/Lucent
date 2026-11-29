@@ -448,7 +448,8 @@ def lv_menu(prefix="ListItem."):
     on_page = xbmc.getCondVisibility(
         "Control.IsVisible(21) + Control.IsVisible(22)"
         " + [Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)]"
-        " + Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + System.HasAddon(plugin.video.youtube)")
+        " + Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0)"
+        " + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)]")
     if not on_page:
         target = dict(target, all="1")
     lv_run("title_menu", **target)
@@ -1045,6 +1046,28 @@ def load_reviews(item):
 
 
 VIDEO_TYPES = ["Trailer", "Teaser", "Clip", "Featurette", "Behind the Scenes"]
+# 3.0.24: Lucent Trailers (plugin.video.lucent.trailers) plays trailers without the YouTube add-on. When it is installed
+# the skin uses it everywhere; otherwise the YouTube add-on as before.
+LT_ID = "plugin.video.lucent.trailers"
+
+
+def has_lucent_trailers():
+    return xbmc.getCondVisibility(f"System.HasAddon({LT_ID})")
+
+
+def trailer_url(video_id="", tmdb_id="", kind="", season=""):
+    """The address that plays a trailer: through Lucent Trailers when it is there (it tries the next trailer itself
+    when this one does not play), else through the YouTube add-on."""
+    if has_lucent_trailers() and (video_id or str(tmdb_id).isdigit()):
+        params = []
+        if video_id:
+            params.append(("video_id", video_id))
+        if str(tmdb_id).isdigit() and kind in ("movie", "tv"):
+            params += [("tmdb", str(tmdb_id)), ("type", kind)]
+            if kind == "tv" and str(season).isdigit() and int(season) > 0:
+                params.append(("season", str(season)))
+        return f"plugin://{LT_ID}/play/?" + urllib.parse.urlencode(params)
+    return f"plugin://plugin.video.youtube/play/?video_id={video_id}" if video_id else ""
 MAX_VIDEOS = 12
 
 
@@ -1076,7 +1099,7 @@ def load_videos(item):
         HOME.setProperty(f"nuvio.info.vid.{n}.title", video.get("name", ""))
         HOME.setProperty(f"nuvio.info.vid.{n}.sub", f"{video.get('type', '')} · {(video.get('iso_639_1') or '').upper()}".strip(" ·"))
         HOME.setProperty(f"nuvio.info.vid.{n}.thumb", f"https://img.youtube.com/vi/{key}/hqdefault.jpg")
-        HOME.setProperty(f"nuvio.info.vid.{n}.path", f"plugin://plugin.video.youtube/play/?video_id={key}")
+        HOME.setProperty(f"nuvio.info.vid.{n}.path", trailer_url(key, item.tmdb, kind))
     HOME.setProperty("nuvio.info.vid.count", str(len(videos)))
 
 

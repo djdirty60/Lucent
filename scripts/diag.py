@@ -208,6 +208,7 @@ def safe_log():
         body = (t("Lucent safe log (logins blanked out)", "Lucent veilig logboek (logins weggehaald)") + "\n"
                 + f"Kodi {xbmc.getInfoLabel('System.BuildVersion')}  |  skin {xbmc.getInfoLabel('System.AddonVersion(skin.lucent)')}"
                 + f"  |  YouTube {xbmc.getInfoLabel('System.AddonVersion(plugin.video.youtube)')}"
+                + f"  |  Lucent Trailers {xbmc.getInfoLabel('System.AddonVersion(plugin.video.lucent.trailers)') or '-'}"
                 + f"  |  InputStream Adaptive {xbmc.getInfoLabel('System.AddonVersion(inputstream.adaptive)')}\n\n"
                 + "===== " + t("this run", "deze keer") + " =====\n" + "\n".join(keep_now)
                 + "\n\n===== " + t("previous run (kodi.old.log)", "vorige keer (kodi.old.log)") + " =====\n" + "\n".join(keep_old))
