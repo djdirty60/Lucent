@@ -116,8 +116,8 @@ def dv_detail(detail):
     if not d:
         return ""
     m = re.match(r"^(\d+(?:\.\d+)?)\s*([A-Z]+)?$", d)
-    if not m:
-        return d
+    if not m:                                   # Kodi 21 does not know this infolabel: nothing
+        return ""
     return f"P{m.group(1)}" + (f" {m.group(2)}" if m.group(2) else "")
 
 
@@ -252,10 +252,12 @@ def fill(ident):
 
 
 def info_tick():
-    """3.0.26: the audio languages of the title on the info page (pill next to the resolution)."""
-    text = langs(label("ListItem.AudioLanguage")) if cond("Window.IsVisible(movieinformation)") else ""
-    if HOME.getProperty(P + "info.alang") != text:
-        HOME.setProperty(P + "info.alang", text)
+    """3.0.26: the audio languages and the Dolby Vision profile (Kodi 22) of the title on the info page (pills)."""
+    shown = cond("Window.IsVisible(movieinformation)")
+    for prop, text in (("info.alang", langs(label("ListItem.AudioLanguage")) if shown else ""),
+                       ("info.dv", dv_detail(label("ListItem.HdrDetail")) if shown and label("ListItem.HdrType") == "dolbyvision" else "")):
+        if HOME.getProperty(P + prop) != text:
+            HOME.setProperty(P + prop, text)
 
 
 def tick():

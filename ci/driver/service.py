@@ -14104,7 +14104,10 @@ def kodi22_test():
     import sys as _s
     _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
     import mediaflags as _m
-    out = {"langs_k21": _m.langs("eng / dut / eng"), "langs_k22": _m.langs("en-GB / nl-NL / pt-BR"),
+    t0 = time.time()
+    while not HOME.getProperty("lucent.helper") and time.time() - t0 < 90:    # the helper does the turns
+        mon.waitForAbort(1)
+    out = {"helper_wait": round(time.time() - t0, 1), "langs_k21": _m.langs("eng / dut / eng"), "langs_k22": _m.langs("en-GB / nl-NL / pt-BR"),
            "dv": [_m.dv_detail(x) for x in ("7FEL", "7MEL", "8.1", "5", "")]}
     real = _m.label
     fake = {"ListItem.DBType": "movie", "ListItem.VideoResolution": "2160", "ListItem.HdrType": "dolbyvision",
@@ -14157,7 +14160,7 @@ def kodi22_test():
                 shot(f"kodi22-info-{idx or 0}-{len(seen)}")
             mon.waitForAbort(0.5)
         out["cycle"] = seen
-        out["pills"] = {"hdr": lab("ListItem.HdrType"), "alang": HOME.getProperty("lucent.mf.info.alang")}
+        out["pills"] = {"hdr": lab("ListItem.HdrType"), "alang": HOME.getProperty("lucent.mf.info.alang"), "dv": HOME.getProperty("lucent.mf.info.dv"), "k21_hdrdetail": repr(lab("ListItem.HdrDetail"))}
         xbmc.executebuiltin("Skin.SetBool(lucent.fanart.cycle.off)")
         mon.waitForAbort(2.5)
         out["off_idx"] = HOME.getProperty("lucent.fanart.idx")

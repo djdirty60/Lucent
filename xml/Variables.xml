@@ -50,11 +50,10 @@
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value>$INFO[ListItem.Icon]</value>
     </variable>
-    <!-- 3.0.26: info page HDR pill; Kodi 22 adds the Dolby Vision profile (ListItem.HdrDetail: 5, 7FEL, 7MEL, 8.1) -->
+    <!-- 3.0.26: info page HDR pill; on Kodi 22 the Dolby Vision profile follows ('P7 FEL', from ListItem.HdrDetail via
+         scripts/mediaflags.py info_tick, so Kodi 21 never reads that infolabel in the skin) -->
     <variable name="LucentInfoHdr">
-        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.IsEqual(ListItem.HdrDetail,7FEL)">Dolby Vision P7 FEL</value>
-        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.IsEqual(ListItem.HdrDetail,7MEL)">Dolby Vision P7 MEL</value>
-        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">Dolby Vision$INFO[ListItem.HdrDetail, P,]</value>
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">Dolby Vision$INFO[Window(home).Property(lucent.mf.info.dv), ,]</value>
         <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">HDR10+</value>
         <value condition="String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
         <value condition="String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
