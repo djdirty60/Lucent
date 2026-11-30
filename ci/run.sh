@@ -7,6 +7,7 @@ ROOT=$(pwd)
 K=~/.kodi
 rm -rf $K /tmp/ci; mkdir -p $K/addons /tmp/ci/out
 echo "$VARIANT-$RUN" > /tmp/ci/tag
+mkdir -p /tmp/ci/fanart && cp ci/data/fanart/*.jpg /tmp/ci/fanart/
 # the skin = this repository, without the repo folders and CI files
 mkdir -p $K/addons/skin.lucent
 rsync -a --exclude .git --exclude repo --exclude ci --exclude .github --exclude screenshots --exclude "*.zip" ./ $K/addons/skin.lucent/
