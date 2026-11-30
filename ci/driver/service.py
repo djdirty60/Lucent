@@ -14208,7 +14208,7 @@ def creditsmark_test():
     out["label"] = lab("$VAR[OSDButtonLabel]") or lab("Control.GetLabel(122)")
     shot("osd-creditsmark")
     out["focus_before_press"] = [lab("System.CurrentControlId"), lab("System.CurrentWindow")]
-    xbmc.executebuiltin("SendClick(122)")
+    xbmc.executebuiltin("SendClick(videoosd,122)")
     mon.waitForAbort(2)
     out["osd_after_press"] = cond("Window.IsVisible(videoosd)")
     shot("osd-creditsmark-after")
