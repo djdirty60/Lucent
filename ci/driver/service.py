@@ -14207,8 +14207,8 @@ def creditsmark_test():
     out["focus"] = cond("Control.HasFocus(122)")
     out["label"] = lab("$VAR[OSDButtonLabel]") or lab("Control.GetLabel(122)")
     shot("osd-creditsmark")
-    out["focus_before_press"] = cond("Control.HasFocus(122)")
-    xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Input.Select"}))
+    out["focus_before_press"] = [lab("System.CurrentControlId"), lab("System.CurrentWindow")]
+    xbmc.executebuiltin("SendClick(122)")
     mon.waitForAbort(2)
     out["osd_after_press"] = cond("Window.IsVisible(videoosd)")
     shot("osd-creditsmark-after")
