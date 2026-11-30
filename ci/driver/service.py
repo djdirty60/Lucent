@@ -14099,6 +14099,86 @@ def _idle_on_series(name, step, rounds):
     xbmc.executebuiltin("Skin.SetString(nuvio.tab3.label,Streaming)")
 
 
+def kodi22_test():
+    """3.0.26: extra backgrounds (fanart1-5) take turns on the info page; Dolby Vision profile badge; BCP 47 languages."""
+    import sys as _s
+    _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
+    import mediaflags as _m
+    out = {"langs_k21": _m.langs("eng / dut / eng"), "langs_k22": _m.langs("en-GB / nl-NL / pt-BR"),
+           "dv": [_m.dv_detail(x) for x in ("7FEL", "7MEL", "8.1", "5", "")]}
+    real = _m.label
+    fake = {"ListItem.DBType": "movie", "ListItem.VideoResolution": "2160", "ListItem.HdrType": "dolbyvision",
+            "ListItem.HdrDetail": "7FEL", "ListItem.VideoCodec": "hevc", "ListItem.AudioCodec": "truehd_atmos",
+            "ListItem.AudioChannels": "8", "ListItem.FileNameAndPath": "/x/Film.2160p.UHD.BluRay.REMUX.mkv",
+            "ListItem.Label": "Film", "ListItem.AudioLanguage": "en-GB / nl-NL", "ListItem.SubtitleLanguage": "nl-NL"}
+    _m.label = lambda t: fake.get(t, "")
+    try:
+        _m.fill("ci")
+    finally:
+        _m.label = real
+    out["badges"] = [HOME.getProperty(f"lucent.mf.t{i}") for i in range(1, 9)]
+    out["dvcolour"] = [HOME.getProperty(f"lucent.mf.c{i}") for i in range(1, 9)]
+    out["alang"] = HOME.getProperty("lucent.mf.alang")
+    _m.clear()
+    # fanart1-5 on a library film, then its info page
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "ci", "data", "fanart")
+    if not os.path.isdir(base):
+        base = "/tmp/ci/fanart"
+    movies = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "VideoLibrary.GetMovies",
+                                                       "params": {"properties": ["title"]}}))).get("result", {}).get("movies") or []
+    out["movies"] = len(movies)
+    if movies:
+        mid = movies[0]["movieid"]
+        art = {f"fanart{n}": os.path.join(base, f"fanart{n}.jpg") for n in range(1, 6)}
+        r = xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "VideoLibrary.SetMovieDetails",
+                                            "params": {"movieid": mid, "art": art}}))
+        out["setart"] = r[:80]
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+        mon.waitForAbort(3)
+        xbmc.executebuiltin("SetFocus(50)")
+        for _ in range(30):
+            if lab("ListItem.DBID") == str(mid):
+                break
+            key("Down")
+            mon.waitForAbort(0.4)
+        out["focus"] = lab("ListItem.Label")
+        xbmc.executebuiltin("Action(Info)")
+        t0 = time.time()
+        while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 10:
+            mon.waitForAbort(0.2)
+        out["fanart1_in_info"] = lab("ListItem.Art(fanart1)")[-12:]
+        seen = []
+        t0 = time.time()
+        while time.time() - t0 < 64:
+            idx = HOME.getProperty("lucent.fanart.idx")
+            if not seen or seen[-1][1] != idx:
+                seen.append((round(time.time() - t0, 1), idx))
+                shot(f"kodi22-info-{idx or 0}-{len(seen)}")
+            mon.waitForAbort(0.5)
+        out["cycle"] = seen
+        out["pills"] = {"hdr": lab("ListItem.HdrType"), "alang": HOME.getProperty("lucent.mf.info.alang")}
+        xbmc.executebuiltin("Skin.SetBool(lucent.fanart.cycle.off)")
+        mon.waitForAbort(2.5)
+        out["off_idx"] = HOME.getProperty("lucent.fanart.idx")
+        shot("kodi22-info-off")
+        xbmc.executebuiltin("Skin.Reset(lucent.fanart.cycle.off)")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+        xbmc.executebuiltin("Skin.SetBool(lucent.ss.open.2203)")
+        xbmc.executebuiltin("ActivateWindow(skinsettings)")
+        mon.waitForAbort(3)
+        for cid in (9103, 1238):
+            xbmc.executebuiltin(f"SetFocus({cid})")
+            mon.waitForAbort(1)
+        out["settings_focus"] = lab("System.CurrentControlId")
+        shot("kodi22-settings")
+    log("kodi22: " + json.dumps(out))
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14171,6 +14251,7 @@ def main():
     safe(lttrailer_test)
     safe(viewrevert_test)
     safe(trailerzoom_test)
+    safe(kodi22_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)
