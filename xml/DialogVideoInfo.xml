@@ -779,6 +779,20 @@
                         <param name="color">text2</param>
                         <param name="visible">!String.IsEmpty(ListItem.VideoResolution)</param>
                     </include>
+                    <!-- 3.0.26: HDR with the Dolby Vision profile (Kodi 22: 'P7 FEL') and the audio languages; also for titles of
+                         a video add-on that filled in the stream details before playing -->
+                    <include content="InfoPill">
+                        <param name="label">$VAR[LucentInfoHdr]</param>
+                        <param name="bg">glass</param>
+                        <param name="color">text2</param>
+                        <param name="visible">!String.IsEmpty(ListItem.HdrType)</param>
+                    </include>
+                    <include content="InfoPill">
+                        <param name="label">$INFO[Window(home).Property(lucent.mf.info.alang)]</param>
+                        <param name="bg">glass</param>
+                        <param name="color">text2</param>
+                        <param name="visible">!String.IsEmpty(Window(home).Property(lucent.mf.info.alang))</param>
+                    </include>
                 </control>
             </control>
 

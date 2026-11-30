@@ -11,6 +11,7 @@ The helper calls tick() several times a second. Fills Window(home).Property(luce
   most        '1' when it is what most episodes have          for  the title the flags belong to
 """
 import json
+import re
 import time
 from collections import Counter
 
@@ -20,7 +21,7 @@ import xbmcgui
 HOME = xbmcgui.Window(10000)
 OFF = "Skin.HasSetting(lucent.mf.off)"
 P = "lucent.mf."
-SLOTS = 7
+SLOTS = 8
 PROPS = tuple(f"{k}{i}" for k in ("img", "t", "c", "k", "l", "w") for i in range(1, SLOTS + 1)) + ("alang", "slang", "most", "for")
 STATE = {"id": "", "since": 0.0, "done": ""}
 SHOW_CACHE = {}                                   # 'tvshow:12' / 'season:12:3' -> flags, for this session
@@ -50,6 +51,7 @@ LOGOS = {"10": "m", "1080": "s", "20": "m", "4k": "s", "51": "m", "61": "m", "71
          "ac3": "l", "atmos": "x", "bluray": "m", "dolbyvision": "l", "dts": "m", "dtshd_hra": "s", "dtshd_ma": "s", "dtsx": "l",
          "dvd": "l", "eac3": "l", "flac": "m", "h264": "l", "hdr10": "l", "hdtv": "s", "hevc": "x", "hlg": "l", "mp3": "m",
          "opus": "m", "pcm": "l", "truehd": "l", "vp9": "l", "web": "m"}
+BADGE["dvdetail"] = ("", "FF5A2785", WHITE)      # 3.0.26: Dolby Vision profile (Kodi 22: ListItem.HdrDetail), text set in fill()
 BADGE.update({"bluray": ("BLU-RAY", "FF1F5FBF", WHITE), "web": ("WEB", "FF2E8B57", WHITE), "hdtv": ("HDTV", "FF8A5A1F", WHITE),
               "dvd": ("DVD", GREY, WHITE)})
 # the source in the file name (library files): Blu-ray (also remux), WEB, HDTV, DVD
@@ -108,8 +110,20 @@ def acodec_flag(codec):
     return None
 
 
-def flags(res, hdr, vcodec, acodec, channels):
-    """The flag images in the player's order: resolution, HDR, video codec, Atmos, audio codec, channels."""
+def dv_detail(detail):
+    """Kodi 22 ListItem.HdrDetail of a Dolby Vision video ('7FEL', '7MEL', '8.1', '5') -> 'P7 FEL', 'P8.1', 'P5'."""
+    d = str(detail or "").strip().upper()
+    if not d:
+        return ""
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*([A-Z]+)?$", d)
+    if not m:                                   # Kodi 21 does not know this infolabel: nothing
+        return ""
+    return f"P{m.group(1)}" + (f" {m.group(2)}" if m.group(2) else "")
+
+
+def flags(res, hdr, vcodec, acodec, channels, hdrdetail=""):
+    """The flag images in the player's order: resolution, HDR (+ Dolby Vision profile), video codec, Atmos, audio codec,
+    channels."""
     out = []
     tier = res_tier(res)
     for t, name, key in RES:
@@ -118,6 +132,8 @@ def flags(res, hdr, vcodec, acodec, channels):
     if str(hdr or "").lower() in HDR:
         name, key = HDR[str(hdr).lower()]
         out.append(_img(name, key))
+        if key == "dolbyvision" and dv_detail(hdrdetail):
+            out.append(("", "dvdetail:" + dv_detail(hdrdetail)))
     if str(vcodec or "").lower() in VCODEC:
         name, key = VCODEC[str(vcodec).lower()]
         out.append(_img(name, key))
@@ -137,12 +153,14 @@ def flags(res, hdr, vcodec, acodec, channels):
 
 
 def langs(text):
-    """'eng / dut / eng' -> 'EN · NL' (each once, at most four)."""
+    """'eng / dut / eng' (Kodi 21) or 'en-GB / nl-NL' (Kodi 22) -> 'EN · NL' (each once, at most four)."""
     seen = []
     for part in str(text or "").replace(",", "/").split("/"):
         code = part.strip().lower()
         if not code or code in ("und", "unknown"):
             continue
+        if "-" in code or "_" in code:            # Kodi 22 gives BCP 47 tags ('en-GB', 'pt-BR'): the language part
+            code = re.split(r"[-_]", code)[0]
         short = xbmc.convertLanguage(code, xbmc.ISO_639_1) or code[:2]
         short = short.upper()
         if short not in seen:
@@ -202,7 +220,7 @@ def fill(ident):
         alang = slang = ""
     else:
         imgs = flags(label("ListItem.VideoResolution"), label("ListItem.HdrType"), label("ListItem.VideoCodec"),
-                     label("ListItem.AudioCodec"), label("ListItem.AudioChannels"))
+                     label("ListItem.AudioCodec"), label("ListItem.AudioChannels"), label("ListItem.HdrDetail"))
         found = source(label("ListItem.FileNameAndPath").rsplit("/", 1)[-1] + " " + label("ListItem.Label"))
         if found and imgs:
             imgs.insert(0, ("", found))
@@ -216,7 +234,11 @@ def fill(ident):
         if key in LOGOS:
             HOME.setProperty(f"{P}l{i}", f"flaglogos/{key}.png")
             HOME.setProperty(f"{P}w{i}", LOGOS[key])
-        text, colour, ink = BADGE.get(key, (key.upper(), DARK, WHITE))
+        if key.startswith("dvdetail:"):            # 3.0.26: 'P7 FEL' next to Dolby Vision (Kodi 22)
+            key, detail = key.split(":", 1)
+            text, colour, ink = detail, BADGE[key][1], BADGE[key][2]
+        else:
+            text, colour, ink = BADGE.get(key, (key.upper(), DARK, WHITE))
         HOME.setProperty(f"{P}t{i}", text)
         HOME.setProperty(f"{P}c{i}", colour)
         HOME.setProperty(f"{P}k{i}", ink)
@@ -229,7 +251,17 @@ def fill(ident):
     HOME.setProperty(P + "for", ident)
 
 
+def info_tick():
+    """3.0.26: the audio languages and the Dolby Vision profile (Kodi 22) of the title on the info page (pills)."""
+    shown = cond("Window.IsVisible(movieinformation)")
+    for prop, text in (("info.alang", langs(label("ListItem.AudioLanguage")) if shown else ""),
+                       ("info.dv", dv_detail(label("ListItem.HdrDetail")) if shown and label("ListItem.HdrType") == "dolbyvision" else "")):
+        if HOME.getProperty(P + prop) != text:
+            HOME.setProperty(P + prop, text)
+
+
 def tick():
+    info_tick()
     if cond(OFF) or not cond("Window.IsActive(videos) + [Container.Content(movies) | Container.Content(tvshows) | "
                              "Container.Content(seasons) | Container.Content(episodes)]"):
         STATE["id"] = STATE["done"] = ""

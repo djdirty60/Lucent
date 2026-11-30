@@ -50,7 +50,22 @@
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value>$INFO[ListItem.Icon]</value>
     </variable>
+    <!-- 3.0.26: info page HDR pill; on Kodi 22 the Dolby Vision profile follows ('P7 FEL', from ListItem.HdrDetail via
+         scripts/mediaflags.py info_tick, so Kodi 21 never reads that infolabel in the skin) -->
+    <variable name="LucentInfoHdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">Dolby Vision$INFO[Window(home).Property(lucent.mf.info.dv), ,]</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
+        <value>$INFO[ListItem.HdrType]</value>
+    </variable>
     <variable name="ItemFanart">
+        <!-- 3.0.26: on the info page the extra backgrounds of the video add-on (fanart1-5) take turns (scripts/fanartcycle.py) -->
+        <value condition="String.IsEqual(Window(home).Property(lucent.fanart.idx),1) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart1))">$INFO[ListItem.Art(fanart1)]</value>
+        <value condition="String.IsEqual(Window(home).Property(lucent.fanart.idx),2) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart2))">$INFO[ListItem.Art(fanart2)]</value>
+        <value condition="String.IsEqual(Window(home).Property(lucent.fanart.idx),3) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart3))">$INFO[ListItem.Art(fanart3)]</value>
+        <value condition="String.IsEqual(Window(home).Property(lucent.fanart.idx),4) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart4))">$INFO[ListItem.Art(fanart4)]</value>
+        <value condition="String.IsEqual(Window(home).Property(lucent.fanart.idx),5) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart5))">$INFO[ListItem.Art(fanart5)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(Fanart_Image))">$INFO[ListItem.Property(Fanart_Image)]</value>
@@ -681,6 +696,18 @@
     </variable>
     <variable name="SSF1211_text4">
         <value condition="Control.HasFocus(1211)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1238_text">
+        <value condition="Control.HasFocus(1238)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1238_text3">
+        <value condition="Control.HasFocus(1238)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1238_text4">
+        <value condition="Control.HasFocus(1238)">on_focus</value>
         <value>text4</value>
     </variable>
     <variable name="SSF1216_text">
