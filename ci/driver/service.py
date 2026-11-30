@@ -14104,8 +14104,10 @@ def kodi22_test():
     import sys as _s
     _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
     import mediaflags as _m
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
     t0 = time.time()
-    while not HOME.getProperty("lucent.helper") and time.time() - t0 < 90:    # the helper does the turns
+    while not HOME.getProperty("lucent.helper") and time.time() - t0 < 30:    # the helper does the turns
         mon.waitForAbort(1)
     out = {"helper_wait": round(time.time() - t0, 1), "langs_k21": _m.langs("eng / dut / eng"), "langs_k22": _m.langs("en-GB / nl-NL / pt-BR"),
            "dv": [_m.dv_detail(x) for x in ("7FEL", "7MEL", "8.1", "5", "")]}
@@ -14157,6 +14159,7 @@ def kodi22_test():
             idx = HOME.getProperty("lucent.fanart.idx")
             if not seen or seen[-1][1] != idx:
                 seen.append((round(time.time() - t0, 1), idx))
+                mon.waitForAbort(1.5)                        # the cross-fade
                 shot(f"kodi22-info-{idx or 0}-{len(seen)}")
             mon.waitForAbort(0.5)
         out["cycle"] = seen
