@@ -178,7 +178,8 @@ def run():
                 code = fh.read()
         except OSError:
             code = ""
-        for action, prop in (("replay", "lucent.lv.replay"), ("intro_mark", "lucent.lv.intromark")):
+        for action, prop in (("replay", "lucent.lv.replay"), ("intro_mark", "lucent.lv.intromark"),
+                             ("credits_mark", "lucent.lv.creditsmark")):
             if f'"{action}"' in code:
                 HOME.setProperty(prop, "1")
             else:
