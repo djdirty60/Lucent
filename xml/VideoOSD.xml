@@ -493,6 +493,18 @@
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=intro_mark)</onclick>
                 <visible>System.AddonIsEnabled(plugin.video.lucent) + String.IsEqual(Window(Home).Property(lucent.lv.intromark),1) + !VideoPlayer.Content(livetv) + !Skin.HasSetting(lucent.osd.hide.intromark)</visible>
             </control>
+            <!-- 3.0.27: "Credits start here": in the last 10 minutes; the video add-on remembers the point for the whole series
+                 and shows its "Next episode" card at once, so the player bar closes first -->
+            <control type="button" id="122">
+                <width>84</width>
+                <height>84</height>
+                <label></label>
+                <texturefocus>buttons/credits_fo.png</texturefocus>
+                <texturenofocus>buttons/credits_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd)</onclick>
+                <onclick>RunPlugin(plugin://plugin.video.lucent/?action=credits_mark)</onclick>
+                <visible>System.AddonIsEnabled(plugin.video.lucent) + String.IsEqual(Window(Home).Property(lucent.lv.creditsmark),1) + !VideoPlayer.Content(livetv) + !Skin.HasSetting(lucent.osd.hide.creditsmark) + Integer.IsGreater(Player.TimeRemaining(secs),0) + Integer.IsLess(Player.TimeRemaining(secs),600)</visible>
+            </control>
             <!-- slot 3 -->
             <control type="button" id="2031">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>

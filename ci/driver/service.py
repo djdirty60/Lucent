@@ -14185,6 +14185,53 @@ def kodi22_test():
     mon.waitForAbort(2)
 
 
+def creditsmark_test():
+    """3.0.27: 'Credits start here' in the player menu, only in the last 10 minutes, closes the menu when pressed."""
+    out = {}
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    HOME.setProperty("lucent.lv.intromark", "1")
+    HOME.setProperty("lucent.lv.creditsmark", "1")
+    xbmc.Player().play("/tmp/ci/test.mkv")
+    for _ in range(60):
+        if mon.waitForAbort(0.2) or cond("Player.HasVideo"):
+            break
+    mon.waitForAbort(2)
+    out["remaining"] = lab("Player.TimeRemaining(secs)")
+    out["duration"] = lab("Player.Duration(secs)")
+    xbmc.executebuiltin("ActivateWindow(videoosd)")
+    mon.waitForAbort(1.5)
+    out["button"] = cond("Control.IsVisible(122)")
+    out["intro_button"] = cond("Control.IsVisible(121)")
+    xbmc.executebuiltin("SetFocus(122)")
+    mon.waitForAbort(1)
+    out["focus"] = cond("Control.HasFocus(122)")
+    out["label"] = lab("$VAR[OSDButtonLabel]") or lab("Control.GetLabel(122)")
+    shot("osd-creditsmark")
+    xbmc.executebuiltin("Skin.SetBool(lucent.osd.hide.creditsmark)")
+    mon.waitForAbort(1)
+    out["hidden_by_setting"] = not cond("Control.IsVisible(122)")
+    xbmc.executebuiltin("Skin.Reset(lucent.osd.hide.creditsmark)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("SetFocus(122)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(2)
+    out["osd_after_press"] = cond("Window.IsVisible(videoosd)")
+    out["prop_after_press"] = HOME.getProperty("lucent.video.creditsmark")
+    shot("osd-creditsmark-after")
+    # without the add-on knowing the action the button stays away
+    HOME.clearProperty("lucent.lv.creditsmark")
+    xbmc.executebuiltin("ActivateWindow(videoosd)")
+    mon.waitForAbort(1.5)
+    out["button_without_feature"] = cond("Control.IsVisible(122)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.Player().stop()
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(1)
+    log("creditsmark: " + json.dumps(out))
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14258,6 +14305,7 @@ def main():
     safe(viewrevert_test)
     safe(trailerzoom_test)
     safe(kodi22_test)
+    safe(creditsmark_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)
