@@ -14548,6 +14548,17 @@ def look32_test():
     out["wall_title"] = lab("ListItem.Title")
     out["wall_tech"] = lab("$VAR[LucentWallTech]")
     shot("32-wall")
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+    mon.waitForAbort(4)
+    xbmc.executebuiltin("Container.SetViewMode(52)")
+    mon.waitForAbort(2)
+    out["chips"] = cond("Control.IsVisible(5200)")
+    shot("32-wall-library")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/libtools.py,chip,az)")
+    mon.waitForAbort(3)
+    out["chip_path"] = lab("Container.FolderPath")[:120]
+    out["chip_on"] = cond("Control.IsVisible(5206)")
+    shot("32-wall-library-az")
     # series page
     xbmc.executebuiltin("ActivateWindow(Videos,plugin://plugin.video.fakeseren/?list=seas,return)")
     mon.waitForAbort(5)

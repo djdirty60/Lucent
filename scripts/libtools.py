@@ -148,6 +148,34 @@ def show_info():
     xbmcgui.Dialog().info(li)
 
 
+# 3.0.32: the quick choices above the poster wall (Kodi library): Alles, Niet gezien, Nieuw, 4K, Onder 2 uur, A–Z
+CHIPS = {
+    "unwatched": {"rules": {"and": [{"field": "playcount", "operator": "is", "value": "0"}]}},
+    "new": {"order": {"direction": "descending", "method": "dateadded"}},
+    "4k": {"rules": {"and": [{"field": "videoresolution", "operator": "is", "value": "2160"}]}},
+    "short": {"rules": {"and": [{"field": "time", "operator": "lessthan", "value": "02:00:00"}]}},
+    "az": {"order": {"direction": "ascending", "method": "sorttitle"}},
+}
+
+
+def chip(args):
+    import urllib.parse
+    name = args[0] if args else "all"
+    path = xbmc.getInfoLabel("Container.FolderPath").split("?")[0]
+    if not path.startswith(("videodb://movies/titles", "videodb://tvshows/titles")):
+        return
+    home = xbmcgui.Window(10000)
+    if name not in CHIPS:
+        home.clearProperty("lucent.chip")
+        xbmc.executebuiltin(f"Container.Update({path},replace)")
+        return
+    xsp = dict(CHIPS[name], type="movies" if path.startswith("videodb://movies/") else "tvshows")
+    home.setProperty("lucent.chip", name)
+    url = path + "?xsp=" + urllib.parse.quote(json.dumps(xsp, separators=(",", ":")))
+    log(f"chip {name}: {url}")
+    xbmc.executebuiltin(f"Container.Update({url},replace)")
+
+
 def next_in_set(args):
     match = re.search(r"videodb://movies/sets/(\d+)", ",".join(args))
     if not match:
@@ -173,5 +201,7 @@ if __name__ == "__main__":
         surprise(sys.argv[2:])
     elif action == "nextinset":
         next_in_set(sys.argv[2:])
+    elif action == "chip":
+        chip(sys.argv[2:])
     elif action == "showinfo":
         show_info()

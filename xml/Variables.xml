@@ -353,7 +353,26 @@
     </variable>
     <!-- 3.0.32: picture and sound of the chosen poster on the poster wall (4K | DOLBY VISION | TRUEHD 7.1) -->
     <variable name="LucentWallTech">
-        <value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]$VAR[LucentInfoHdrPart]$INFO[ListItem.AudioCodec,   |   ,]</value>
+        <value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]$VAR[LucentWallHdr]$VAR[LucentWallAudio]</value>
+    </variable>
+    <variable name="LucentWallHdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">   [COLOR FF4D5763]|[/COLOR]   DV</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">   [COLOR FF4D5763]|[/COLOR]   HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">   [COLOR FF4D5763]|[/COLOR]   HDR10</value>
+        <value condition="!String.IsEmpty(ListItem.HdrType)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.HdrType]</value>
+    </variable>
+    <variable name="LucentWallAudio">
+        <value condition="String.Contains(ListItem.AudioCodec,atmos)">   [COLOR FF4D5763]|[/COLOR]   Atmos</value>
+        <value condition="!String.IsEmpty(ListItem.AudioCodec)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.AudioCodec]</value>
+    </variable>
+    <variable name="LucentWallKind">
+        <value condition="Container.Content(movies)">$LOCALIZE[31986]</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31987]</value>
+        <value condition="Container.Content(sets)">$LOCALIZE[31988]</value>
+    </variable>
+    <variable name="LucentWallTime">
+        <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)] u $INFO[ListItem.Duration(mm)] min</value>
+        <value>$INFO[ListItem.Duration(mins)] min</value>
     </variable>
     <variable name="LiveRes">
         <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
