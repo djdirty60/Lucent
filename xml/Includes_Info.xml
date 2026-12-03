@@ -127,6 +127,17 @@
                 <font>font10_bold</font>
                 <textcolor>text3</textcolor>
                 <label>$INFO[Window(home).Property(lucent.ring.$PARAM[n].n)]</label>
+                <visible>String.IsEmpty(Window(home).Property(lucent.ring.$PARAM[n].l))</visible>
+            </control>
+            <!-- 3.0.33: the logo of the site instead of its name -->
+            <control type="image">
+                <left>106</left>
+                <top>30</top>
+                <width>80</width>
+                <height>42</height>
+                <aspectratio align="left">keep</aspectratio>
+                <texture>$INFO[Window(home).Property(lucent.ring.$PARAM[n].l)]</texture>
+                <visible>!String.IsEmpty(Window(home).Property(lucent.ring.$PARAM[n].l))</visible>
             </control>
         </control>
         </definition>

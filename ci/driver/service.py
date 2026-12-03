@@ -14234,6 +14234,7 @@ def creditsmark_test():
 
 def look28_test():
     """3.0.28: ends-at time, score rings, disc picture (info page); now-playing bar and moving background (Home)."""
+    HOME.setProperty("nuvio.logo.imdb", "special://skin/media/s56_imdb.png")
     out = {}
     if not HOME.getProperty("lucent.helper"):
         xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
