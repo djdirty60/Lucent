@@ -14513,7 +14513,7 @@ def seasonopts_test():
         out["double_dialog"] = cond("Window.IsVisible(selectdialog)")
         shot("33-options-double-press")
         xbmc.executebuiltin("Dialog.Close(all,true)")
-        mon.waitForAbort(2)
+        mon.waitForAbort(4)
         out["double_cleared"] = HOME.getProperty("lucent.options.busy") == ""
         before = rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": sid, "properties": ["title"]})
         out["set_title"] = rpc("VideoLibrary.SetTVShowDetails", {"tvshowid": sid, "title": "Lucent CI title"})

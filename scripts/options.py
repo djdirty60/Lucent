@@ -180,10 +180,17 @@ def save(item, fields):
     return False
 
 
+class _Closed(Exception):
+    """A dialog closed before anyone could use it."""
+
+
 def edit_text(item, field, heading):
     details = rpc(KIND[item.kind][1], dict(item.ref(), properties=[field])) or {}
     current = next(iter(details.values()), {}).get(field, "") if details else ""
+    shown = time.time()
     new = xbmcgui.Dialog().input(heading, defaultt=current or (item.title if field == "title" else ""))
+    if not new and time.time() - shown < 0.3:                # closed at once by something else: stop (see run)
+        raise _Closed()
     log(f"edit {item.kind} {item.dbid} {field}: {current!r} -> {new!r}")
     if new is None or new == current or (field == "title" and not new.strip()):
         return False
@@ -322,22 +329,35 @@ def run(show=False):
         return
     choices = item.choices()
     pick = 0
-    while True:                                                  # back from a choice returns here, back here closes
+    monitor = xbmc.Monitor()
+    quick = 0
+    while not monitor.abortRequested():                          # back from a choice returns here, back here closes
         home = xbmcgui.Window(10000)
         home.setProperty("lucent.smallselect", "1")             # DialogSelect: compact, in the middle of the screen
+        shown = time.time()
         try:
             pick = xbmcgui.Dialog().select(tr("options"), [label for _key, label in choices], preselect=pick)
         finally:
             home.clearProperty("lucent.smallselect")
         if pick < 0:
             return
+        # 3.0.31: a menu that answers at once was closed by something else (Kodi closing its dialogs, a second copy):
+        # nobody chose. Without this check the menu and the keyboard kept opening and closing each other.
+        quick = quick + 1 if time.time() - shown < 0.3 else 0
+        if quick >= 2:
+            log("menu closed by something else, stopped")
+            return
         key = choices[pick][0]
         changed = False
-        if key == "title":
-            changed = edit_text(item, "title", loc(EDIT_TITLE))
-        elif key == "sorttitle":
-            changed = edit_text(item, "sorttitle", loc(EDIT_SORT))
-        elif key == "art":
+        try:
+            if key == "title":
+                changed = edit_text(item, "title", loc(EDIT_TITLE))
+            elif key == "sorttitle":
+                changed = edit_text(item, "sorttitle", loc(EDIT_SORT))
+        except _Closed:
+            log("keyboard closed by something else, stopped")
+            return
+        if key == "art":
             changed = choose_art(item)
         elif key == "remove":
             if remove(item):

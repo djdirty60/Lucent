@@ -158,7 +158,20 @@ def merge_video(skin):
     except ValueError:
         known = {}
     rows = [(known.get(e["v"], ""), 0, i, e) for i, e in enumerate(skin)]
-    rows += [(e.get("at") or (e["date"] + "T99") if e["date"] else "", 1, i, e) for i, e in enumerate(video)]
+    # 3.0.31: within the video add-on a higher version is never below a lower one, even when its 'at' times are off
+    # (a newer version gets at least the time of the version before it, an older one at most that of the one after it)
+    def _key(e):                        # '1.0.0~rc12' -> [1, 0, 0, 12]: rc after nothing is fine for ordering rc's
+        return [int(x) for x in re.findall(r"\d+", str(e["v"]))]
+    stamps = {}
+    newest = None
+    for e in sorted(video, key=_key, reverse=True):
+        at = e.get("at") or (e["date"] + "T99" if e["date"] else "")
+        if at and newest is not None and at > newest:
+            at = newest
+        stamps[id(e)] = at
+        if at:
+            newest = at
+    rows += [(stamps.get(id(e), ""), 1, i, e) for i, e in enumerate(video)]
     dated = sorted([r for r in rows if r[0]], key=lambda r: (r[0], r[1], -r[2]), reverse=True)
     return [r[3] for r in dated] + [r[3] for r in rows if not r[0]]
 
