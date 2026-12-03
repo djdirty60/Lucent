@@ -93,6 +93,7 @@ def run():
     import bestep
     import views
     import mediaflags
+    import direct
     import updater
 
     sport_state = {}
@@ -465,6 +466,7 @@ def run():
                         job.maybe(now)
                 try:
                     pause_clean()
+                    direct.tick()                    # 3.0.35: Lucent Direct notes that a video plays (rows after it)
                 except Exception as error:  # noqa: BLE001
                     log(f"pause clean: {error}")
                 if monitor.waitForAbort(1) or quitting["v"]:
@@ -499,6 +501,10 @@ def run():
                 bestep.tick()                        # 3.0.10: the best episode of the season in the list
             except Exception as error:  # noqa: BLE001
                 log(f"home extra: {error}")
+            try:
+                direct.tick()                        # 3.0.35: Lucent Direct keeps its copies of the Home rows fresh
+            except Exception as error:  # noqa: BLE001
+                log(f"direct: {error}")
             # views.tick() (the view you chose, for every folder of that kind, issue #5) runs in its own quick thread
             try:
                 mediaflags.tick()                    # flags of the title under the cursor in the lists (issue #9)

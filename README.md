@@ -33,7 +33,7 @@ Lucent works with **every video add-on**. Any folder of any add-on (Emby, Jellyf
 
 
 - **Checked and tidied up** – only your video add-on and your own add-on folders; the code for one older video add-on is gone (its old rows turn into rows of your video add-on by themselves). Similar titles on the info page come from your video add-on. The skin no longer installs Lucent Subtitles by itself (your video add-on does subtitles); it stays in the Lucent repository for who only wants a subtitle add-on.
-- **New views** – Spotlight, Wall with info panel, Carousel, Title card, Banner list, Progress rings, Mosaic, Timeline, Episode cards, Up next stack, List with flags, Vinyl, Artist wall, Album with track list, Coverflow, Discography timeline, Collection shelf and Recently added. On the series page you choose how the episodes look (side menu → *Episodes as*).
+- **New views** – Wall with info panel, Title card, Banner list, Progress rings, Mosaic, Timeline, Episode cards, Up next stack, List with flags, Vinyl, Artist wall, Album with track list, Coverflow, Discography timeline, Collection shelf and Recently added. On the series page you choose how the episodes look (side menu → *Episodes as*).
 - **What's new** – OK on a change gives a picture, the whole explanation, steps and a *Try it now* button.
 
 </details>
@@ -93,7 +93,7 @@ More views (side menu → **View**):
 
 | For | Views |
 | --- | --- |
-| Films | Spotlight, Wall with info panel, Carousel, Title card |
+| Films | Wall with info panel, Title card |
 | Series | Banner list, Progress rings, Mosaic |
 | Episodes | Timeline, Episode cards, Up next stack, List with flags |
 | Music | Vinyl, Artist wall, Album with track list, Coverflow, Discography timeline |

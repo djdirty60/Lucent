@@ -1936,4 +1936,99 @@
         <value condition="Control.HasFocus(1906)">on_focus</value>
         <value>text4</value>
     </variable>
+    <!-- 3.0.35: posters view (51) as the examples -->
+    <variable name="Pst51Kicker">
+        <value condition="Container.Content(tvshows) + String.Contains(ListItem.Status,ended)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31557]</value>
+        <value condition="Container.Content(tvshows) + [String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)]">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31558]</value>
+        <value condition="Container.Content(tvshows) + String.Contains(ListItem.Status,cancel)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31559]</value>
+        <value condition="Container.Content(tvshows) + [String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)]">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31560]</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,]</value>
+        <value condition="Container.Content(movies) + Integer.IsGreater(ListItem.Duration(mins),0)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,] · $VAR[LucentWallTime]</value>
+        <value condition="Container.Content(movies)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,]</value>
+        <value condition="Container.Content(seasons)">$LOCALIZE[31976] · $INFO[ListItem.TVShowTitle]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="Pst51Genre">
+        <value>$INFO[ListItem.Genre]</value>
+    </variable>
+    <variable name="Pst51Tmdb">
+        <value condition="!String.IsEmpty(ListItem.Rating(tmdb))">$INFO[ListItem.Rating(tmdb)]</value>
+        <value>$INFO[ListItem.Rating(themoviedb)]</value>
+    </variable>
+    <!-- the third score: Rotten Tomatoes (tomato) for films, the audience score (popcorn) for series -->
+    <variable name="Pst51RtLogo">
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(home).Property(lucent.omdbl.rta)) + !Skin.HasSetting(lucent.rate.hide.rta)">$VAR[LucentLogoRtaList]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(lucent.omdbl.rt)) + !Skin.HasSetting(lucent.rate.hide.rt)">$VAR[LucentLogoRtList]</value>
+        <value>$VAR[LucentLogoRtaList]</value>
+    </variable>
+    <variable name="Pst51RtValue">
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(home).Property(lucent.omdbl.rta)) + !Skin.HasSetting(lucent.rate.hide.rta)">$INFO[Window(home).Property(lucent.omdbl.rta)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(lucent.omdbl.rt)) + !Skin.HasSetting(lucent.rate.hide.rt)">$INFO[Window(home).Property(lucent.omdbl.rt)]</value>
+        <value condition="!Skin.HasSetting(lucent.rate.hide.rta)">$INFO[Window(home).Property(lucent.omdbl.rta)]</value>
+    </variable>
+    <!-- 3.0.35: the search screen as the example -->
+    <variable name="SrchCursor">
+        <value condition="Control.HasFocus(400) | Control.HasFocus(401)">[COLOR FFFFFFFF]|[/COLOR]</value>
+    </variable>
+    <variable name="SrchKeyText">
+        <value condition="Control.HasFocus(400)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="SrchRecentText">
+        <value condition="Control.HasFocus(200)">FF0B1119</value>
+        <value>FFDCE2E7</value>
+    </variable>
+    <variable name="SrchDim301">
+        <value condition="Control.HasFocus(301)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim302">
+        <value condition="Control.HasFocus(302)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim304">
+        <value condition="Control.HasFocus(304)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim305">
+        <value condition="Control.HasFocus(305)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <!-- 3.0.35: the info page as the series page -->
+    <variable name="InfoKicker">
+        <value condition="String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.Duration(mins),0)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,] · $VAR[LucentWallTime]</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31976]$INFO[ListItem.Property(TotalSeasons), · , $LOCALIZE[31562]]$VAR[InfoStatus]</value>
+        <value condition="String.IsEqual(ListItem.DBType,season)">$LOCALIZE[31976]$INFO[ListItem.TVShowTitle, · ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[ItemSE]$INFO[ListItem.TVShowTitle, · ,]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="InfoStatus">
+        <value condition="String.Contains(ListItem.Status,ended)"> · $LOCALIZE[31557]</value>
+        <value condition="String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)"> · $LOCALIZE[31558]</value>
+        <value condition="String.Contains(ListItem.Status,cancel)"> · $LOCALIZE[31559]</value>
+        <value condition="String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)"> · $LOCALIZE[31560]</value>
+    </variable>
+    <variable name="InfoAge">
+        <value condition="!String.IsEmpty(ListItem.MPAA)">$INFO[ListItem.MPAA]</value>
+        <value>$INFO[Window(home).Property(nuvio.info.mpaa)]</value>
+    </variable>
+    <!-- 3.0.35: a season folder (view 58) -->
+    <variable name="S58Play">
+        <value condition="String.IsEqual(Window(home).Property(lucent.s58.state),continue)">$LOCALIZE[31998]: $INFO[Window(home).Property(lucent.s58.next)]</value>
+        <value condition="String.IsEqual(Window(home).Property(lucent.s58.state),again)">$LOCALIZE[31989]</value>
+        <value>$LOCALIZE[31990]</value>
+    </variable>
+    <variable name="SSF1245_text">
+        <value condition="Control.HasFocus(1245)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1245_text3">
+        <value condition="Control.HasFocus(1245)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1245_text4">
+        <value condition="Control.HasFocus(1245)">on_focus</value>
+        <value>text4</value>
+    </variable>
 </includes>

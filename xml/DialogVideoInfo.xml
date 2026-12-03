@@ -6,6 +6,7 @@
     <onload>ClearProperty(nuvio.info.kw.count,home)</onload>
     <onload>ClearProperty(nuvio.info.mpaa,home)</onload>
     <onload>ClearProperty(nuvio.info.next,home)</onload>
+    <onload>ClearProperty(nuvio.info.status,home)</onload>
     <onload>ClearProperty(nuvio.info.plot,home)</onload>
     <onload>ClearProperty(nuvio.info.out,home)</onload>
     <onload>ClearProperty(nuvio.info.studio.1,home)</onload>
@@ -44,29 +45,11 @@
             <scrolltime tween="cubic" easing="out">380</scrolltime>
 
             <!-- ================= Header ================= -->
+            <!-- 3.0.35: as the series page (examples info_serie / info_film) -->
             <control type="group">
                 <width>1920</width>
-                <height>1010</height>
+                <height>640</height>
                 <include>Anim_SlideLeft</include>
-                <control type="image">
-                    <left>96</left>
-                    <top>110</top>
-                    <width>640</width>
-                    <height>230</height>
-                    <aspectratio align="left" aligny="bottom">keep</aspectratio>
-                    <texture background="true">$VAR[ItemLogo]</texture>
-                </control>
-                <control type="textbox">
-                    <left>96</left>
-                    <top>110</top>
-                    <width>1300</width>
-                    <height>230</height>
-                    <font>font60</font>
-                    <aligny>bottom</aligny>
-                    <label>$VAR[ItemTitle]</label>
-                    <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
-                </control>
-
                 <!-- 3.0.28: a film or series with a disc picture (fanart.tv, mostly in your Kodi library): the disc slides half
                      out from behind the poster and turns slowly (Skin settings > Lists and info page > Details page) -->
                 <control type="group">
@@ -98,104 +81,56 @@
                         <texture background="true" diffuse="mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
                     </control>
                 </control>
-                <!-- Buttons -->
-                <control type="grouplist" id="9000">
+                <control type="grouplist">
                     <left>96</left>
-                    <top>372</top>
-                    <width>1728</width>
-                    <height>72</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>16</itemgap>
+                    <top>110</top>
+                    <width>1300</width>
+                    <height>530</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>0</itemgap>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <ondown condition="$EXP[NuvioTab1]">6001</ondown>
                     <ondown condition="$EXP[NuvioTab2]">6002</ondown>
                     <ondown condition="$EXP[NuvioTab3]">6003</ondown>
                     <ondown condition="$EXP[NuvioTab4]">6004</ondown>
+                    <ondown condition="$EXP[NuvioTab5]">6005</ondown>
                     <ondown>5200</ondown>
-                    <control type="button" id="8">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>▶  $LOCALIZE[208]</label>
-                        <onclick>SetProperty(nuvio.open.leave,1,home)</onclick>
+                    <control type="label"><width>1300</width><height>24</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$VAR[InfoKicker][/UPPERCASE]</label></control>
+                    <control type="group">
+                        <top>8</top>
+                        <width>1300</width>
+                        <height>96</height>
+                        <control type="image"><left>0</left><top>0</top><width>640</width><height>96</height><aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$VAR[ItemLogo]</texture></control>
+                        <control type="label"><left>0</left><top>0</top><width>1300</width><height>96</height><font>s56_title</font><textcolor>FFFFFFFF</textcolor><label>$VAR[ItemTitle]</label><visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible></control>
                     </control>
-                    <control type="button" id="9">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>$LOCALIZE[31018]</label>
-                        <onclick>SetProperty(nuvio.open.leave,1,home)</onclick>
-                        <visible>ListItem.IsResumable + !String.IsEmpty(ListItem.DBID)</visible>
+                    <control type="label"><top>14</top><width>1300</width><height>40</height><font>s56_ept</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Title]</label><visible>String.IsEqual(ListItem.DBType,episode)</visible></control>
+                    <control type="grouplist">
+                        <top>22</top>
+                        <visible>[String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Year)] | !String.IsEmpty(ListItem.Genre) | [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))] | [!String.IsEmpty(ListItem.Director) + !String.IsEqual(ListItem.DBType,tvshow)] | $EXP[LucentShowEndTime] | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)] | !String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
+                        <width>1300</width>
+                        <height>34</height>
+                        <orientation>horizontal</orientation>
+                        <itemgap>0</itemgap>
+                        <usecontrolcoords>true</usecontrolcoords>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[ListItem.Year]</label><visible>String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Year)</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Year) + !String.IsEmpty(ListItem.Genre)</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[ListItem.Genre]</label><visible>!String.IsEmpty(ListItem.Genre)</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>[!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))] + [!String.IsEmpty(ListItem.Genre) | [String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Year)]]</visible></control>
+                        <control type="button"><width>auto</width><height>32</height><top>1</top><font>s56_age</font><textoffsetx>9</textoffsetx><textcolor>FFDCE2E7</textcolor><disabledcolor>FFDCE2E7</disabledcolor><align>center</align><aligny>center</aligny><texturenofocus border="8">s56_age.png</texturenofocus><texturefocus border="8">s56_age.png</texturefocus><enable>false</enable><label>$VAR[InfoAge]</label><visible>[!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))]</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>[!String.IsEmpty(ListItem.Director) + !String.IsEqual(ListItem.DBType,tvshow)] + [!String.IsEmpty(ListItem.Genre) | [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))]]</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$LOCALIZE[31078] $INFO[ListItem.Director]</label><visible>!String.IsEmpty(ListItem.Director) + !String.IsEqual(ListItem.DBType,tvshow)</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>$EXP[LucentShowEndTime] + [!String.IsEmpty(ListItem.Genre) | [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))] | [!String.IsEmpty(ListItem.Director) + !String.IsEqual(ListItem.DBType,tvshow)]]</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_metab</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31957] $VAR[LucentEndTime]</label><visible>$EXP[LucentShowEndTime]</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_metab</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31978] $INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31979]</label><visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Window(home).Property(nuvio.info.next))</visible></control>
+                        <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window(home).Property(nuvio.info.next)]</label><visible>!String.IsEmpty(Window(home).Property(nuvio.info.next))</visible></control>
                     </control>
-                    <control type="button" id="21">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>+  $LOCALIZE[31114]</label>
-                        <onclick>RunScript(special://skin/scripts/info.py,lists)</onclick>
-                        <!-- 3.0.32: not for a title in the Kodi library (wish of the maker); in add-on lists it stays -->
-                        <visible>String.IsEmpty(ListItem.DBID) + [[[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + [!String.IsEmpty(ListItem.Property(trakt_show_id)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | !String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.UniqueID(tmdb))]]] + System.AddonIsEnabled(plugin.video.lucent)</visible>
-                    </control>
-                    <control type="button" id="22">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>$VAR[NuvioInfoWatched]</label>
-                        <onclick>RunScript(special://skin/scripts/info.py,watched)</onclick>
-                        <!-- with a Trakt login, or for an add-on item: Fen Light and its clones (Red Light) mark it themselves -->
-                        <visible>[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb)) | !String.IsEmpty(ListItem.Property(tmdb_id))] + [System.AddonIsEnabled(plugin.video.lucent) | [String.StartsWith(ListItem.FileNameAndPath,plugin://) + !String.IsEmpty(ListItem.UniqueID(tmdb))]]</visible>
-                    </control>
-                    <control type="button" id="23">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>$VAR[NuvioAgendaBell]</label>
-                        <onclick>RunScript(special://skin/scripts/agenda.py,follow)</onclick>
-                        <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + [[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] | !String.IsEmpty(ListItem.Property(trakt_show_id))] + ![String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.DBID,0)] + ![String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(Window(home).Property(nuvio.info.out))]</visible>
-                        <!-- a film in the Kodi library is already there: no calendar notification needed; 3.0.12: neither a film that is out (scripts/info.py film_is_out) -->
-                    </control>
-                    <control type="button" id="14">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>$LOCALIZE[40000]</label>
-                        <visible>ListItem.HasVideoVersions</visible>
-                    </control>
-                    <!-- More: every option of the video add-on for this title in one menu (also for titles of other add-ons) -->
-                    <control type="button" id="25">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>•••  $LOCALIZE[31837]</label>
-                        <onclick>RunScript(special://skin/scripts/info.py,lvmenu)</onclick>
-                        <visible>System.AddonIsEnabled(plugin.video.lucent) + !String.StartsWith(System.AddonVersion(plugin.video.lucent),0.1) + !String.StartsWith(System.AddonVersion(plugin.video.lucent),0.2) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + [!String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | !String.IsEmpty(ListItem.DBID)]</visible>
-                    </control>
-                    <!-- Options: edit title / sort title, choose art, remove from library (Kodi's Manage menu) -->
-                    <control type="button" id="24">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>$LOCALIZE[31619]</label>
-                        <onclick>RunScript(special://skin/scripts/options.py)</onclick>
-                        <visible>!Skin.HasSetting(lucent.kids) + !String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,set)]</visible>
-                    </control>
-                    <!-- 3.0.0: Refresh is in Options now (options.py clicks this button); only in kids mode, without Options, it stays -->
-                    <control type="button" id="6">
-                        <width>auto</width>
-                        <height>72</height>
-                        <label>$LOCALIZE[184]</label>
-                        <visible>!String.IsEmpty(ListItem.DBID) + Skin.HasSetting(lucent.kids)</visible>
-                    </control>
-                </control>
-
-                <!-- Director -->
-                <control type="label">
-                    <left>96</left>
-                    <top>476</top>
-                    <width>1600</width>
-                    <height>44</height>
-                    <font>font_label_bold</font>
-                    <textcolor>text</textcolor>
-                    <label>$INFO[ListItem.Director,$LOCALIZE[31078] ,]</label>
-                    <visible>!String.IsEmpty(ListItem.Director)</visible>
-                </control>
-
+                    <control type="label"><top>14</top><width>1300</width><height>22</height><font>osd32_tech</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$VAR[LucentInfoTech][/UPPERCASE]</label><visible>!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.HdrType) | !String.IsEmpty(Window(home).Property(lucent.mf.info.alang))</visible></control>
                 <!-- 3.0.28: the scores as rings (scripts/mediaflags.py rings), instead of the two rows of logos -->
                 <control type="grouplist">
                     <visible>[Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
-                    <left>96</left>
-                    <top>528</top>
+                    <top>18</top>
                     <width>1600</width>
                     <height>100</height>
                     <orientation>horizontal</orientation>
@@ -217,8 +152,7 @@
                 <!-- Ratings + season/episode -->
                 <control type="grouplist">
                     <visible>[!Skin.HasSetting(nuvio.info.hideratings) | !String.IsEmpty(ListItem.Season)] + ![Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
-                    <left>96</left>
-                    <top>532</top>
+                    <top>18</top>
                     <width>1600</width>
                     <height>44</height>
                     <orientation>horizontal</orientation>
@@ -231,8 +165,8 @@
                     </include>
                     <include content="InfoPill">
                         <param name="label">IMDb  $VAR[LucentImdbRating]$VAR[LucentImdbVotes]</param>
-                        <param name="bg">glass</param>
-                        <param name="color">text2</param>
+                        <param name="bg">1AFFFFFF</param>
+                        <param name="color">FFFFFFFF</param>
                         <param name="visible">[!String.IsEmpty(ListItem.Rating(imdb)) | !String.IsEmpty(Window(home).Property(lucent.omdb.imdb))] + !Skin.HasSetting(nuvio.info.hideratings) + !Skin.HasSetting(lucent.rate.hide.imdb) + !!String.IsEmpty(Window(home).Property(nuvio.logo.imdb))</param>
                     </include>
                     <control type="group">
@@ -259,8 +193,8 @@
                     </control>
                     <include content="InfoPill">
                         <param name="label">TMDB  $INFO[ListItem.Rating(tmdb)]</param>
-                        <param name="bg">glass</param>
-                        <param name="color">text2</param>
+                        <param name="bg">1AFFFFFF</param>
+                        <param name="color">FFFFFFFF</param>
                         <param name="visible">!String.IsEmpty(ListItem.Rating(tmdb)) + !Skin.HasSetting(nuvio.info.hideratings) + !Skin.HasSetting(lucent.rate.hide.tmdb) + !!String.IsEmpty(Window(home).Property(nuvio.logo.tmdb))</param>
                     </include>
                     <control type="group">
@@ -287,8 +221,8 @@
                     </control>
                     <include content="InfoPill">
                         <param name="label">Trakt  $INFO[ListItem.Rating(trakt)]</param>
-                        <param name="bg">glass</param>
-                        <param name="color">text2</param>
+                        <param name="bg">1AFFFFFF</param>
+                        <param name="color">FFFFFFFF</param>
                         <param name="visible">!String.IsEmpty(ListItem.Rating(trakt)) + !Skin.HasSetting(nuvio.info.hideratings) + !Skin.HasSetting(lucent.rate.hide.trakt) + !!String.IsEmpty(Window(home).Property(nuvio.logo.trakt))</param>
                     </include>
                     <control type="group">
@@ -322,7 +256,7 @@
                             <top>0</top>
                             <width>316</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>20</left>
@@ -349,7 +283,7 @@
                         <control type="image">
                             <width>150</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>18</left>
@@ -377,7 +311,7 @@
                             <top>0</top>
                             <width>300</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>20</left>
@@ -404,7 +338,7 @@
                         <control type="image">
                             <width>150</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>18</left>
@@ -432,7 +366,7 @@
                             <top>0</top>
                             <width>214</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>20</left>
@@ -459,7 +393,7 @@
                         <control type="image">
                             <width>150</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>18</left>
@@ -480,16 +414,15 @@
                     </control>
                     <include content="InfoPill">
                         <param name="label">★  $INFO[ListItem.Rating]</param>
-                        <param name="bg">glass</param>
-                        <param name="color">text2</param>
+                        <param name="bg">1AFFFFFF</param>
+                        <param name="color">FFFFFFFF</param>
                         <param name="visible">!Skin.HasSetting(nuvio.info.hideratings) + String.IsEmpty(ListItem.Rating(imdb)) + String.IsEmpty(Window(home).Property(lucent.omdb.imdb)) + String.IsEmpty(ListItem.Rating(tmdb)) + String.IsEmpty(ListItem.Rating(trakt)) + !String.IsEmpty(ListItem.Rating)</param>
                     </include>
                 </control>
                 <!-- MDBList scores (issue #8) on a row of their own, so the first row never gets cut off -->
                 <control type="grouplist">
                     <visible>!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]] + ![Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
-                    <left>96</left>
-                    <top>588</top>
+                    <top>12</top>
                     <width>1600</width>
                     <height>44</height>
                     <orientation>horizontal</orientation>
@@ -503,7 +436,7 @@
                             <top>0</top>
                             <width>280</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>20</left>
@@ -530,7 +463,7 @@
                         <control type="image">
                             <width>150</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>18</left>
@@ -558,7 +491,7 @@
                             <top>0</top>
                             <width>230</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>20</left>
@@ -585,7 +518,7 @@
                         <control type="image">
                             <width>150</width>
                             <height>44</height>
-                            <texture border="22" colordiffuse="glass">pill44.png</texture>
+                            <texture border="22" colordiffuse="1AFFFFFF">pill44.png</texture>
                         </control>
                         <control type="image">
                             <left>18</left>
@@ -605,53 +538,106 @@
                         </control>
                     </control>
                 </control>
-                <!-- Episode title -->
-                <control type="label">
-                    <left>96</left>
-                    <top>596</top>
-                    <width>1600</width>
-                    <height>48</height>
-                    <font>font32</font>
-                    <textcolor>text</textcolor>
-                    <label>$INFO[ListItem.Title]</label>
-                    <visible>String.IsEqual(ListItem.DBType,episode)</visible>
-                    <animation effect="slide" start="0,0" end="0,56" time="0" condition="[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]">Conditional</animation>
+                    <control type="textbox"><top>22</top><width>1000</width><height>96</height><font>pst51_plot</font><textcolor>FFDCE2E7</textcolor><label>$VAR[LucentInfoPlot]</label><include>TextAutoScroll</include><visible>![[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))] | String.IsEqual(ListItem.DBType,episode)] + [!String.IsEmpty(ListItem.Plot) | !String.IsEmpty(Window(home).Property(nuvio.info.plot))]</visible></control>
+                    <control type="textbox"><top>22</top><width>1000</width><height>64</height><font>pst51_plot</font><textcolor>FFDCE2E7</textcolor><label>$VAR[LucentInfoPlot]</label><include>TextAutoScroll</include><visible>[[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))] | String.IsEqual(ListItem.DBType,episode)] + [!String.IsEmpty(ListItem.Plot) | !String.IsEmpty(Window(home).Property(nuvio.info.plot))]</visible></control>
+                <!-- Buttons -->
+                <control type="grouplist" id="9000">
+                    <top>30</top>
+                    <width>1400</width>
+                    <height>72</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>14</itemgap>
+                    <ondown condition="$EXP[NuvioTab1]">6001</ondown>
+                    <ondown condition="$EXP[NuvioTab2]">6002</ondown>
+                    <ondown condition="$EXP[NuvioTab3]">6003</ondown>
+                    <ondown condition="$EXP[NuvioTab4]">6004</ondown>
+                    <ondown condition="$EXP[NuvioTab5]">6005</ondown>
+                    <ondown>5200</ondown>
+                    <control type="button" id="8">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus><animation effect="zoom" start="100" end="104" center="auto" time="150" tween="cubic" easing="out">Focus</animation><animation effect="zoom" start="104" end="100" center="auto" time="150" tween="cubic" easing="out">Unfocus</animation>
+                        <label>▶  $LOCALIZE[208]</label>
+                        <onclick>SetProperty(nuvio.open.leave,1,home)</onclick>
+                    </control>
+                    <control type="button" id="9">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>$LOCALIZE[31018]</label>
+                        <onclick>SetProperty(nuvio.open.leave,1,home)</onclick>
+                        <visible>ListItem.IsResumable + !String.IsEmpty(ListItem.DBID)</visible>
+                    </control>
+                    <control type="button" id="21">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>+  $LOCALIZE[31114]</label>
+                        <onclick>RunScript(special://skin/scripts/info.py,lists)</onclick>
+                        <!-- 3.0.32: not for a title in the Kodi library (wish of the maker); in add-on lists it stays -->
+                        <visible>String.IsEmpty(ListItem.DBID) + [[[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + [!String.IsEmpty(ListItem.Property(trakt_show_id)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | !String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.UniqueID(tmdb))]]] + System.AddonIsEnabled(plugin.video.lucent)</visible>
+                    </control>
+                    <control type="button" id="22">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>$VAR[NuvioInfoWatched]</label>
+                        <onclick>RunScript(special://skin/scripts/info.py,watched)</onclick>
+                        <!-- with a Trakt login, or for an add-on item: Fen Light and its clones (Red Light) mark it themselves -->
+                        <visible>[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb)) | !String.IsEmpty(ListItem.Property(tmdb_id))] + [System.AddonIsEnabled(plugin.video.lucent) | [String.StartsWith(ListItem.FileNameAndPath,plugin://) + !String.IsEmpty(ListItem.UniqueID(tmdb))]]</visible>
+                    </control>
+                    <control type="button" id="23">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>$VAR[NuvioAgendaBell]</label>
+                        <onclick>RunScript(special://skin/scripts/agenda.py,follow)</onclick>
+                        <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + [[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] | !String.IsEmpty(ListItem.Property(trakt_show_id))] + ![String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.DBID,0)] + ![String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(Window(home).Property(nuvio.info.out))] + ![String.IsEqual(ListItem.DBType,tvshow) + [String.Contains(ListItem.Status,ended) | String.Contains(ListItem.Status,cancel) | String.IsEqual(Window(home).Property(nuvio.info.status),Ended) | String.IsEqual(Window(home).Property(nuvio.info.status),Canceled)]]</visible>
+                        <!-- a film in the Kodi library is already there: no calendar notification needed; 3.0.12: neither a film that is out (scripts/info.py film_is_out) -->
+                    </control>
+                    <control type="button" id="14">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>$LOCALIZE[40000]</label>
+                        <visible>ListItem.HasVideoVersions</visible>
+                    </control>
+                    <!-- More: every option of the video add-on for this title in one menu (also for titles of other add-ons) -->
+                    <control type="button" id="25">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>•••  $LOCALIZE[31837]</label>
+                        <onclick>RunScript(special://skin/scripts/info.py,lvmenu)</onclick>
+                        <visible>System.AddonIsEnabled(plugin.video.lucent) + !String.StartsWith(System.AddonVersion(plugin.video.lucent),0.1) + !String.StartsWith(System.AddonVersion(plugin.video.lucent),0.2) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + [!String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | !String.IsEmpty(ListItem.DBID)]</visible>
+                    </control>
+                    <!-- Options: edit title / sort title, choose art, remove from library (Kodi's Manage menu) -->
+                    <control type="button" id="24">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>$LOCALIZE[31619]</label>
+                        <onclick>RunScript(special://skin/scripts/options.py)</onclick>
+                        <visible>!Skin.HasSetting(lucent.kids) + !String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,set)]</visible>
+                    </control>
+                    <!-- 3.0.0: Refresh is in Options now (options.py clicks this button); only in kids mode, without Options, it stays -->
+                    <control type="button" id="6">
+                        <width>auto</width>
+                        <height>72</height>
+                        <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                        <label>$LOCALIZE[184]</label>
+                        <visible>!String.IsEmpty(ListItem.DBID) + Skin.HasSetting(lucent.kids)</visible>
+                    </control>
                 </control>
 
-                <!-- Plot -->
-                <control type="textbox">
-                    <left>96</left>
-                    <top>600</top>
-                    <width>1150</width>
-                    <height>250</height>
-                    <font>font_plot</font>
-                    <textcolor>text</textcolor>
-                    <label>$VAR[LucentInfoPlot]</label>
-                    <include>TextAutoScroll</include>
-                    <visible>![[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]]</visible>
-                    <animation effect="slide" start="0,0" end="0,56" time="0" condition="String.IsEqual(ListItem.DBType,episode)">Conditional</animation>
                 </control>
-                <!-- the same plot one row lower, when the MDBList row shows -->
-                <control type="textbox">
-                    <left>96</left>
-                    <top>656</top>
-                    <width>1150</width>
-                    <height>194</height>
-                    <font>font_plot</font>
-                    <textcolor>text</textcolor>
-                    <label>$VAR[LucentInfoPlot]</label>
-                    <include>TextAutoScroll</include>
-                    <visible>[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
-                    <animation effect="slide" start="0,0" end="0,56" time="0" condition="String.IsEqual(ListItem.DBType,episode)">Conditional</animation>
-                </control>
-
                 <!-- Where to watch (TMDB / JustWatch), right of the details -->
                 <control type="group">
                     <visible>Integer.IsGreater(Window(home).Property(nuvio.info.prov.count),0)</visible>
                     <animation effect="fade" start="0" end="100" time="300">Visible</animation>
                     <control type="label">
                         <left>1200</left>
-                        <top>860</top>
+                        <top>540</top>
                         <width>624</width>
                         <height>40</height>
                         <font>font_tiny</font>
@@ -661,7 +647,7 @@
                     </control>
                     <control type="grouplist">
                         <left>1200</left>
-                        <top>906</top>
+                        <top>586</top>
                         <width>624</width>
                         <height>56</height>
                         <orientation>horizontal</orientation>
@@ -706,7 +692,7 @@
                     </control>
                     <control type="label">
                         <left>1200</left>
-                        <top>966</top>
+                        <top>646</top>
                         <width>624</width>
                         <height>30</height>
                         <font>font_tiny</font>
@@ -716,170 +702,24 @@
                     </control>
                 </control>
 
-                <!-- Genres • date -->
-                <control type="grouplist">
-                    <left>96</left>
-                    <top>872</top>
-                    <width>1080</width>
-                    <height>44</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>14</itemgap>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[ListItem.Genre]</label>
-                        <visible>!String.IsEmpty(ListItem.Genre)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text4</textcolor>
-                        <label>·</label>
-                        <visible>!String.IsEmpty(ListItem.Genre) + [!String.IsEmpty(ListItem.Premiered) | !String.IsEmpty(ListItem.Year)]</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text2</textcolor>
-                        <label>$VAR[LucentInfoDate]</label>
-                        <visible>!String.IsEmpty(ListItem.Premiered) | !String.IsEmpty(ListItem.Year)</visible>
-                    </control>
-                </control>
-
-                <!-- MPAA • duration • country • quality -->
-                <control type="grouplist">
-                    <left>96</left>
-                    <top>932</top>
-                    <width>1080</width>
-                    <height>44</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>14</itemgap>
-                    <include content="InfoPill">
-                        <param name="label">$INFO[ListItem.MPAA]</param>
-                        <param name="bg">glass_strong</param>
-                        <param name="color">text</param>
-                        <param name="visible">!String.IsEmpty(ListItem.MPAA)</param>
-                    </include>
-                    <!-- 3.0.10: the age rating from TMDB when the library has none (series too) -->
-                    <include content="InfoPill">
-                        <param name="label">$INFO[Window(home).Property(nuvio.info.mpaa)]</param>
-                        <param name="bg">glass_strong</param>
-                        <param name="color">text</param>
-                        <param name="visible">String.IsEmpty(ListItem.MPAA) + !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))</param>
-                    </include>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text2</textcolor>
-                        <label>$VAR[ItemDuration]</label>
-                        <visible>Integer.IsGreater(ListItem.Duration(mins),0)</visible>
-                    </control>
-                    <!-- 3.0.28: when the film or episode ends if you start (or resume) it now; Kodi works out the time -->
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text4</textcolor>
-                        <label>·</label>
-                        <visible>$EXP[LucentShowEndTime]</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text</textcolor>
-                        <label>$LOCALIZE[31957] $VAR[LucentEndTime]</label>
-                        <visible>$EXP[LucentShowEndTime]</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text4</textcolor>
-                        <label>·</label>
-                        <visible>Integer.IsGreater(ListItem.Duration(mins),0) + !String.IsEmpty(ListItem.Country)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[ListItem.Country]</label>
-                        <visible>!String.IsEmpty(ListItem.Country)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text4</textcolor>
-                        <label>·</label>
-                        <visible>!String.IsEmpty(ListItem.Status)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[ListItem.Status]</label>
-                        <visible>!String.IsEmpty(ListItem.Status)</visible>
-                    </control>
-                    <!-- 3.0.10: when the next episode of a series comes out (TMDB) -->
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text4</textcolor>
-                        <label>·</label>
-                        <visible>!String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font_label</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[Window(home).Property(nuvio.info.next)]</label>
-                        <visible>!String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
-                    </control>
-                </control>
-                <!-- 3.0.29: picture and sound on one quiet line in small capitals, like the back of a disc case -->
-                <control type="label">
-                    <left>96</left>
-                    <top>982</top>
-                    <width>1500</width>
-                    <height>30</height>
-                    <font>font_caps</font>
-                    <textcolor>text3</textcolor>
-                    <label>[UPPERCASE]$VAR[LucentInfoTech][/UPPERCASE]</label>
-                    <visible>!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.HdrType) | !String.IsEmpty(Window(home).Property(lucent.mf.info.alang))</visible>
-                </control>
             </control>
 
             <!-- ================= Tabs: cast | similar titles | trailers ================= -->
             <control type="group">
                 <width>1920</width>
                 <height>430</height>
-                <visible>[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] | $EXP[NuvioHasRelated] | Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)] | Integer.IsGreater(Window(home).Property(nuvio.info.rev.count),0)</visible>
+                
                 <control type="grouplist" id="6000">
-                    <left>84</left>
+                    <left>96</left>
                     <top>0</top>
                     <width>1700</width>
-                    <height>60</height>
+                    <height>52</height>
                     <orientation>horizontal</orientation>
-                    <itemgap>6</itemgap>
+                    <itemgap>40</itemgap>
                     <control type="button" id="6001">
                         <width>auto</width>
-                        <height>60</height>
-                        <font>font_mainmenu_small</font>
-                        <textoffsetx>14</textoffsetx>
-                        <textcolor>text3</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
-                        <texturefocus border="30" colordiffuse="focus">pill60.png</texturefocus>
-                        <texturenofocus/>
+                        <height>52</height>
+                        <font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>$VAR[InfoTabText1]</textcolor><focusedcolor>FFFFFFFF</focusedcolor><texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><texturenofocus border="4,0,4,8" colordiffuse="$VAR[InfoTabLine1]">info_tab_ul.png</texturenofocus>
                         <label>$VAR[NuvioTabLabel1]</label>
                         <onfocus>SetProperty(nuvio.info.tab,1,home)</onfocus>
                         <onup>9000</onup>
@@ -892,17 +732,12 @@
                         <font>font_mainmenu_small</font>
                         <textcolor>text5</textcolor>
                         <label>|</label>
-                        <visible>$EXP[NuvioHasRelated] + [Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)]</visible>
+                        <visible>false + $EXP[NuvioHasRelated] + [Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)]</visible>
                     </control>
                     <control type="button" id="6002">
                         <width>auto</width>
-                        <height>60</height>
-                        <font>font_mainmenu_small</font>
-                        <textoffsetx>14</textoffsetx>
-                        <textcolor>text3</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
-                        <texturefocus border="30" colordiffuse="focus">pill60.png</texturefocus>
-                        <texturenofocus/>
+                        <height>52</height>
+                        <font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>$VAR[InfoTabText2]</textcolor><focusedcolor>FFFFFFFF</focusedcolor><texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><texturenofocus border="4,0,4,8" colordiffuse="$VAR[InfoTabLine2]">info_tab_ul.png</texturenofocus>
                         <label>$VAR[NuvioTabLabel2]</label>
                         <onfocus>SetProperty(nuvio.info.tab,2,home)</onfocus>
                         <onup>9000</onup>
@@ -915,17 +750,12 @@
                         <font>font_mainmenu_small</font>
                         <textcolor>text5</textcolor>
                         <label>|</label>
-                        <visible>Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)] + [[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] | $EXP[NuvioHasRelated]]</visible>
+                        <visible>false + Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)] + [[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] | $EXP[NuvioHasRelated]]</visible>
                     </control>
                     <control type="button" id="6003">
                         <width>auto</width>
-                        <height>60</height>
-                        <font>font_mainmenu_small</font>
-                        <textoffsetx>14</textoffsetx>
-                        <textcolor>text3</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
-                        <texturefocus border="30" colordiffuse="focus">pill60.png</texturefocus>
-                        <texturenofocus/>
+                        <height>52</height>
+                        <font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>$VAR[InfoTabText3]</textcolor><focusedcolor>FFFFFFFF</focusedcolor><texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><texturenofocus border="4,0,4,8" colordiffuse="$VAR[InfoTabLine3]">info_tab_ul.png</texturenofocus>
                         <label>$VAR[NuvioTabLabel3]</label>
                         <onfocus>SetProperty(nuvio.info.tab,3,home)</onfocus>
                         <onup>9000</onup>
@@ -939,22 +769,27 @@
                         <font>font_mainmenu_small</font>
                         <textcolor>text5</textcolor>
                         <label>|</label>
-                        <visible>Integer.IsGreater(Window(home).Property(nuvio.info.rev.count),0) + [[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] | $EXP[NuvioHasRelated] | [Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)]]]</visible>
+                        <visible>false + Integer.IsGreater(Window(home).Property(nuvio.info.rev.count),0) + [[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] | $EXP[NuvioHasRelated] | [Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)]]]</visible>
                     </control>
                     <control type="button" id="6004">
                         <width>auto</width>
-                        <height>60</height>
-                        <font>font_mainmenu_small</font>
-                        <textoffsetx>14</textoffsetx>
-                        <textcolor>text3</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
-                        <texturefocus border="30" colordiffuse="focus">pill60.png</texturefocus>
-                        <texturenofocus/>
+                        <height>52</height>
+                        <font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>$VAR[InfoTabText4]</textcolor><focusedcolor>FFFFFFFF</focusedcolor><texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><texturenofocus border="4,0,4,8" colordiffuse="$VAR[InfoTabLine4]">info_tab_ul.png</texturenofocus>
                         <label>$VAR[NuvioTabLabel4]</label>
                         <onfocus>SetProperty(nuvio.info.tab,4,home)</onfocus>
                         <onup>9000</onup>
                         <ondown>5250</ondown>
                         <visible>Integer.IsGreater(Window(home).Property(nuvio.info.rev.count),0)</visible>
+                    </control>
+                    <control type="button" id="6005">
+                        <width>auto</width>
+                        <height>52</height>
+                        <font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>$VAR[InfoTabText5]</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+                        <texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><texturenofocus border="4,0,4,8" colordiffuse="$VAR[InfoTabLine5]">info_tab_ul.png</texturenofocus>
+                        <label>$LOCALIZE[31994]</label>
+                        <onfocus>SetProperty(nuvio.info.tab,5,home)</onfocus>
+                        <onup>9000</onup>
+                        <ondown>noop</ondown>
                     </control>
                     <control type="label">
                         <width>auto</width>
@@ -968,181 +803,61 @@
                 <control type="group">
                     <top>6</top>
                 <control type="fixedlist" id="50">
-                    <left>72</left>
-                    <top>64</top>
-                    <width>1848</width>
-                    <height>270</height>
+                    <left>87</left>
+                    <top>74</top>
+                    <width>1833</width>
+                    <height>340</height>
                     <orientation>horizontal</orientation>
                     <focusposition>0</focusposition>
                     <visible>!Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0)</visible>
                     <onup>6001</onup>
                     <ondown>5200</ondown>
                     <animation effect="fade" start="100" end="0" time="0" condition="!$EXP[NuvioTab1]">Conditional</animation>
-                    <itemlayout width="236" height="270">
-                        <control type="image">
-                            <left>24</left>
-                            <top>14</top>
-                            <width>180</width>
-                            <height>180</height>
-                            <aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
-                            <texture diffuse="mask_circle.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>204</top>
-                            <width>200</width>
-                            <height>32</height>
-                            <font>font12_bold</font>
-                            <align>center</align>
-                            <textcolor>text2</textcolor>
-                            <selectedcolor>text2</selectedcolor>
-                            <label>$INFO[ListItem.Label]</label>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>236</top>
-                            <width>200</width>
-                            <height>28</height>
-                            <font>font10</font>
-                            <align>center</align>
-                            <textcolor>text4</textcolor>
-                            <selectedcolor>text4</selectedcolor>
-                            <label>$INFO[ListItem.Label2]</label>
+                                        <itemlayout width="230" height="340">
+                        <control type="group"><left>9</left><top>9</top>
+                            
+                            <control type="image"><width>200</width><height>240</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Art(thumb)]</texture></control>
+                            <control type="label"><left>0</left><top>254</top><width>200</width><height>30</height><font>info_cast</font><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            <control type="label"><left>0</left><top>286</top><width>200</width><height>26</height><font>info_role</font><textcolor>FF9AA6B2</textcolor><label>$INFO[ListItem.Label2]</label></control>
                         </control>
                     </itemlayout>
-                    <focusedlayout width="236" height="270">
-                        <control type="group">
-                            <left>24</left>
-                            <top>14</top>
-                            <animation effect="zoom" start="100" end="106" center="auto" time="200" tween="cubic" easing="out">Focus</animation>
-                            <control type="image">
-                                <left>-6</left>
-                                <top>-6</top>
-                                <width>192</width>
-                                <height>192</height>
-                                <texture>mask_circle.png</texture>
-                                <colordiffuse>text</colordiffuse>
-                                <visible>Control.HasFocus(50)</visible>
-                            </control>
-                            <control type="image">
-                                <left>0</left>
-                                <top>0</top>
-                                <width>180</width>
-                                <height>180</height>
-                                <aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
-                                <texture diffuse="mask_circle.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
-                            </control>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>204</top>
-                            <width>200</width>
-                            <height>32</height>
-                            <font>font12_bold</font>
-                            <align>center</align>
-                            <textcolor>text</textcolor>
-                            <selectedcolor>text</selectedcolor>
-                            <label>$INFO[ListItem.Label]</label>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>236</top>
-                            <width>200</width>
-                            <height>28</height>
-                            <font>font10</font>
-                            <align>center</align>
-                            <textcolor>text3</textcolor>
-                            <selectedcolor>text3</selectedcolor>
-                            <label>$INFO[ListItem.Label2]</label>
+<focusedlayout width="230" height="340">
+                        <control type="group"><left>9</left><top>9</top>
+                            <control type="image"><left>-9</left><top>-9</top><width>218</width><height>258</height><texture border="24">pst51_outline.png</texture><visible>Control.HasFocus(50)</visible></control>
+                            <control type="image"><width>200</width><height>240</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Art(thumb)]</texture></control>
+                            <control type="label"><left>0</left><top>254</top><width>200</width><height>30</height><font>info_cast</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            <control type="label"><left>0</left><top>286</top><width>200</width><height>26</height><font>info_role</font><textcolor>FF9AA6B2</textcolor><label>$INFO[ListItem.Label2]</label></control>
                         </control>
                     </focusedlayout>
                 </control>
                 <control type="fixedlist" id="5050">
-                    <left>72</left>
-                    <top>64</top>
-                    <width>1848</width>
-                    <height>270</height>
+                    <left>87</left>
+                    <top>74</top>
+                    <width>1833</width>
+                    <height>340</height>
                     <orientation>horizontal</orientation>
                     <focusposition>0</focusposition>
                     <onup>6001</onup>
                     <ondown>5200</ondown>
                     <animation effect="fade" start="100" end="0" time="0" condition="!$EXP[NuvioTab1]">Conditional</animation>
-                    <itemlayout width="236" height="270">
-                        <control type="image">
-                            <left>24</left>
-                            <top>14</top>
-                            <width>180</width>
-                            <height>180</height>
-                            <aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
-                            <texture diffuse="mask_circle.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Icon]</texture>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>204</top>
-                            <width>200</width>
-                            <height>32</height>
-                            <font>font12_bold</font>
-                            <align>center</align>
-                            <textcolor>text2</textcolor>
-                            <selectedcolor>text2</selectedcolor>
-                            <label>$INFO[ListItem.Label]</label>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>236</top>
-                            <width>200</width>
-                            <height>28</height>
-                            <font>font10</font>
-                            <align>center</align>
-                            <textcolor>text4</textcolor>
-                            <selectedcolor>text4</selectedcolor>
-                            <label>$INFO[ListItem.Label2]</label>
+                                        <itemlayout width="230" height="340">
+                        <control type="group"><left>9</left><top>9</top>
+                            
+                            <control type="image"><width>200</width><height>240</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                            <control type="label"><left>0</left><top>254</top><width>200</width><height>30</height><font>info_cast</font><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            <control type="label"><left>0</left><top>286</top><width>200</width><height>26</height><font>info_role</font><textcolor>FF9AA6B2</textcolor><label>$INFO[ListItem.Label2]</label></control>
                         </control>
                     </itemlayout>
-                    <focusedlayout width="236" height="270">
-                        <control type="group">
-                            <left>24</left>
-                            <top>14</top>
-                            <animation effect="zoom" start="100" end="106" center="auto" time="200" tween="cubic" easing="out">Focus</animation>
-                            <control type="image">
-                                <left>-6</left>
-                                <top>-6</top>
-                                <width>192</width>
-                                <height>192</height>
-                                <texture>mask_circle.png</texture>
-                                <colordiffuse>text</colordiffuse>
-                                <visible>Control.HasFocus(5050)</visible>
-                            </control>
-                            <control type="image">
-                                <left>0</left>
-                                <top>0</top>
-                                <width>180</width>
-                                <height>180</height>
-                                <aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
-                                <texture diffuse="mask_circle.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Icon]</texture>
-                            </control>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>204</top>
-                            <width>200</width>
-                            <height>32</height>
-                            <font>font12_bold</font>
-                            <align>center</align>
-                            <textcolor>text</textcolor>
-                            <selectedcolor>text</selectedcolor>
-                            <label>$INFO[ListItem.Label]</label>
-                        </control>
-                        <control type="label">
-                            <left>14</left>
-                            <top>236</top>
-                            <width>200</width>
-                            <height>28</height>
-                            <font>font10</font>
-                            <align>center</align>
-                            <textcolor>text3</textcolor>
-                            <selectedcolor>text3</selectedcolor>
-                            <label>$INFO[ListItem.Label2]</label>
+<focusedlayout width="230" height="340">
+                        <control type="group"><left>9</left><top>9</top>
+                            <control type="image"><left>-9</left><top>-9</top><width>218</width><height>258</height><texture border="24">pst51_outline.png</texture><visible>Control.HasFocus(5050)</visible></control>
+                            <control type="image"><width>200</width><height>240</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                            <control type="label"><left>0</left><top>254</top><width>200</width><height>30</height><font>info_cast</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            <control type="label"><left>0</left><top>286</top><width>200</width><height>26</height><font>info_role</font><textcolor>FF9AA6B2</textcolor><label>$INFO[ListItem.Label2]</label></control>
                         </control>
                     </focusedlayout>
                     <visible>Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0)</visible>
@@ -1954,6 +1669,22 @@
                         </item>
                     </content>
                 </control>
+                </control>
+                <!-- 3.0.35: Details: genre, date, country, studio, status, writer, director -->
+                <control type="group">
+                    <left>96</left>
+                    <top>84</top>
+                    <visible>$EXP[NuvioTab5]</visible>
+                    <control type="textbox">
+                        <left>0</left><top>0</top><width>820</width><height>300</height>
+                        <font>pst51_plot</font><textcolor>FFDCE2E7</textcolor>
+                        <label>$INFO[ListItem.Genre,[COLOR FF9AA6B2]$LOCALIZE[515]:[/COLOR]  ,[CR]]$INFO[ListItem.Premiered,[COLOR FF9AA6B2]$LOCALIZE[31995]:[/COLOR]  ,[CR]]$INFO[ListItem.Country,[COLOR FF9AA6B2]$LOCALIZE[574]:[/COLOR]  ,[CR]]$INFO[ListItem.Status,[COLOR FF9AA6B2]$LOCALIZE[126]:[/COLOR]  ,[CR]]$INFO[Window(home).Property(nuvio.info.next),[COLOR FF9AA6B2]$LOCALIZE[31996]:[/COLOR]  ,]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>880</left><top>0</top><width>820</width><height>300</height>
+                        <font>pst51_plot</font><textcolor>FFDCE2E7</textcolor>
+                        <label>$INFO[ListItem.Director,[COLOR FF9AA6B2]$LOCALIZE[20339]:[/COLOR]  ,[CR]]$INFO[ListItem.Writer,[COLOR FF9AA6B2]$LOCALIZE[20417]:[/COLOR]  ,[CR]]$INFO[ListItem.Studio,[COLOR FF9AA6B2]$LOCALIZE[572]:[/COLOR]  ,[CR]]$INFO[ListItem.Duration,[COLOR FF9AA6B2]$LOCALIZE[180]:[/COLOR]  , min[CR]]$INFO[ListItem.OriginalTitle,[COLOR FF9AA6B2]$LOCALIZE[20376]:[/COLOR]  ,]</label>
+                    </control>
                 </control>
             </control>
 
