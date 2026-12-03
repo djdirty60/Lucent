@@ -14539,6 +14539,68 @@ def seasonopts_test():
     mon.waitForAbort(2)
 
 
+def search35_test():
+    """3.0.35: the search screen as the example: letters, live results, recent searches."""
+    out = {}
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    hist = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/search_history.json")
+    if os.path.exists(hist):
+        os.remove(hist)
+    HOME.clearProperty("lucent.search.last")
+    xbmc.executebuiltin("Skin.SetBool(lucent.search.people)")
+    xbmc.executebuiltin("Skin.SetString(lucent.search.provider,plugin.video.fakefen)")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/search.py)")
+    mon.waitForAbort(3)
+    out["open"] = cond("Window.IsActive(Lucent_Search.xml)")
+    out["focus0"] = lab("System.CurrentControlID")
+    shot("35-search-empty")
+    for idx in (13, 14, 17):                         # N, O, R
+        xbmc.executebuiltin(f"Control.SetFocus(400,{idx})")
+        mon.waitForAbort(0.4)
+        subprocess.run(["xdotool", "key", "Return"], timeout=5)
+        mon.waitForAbort(0.4)
+    out["typed"] = lab("Window(Lucent_Search.xml).Property(typed)")
+    for _ in range(20):
+        if mon.waitForAbort(0.5) or int(lab("Container(301).NumItems") or 0) > 0:
+            break
+    mon.waitForAbort(3)
+    out["live"] = {"focus": lab("System.CurrentControlID"), "movies": lab("Container(301).NumItems"), "people": lab("Container(303).NumItems"),
+                   "term": lab("Window(Lucent_Search.xml).Property(heading)")}
+    shot("35-search-typed")
+    xbmc.executebuiltin("Control.SetFocus(400,27)")   # the backspace key
+    mon.waitForAbort(0.4)
+    subprocess.run(["xdotool", "key", "Return"], timeout=5)
+    mon.waitForAbort(0.5)
+    out["after_del"] = lab("Window(Lucent_Search.xml).Property(typed)")
+    xbmc.executebuiltin("SetFocus(301)")
+    mon.waitForAbort(1.5)
+    out["row_focus"] = lab("System.CurrentControlID")
+    shot("35-search-row")
+    subprocess.run(["xdotool", "key", "Down"], timeout=5)
+    mon.waitForAbort(1.5)
+    out["row_down"] = lab("System.CurrentControlID")
+    shot("35-search-row-down")
+    subprocess.run(["xdotool", "key", "BackSpace"], timeout=5)
+    mon.waitForAbort(1)
+    out["back_focus"] = lab("System.CurrentControlID")
+    subprocess.run(["xdotool", "key", "Escape"], timeout=5)
+    mon.waitForAbort(2)
+    out["closed"] = not cond("Window.IsActive(Lucent_Search.xml)")
+    HOME.clearProperty("lucent.search.last")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/search.py)")
+    mon.waitForAbort(3)
+    out["history"] = lab("Container(200).NumItems")
+    out["history0"] = lab("Container(200).ListItem(0).Label")
+    xbmc.executebuiltin("SetFocus(200)")
+    mon.waitForAbort(1)
+    shot("35-search-recent")
+    subprocess.run(["xdotool", "key", "Escape"], timeout=5)
+    mon.waitForAbort(2)
+    log("search35: " + json.dumps(out))
+
+
 def posters35_test():
     """3.0.35: the posters view (51) as the examples: films and series, from an add-on and from the library."""
     out = {}
@@ -14789,6 +14851,7 @@ def main():
     safe(seasonopts_test)
     safe(look32_test)
     safe(posters35_test)
+    safe(search35_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)

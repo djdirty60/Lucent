@@ -1966,4 +1966,32 @@
         <value condition="!String.IsEmpty(Window(home).Property(lucent.omdbl.rt)) + !Skin.HasSetting(lucent.rate.hide.rt)">$INFO[Window(home).Property(lucent.omdbl.rt)]</value>
         <value condition="!Skin.HasSetting(lucent.rate.hide.rta)">$INFO[Window(home).Property(lucent.omdbl.rta)]</value>
     </variable>
+    <!-- 3.0.35: the search screen as the example -->
+    <variable name="SrchCursor">
+        <value condition="Control.HasFocus(400) | Control.HasFocus(401)">[COLOR FFFFFFFF]|[/COLOR]</value>
+    </variable>
+    <variable name="SrchKeyText">
+        <value condition="Control.HasFocus(400)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="SrchRecentText">
+        <value condition="Control.HasFocus(200)">FF0B1119</value>
+        <value>FFDCE2E7</value>
+    </variable>
+    <variable name="SrchDim301">
+        <value condition="Control.HasFocus(301)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim302">
+        <value condition="Control.HasFocus(302)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim304">
+        <value condition="Control.HasFocus(304)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim305">
+        <value condition="Control.HasFocus(305)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
 </includes>

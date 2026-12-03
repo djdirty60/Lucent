@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Lucent 3.0.1: the search screen (Lucent_Search.xml), GitHub #34.
+"""Lucent 3.0.1: the search screen (Lucent_Search.xml), GitHub #34. 3.0.35: as the example - letters at the left, the
+results follow what you type (a moment after the last letter), the recent searches below the letters.
 
 Search in a video add-on of your choice (the button at the top goes to the next installed one) or in the Kodi
 library. What you search shows as rows: movies and shows from that add-on, actors (TMDb, OK opens their page) and
@@ -52,6 +53,9 @@ T = {
     "sub": ("Search a movie, show or actor", "Zoek een film, serie of acteur"),
     "in": ("Search in: {0}", "Zoeken in: {0}"),
     "hint": ("OK = next add-on", "OK = volgende add-on"),
+    "recent_title": ("Recent searches", "Recent gezocht"),
+    "clear_one": ("Remove “{0}” from recent searches", "“{0}” uit recent gezocht halen"),
+    "clear_all": ("Clear all recent searches", "Alle recente zoekopdrachten wissen"),
     "new": ("New search", "Nieuwe zoekopdracht"),
     "recent": ("Recent searches", "Laatst gezocht"),
     "empty": ("Nothing searched yet. Choose New search.", "Nog niets gezocht. Kies Nieuwe zoekopdracht."),
@@ -185,16 +189,49 @@ class Search(xbmcgui.WindowXMLDialog):
         self.start = None
 
     def onInit(self):
-        for key in ("heading", "sub", "hint", "new", "recent", "empty", "busy", "none", "nothing"):
+        for key in ("heading", "sub", "hint", "new", "empty", "busy", "none", "nothing"):
             self.setProperty(key, tr(key))
+        self.setProperty("recent", tr("recent_title"))
+        self.typed = ""
+        self.typed_at = 0.0
         self.show_provider()
         self.fill_history()
         if self.start:
             term, self.start = self.start, None
-            self.search(term)
+            self.set_typed(term)
+            self.search(term, save=False, focus=False)
         else:
             self.setProperty("mode", "history")
-            self.setFocusId(200 if self.history else 102)
+        self.setFocusId(400)
+        threading.Thread(target=self.typing, daemon=True).start()
+
+    def set_typed(self, text):
+        self.typed = text
+        self.setProperty("typed", text)
+
+    def key(self, label):
+        """A letter of the screen: add it (or a space, or remove the last one); the results follow a moment later."""
+        if label == "⌫":
+            self.set_typed(self.typed[:-1])
+        elif label == "␣":
+            if self.typed and not self.typed.endswith(" "):
+                self.set_typed(self.typed + " ")
+        else:
+            self.set_typed(self.typed + label.lower())
+        self.typed_at = time.time()
+
+    def typing(self):
+        """Searches what was typed 0.9 seconds after the last letter (2 letters or more), so not after every letter."""
+        monitor = xbmc.Monitor()
+        while not monitor.abortRequested() and not getattr(self, "closed", False):
+            if self.typed_at and time.time() - self.typed_at > 0.9:
+                self.typed_at = 0.0
+                term = self.typed.strip()
+                if len(term) >= 2 and term != self.term:
+                    self.search(term, save=False, focus=False)
+                elif len(term) < 2 and self.term:
+                    self.back_to_history(focus=False)
+            monitor.waitForAbort(0.2)
 
     def show_provider(self):
         names = dict(self.providers)
@@ -223,17 +260,26 @@ class Search(xbmcgui.WindowXMLDialog):
             self.search(self.term)
 
     def ask(self):
-        term = xbmcgui.Dialog().input(tr("ask"), defaultt=self.term)
+        term = xbmcgui.Dialog().input(tr("ask"), defaultt=self.typed or self.term)
         if term and term.strip():
+            self.set_typed(term.strip())
             self.search(term.strip())
 
-    def search(self, term):
-        self.term = term
+    def remember(self):
+        """Puts the search in the recent searches (when a title is opened or the screen closes, not per letter)."""
+        if not self.term:
+            return
         names = dict(self.providers)
-        entry = {"q": term, "p": self.provider, "n": names.get(self.provider, ""), "t": int(time.time())}
-        self.history = [entry] + [h for h in self.history if (h.get("q", "").lower(), h.get("p")) != (term.lower(), self.provider)]
+        entry = {"q": self.term, "p": self.provider, "n": names.get(self.provider, ""), "t": int(time.time())}
+        self.history = [entry] + [h for h in self.history if (h.get("q", "").lower(), h.get("p")) != (self.term.lower(), self.provider)]
         save_history(self.history)
         self.fill_history()
+
+    def search(self, term, save=True, focus=True):
+        self.term = term
+        names = dict(self.providers)
+        if save:
+            self.remember()
         HOME.setProperty("lucent.search.last", json.dumps([term, self.provider]))
         self.setProperty("heading", tr("results", term))
         self.setProperty("sub", tr("results_sub", names.get(self.provider, "")))
@@ -285,15 +331,14 @@ class Search(xbmcgui.WindowXMLDialog):
         if not any(self.getProperty(f"url.{key}") for key in KEYS):
             self.setProperty("nothing", tr("nothing"))
             self.setProperty("allempty", "1")
-            self.setFocusId(102)
             return
-        threading.Thread(target=self.watch, args=(self.gen, term), daemon=True).start()
+        threading.Thread(target=self.watch, args=(self.gen, term, focus), daemon=True).start()
 
-    def watch(self, gen, term):
+    def watch(self, gen, term, focus=True):
         """While the rows load: hide the ones that stay empty, put the focus on the top row with something in it."""
         started = time.time()
         quiet = {}
-        focused = False
+        focused = not focus                             # while typing the focus stays on the letters
         while time.time() - started < 30 and gen == self.gen and not xbmc.Monitor().abortRequested():
             states = []                                     # per row: "items", "empty", "loading" or "off"
             for key, cid in zip(KEYS, ROWS):
@@ -321,7 +366,7 @@ class Search(xbmcgui.WindowXMLDialog):
                     if state == "loading":
                         break
                     if state == "items":
-                        if self.getFocusId() in (0, 101, 102, 103, 9001, 9002, 9100) or self.getFocusId() in ROWS:
+                        if self.getFocusId() in (0, 101, 200, 401, 9001, 9100) or self.getFocusId() in ROWS:
                             self.setFocusId(cid)
                         focused = True
                         break
@@ -329,11 +374,10 @@ class Search(xbmcgui.WindowXMLDialog):
                 if "items" not in states:
                     self.setProperty("nothing", tr("none_for", term))
                     self.setProperty("allempty", "1")
-                    self.setFocusId(102)
                 return
             xbmc.sleep(250)
 
-    def back_to_history(self):
+    def back_to_history(self, focus=True):
         self.term = ""
         self.gen += 1
         self.setProperty("allempty", "")
@@ -343,19 +387,18 @@ class Search(xbmcgui.WindowXMLDialog):
         self.setProperty("heading", tr("heading"))
         self.setProperty("sub", tr("sub"))
         self.setProperty("mode", "history")
-        self.setFocusId(200 if self.history else 102)
+        if focus:
+            self.setFocusId(400)
 
     def onClick(self, control_id):
         if control_id == 101:
             self.next_provider()
-        elif control_id == 102:
+        elif control_id == 401:
             self.ask()
-        elif control_id == 103:
-            if xbmcgui.Dialog().yesno(tr("heading"), tr("clear")):
-                self.history = []
-                save_history([])
-                self.fill_history()
-                self.setFocusId(102)
+        elif control_id == 400:
+            item = self.getControl(400).getSelectedItem()
+            if item:
+                self.key(item.getLabel())
         elif control_id == 200:
             pos = self.getControl(200).getSelectedPosition()
             if 0 <= pos < len(self.history):
@@ -364,10 +407,12 @@ class Search(xbmcgui.WindowXMLDialog):
                     self.provider = entry["p"]
                     set_provider(self.provider, self.providers)
                     self.show_provider()
+                self.set_typed(entry["q"])
                 self.search(entry["q"])
         elif control_id == 303:
             item = self.getControl(303).getSelectedItem()
             if item and item.getProperty("person"):
+                self.remember()
                 self.after = f"RunScript(special://skin/scripts/info.py,person,{item.getProperty('person')})"
                 self.close()
 
@@ -383,7 +428,8 @@ class Search(xbmcgui.WindowXMLDialog):
             if action.getId() == 4 and at + 1 < len(rows):
                 self.setFocusId(rows[at + 1])
             elif action.getId() == 3:
-                self.setFocusId(rows[at - 1] if at > 0 else 102)    # 3.0.6 (#34): Up lands on New search
+                if at > 0:
+                    self.setFocusId(rows[at - 1])
             return
         if action.getId() in (7, 100) and focus in (301, 302, 304, 305):
             # OK on a title: this screen closes and opens it (a folder in Videos, a film plays or opens its page);
@@ -391,18 +437,33 @@ class Search(xbmcgui.WindowXMLDialog):
             self.after = open_action(focus)
             log(f"open from row {focus}: {self.after}")
             if self.after:
+                self.remember()
                 self.close()
             return
-        if action.getId() == 4 and focus in (101, 102, 103) and self.getProperty("mode") == "results":
-            rows = self.rows()
-            if rows:
-                self.setFocusId(rows[0])
+        if action.getId() == 117 and focus == 200:            # the menu key on a recent search: remove it or all
+            pos = self.getControl(200).getSelectedPosition()
+            if 0 <= pos < len(self.history):
+                pick = xbmcgui.Dialog().contextmenu([tr("clear_one", self.history[pos]["q"]), tr("clear_all")])
+                if pick == 0:
+                    self.history.pop(pos)
+                elif pick == 1 and xbmcgui.Dialog().yesno(tr("heading"), tr("clear")):
+                    self.history = []
+                save_history(self.history)
+                self.fill_history()
+                if not self.history:
+                    self.setFocusId(400)
+            return
+        if action.getId() == 110 and focus in (400, 401):      # backspace on a keyboard
+            self.key("⌫")
             return
         if action.getId() in CLOSE:
-            if action.getId() in (10, 92) and self.getProperty("mode") == "results":
-                self.back_to_history()
+            if action.getId() in (10, 92) and (focus in ROWS or focus == 9100):
+                self.setFocusId(400)                          # Back from the results: to the letters
                 return
-            HOME.clearProperty("lucent.search.last")
+            self.remember()
+            if not self.term:
+                HOME.clearProperty("lucent.search.last")
+            self.closed = True
             self.close()
 
 
@@ -447,6 +508,7 @@ def main():
             win.provider = last[1]
         win.start = last[0]
     win.doModal()
+    win.closed = True                               # the typing watcher stops
     after = win.after
     del win
     if after:
