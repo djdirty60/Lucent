@@ -129,7 +129,8 @@
                         <height>72</height>
                         <label>+  $LOCALIZE[31114]</label>
                         <onclick>RunScript(special://skin/scripts/info.py,lists)</onclick>
-                        <visible>[[[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + [!String.IsEmpty(ListItem.Property(trakt_show_id)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | !String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.UniqueID(tmdb))]]] + System.AddonIsEnabled(plugin.video.lucent)</visible>
+                        <!-- 3.0.32: not for a title in the Kodi library (wish of the maker); in add-on lists it stays -->
+                        <visible>String.IsEmpty(ListItem.DBID) + [[[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + [!String.IsEmpty(ListItem.Property(trakt_show_id)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | !String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.UniqueID(tmdb))]]] + System.AddonIsEnabled(plugin.video.lucent)</visible>
                     </control>
                     <control type="button" id="22">
                         <width>auto</width>
@@ -2707,5 +2708,18 @@
         </control>
 
         <include>Clock</include>
-    </controls>
+            <!-- 3.0.32: More opens its menu in the middle of the screen: info.py puts the focus here for a moment (Kodi places
+             a menu over the focused control); nothing navigates to it -->
+        <control type="button" id="9990">
+            <left>660</left>
+            <top>240</top>
+            <width>600</width>
+            <height>600</height>
+            <label></label>
+            <texturefocus/>
+            <texturenofocus/>
+            <onclick>SetFocus(25)</onclick>
+            <onback>SetFocus(25)</onback>
+        </control>
+</controls>
 </window>

@@ -452,7 +452,25 @@ def lv_menu(prefix="ListItem."):
         " + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)]")
     if not on_page:
         target = dict(target, all="1")
+    # 3.0.32: open the menu in the middle of the screen (Kodi puts a menu over the focused control): the focus goes to an
+    # empty spot in the middle of the info page while the menu is open, and back to More when it closes
+    centre = prefix == "ListItem." and xbmc.getCondVisibility("Window.IsActive(movieinformation) + Control.HasFocus(25)")
+    if centre:
+        xbmc.executebuiltin("SetFocus(9990)")
     lv_run("title_menu", **target)
+    if centre:
+        monitor = xbmc.Monitor()
+        opened = False
+        for _ in range(600):                                 # at most a minute for the menu to come, then while it is open
+            if monitor.waitForAbort(0.1):
+                return
+            menu = xbmc.getCondVisibility("Window.IsVisible(contextmenu) | Window.IsVisible(selectdialog)")
+            if menu:
+                opened = True
+            elif opened or _ > 100:
+                break
+        if xbmc.getCondVisibility("Window.IsActive(movieinformation) + Control.HasFocus(9990)"):
+            xbmc.executebuiltin("SetFocus(25)")
 
 
 LV_LISTS = (0, 30, 0)       # the first the video add-on with action=lists (asked for in the project; not in 0.29.x)

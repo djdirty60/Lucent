@@ -3436,6 +3436,8 @@
                         <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>+  $LOCALIZE[31114]</label>
                         <onclick>RunScript(special://skin/scripts/info.py,lists,56)</onclick>
+                        <!-- 3.0.32: not for a series in the Kodi library; for an add-on's series it stays -->
+                        <visible>!String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,library://video/)</visible>
                     </control>
                     <!-- calendar notification: only for series that still get new seasons (not ended or cancelled). The TMDB status the season page
                          looks up decides (add-on lists often have no show title or status); without it, the list itself decides -->
@@ -3466,9 +3468,7 @@
                         <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>$LOCALIZE[31566]</label>
                         <!-- 3.0.31: a series in the library: its own info page (the season under the cursor has almost no info) -->
-                        <onclick condition="String.StartsWith(Container.FolderPath,videodb://tvshows/)">RunScript(special://skin/scripts/libtools.py,showinfo)</onclick>
-                        <onclick condition="!String.StartsWith(Container.FolderPath,videodb://tvshows/)">SetFocus(56)</onclick>
-                        <onclick condition="!String.StartsWith(Container.FolderPath,videodb://tvshows/)">Action(Info)</onclick>
+                        <onclick>RunScript(special://skin/scripts/libtools.py,showinfo)</onclick>
                     </control>
                     <!-- 3.0.30: Options of the series (edit title, choose art, remove from library), as on its info page; only for a
                          series in your Kodi library -->
@@ -3484,7 +3484,7 @@
                         <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>$LOCALIZE[31619]</label>
                         <onclick>RunScript(special://skin/scripts/options.py,show)</onclick>
-                        <visible>!Skin.HasSetting(lucent.kids) + String.StartsWith(Container.FolderPath,videodb://tvshows/)</visible>
+                        <visible>!Skin.HasSetting(lucent.kids) + [String.StartsWith(Container.FolderPath,videodb://) | String.StartsWith(Container.FolderPath,library://video/)]</visible>
                     </control>
             </control>
             <!-- season tabs: the real container of this window -->

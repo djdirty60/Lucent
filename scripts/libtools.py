@@ -100,10 +100,34 @@ def _show_from_path(path):
     return int(numbers[0] if parts[0] == "titles" or len(numbers) == 1 else numbers[1])
 
 
+def _find_show():
+    """3.0.32: the library number of the series of the seasons page, also when the page was opened from a row on Home
+    (videodb://inprogresstvshows/12/, library://video/tvshows/titles.xml/12/) or the path has no number: then by title."""
+    import re
+    for label in ("Container(56).ListItem.TvShowDBID", "ListItem.TvShowDBID"):
+        value = xbmc.getInfoLabel(label)
+        if value.isdigit():
+            return int(value)
+    path = xbmc.getInfoLabel("Container.FolderPath")
+    dbid = _show_from_path(path)
+    if dbid:
+        return dbid
+    m = re.search(r"(?:inprogresstvshows|recentlyaddedepisodes|tvshows[^/]*/[^/]+)/(\d+)/", path.split("?")[0])
+    if m and (path.startswith("videodb://") or path.startswith("library://video/")):
+        return int(m.group(1))
+    for label in ("Container(56).ListItem.TVShowTitle", "Container.ShowTitle", "ListItem.TVShowTitle"):
+        title = xbmc.getInfoLabel(label)
+        if title:
+            shows = rpc("VideoLibrary.GetTVShows", {"filter": {"field": "title", "operator": "is", "value": title}}).get("tvshows") or []
+            if len(shows) == 1:
+                return int(shows[0]["tvshowid"])
+    return 0
+
+
 def show_info():
     """3.0.31: More info on the seasons page: the info page of the series itself (Action(Info) there showed the
     season under the cursor, which has almost no information)."""
-    dbid = _show_from_path(xbmc.getInfoLabel("Container.FolderPath")) or int(xbmc.getInfoLabel("Container(56).ListItem.TvShowDBID") or 0)
+    dbid = _find_show()
     props = ["title", "originaltitle", "plot", "year", "premiered", "rating", "votes", "genre", "studio", "mpaa", "cast",
              "art", "file", "uniqueid", "tag", "episode", "watchedepisodes", "season", "playcount", "runtime",
              "sorttitle", "dateadded", "lastplayed", "imdbnumber"]
