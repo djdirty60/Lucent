@@ -14471,6 +14471,10 @@ def seasonopts_test():
         mon.waitForAbort(2)
         out["play_label"] = lab("Control.GetLabel(5611)")
         out["eps"] = [HOME.getProperty(f"lucent.s56.eps.{k}") for k in ("total", "watched", "unwatched", "inprogress")]
+        xbmc.executebuiltin("SetFocus(5601)")
+        mon.waitForAbort(2)
+        out["ep_tech"] = lab("$VAR[LucentEpTech]")
+        shot("34-episodes-tech")
         xbmc.executebuiltin("SetFocus(5615)")
         mon.waitForAbort(1)
         out["focus"] = lab("System.CurrentControlId")

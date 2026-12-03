@@ -400,6 +400,31 @@
     <variable name="Guide32Episode">
         <value condition="!String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode)">[COLOR FF6F7B87]  ·  [/COLOR]S$INFO[ListItem.Season] $LOCALIZE[31992]$INFO[ListItem.Episode]</value>
     </variable>
+    <variable name="LucentEpTech">
+        <value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]$VAR[LucentEpHdr]$VAR[LucentEpAudio]</value>
+    </variable>
+    <variable name="LucentEpHdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">   [COLOR FF4D5763]|[/COLOR]   Dolby Vision</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">   [COLOR FF4D5763]|[/COLOR]   HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">   [COLOR FF4D5763]|[/COLOR]   HDR10</value>
+        <value condition="!String.IsEmpty(ListItem.HdrType)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.HdrType]</value>
+    </variable>
+    <variable name="LucentEpAudio">
+        <value condition="String.StartsWith(ListItem.AudioCodec,truehd)">   [COLOR FF4D5763]|[/COLOR]   TrueHD$VAR[LucentEpAtmos]$VAR[LucentEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,eac3)">   [COLOR FF4D5763]|[/COLOR]   DD+$VAR[LucentEpAtmos]$VAR[LucentEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,ac3)">   [COLOR FF4D5763]|[/COLOR]   DD$VAR[LucentEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,dtshd_ma)">   [COLOR FF4D5763]|[/COLOR]   DTS-HD MA$VAR[LucentEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,dts)">   [COLOR FF4D5763]|[/COLOR]   DTS$VAR[LucentEpCh]</value>
+        <value condition="!String.IsEmpty(ListItem.AudioCodec)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.AudioCodec]$VAR[LucentEpCh]</value>
+    </variable>
+    <variable name="LucentEpAtmos">
+        <value condition="String.Contains(ListItem.AudioCodec,atmos)"> Atmos</value>
+    </variable>
+    <variable name="LucentEpCh">
+        <value condition="String.IsEqual(ListItem.AudioChannels,8)"> 7.1</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,6)"> 5.1</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,2)"> 2.0</value>
+    </variable>
     <variable name="LiveRes">
         <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
         <value>$INFO[VideoPlayer.VideoResolution]P</value>
