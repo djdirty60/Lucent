@@ -53,10 +53,10 @@
             </control>
             <control type="label">
                 <left>0</left>
-                <top>40</top>
+                <top>0</top>
                 <width>1300</width>
-                <height>70</height>
-                <font>font45</font>
+                <height>56</height>
+                <font>font36</font>
                 <label>$VAR[PlayerTitle]</label>
                 <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
             </control>
@@ -68,6 +68,17 @@
                 <font>font13_bold</font>
                 <textcolor>text2</textcolor>
                 <label>$VAR[PlayerSubtitle]</label>
+                <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>60</top>
+                <width>1300</width>
+                <height>40</height>
+                <font>font13_bold</font>
+                <textcolor>text2</textcolor>
+                <label>$VAR[PlayerSubtitle]</label>
+                <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
             </control>
         </control>
 
@@ -92,7 +103,7 @@
             <!-- 3.0.32: picture and sound on one quiet line above the time -->
             <control type="label">
                 <left>0</left>
-                <top>-108</top>
+                <top>-62</top>
                 <width>1728</width>
                 <height>30</height>
                 <font>font_caps</font>
@@ -102,64 +113,77 @@
             </control>
             <control type="label">
                 <left>0</left>
-                <top>-56</top>
-                <width>400</width>
+                <top>-17</top>
+                <width>124</width>
                 <height>40</height>
+                <aligny>center</aligny>
                 <font>font13_bold</font>
                 <label>$INFO[Player.Time]</label>
             </control>
             <control type="label">
                 <right>0</right>
-                <top>-56</top>
-                <width>600</width>
+                <top>-17</top>
+                <width>170</width>
+                <aligny>center</aligny>
                 <height>40</height>
                 <align>right</align>
                 <font>font13</font>
                 <textcolor>text3</textcolor>
-                <label>-$INFO[Player.TimeRemaining]   /   $INFO[Player.Duration]</label>
+                <label>−$INFO[Player.TimeRemaining]</label>
             </control>
             <control type="progress">
-                <left>0</left>
+                <left>134</left>
                 <top>0</top>
-                <width>1728</width>
+                <width>1414</width>
                 <height>6</height>
                 <info>Player.ProgressCache</info>
                 <texturebg border="3" colordiffuse="26FFFFFF">pill6.png</texturebg>
                 <midtexture border="3" colordiffuse="40FFFFFF">pill6.png</midtexture>
             </control>
             <control type="progress">
-                <left>0</left>
+                <left>134</left>
                 <top>0</top>
-                <width>1728</width>
+                <width>1414</width>
                 <height>6</height>
                 <info>Player.Progress</info>
                 <texturebg border="3" colordiffuse="transparent">pill6.png</texturebg>
                 <midtexture border="3" colordiffuse="text">pill6.png</midtexture>
             </control>
             <control type="progress">
-                <left>0</left>
+                <left>134</left>
                 <top>-3</top>
-                <width>1728</width>
+                <width>1414</width>
                 <height>12</height>
                 <info>Player.Progress</info>
                 <texturebg border="3" colordiffuse="transparent">pill6.png</texturebg>
                 <midtexture border="3" colordiffuse="text">pill6.png</midtexture>
                 <visible>Control.HasFocus(87)</visible>
             </control>
+            <!-- 3.0.32: a round knob where you are in the film -->
+            <control type="slider">
+                <left>134</left>
+                <top>-9</top>
+                <width>1414</width>
+                <height>24</height>
+                <info>Player.Progress</info>
+                <texturesliderbar colordiffuse="00FFFFFF">white.png</texturesliderbar>
+                <textureslidernib colordiffuse="FFFFFFFF">nib40.png</textureslidernib>
+                <textureslidernibfocus colordiffuse="FFFFFFFF">nib40.png</textureslidernibfocus>
+            </control>
             <!-- 3.0.32: chapters as small gaps in the bar, the chapter you are in and the end time under it -->
             <control type="ranges">
-                <left>0</left>
+                <left>134</left>
                 <top>0</top>
-                <width>1728</width>
+                <width>1414</width>
                 <height>6</height>
                 <texturebg colordiffuse="00FFFFFF">white.png</texturebg>
-                <righttexture colordiffuse="FF0B1118">chapter_gap.png</righttexture>
+                <righttexture colordiffuse="E6000000">chapter_gap.png</righttexture>
                 <info>Player.Chapters</info>
                 <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
             </control>
             <control type="label">
                 <left>0</left>
-                <top>20</top>
+                <top>26</top>
                 <width>1100</width>
                 <height>30</height>
                 <font>font10</font>
@@ -169,7 +193,7 @@
             </control>
             <control type="label">
                 <right>0</right>
-                <top>20</top>
+                <top>26</top>
                 <width>600</width>
                 <height>30</height>
                 <align>right</align>
@@ -181,9 +205,9 @@
             <!-- the progress bar: Left / Right jump 10 s back / forward, Down goes to the buttons.
                  A Kodi slider ate Left / Right without moving the film and kept Down, so this is a button now. -->
             <control type="button" id="87">
-                <left>0</left>
+                <left>134</left>
                 <top>-10</top>
-                <width>1728</width>
+                <width>1414</width>
                 <height>26</height>
                 <label></label>
                 <texturefocus>slider_track26.png</texturefocus>
