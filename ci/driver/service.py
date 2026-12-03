@@ -14496,6 +14496,9 @@ def seasonopts_test():
         mon.waitForAbort(3)
         out["after_content"] = lab("Container.Content")
         shot("31-seasons-after-refresh")
+        rpc("VideoLibrary.SetTVShowDetails", {"tvshowid": sid, "plot": "A detective returns to her home town to solve the case that broke her family. Every season a new secret comes out.",
+                                              "premiered": "2023-05-14", "genre": ["Drama", "Crime"], "studio": ["HBO"], "mpaa": "TV-MA",
+                                              "rating": 8.1, "art": {"fanart": "/tmp/ci/fanart/fanart2.jpg", "poster": "/tmp/ci/fanart/poster.jpg"}})
         xbmc.executebuiltin("RunScript(special://skin/scripts/libtools.py,showinfo)")
         mon.waitForAbort(5)
         out["info_open"] = cond("Window.IsVisible(movieinformation)")
