@@ -14529,6 +14529,61 @@ def seasonopts_test():
     mon.waitForAbort(2)
 
 
+def look32_test():
+    """3.0.32: new style of the poster wall, the series page (view 56) and the player bar."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    # poster wall
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://plugin.video.fakeseren/?list=sm,return)")
+    mon.waitForAbort(4)
+    xbmc.executebuiltin("Container.SetViewMode(52)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("SetFocus(52)")
+    mon.waitForAbort(1)
+    key("Right")
+    mon.waitForAbort(2)
+    out["wall_view"] = lab("Container.ViewMode")
+    out["wall_title"] = lab("ListItem.Title")
+    out["wall_tech"] = lab("$VAR[LucentWallTech]")
+    shot("32-wall")
+    # series page
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://plugin.video.fakeseren/?list=seas,return)")
+    mon.waitForAbort(5)
+    out["series_content"] = lab("Container.Content")
+    out["series_view56"] = cond("Control.IsVisible(56)")
+    shot("32-series")
+    xbmc.executebuiltin("SetFocus(5601)")
+    mon.waitForAbort(2)
+    shot("32-series-episodes")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    # player bar, paused, with chapters
+    xbmc.executebuiltin("PlayMedia(/tmp/ci/chap.mkv)")
+    t0 = time.time()
+    while not xbmc.Player().isPlayingVideo() and time.time() - t0 < 20:
+        mon.waitForAbort(0.5)
+    mon.waitForAbort(3)
+    xbmc.executebuiltin("Seek(40)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("PlayerControl(Play)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("ActivateWindow(videoosd)")
+    mon.waitForAbort(3)
+    out["osd_kicker"] = lab("$VAR[PlayerKicker]")
+    out["osd_tech"] = lab("$VAR[LiveRes]$VAR[PlayerTechHdr]$VAR[PlayerTechAudio]$VAR[PlayerTechSubs]")
+    out["chapters"] = lab("Player.ChapterCount") + " / " + lab("Player.Chapter") + " " + lab("Player.ChapterName")
+    out["codec"] = lab("VideoPlayer.AudioCodec") + " " + lab("VideoPlayer.AudioChannels")
+    shot("32-osd")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("PlayerControl(Stop)")
+    mon.waitForAbort(2)
+    log("look32: " + json.dumps(out))
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14607,6 +14662,7 @@ def main():
     safe(look29_test)
     safe(look30_test)
     safe(seasonopts_test)
+    safe(look32_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)

@@ -2365,31 +2365,88 @@
     </include>
     <!-- View 52: poster wall -->
     <include name="View_52">
+        <!-- 3.0.32: the chosen title in a column at the right (GESELECTEERD, title, year · time · age, picture and
+             sound, the story and the scores); the wall itself is five posters wide -->
         <control type="group">
             <visible>Control.IsVisible(52)</visible>
+            <left>1340</left>
+            <top>268</top>
             <control type="label">
-                <left>96</left>
-                <top>150</top>
-                <width>1300</width>
-                <height>48</height>
+                <left>0</left>
+                <top>0</top>
+                <width>484</width>
+                <height>30</height>
+                <font>font_caps</font>
+                <textcolor>text3</textcolor>
+                <label>[UPPERCASE]$LOCALIZE[31977][/UPPERCASE]</label>
+            </control>
+            <control type="textbox">
+                <left>0</left>
+                <top>34</top>
+                <width>484</width>
+                <height>110</height>
                 <font>font32</font>
+                <aligny>top</aligny>
+                <autoscroll>false</autoscroll>
                 <label>$VAR[ItemTitle]</label>
             </control>
+            <control type="grouplist">
+                <left>0</left>
+                <top>146</top>
+                <width>484</width>
+                <height>40</height>
+                <orientation>horizontal</orientation>
+                <itemgap>14</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>
+                <control type="label">
+                    <width>auto</width>
+                    <height>40</height>
+                    <font>font12</font>
+                    <textcolor>text2</textcolor>
+                    <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins),  ·  , min]</label>
+                </control>
+                <include content="InfoPill">
+                    <param name="label">$INFO[ListItem.MPAA]</param>
+                    <param name="bg">dim</param>
+                    <param name="color">text2</param>
+                    <param name="font">font10_bold</param>
+                    <param name="visible">!String.IsEmpty(ListItem.MPAA)</param>
+                </include>
+            </control>
             <control type="label">
-                <left>96</left>
-                <top>198</top>
-                <width>1300</width>
-                <height>36</height>
-                <font>font12</font>
+                <left>0</left>
+                <top>192</top>
+                <width>484</width>
+                <height>28</height>
+                <font>font_caps</font>
                 <textcolor>text3</textcolor>
-                <label>$INFO[ListItem.Year]$INFO[ListItem.Rating,   ★ ,]$VAR[LucentListScores]$INFO[ListItem.Genre,   ,]</label>
+                <label>[UPPERCASE]$VAR[LucentWallTech][/UPPERCASE]</label>
+            </control>
+            <control type="textbox">
+                <left>0</left>
+                <top>236</top>
+                <width>484</width>
+                <height>200</height>
+                <font>font12</font>
+                <textcolor>text2</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+                <autoscroll>false</autoscroll>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>452</top>
+                <width>484</width>
+                <height>40</height>
+                <font>font12_bold</font>
+                <textcolor>text</textcolor>
+                <label>$INFO[ListItem.Rating,★ ,]$VAR[LucentListScores]$INFO[ListItem.Genre,  ·  ,]</label>
             </control>
         </control>
         <control type="group" id="9252">
             <control type="panel" id="52">
                 <left>72</left>
                 <top>244</top>
-                <width>1672</width>
+                <width>1180</width>
                 <height>836</height>
                 <orientation>vertical</orientation>
                 <preloaditems>2</preloaditems>
@@ -3176,6 +3233,16 @@
         <control type="group">
             <visible>Control.IsVisible(56)</visible>
             <include>Anim_SlideLeft</include>
+            <!-- 3.0.32: small line above the title: SERIE · 3 SEIZOENEN (the number of seasons was in the line below) -->
+            <control type="label">
+                <left>96</left>
+                <top>36</top>
+                <width>1200</width>
+                <height>30</height>
+                <font>font_caps</font>
+                <textcolor>text2</textcolor>
+                <label>[UPPERCASE]$LOCALIZE[31976]  ·  $INFO[Container(56).NumItems] $LOCALIZE[31562][/UPPERCASE]</label>
+            </control>
             <control type="image">
                 <left>96</left>
                 <top>60</top>
@@ -3242,24 +3309,8 @@
                         <height>44</height>
                         <font>font12</font>
                         <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>true</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[Container(56).NumItems] $LOCALIZE[31562]</label>
-                        <visible>true</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>[!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))] | [!String.IsEmpty(Container(56).ListItem.Rating(trakt)) | !String.IsEmpty(Container(5699).ListItem.Rating(trakt))] | [!String.IsEmpty(Container(56).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(56).ListItem.Rating(themoviedb)) | !String.IsEmpty(Container(5699).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(themoviedb))]</visible>
+                        <label>·</label>
+                        <visible>!String.IsEmpty(Container(56).ListItem.Year) + [[!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))] | [!String.IsEmpty(Container(56).ListItem.Rating(trakt)) | !String.IsEmpty(Container(5699).ListItem.Rating(trakt))] | [!String.IsEmpty(Container(56).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(56).ListItem.Rating(themoviedb)) | !String.IsEmpty(Container(5699).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(themoviedb))]]</visible>
                     </control>
                     <control type="label">
                         <width>auto</width>
@@ -3290,8 +3341,8 @@
                         <height>44</height>
                         <font>font12</font>
                         <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>!String.IsEmpty(Container(56).ListItem.MPAA)</visible>
+                        <label>·</label>
+                        <visible>!String.IsEmpty(Container(56).ListItem.MPAA) + [!String.IsEmpty(Container(56).ListItem.Year) | [!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))] | [!String.IsEmpty(Container(56).ListItem.Rating(trakt)) | !String.IsEmpty(Container(5699).ListItem.Rating(trakt))] | [!String.IsEmpty(Container(56).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(56).ListItem.Rating(themoviedb)) | !String.IsEmpty(Container(5699).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(themoviedb))]]</visible>
                     </control>
                     <control type="label">
                         <width>auto</width>
@@ -3306,8 +3357,8 @@
                         <height>44</height>
                         <font>font12</font>
                         <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>!String.IsEmpty(Container(56).ListItem.Genre)</visible>
+                        <label>·</label>
+                        <visible>!String.IsEmpty(Container(56).ListItem.Genre) + [!String.IsEmpty(Container(56).ListItem.Year) | [!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))] | [!String.IsEmpty(Container(56).ListItem.Rating(trakt)) | !String.IsEmpty(Container(5699).ListItem.Rating(trakt))] | [!String.IsEmpty(Container(56).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(56).ListItem.Rating(themoviedb)) | !String.IsEmpty(Container(5699).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(themoviedb))] | !String.IsEmpty(Container(56).ListItem.MPAA)]</visible>
                     </control>
                     <control type="label">
                         <width>auto</width>
@@ -3605,15 +3656,16 @@
                             </control>
                             <!-- Percentage watched (issue #7) -->
                             <control type="group"><left>14</left><top>178</top><visible>!Skin.HasSetting(lucent.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[LucentPct]%</label></control></control>
+                            <!-- 3.0.32: AFLEVERING 2 · 48 MIN · date as a small line above the title -->
                             <control type="label">
-                                <left>0</left><top>250</top><width>420</width><height>34</height>
-                                <font>font12_bold</font><textcolor>text</textcolor>
-                                <label>$INFO[ListItem.Title]</label>
+                                <left>0</left><top>252</top><width>420</width><height>28</height>
+                                <font>font_caps</font><textcolor>text4</textcolor>
+                                <label>[UPPERCASE]$LOCALIZE[31972]$INFO[ListItem.Episode, ,]$INFO[ListItem.Duration(mins),  ·  , min]$INFO[ListItem.Premiered,  ·  ,][/UPPERCASE]</label>
                             </control>
                             <control type="label">
-                                <left>0</left><top>286</top><width>420</width><height>30</height>
-                                <font>font10</font><textcolor>text4</textcolor>
-                                <label>$INFO[ListItem.Duration(mins),, min]$INFO[ListItem.Premiered,  ·  ,]</label>
+                                <left>0</left><top>282</top><width>420</width><height>34</height>
+                                <font>font12_bold</font><textcolor>text</textcolor>
+                                <label>$INFO[ListItem.Title]</label>
                             </control>
                     </control>
                                     </control>
@@ -3836,15 +3888,16 @@
                             <colordiffuse>focus</colordiffuse>
                             <visible>Control.HasFocus(5601)</visible>
                         </control>
+                            <!-- 3.0.32: AFLEVERING 2 · 48 MIN · date as a small line above the title -->
                             <control type="label">
-                                <left>0</left><top>250</top><width>420</width><height>34</height>
-                                <font>font12_bold</font><textcolor>text</textcolor>
-                                <label>$INFO[ListItem.Title]</label>
+                                <left>0</left><top>252</top><width>420</width><height>28</height>
+                                <font>font_caps</font><textcolor>text3</textcolor>
+                                <label>[UPPERCASE]$LOCALIZE[31972]$INFO[ListItem.Episode, ,]$INFO[ListItem.Duration(mins),  ·  , min]$INFO[ListItem.Premiered,  ·  ,][/UPPERCASE]</label>
                             </control>
                             <control type="label">
-                                <left>0</left><top>286</top><width>420</width><height>30</height>
-                                <font>font10</font><textcolor>text3</textcolor>
-                                <label>$INFO[ListItem.Duration(mins),, min]$INFO[ListItem.Premiered,  ·  ,]</label>
+                                <left>0</left><top>282</top><width>420</width><height>34</height>
+                                <font>font12_bold</font><textcolor>text</textcolor>
+                                <label>$INFO[ListItem.Title]</label>
                             </control>
                     </control>
                                     </control>
@@ -3996,7 +4049,7 @@
                         </control>
                     </control>
                 </focusedlayout>
-                <content target="videos" browse="never">$INFO[Container(56).ListItem.FolderPath]</content>
+                <content target="videos" browse="never" sortby="episode" sortorder="ascending">$INFO[Container(56).ListItem.FolderPath]</content>
             </control>
             <control type="group">
                 <left>928</left>

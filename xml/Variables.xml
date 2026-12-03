@@ -285,6 +285,49 @@
         <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)]u $INFO[ListItem.Duration(mm)]m</value>
         <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins)] min</value>
     </variable>
+    <!-- 3.0.32: player bar in the new style: a small line above the title (FILM · GEPAUZEERD) and one quiet line with
+         picture and sound above the progress bar (4K | DOLBY VISION | TRUEHD ATMOS 7.1 | NL ONDERTITELS) -->
+    <variable name="PlayerKicker">
+        <value condition="VideoPlayer.Content(episodes) + Player.Paused">$LOCALIZE[31972]  ·  $LOCALIZE[31973]</value>
+        <value condition="VideoPlayer.Content(episodes)">$LOCALIZE[31972]</value>
+        <value condition="VideoPlayer.Content(movies) + Player.Paused">$LOCALIZE[31971]  ·  $LOCALIZE[31973]</value>
+        <value condition="VideoPlayer.Content(movies)">$LOCALIZE[31971]</value>
+        <value condition="Player.Paused">$LOCALIZE[31973]</value>
+    </variable>
+    <variable name="PlayerTechHdr">
+        <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">   |   Dolby Vision</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">   |   HDR10+</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">   |   HDR10</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">   |   HLG</value>
+        <value condition="!String.IsEmpty(VideoPlayer.HdrType)">   |   $INFO[VideoPlayer.HdrType]</value>
+    </variable>
+    <variable name="PlayerTechCodec">
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,truehd)">TrueHD</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,eac3)">DD+</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,ac3)">DD</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma)">DTS-HD MA</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_hra)">DTS-HD HRA</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dts)">DTS</value>
+        <value>$INFO[VideoPlayer.AudioCodec]</value>
+    </variable>
+    <variable name="PlayerTechAudio">
+        <value condition="String.IsEmpty(VideoPlayer.AudioCodec)"></value>
+        <value condition="String.Contains(VideoPlayer.AudioCodec,atmos)">   |   $VAR[PlayerTechCodec] Atmos$VAR[PlayerTechCh]</value>
+        <value>   |   $VAR[PlayerTechCodec]$VAR[PlayerTechCh]</value>
+    </variable>
+    <variable name="PlayerTechCh">
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,8)"> 7.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,6)"> 5.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,2)"> 2.0</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,1)"> 1.0</value>
+    </variable>
+    <variable name="PlayerTechSubs">
+        <value condition="VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)">   |   $INFO[VideoPlayer.SubtitlesLanguage] $LOCALIZE[31974]</value>
+    </variable>
+    <!-- 3.0.32: picture and sound of the chosen poster on the poster wall (4K | DOLBY VISION | TRUEHD 7.1) -->
+    <variable name="LucentWallTech">
+        <value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]$VAR[LucentInfoHdrPart]$INFO[ListItem.AudioCodec,   |   ,]</value>
+    </variable>
     <variable name="LiveRes">
         <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
         <value>$INFO[VideoPlayer.VideoResolution]P</value>
