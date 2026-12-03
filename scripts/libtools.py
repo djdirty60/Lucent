@@ -86,6 +86,68 @@ def surprise(args):
     xbmcgui.Dialog().info(li)
 
 
+def _show_from_path(path):
+    """videodb://tvshows/titles/901/ (or .../genres/3/901/) -> 901."""
+    path = str(path or "")
+    if not path.startswith("videodb://tvshows/"):
+        return 0
+    parts = [p for p in path[len("videodb://tvshows/"):].split("?")[0].split("/") if p]
+    numbers = [p for p in parts[1:] if p.isdigit()]
+    if not numbers:
+        return 0
+    return int(numbers[0] if parts[0] == "titles" or len(numbers) == 1 else numbers[1])
+
+
+def show_info():
+    """3.0.31: More info on the seasons page: the info page of the series itself (Action(Info) there showed the
+    season under the cursor, which has almost no information)."""
+    dbid = _show_from_path(xbmc.getInfoLabel("Container.FolderPath")) or int(xbmc.getInfoLabel("Container(56).ListItem.TvShowDBID") or 0)
+    props = ["title", "originaltitle", "plot", "year", "premiered", "rating", "votes", "genre", "studio", "mpaa", "cast",
+             "art", "file", "uniqueid", "tag", "episode", "watchedepisodes", "season", "playcount", "trailer", "runtime",
+             "status", "sorttitle", "dateadded", "lastplayed", "imdbnumber"]
+    show = rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": dbid, "properties": props}).get("tvshowdetails") if dbid else None
+    if not show:
+        log(f"showinfo: no library series ({dbid}), info of the season instead")
+        xbmc.executebuiltin("SetFocus(56)")
+        xbmc.executebuiltin("Action(Info)")
+        return
+    li = xbmcgui.ListItem(show.get("title", ""), offscreen=True)
+    li.setArt(show.get("art") or {})
+    li.setPath(show.get("file", ""))
+    li.setProperty("TotalEpisodes", str(show.get("episode") or 0))
+    li.setProperty("WatchedEpisodes", str(show.get("watchedepisodes") or 0))
+    li.setProperty("UnWatchedEpisodes", str(max(0, (show.get("episode") or 0) - (show.get("watchedepisodes") or 0))))
+    li.setProperty("TotalSeasons", str(show.get("season") or 0))
+    tag = li.getVideoInfoTag()
+    tag.setMediaType("tvshow")
+    tag.setDbId(dbid)
+    tag.setTitle(show.get("title", ""))
+    tag.setTvShowTitle(show.get("title", ""))
+    tag.setOriginalTitle(show.get("originaltitle", ""))
+    tag.setSortTitle(show.get("sorttitle", ""))
+    tag.setPlot(show.get("plot", ""))
+    tag.setYear(int(show.get("year") or 0))
+    tag.setPremiered(show.get("premiered", ""))
+    tag.setFirstAired(show.get("premiered", ""))
+    tag.setGenres(show.get("genre") or [])
+    tag.setStudios(show.get("studio") or [])
+    tag.setTags(show.get("tag") or [])
+    tag.setMpaa(show.get("mpaa", ""))
+    tag.setTvShowStatus(show.get("status", ""))
+    tag.setTrailer(show.get("trailer", ""))
+    tag.setDuration(int(show.get("runtime") or 0))
+    tag.setPlaycount(int(show.get("playcount") or 0))
+    tag.setDateAdded(show.get("dateadded", ""))
+    tag.setLastPlayed(show.get("lastplayed", ""))
+    tag.setIMDBNumber(show.get("imdbnumber", ""))
+    tag.setUniqueIDs(show.get("uniqueid") or {}, "tmdb" if "tmdb" in (show.get("uniqueid") or {}) else "")
+    tag.setRating(float(show.get("rating") or 0), int(show.get("votes") or 0), "", True)
+    tag.setCast([xbmc.Actor(c.get("name", ""), c.get("role", ""), int(c.get("order") or 0), c.get("thumbnail", ""))
+                 for c in show.get("cast") or []])
+    log(f"showinfo: {show.get('title')} ({dbid})")
+    xbmcgui.Dialog().info(li)
+
+
 def next_in_set(args):
     match = re.search(r"videodb://movies/sets/(\d+)", ",".join(args))
     if not match:
@@ -111,3 +173,5 @@ if __name__ == "__main__":
         surprise(sys.argv[2:])
     elif action == "nextinset":
         next_in_set(sys.argv[2:])
+    elif action == "showinfo":
+        show_info()
