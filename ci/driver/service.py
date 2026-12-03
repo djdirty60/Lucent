@@ -14282,7 +14282,12 @@ def look28_test():
             break
     mon.waitForAbort(2)
     xbmc.executebuiltin("ActivateWindow(home)")
-    mon.waitForAbort(3)
+    for _ in range(6):
+        mon.waitForAbort(1)
+        if cond("System.HasVisibleModalDialog"):
+            xbmc.executebuiltin("Dialog.Close(all,true)")
+    mon.waitForAbort(1)
+    out["home_active"] = cond("Window.IsActive(home)")
     out["bar"] = cond("Control.IsVisible(9400)")
     out["bar_title"] = lab("Player.Title")
     shot("28-home-nowbar")
@@ -14295,7 +14300,10 @@ def look28_test():
         xbmc.executebuiltin("SetFocus(9400)")
         mon.waitForAbort(1)
     shot("28-home-nowbar-focus")
-    xbmc.executebuiltin("SendClick(home,9400)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("SetFocus(9400)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("SendClick(9400)")
     mon.waitForAbort(2)
     out["back_in_player"] = cond("Window.IsActive(fullscreenvideo)")
     xbmc.Player().stop()
@@ -14310,8 +14318,10 @@ def look28_test():
     # settings
     for sec in ("2203", "2201"):
         xbmc.executebuiltin(f"Skin.SetBool(lucent.ss.open.{sec})")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(skinsettings)")
     mon.waitForAbort(3)
+    xbmc.executebuiltin("Dialog.Close(yesnodialog,true)")
     for cid, name in ((9103, ""), (1240, "28-settings-info")):
         xbmc.executebuiltin(f"SetFocus({cid})")
         mon.waitForAbort(1)
