@@ -3444,7 +3444,7 @@
                         <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
                         <label>$LOCALIZE[31619]</label>
                         <onclick>RunScript(special://skin/scripts/options.py,show)</onclick>
-                        <visible>!Skin.HasSetting(lucent.kids) + Integer.IsGreater(Container(56).ListItem.TvShowDBID,0)</visible>
+                        <visible>!Skin.HasSetting(lucent.kids) + String.StartsWith(Container.FolderPath,videodb://tvshows/)</visible>
                     </control>
             </control>
             <!-- season tabs: the real container of this window -->

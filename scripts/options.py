@@ -76,14 +76,21 @@ def info(label):
     return xbmc.getInfoLabel(f"ListItem.{label}")
 
 
+def _show_from_path(path):
+    """videodb://tvshows/titles/901/ (also with a genre or year in front) -> 901."""
+    import re
+    m = re.search(r"/(\d+)/?(?:\?.*)?$", str(path or ""))
+    return int(m.group(1)) if m and str(path).startswith("videodb://tvshows/") else 0
+
+
 class Item:
     def __init__(self, show=False):
         self.show_mode = show
         if show:
             # 3.0.30: the Options button of the seasons page: the series itself, not the season under the cursor
             self.kind = "tvshow"
-            self.dbid = int(info("TvShowDBID") or 0)
-            self.title = info("TVShowTitle")
+            self.dbid = int(info("TvShowDBID") or 0) or _show_from_path(xbmc.getInfoLabel("Container.FolderPath"))
+            self.title = info("TVShowTitle") or xbmc.getInfoLabel("Container.ShowTitle")
             self.season = 0
             self.episode = 0
             self.show_dbid = self.dbid
