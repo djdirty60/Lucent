@@ -378,6 +378,7 @@
                 <visible>Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
             </control>
             <control type="list" id="9000">
+                <onup condition="$EXP[LucentNowBar] + Integer.IsEqual(Container(9000).CurrentItem,1)">9400</onup>
                 <onup>9000</onup>
                 <ondown>9000</ondown>
                 <left>24</left>
@@ -482,5 +483,6 @@
             <visible>Skin.HasSetting(nuvio.trailer.test)</visible>
         </control>
         <include>ClockWeather</include>
+        <include>LucentNowBar</include>
     </controls>
 </window>

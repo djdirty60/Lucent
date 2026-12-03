@@ -783,6 +783,104 @@
         <value condition="!Control.IsVisible(9990) + Control.IsVisible(9920) + !String.IsEmpty(Container(8210).ListItem.Art(fanart))">$INFO[Container(8210).ListItem.Art(fanart)]</value>
         <value condition="!Control.IsVisible(9990) + Control.IsVisible(9920)">$INFO[Container(8210).ListItem.Art(tvshow.fanart)]</value>
     </variable>
+    <!-- 3.0.28: "now playing" bar under the clock on Home, when a video, music or live TV plays on in the background
+         (not for the trailers of Home). OK on it (Up from the top of the side menu) goes back to the player. -->
+    <expression name="LucentNowBar">Player.HasMedia + !Skin.HasSetting(lucent.nowbar.off) + String.IsEmpty(Window(home).Property(nuvio.trailer.playing)) + String.IsEmpty(Window(home).Property(lucent.trailers.playing)) + String.IsEmpty(Window(home).Property(nuvio.trailer.active))</expression>
+    <variable name="LucentNowBarTitle">
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Season)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  S,]$INFO[VideoPlayer.Episode, A,]</value>
+        <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist)">$INFO[MusicPlayer.Title]$INFO[MusicPlayer.Artist,  ·  ,]</value>
+        <value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.Title,  ·  ,]</value>
+        <value>$INFO[Player.Title]</value>
+    </variable>
+    <include name="LucentNowBar">
+        <control type="button" id="9400">
+            <right>96</right>
+            <top>104</top>
+            <width>470</width>
+            <height>84</height>
+            <label></label>
+            <texturefocus border="16" colordiffuse="FFFFFFFF">rr20.png</texturefocus>
+            <texturenofocus border="16" colordiffuse="panel">rr20.png</texturenofocus>
+            <onclick condition="Player.HasVideo">ActivateWindow(fullscreenvideo)</onclick>
+            <onclick condition="!Player.HasVideo">ActivateWindow(visualisation)</onclick>
+            <ondown>9000</ondown>
+            <onleft>9000</onleft>
+            <onup>9000</onup>
+            <visible>$EXP[LucentNowBar]</visible>
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+        </control>
+        <control type="group">
+            <right>96</right>
+            <top>104</top>
+            <width>470</width>
+            <height>84</height>
+            <visible>$EXP[LucentNowBar]</visible>
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+            <control type="image">
+                <left>16</left>
+                <top>16</top>
+                <width>52</width>
+                <height>52</height>
+                <texture>$VAR[LucentNowBarIcon]</texture>
+            </control>
+            <control type="label">
+                <left>84</left>
+                <top>12</top>
+                <width>370</width>
+                <height>34</height>
+                <font>font_small_bold</font>
+                <textcolor>text</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <label>$VAR[LucentNowBarTitle]</label>
+                <visible>!Control.HasFocus(9400)</visible>
+            </control>
+            <control type="label">
+                <left>84</left>
+                <top>12</top>
+                <width>370</width>
+                <height>34</height>
+                <font>font_small_bold</font>
+                <textcolor>FF0B1119</textcolor>
+                <scroll>true</scroll>
+                <label>$VAR[LucentNowBarTitle]</label>
+                <visible>Control.HasFocus(9400)</visible>
+            </control>
+            <control type="progress">
+                <left>84</left>
+                <top>56</top>
+                <width>250</width>
+                <height>6</height>
+                <info>Player.Progress</info>
+                <texturebg border="3" colordiffuse="33FFFFFF">pill6.png</texturebg>
+                <midtexture border="3" colordiffuse="$VAR[LucentNowBarInk]">pill6.png</midtexture>
+            </control>
+            <control type="label">
+                <left>344</left>
+                <top>40</top>
+                <width>110</width>
+                <height>36</height>
+                <align>right</align>
+                <font>font12</font>
+                <textcolor>$VAR[LucentNowBarInk2]</textcolor>
+                <label>−$INFO[Player.TimeRemaining(mins)] min</label>
+                <visible>Integer.IsGreater(Player.TimeRemaining(mins),0)</visible>
+            </control>
+        </control>
+    </include>
+    <variable name="LucentNowBarIcon">
+        <value condition="Control.HasFocus(9400) + Player.Paused">buttons/play_fo.png</value>
+        <value condition="Control.HasFocus(9400)">buttons/pause_fo.png</value>
+        <value condition="Player.Paused">buttons/play_nf.png</value>
+        <value>buttons/pause_nf.png</value>
+    </variable>
+    <variable name="LucentNowBarInk">
+        <value condition="Control.HasFocus(9400)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="LucentNowBarInk2">
+        <value condition="Control.HasFocus(9400)">FF33404D</value>
+        <value>text3</value>
+    </variable>
     <include name="HomeBackdrops">
         <!-- one picture instead of 21 groups: it cross-fades by itself when the row or the item changes -->
         <control type="image">
@@ -793,6 +891,22 @@
             <aspectratio scalediffuse="false">scale</aspectratio>
             <fadetime>500</fadetime>
             <texture background="true">$VAR[LucentHomeFanart]</texture>
+            <visible>!$EXP[LucentKenBurns]</visible>
+        </control>
+        <control type="image">
+            <!-- 3.0.28: a little bigger than the screen, so the slow drift never shows an edge -->
+            <left>-60</left>
+            <top>-34</top>
+            <width>2040</width>
+            <height>1148</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <fadetime>500</fadetime>
+            <texture background="true">$VAR[LucentHomeFanart]</texture>
+            <visible>$EXP[LucentKenBurns]</visible>
+            <!-- 3.0.28: the background zooms and drifts very slowly, like a documentary (Skin settings > Home; not in
+                 light mode, to spare small boxes) -->
+            <animation effect="zoom" start="100" end="112" center="auto" time="28000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="-54,-30" time="37000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
         </control>
     </include>
     <!-- 2.1.3: the OMDb / MDBList scores of the title under the cursor (scripts/omdb.py home_tick) and the season
@@ -9288,19 +9402,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -9365,19 +9467,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -10348,19 +10438,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -10425,19 +10503,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -11408,19 +11474,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -11485,19 +11539,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -12468,19 +12510,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -12545,19 +12575,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -13528,19 +13546,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -13605,19 +13611,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -14588,19 +14582,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -14665,19 +14647,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -15653,19 +15623,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -15730,19 +15688,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -16713,19 +16659,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -16790,19 +16724,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -17773,19 +17695,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -17850,19 +17760,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>
@@ -18833,19 +18731,7 @@
                         <top>0</top>
                         <width>587</width>
                         <height>330</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-14</left><top>-8</top><width>616</width><height>346</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-29</left><top>-16</top><width>646</width><height>363</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-44</left><top>-25</top><width>675</width><height>380</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-58</left><top>-33</top><width>704</width><height>396</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-73</left><top>-41</top><width>734</width><height>412</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-88</left><top>-49</top><width>763</width><height>429</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-97</left><top>-54</top><width>781</width><height>439</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-102</left><top>-58</top><width>792</width><height>446</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-117</left><top>-66</top><width>822</width><height>462</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-132</left><top>-74</top><width>851</width><height>478</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-146</left><top>-82</top><width>880</width><height>495</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>165</top>
@@ -18910,19 +18796,7 @@
                         <top>0</top>
                         <width>675</width>
                         <height>380</height>
-                        <visible>String.IsEmpty(Window(home).Property(lucent.trailer.zoom))</visible>
                     </control>
-                    <control type="videowindow"><left>-17</left><top>-9</top><width>709</width><height>399</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),105)</visible></control>
-                    <control type="videowindow"><left>-33</left><top>-19</top><width>742</width><height>418</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),110)</visible></control>
-                    <control type="videowindow"><left>-50</left><top>-28</top><width>776</width><height>437</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),115)</visible></control>
-                    <control type="videowindow"><left>-67</left><top>-38</top><width>810</width><height>456</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),120)</visible></control>
-                    <control type="videowindow"><left>-84</left><top>-47</top><width>844</width><height>475</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),125)</visible></control>
-                    <control type="videowindow"><left>-101</left><top>-57</top><width>878</width><height>494</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),130)</visible></control>
-                    <control type="videowindow"><left>-111</left><top>-62</top><width>898</width><height>505</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),133)</visible></control>
-                    <control type="videowindow"><left>-118</left><top>-66</top><width>911</width><height>513</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),135)</visible></control>
-                    <control type="videowindow"><left>-135</left><top>-76</top><width>945</width><height>532</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),140)</visible></control>
-                    <control type="videowindow"><left>-152</left><top>-85</top><width>979</width><height>551</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),145)</visible></control>
-                    <control type="videowindow"><left>-168</left><top>-95</top><width>1012</width><height>570</height><visible>String.IsEqual(Window(home).Property(lucent.trailer.zoom),150)</visible></control>
                     <control type="image">
                         <left>0</left>
                         <top>190</top>

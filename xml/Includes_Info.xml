@@ -85,4 +85,50 @@
             <visible>!String.IsEmpty(ListItem.Property(hidden))</visible>
         </control>
     </include>
+    <!-- 3.0.28: one score ring of the info page (scripts/mediaflags.py rings fills lucent.ring.N.*) -->
+    <include name="LucentScoreRing">
+        <param name="n">1</param>
+        <definition>
+        <control type="group">
+            <width>190</width>
+            <height>100</height>
+            <visible>!String.IsEmpty(Window(home).Property(lucent.ring.$PARAM[n].v))</visible>
+            <control type="image">
+                <left>0</left>
+                <top>2</top>
+                <width>96</width>
+                <height>96</height>
+                <texture>rings/score_track.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>2</top>
+                <width>96</width>
+                <height>96</height>
+                <texture colordiffuse="$INFO[Window(home).Property(lucent.ring.$PARAM[n].c)]">rings/score_$INFO[Window(home).Property(lucent.ring.$PARAM[n].s)].png</texture>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>96</width>
+                <height>96</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>font_label_bold</font>
+                <textcolor>text</textcolor>
+                <label>$INFO[Window(home).Property(lucent.ring.$PARAM[n].v)]</label>
+            </control>
+            <control type="label">
+                <left>106</left>
+                <top>2</top>
+                <width>84</width>
+                <height>96</height>
+                <aligny>center</aligny>
+                <font>font10_bold</font>
+                <textcolor>text3</textcolor>
+                <label>$INFO[Window(home).Property(lucent.ring.$PARAM[n].n)]</label>
+            </control>
+        </control>
+        </definition>
+    </include>
 </includes>

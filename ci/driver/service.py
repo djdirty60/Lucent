@@ -14232,6 +14232,107 @@ def creditsmark_test():
     log("creditsmark: " + json.dumps(out))
 
 
+def look28_test():
+    """3.0.28: ends-at time, score rings, disc picture (info page); now-playing bar and moving background (Home)."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    t0 = time.time()
+    while not HOME.getProperty("lucent.helper") and time.time() - t0 < 30:
+        mon.waitForAbort(1)
+    rpc = lambda m, p: json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p})))
+    movies = rpc("VideoLibrary.GetMovies", {"properties": ["title"]}).get("result", {}).get("movies") or []
+    out["movies"] = len(movies)
+    if movies:
+        mid = movies[0]["movieid"]
+        r = rpc("VideoLibrary.SetMovieDetails", {"movieid": mid, "runtime": 6840,
+                "art": {"fanart": "/tmp/ci/art/fanart3.jpg", "poster": "/tmp/ci/fanart/poster.jpg", "discart": "/tmp/ci/fanart/disc.png"},
+                "ratings": {"imdb": {"rating": 7.6, "votes": 12000, "default": True}, "tmdb": {"rating": 8.4, "votes": 900}, "trakt": {"rating": 7.9, "votes": 300}}})
+        out["set"] = str(r.get("result"))[:40]
+        xbmc.executebuiltin("Skin.SetBool(lucent.scores.rings)")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+        mon.waitForAbort(3)
+        xbmc.executebuiltin("SetFocus(50)")
+        for _ in range(30):
+            if lab("ListItem.DBID") == str(mid):
+                break
+            key("Down")
+            mon.waitForAbort(0.4)
+        xbmc.executebuiltin("Action(Info)")
+        t0 = time.time()
+        while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 10:
+            mon.waitForAbort(0.2)
+        mon.waitForAbort(4)
+        out["endtime"] = [lab("ListItem.EndTime"), lab("ListItem.EndTimeResume"), lab("ListItem.Duration(mins)")]
+        out["rings"] = [[HOME.getProperty(f"lucent.ring.{n}.{k}") for k in "vscn"] for n in range(1, 4)]
+        out["disc"] = [lab("ListItem.Art(discart)")[-12:], lab("ListItem.Art(poster)")[-12:]]
+        shot("28-info-rings")
+        xbmc.executebuiltin("Skin.Reset(lucent.scores.rings)")
+        mon.waitForAbort(2.5)
+        out["rings_off"] = HOME.getProperty("lucent.ring.count")
+        shot("28-info-pills")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("ActivateWindow(home)")
+        mon.waitForAbort(2)
+    # now playing bar
+    xbmc.Player().play("/tmp/ci/test.mkv")
+    for _ in range(60):
+        if mon.waitForAbort(0.2) or cond("Player.HasVideo"):
+            break
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(3)
+    out["bar"] = cond("Control.IsVisible(9400)")
+    out["bar_title"] = lab("Player.Title")
+    shot("28-home-nowbar")
+    xbmc.executebuiltin("SetFocus(9000,0,absolute)")
+    mon.waitForAbort(0.6)
+    xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Input.Up"}))
+    mon.waitForAbort(1)
+    out["bar_focus_by_up"] = cond("Control.HasFocus(9400)")
+    if not out["bar_focus_by_up"]:
+        xbmc.executebuiltin("SetFocus(9400)")
+        mon.waitForAbort(1)
+    shot("28-home-nowbar-focus")
+    xbmc.executebuiltin("SendClick(home,9400)")
+    mon.waitForAbort(2)
+    out["back_in_player"] = cond("Window.IsActive(fullscreenvideo)")
+    xbmc.Player().stop()
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    out["bar_after_stop"] = cond("Control.IsVisible(9400)")
+    # moving background: two pictures 12 s apart
+    shot("28-home-kb-a")
+    mon.waitForAbort(12)
+    shot("28-home-kb-b")
+    # settings
+    for sec in ("2203", "2201"):
+        xbmc.executebuiltin(f"Skin.SetBool(lucent.ss.open.{sec})")
+    xbmc.executebuiltin("ActivateWindow(skinsettings)")
+    mon.waitForAbort(3)
+    for cid, name in ((9103, ""), (1240, "28-settings-info")):
+        xbmc.executebuiltin(f"SetFocus({cid})")
+        mon.waitForAbort(1)
+        if name:
+            out[name] = lab("System.CurrentControlId")
+            shot(name)
+    xbmc.executebuiltin("SetFocus(9000)")
+    mon.waitForAbort(0.5)
+    for _ in range(3):
+        key("Up")
+        mon.waitForAbort(0.4)
+    xbmc.executebuiltin("SetFocus(1242)")
+    mon.waitForAbort(1)
+    out["settings_home_focus"] = lab("System.CurrentControlId")
+    shot("28-settings-home")
+    log("look28: " + json.dumps(out))
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14306,6 +14407,7 @@ def main():
     safe(trailerzoom_test)
     safe(kodi22_test)
     safe(creditsmark_test)
+    safe(look28_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)
