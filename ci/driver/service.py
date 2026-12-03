@@ -14644,6 +14644,46 @@ def info35_test():
     mon.waitForAbort(2)
 
 
+def ctx36_test():
+    """3.0.36: the menu of More on the info page in the middle of the screen (lucent.ctx.place=more)."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+    mon.waitForAbort(4)
+    xbmc.executebuiltin("Container.SetViewMode(51)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("SetFocus(51)")
+    mon.waitForAbort(1)
+    if lab("ListItem.Label") == "..":
+        key("Right")
+        mon.waitForAbort(1)
+    xbmc.executebuiltin("Action(Info)")
+    t0 = time.time()
+    while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 10:
+        mon.waitForAbort(0.2)
+    mon.waitForAbort(4)
+    labels = ["Bibliotheek en lijsten", "Bron kiezen", "Klaarzetten voor vanavond", "Op kijklijst", "Van kijklijst af",
+              "Vergelijkbare titels", "Beoordelen", "Marathonplanner", "Intro vanzelf overslaan"]
+    import threading
+    for name, n, place in (("7-old", 7, ""), ("7", 7, "more"), ("3", 3, "more"), ("5", 5, "more"), ("9", 9, "more")):
+        out[name] = {"focus": lab("System.CurrentControlID")}
+        if place:
+            HOME.setProperty("lucent.ctx.place", place)
+        threading.Thread(target=lambda n=n: xbmcgui.Dialog().contextmenu(labels[:n]), daemon=True).start()
+        mon.waitForAbort(2.5)
+        out[name]["open"] = cond("Window.IsVisible(contextmenu)")
+        shot(f"36-ctx-{name}")
+        xbmc.executebuiltin("Action(close)")
+        mon.waitForAbort(1.5)
+        HOME.clearProperty("lucent.ctx.place")
+    log("ctx36: " + json.dumps(out))
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -14960,6 +15000,7 @@ def main():
     safe(search35_test)
     safe(info35_test)
     safe(direct35_test)
+    safe(ctx36_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)

@@ -1,0 +1,427 @@
+# -*- coding: utf-8 -*-
+"""Lucent 3.0.36: the rows of Home (replaces the old widget system and Lucent Direct).
+
+Every row on Home is a slot (1-10). The helper runs RowService: it reads the rows you set for the tab you are on
+(Skin.String nuvio.tab<T>.w<N>.* or nuvio.home.w<N>.*, plus rows.json for the extras), puts them in the slots as
+Window(home) properties (lucent.slot.<n>.label/path/style/...), and the slot's list comes from
+plugin://skin.lucent/?rows=1&id=<row>&rev=<n> (plugin.py -> serve()), which lists a ready copy at once.
+
+- always at once: each source of a row is kept as a copy (direct.py); the row lists the copy, the source is fetched
+  again in the background (account rows after 5 minutes, others after 3 hours, at once when the add-on or the library
+  says there is something new, and 15 s after you watched something). All rows of all tabs are fetched once when
+  Kodi starts, so even the first visit of a tab is at once.
+- never empty: a row whose list is empty gets no slot, so its title disappears too; a source that fails keeps its
+  last good copy.
+- smart order: rows with a time rule that fits now come first, then rows with something new since your last visit,
+  then the rest as you set them; a title already in a row higher up is left out lower down.
+- composite rows: a row can have extra sources (rows.json); their titles are merged, doubles out, newest first.
+- 'Only not seen' per row, 'All' opens the source itself, a 'new' counter per tab in the menu, and how often you
+  watch something from each row (for the row manager).
+"""
+import hashlib
+import json
+import os
+import threading
+import time
+
+import xbmc
+import xbmcgui
+import xbmcvfs
+
+import direct
+
+HOME = xbmcgui.Window(10000)
+NW = 10
+KEYS = ("label", "path", "style", "sort", "limit", "timg", "bg", "notitle")
+DATA = "special://profile/addon_data/skin.lucent/"
+EXTRA = DATA + "rows.json"
+FINAL = DATA + "rows/"
+RULES = {"morning": (6, 12), "afternoon": (12, 18), "evening": (18, 23), "night": (23, 6), "weekend": None}
+STATE = {"tab": None, "applied": "", "focus": "", "lock": threading.Lock(), "visit": (None, 0.0), "dirty": False}
+
+
+def log(text):
+    xbmc.log(f"[skin.lucent] rows: {text}", xbmc.LOGINFO)
+
+
+def label(text):
+    return xbmc.getInfoLabel(text)
+
+
+def cond(text):
+    return xbmc.getCondVisibility(text)
+
+
+# ------------------------------------------------------------------ settings of the rows
+def load_extra():
+    try:
+        with open(xbmcvfs.translatePath(EXTRA), encoding="utf-8") as fh:
+            data = json.load(fh)
+        if isinstance(data, dict):
+            data.setdefault("rows", {})
+            data.setdefault("stats", {})
+            data.setdefault("seen", {})
+            return data
+    except (OSError, ValueError):
+        pass
+    return {"rows": {}, "stats": {}, "seen": {}}
+
+
+def save_extra(data):
+    os.makedirs(xbmcvfs.translatePath(DATA), exist_ok=True)
+    path = xbmcvfs.translatePath(EXTRA)
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(data, fh)
+    os.replace(path + ".tmp", path)
+
+
+def tabs():
+    """['home', '1', '2', ...]: Home and every tab that has rows of its own."""
+    out = ["home"]
+    for t in range(1, 13):
+        if label(f"Skin.String(nuvio.tab{t}.w1.path)") or any(label(f"Skin.String(nuvio.tab{t}.w{n}.path)") for n in range(2, NW + 1)):
+            out.append(str(t))
+    return out
+
+
+def current_tab():
+    """The tab in the menu now: its own rows, or Home's rows for a tab without rows of its own."""
+    t = label("Container(9000).ListItem.Property(tab)")
+    if t and label(f"Skin.String(nuvio.tab{t}.w1.path)"):
+        return t
+    return "home"
+
+
+def rows_of(tab):
+    base = "nuvio.home" if tab == "home" else f"nuvio.tab{tab}"
+    extra = load_extra()["rows"]
+    out = []
+    for n in range(1, NW + 1):
+        cfg = {k: label(f"Skin.String({base}.w{n}.{k})") for k in KEYS}
+        if not cfg["path"]:
+            continue
+        rid = f"{tab}.{n}"
+        cfg.update(id=rid, n=n, tab=tab, **{k: v for k, v in (extra.get(rid) or {}).items() if k in ("hidden", "rule", "sources", "unwatched")})
+        out.append(cfg)
+    return out
+
+
+def sources_of(row):
+    return [row["path"]] + [s for s in row.get("sources") or [] if s and s != row["path"]]
+
+
+# ------------------------------------------------------------------ the lists
+def item_key(entry):
+    ids = entry.get("uniqueid") or {}
+    for k in ("tmdb", "imdb", "tvdb"):
+        if ids.get(k):
+            ep = f":{entry.get('season')}x{entry.get('episode')}" if entry.get("type") == "episode" else ""
+            return f"{k}:{ids[k]}{ep}"
+    return entry.get("file") or entry.get("label", "")
+
+
+def watched(entry):
+    return int(entry.get("playcount") or 0) > 0
+
+
+def gather(row):
+    """The titles of a row from the copies of its sources, or None when no copy is there yet."""
+    lists = []
+    for src in sources_of(row):
+        data = direct.load(src)
+        if data is not None:
+            lists.append(data.get("items") or [])
+    if not lists:
+        return None
+    if len(lists) == 1:
+        items = list(lists[0])
+    else:                                                       # composite: newest first
+        merged = [i for lst in lists for i in lst]
+        merged.sort(key=lambda e: e.get("dateadded") or e.get("premiered") or e.get("firstaired") or "", reverse=True)
+        items = merged
+    seen, out = set(), []
+    for entry in items:
+        key = item_key(entry)
+        if key in seen:
+            continue
+        seen.add(key)
+        if row.get("unwatched") and watched(entry):
+            continue
+        out.append(entry)
+    return out
+
+
+def rule_now(rule):
+    if not rule or rule not in RULES:
+        return False
+    now = time.localtime()
+    if rule == "weekend":
+        return now.tm_wday >= 5
+    start, end = RULES[rule]
+    return (start <= now.tm_hour < end) if start < end else (now.tm_hour >= start or now.tm_hour < end)
+
+
+def plan(tab):
+    """[(row, items)] in the order of the slots: rule rows first, then rows with something new, then as you set them;
+    doubles out (a title shows in the highest row only); empty rows left out; rows without a copy yet kept (they load)."""
+    extra = load_extra()
+    seen = set(extra["seen"].get(tab) or [])
+    rows = [r for r in rows_of(tab) if not r.get("hidden")]
+    lists = {r["id"]: gather(r) for r in rows}
+
+    def rank(r):
+        items = lists[r["id"]] or []
+        fresh = bool(seen) and any(item_key(i) not in seen for i in items)
+        return (0 if rule_now(r.get("rule")) else 1, 0 if fresh else 1, r["n"])
+    rows.sort(key=rank)
+    used, out = set(), []
+    for r in rows:
+        items = lists[r["id"]]
+        if items is None:
+            out.append((r, None))
+            continue
+        keep = [i for i in items if item_key(i) not in used]
+        if not keep:
+            continue
+        used.update(item_key(i) for i in keep)
+        out.append((r, keep))
+    return out
+
+
+def final_path(rid):
+    return xbmcvfs.translatePath(FINAL + rid.replace("/", "_") + ".json")
+
+
+def apply(tab, why=""):
+    """Put the rows of a tab in the slots (and the lists they show in their files)."""
+    with STATE["lock"]:
+        rows = plan(tab)
+        os.makedirs(xbmcvfs.translatePath(FINAL), exist_ok=True)
+        rule_names = {"morning": 32004, "afternoon": 32005, "evening": 32006, "night": 32007, "weekend": 32008}
+        for slot in range(1, NW + 1):
+            pre = f"lucent.slot.{slot}."
+            if slot > len(rows):
+                if HOME.getProperty(pre + "id"):
+                    for k in KEYS + ("id", "src", "rule", "unwatched", "count"):
+                        HOME.clearProperty(pre + k)
+                continue
+            row, items = rows[slot - 1]
+            rev = "new"
+            if items is not None:
+                body = json.dumps(items, sort_keys=True)
+                rev = hashlib.md5(body.encode("utf-8")).hexdigest()[:10]
+                path = final_path(row["id"])
+                try:
+                    with open(path, encoding="utf-8") as fh:
+                        same = fh.read() == body
+                except OSError:
+                    same = False
+                if not same:
+                    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+                        fh.write(body)
+                    os.replace(path + ".tmp", path)
+            values = {k: row.get(k, "") for k in KEYS}
+            values["path"] = f"plugin://skin.lucent/?rows=1&id={row['id']}&rev={rev}"
+            values["src"] = row["path"]
+            values["id"] = row["id"]
+            values["rule"] = f"$ADDON[skin.lucent {rule_names[row['rule']]}]" if row.get("rule") in rule_names else ""
+            values["unwatched"] = "1" if row.get("unwatched") else ""
+            values["count"] = str(len(items)) if items is not None else ""
+            for k, v in values.items():
+                if HOME.getProperty(pre + k) != v:
+                    HOME.setProperty(pre + k, v)
+        STATE["applied"] = tab
+        if why:
+            log(f"tab {tab}: {len(rows)} rows ({why})")
+
+
+def serve(handle, query):
+    """plugin.py: the list of one row, ready (or fetched now the very first time)."""
+    import urllib.parse
+    import xbmcplugin
+    params = dict(urllib.parse.parse_qsl(query.lstrip("?")))
+    rid = params.get("id", "")
+    items = None
+    try:
+        with open(final_path(rid), encoding="utf-8") as fh:
+            items = json.load(fh)
+    except (OSError, ValueError):
+        tab, _, n = rid.partition(".")
+        row = next((r for r in rows_of(tab) if r["id"] == rid), None)
+        if row:
+            for src in sources_of(row):
+                if direct.load(src) is None:
+                    direct.refresh(src, "first")
+            items = gather(row) or []
+            HOME.setProperty("lucent.rows.dirty", str(time.time()))
+    out = []
+    for entry in items or []:
+        try:
+            out.append(direct.build(entry))
+        except Exception as error:  # noqa: BLE001
+            log(f"item: {type(error).__name__}: {error}")
+    content = "videos"
+    kinds = [e.get("type") for e in items or []]
+    if kinds:
+        content = direct.kind_of(items)
+    xbmcplugin.setContent(handle, content)
+    xbmcplugin.addDirectoryItems(handle, out, len(out))
+    xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
+
+
+# ------------------------------------------------------------------ new titles per tab, stats
+def new_counts():
+    extra = load_extra()
+    for tab in tabs():
+        seen = set(extra["seen"].get(tab) or [])
+        keys = set()
+        for r in rows_of(tab):
+            for i in gather(r) or []:
+                keys.add(item_key(i))
+        count = len(keys - seen) if seen else 0
+        prop = f"lucent.tabnew.{tab}"
+        value = str(count) if count else ""
+        if HOME.getProperty(prop) != value:
+            HOME.setProperty(prop, value)
+
+
+def visited(tab):
+    """You stayed on a tab for a while: what is there now counts as seen."""
+    extra = load_extra()
+    keys = set()
+    for r in rows_of(tab):
+        for i in gather(r) or []:
+            keys.add(item_key(i))
+    if set(extra["seen"].get(tab) or []) != keys:
+        extra["seen"][tab] = sorted(keys)
+        save_extra(extra)
+        HOME.clearProperty(f"lucent.tabnew.{tab}")
+
+
+def count_play(rid):
+    if not rid:
+        return
+    extra = load_extra()
+    month = time.strftime("%Y-%m")
+    stats = extra["stats"].setdefault(rid, {})
+    stats[month] = stats.get(month, 0) + 1
+    save_extra(extra)
+
+
+# ------------------------------------------------------------------ the service in the helper
+class RowService:
+    def __init__(self, monitor, stop):
+        self.monitor, self.stop = monitor, stop
+        self.last_round = 0.0
+        self.seen_props = {}
+        self.playing = False
+        self.after_play = 0.0
+        self.started = time.time()
+        self.preloaded = False
+        self.busy = False
+
+    def run(self):
+        while not self.stop.is_set() and not self.monitor.abortRequested():
+            try:
+                self.tick()
+            except Exception as error:  # noqa: BLE001
+                log(f"tick: {type(error).__name__}: {error}")
+            home = cond("Window.IsActive(home)")
+            if self.monitor.waitForAbort(0.1 if home else 1.0):
+                break
+
+    def tick(self):
+        now = time.time()
+        playing = cond("Player.HasVideo")
+        if playing and not self.playing:
+            count_play(STATE.get("focus_row", ""))
+        if self.playing and not playing:
+            self.after_play = now + 15
+        self.playing = playing
+        if cond("Window.IsActive(home)") and not cond("System.HasActiveModalDialog"):
+            tab = current_tab()
+            if tab != STATE["tab"] or HOME.getProperty("lucent.rows.dirty") != STATE.get("dirty_seen"):
+                STATE["dirty_seen"] = HOME.getProperty("lucent.rows.dirty")
+                STATE["tab"] = tab
+                STATE["visit"] = (tab, now)
+                apply(tab, "tab")
+            elif STATE["visit"][0] == tab and STATE["visit"][1] and now - STATE["visit"][1] > 4:
+                STATE["visit"] = (tab, 0.0)
+                threading.Thread(target=visited, args=(tab,), daemon=True).start()
+            focus = label("System.CurrentControlId")
+            if focus.isdigit() and (8101 <= int(focus) <= 8110 or 8201 <= int(focus) <= 8210):
+                STATE["focus_row"] = HOME.getProperty(f"lucent.slot.{int(focus) % 100}.id")
+        if playing or self.busy:
+            return
+        reasons = []
+        for prop in ("lucent.video.widgets", "lucent.lib.changed"):
+            value = HOME.getProperty(prop)
+            if self.seen_props.get(prop, value) != value:
+                reasons.append(prop)
+            self.seen_props[prop] = value
+        if self.after_play and now >= self.after_play:
+            self.after_play = 0.0
+            reasons.append("watched")
+        if not self.preloaded and now - self.started > 8:
+            self.preloaded = True
+            reasons.append("start")
+        if not reasons and now - self.last_round < 30:
+            return
+        self.last_round = now
+        self.busy = True
+        threading.Thread(target=self.round, args=(reasons,), daemon=True).start()
+
+    def round(self, reasons):
+        """Fetch the sources that are old (or that something new happened to) and update the slots when a list changed."""
+        try:
+            changed = False
+            now = time.time()
+            all_sources = []
+            for tab in tabs():
+                for r in rows_of(tab):
+                    for src in sources_of(r):
+                        if src not in all_sources:
+                            all_sources.append(src)
+            for src in all_sources:
+                if self.monitor.abortRequested() or self.stop.is_set() or cond("Player.HasVideo"):
+                    break
+                data = direct.load(src)
+                account = direct.is_account(src)
+                old = data is None or now - data.get("at", 0) > (direct.FRESH_ACCOUNT if account else direct.FRESH_OTHER)
+                pushed = ("start" in reasons and data is None) or ("watched" in reasons and account) or \
+                    ("lucent.lib.changed" in reasons and src.startswith(("videodb://", "plugin://skin.lucent/"))) or \
+                    ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src)
+                if old or pushed:
+                    changed = direct.refresh(src, ",".join(reasons) or "old") or changed
+            if changed:
+                HOME.setProperty("lucent.rows.dirty", str(time.time()))
+            new_counts()
+        except Exception as error:  # noqa: BLE001
+            log(f"round: {type(error).__name__}: {error}")
+        finally:
+            self.busy = False
+
+
+# ------------------------------------------------------------------ buttons on Home
+def action(what, slot):
+    """RunScript(special://skin/scripts/rows.py,<what>,<slot>): 'all' opens the source, 'unwatched' switches the
+    row to only what you have not seen (and back)."""
+    rid = HOME.getProperty(f"lucent.slot.{slot}.id")
+    if not rid:
+        return
+    if what == "all":
+        src = HOME.getProperty(f"lucent.slot.{slot}.src")
+        if src:
+            xbmc.executebuiltin(f'ActivateWindow(Videos,"{src}",return)')
+    elif what == "unwatched":
+        extra = load_extra()
+        row = extra["rows"].setdefault(rid, {})
+        row["unwatched"] = not row.get("unwatched")
+        save_extra(extra)
+        HOME.setProperty("lucent.rows.dirty", str(time.time()))
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 2:
+        action(sys.argv[1], sys.argv[2])
