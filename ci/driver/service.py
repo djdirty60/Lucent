@@ -14545,6 +14545,15 @@ def info35_test():
     if not HOME.getProperty("lucent.helper"):
         xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
     xbmc.executebuiltin("Dialog.Close(all,true)")
+    def rpc(method, params):
+        return json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
+    plot = "A detective returns to her home town to solve the case that broke her family. Every season a new secret comes out."
+    for m in (rpc("VideoLibrary.GetMovies", {}).get("result") or {}).get("movies") or []:
+        rpc("VideoLibrary.SetMovieDetails", {"movieid": m["movieid"], "genre": ["Thriller", "Drama"], "plot": plot, "mpaa": "16",
+                                               "director": ["Sanne Vos"], "runtime": 8040, "year": 2024})
+    for t in (rpc("VideoLibrary.GetTVShows", {}).get("result") or {}).get("tvshows") or []:
+        rpc("VideoLibrary.SetTVShowDetails", {"tvshowid": t["tvshowid"], "genre": ["Crime"], "plot": plot, "mpaa": "16", "status": "Continuing"})
+    mon.waitForAbort(2)
     for name, url in (("film", "videodb://movies/titles/"), ("serie", "videodb://tvshows/titles/")):
         xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
         mon.waitForAbort(4)
@@ -14561,7 +14570,7 @@ def info35_test():
             mon.waitForAbort(0.2)
         mon.waitForAbort(4)
         out[name] = {"open": cond("Window.IsVisible(movieinformation)"), "kicker": lab("$VAR[InfoKicker]"), "focus": lab("System.CurrentControlID"),
-                     "tab1": cond("$EXP[NuvioTab1]"), "tab5": cond("$EXP[NuvioTab5]"), "btn": lab("Control.GetLabel(8)")}
+                     "tab": HOME.getProperty("nuvio.info.tab"), "btn": lab("Control.GetLabel(8)")}
         shot(f"35-info-{name}")
         key("Down")
         mon.waitForAbort(2)

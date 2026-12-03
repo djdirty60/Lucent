@@ -88,6 +88,12 @@
                     <orientation>vertical</orientation>
                     <itemgap>0</itemgap>
                     <usecontrolcoords>true</usecontrolcoords>
+                    <ondown condition="$EXP[NuvioTab1]">6001</ondown>
+                    <ondown condition="$EXP[NuvioTab2]">6002</ondown>
+                    <ondown condition="$EXP[NuvioTab3]">6003</ondown>
+                    <ondown condition="$EXP[NuvioTab4]">6004</ondown>
+                    <ondown condition="$EXP[NuvioTab5]">6005</ondown>
+                    <ondown>5200</ondown>
                     <control type="label"><width>1300</width><height>24</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$VAR[InfoKicker][/UPPERCASE]</label></control>
                     <control type="group">
                         <top>8</top>
@@ -99,6 +105,7 @@
                     <control type="label"><top>14</top><width>1300</width><height>40</height><font>s56_ept</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Title]</label><visible>String.IsEqual(ListItem.DBType,episode)</visible></control>
                     <control type="grouplist">
                         <top>22</top>
+                        <visible>[String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Year)] | !String.IsEmpty(ListItem.Genre) | [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))] | [!String.IsEmpty(ListItem.Director) + !String.IsEqual(ListItem.DBType,tvshow)] | $EXP[LucentShowEndTime] | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)] | !String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
                         <width>1300</width>
                         <height>34</height>
                         <orientation>horizontal</orientation>
@@ -530,8 +537,8 @@
                         </control>
                     </control>
                 </control>
-                    <control type="textbox"><top>22</top><width>1000</width><height>96</height><font>pst51_plot</font><textcolor>FFDCE2E7</textcolor><label>$VAR[LucentInfoPlot]</label><include>TextAutoScroll</include><visible>![[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))] | String.IsEqual(ListItem.DBType,episode)]</visible></control>
-                    <control type="textbox"><top>22</top><width>1000</width><height>64</height><font>pst51_plot</font><textcolor>FFDCE2E7</textcolor><label>$VAR[LucentInfoPlot]</label><include>TextAutoScroll</include><visible>[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))] | String.IsEqual(ListItem.DBType,episode)</visible></control>
+                    <control type="textbox"><top>22</top><width>1000</width><height>96</height><font>pst51_plot</font><textcolor>FFDCE2E7</textcolor><label>$VAR[LucentInfoPlot]</label><include>TextAutoScroll</include><visible>![[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))] | String.IsEqual(ListItem.DBType,episode)] + [!String.IsEmpty(ListItem.Plot) | !String.IsEmpty(Window(home).Property(nuvio.info.plot))]</visible></control>
+                    <control type="textbox"><top>22</top><width>1000</width><height>64</height><font>pst51_plot</font><textcolor>FFDCE2E7</textcolor><label>$VAR[LucentInfoPlot]</label><include>TextAutoScroll</include><visible>[[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))] | String.IsEqual(ListItem.DBType,episode)] + [!String.IsEmpty(ListItem.Plot) | !String.IsEmpty(Window(home).Property(nuvio.info.plot))]</visible></control>
                 <!-- Buttons -->
                 <control type="grouplist" id="9000">
                     <top>30</top>
