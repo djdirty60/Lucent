@@ -14452,6 +14452,12 @@ def seasonopts_test():
     out["shows"] = [(x["tvshowid"], x["label"]) for x in shows[:3]]
     if shows:
         sid = shows[0]["tvshowid"]
+        for x in shows:
+            seasons = rpc("VideoLibrary.GetSeasons", {"tvshowid": x["tvshowid"]}).get("result", {}).get("seasons") or []
+            if len(seasons) > 1:
+                sid = x["tvshowid"]
+                break
+        out["picked"] = sid
         xbmc.executebuiltin("Dialog.Close(all,true)")
         xbmc.executebuiltin(f"ActivateWindow(Videos,videodb://tvshows/titles/{sid}/,return)")
         mon.waitForAbort(4)
