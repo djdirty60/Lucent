@@ -32,60 +32,59 @@
         <control type="image" id="999">
             <left>0</left>
             <top>0</top>
-            <width>600</width>
-            <height>680</height>
-            <texture border="48">panel.png</texture>
-            <colordiffuse>modal</colordiffuse>
+            <width>620</width>
+            <height>708</height>
+            <texture border="32">dlg32_panel.png</texture>
         </control>
         <control type="grouplist" id="996">
             <pagecontrol>60</pagecontrol>
             <onright condition="Control.IsVisible(60)">60</onright>
             <onright>noop</onright>
             <left>20</left>
-            <top>20</top>
-            <width>560</width>
+            <top>34</top>
+            <width>580</width>
             <height>640</height>
             <itemgap>0</itemgap>
             <!-- 2.1.49: the video add-on's options for titles it put in the Kodi library, at the top: Kodi always puts the
                  menu items of add-ons below its own, so the skin shows these itself (Kodi adds its own buttons after them).
                  Window(home).Property(lucent.skin.libctx) (startup.py) tells the add-on to hide its own copies. -->
             <control type="button" id="901">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32560]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=tonight)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)]</visible>
             </control>
             <control type="button" id="902">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32561]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=marathon)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + String.IsEqual(ListItem.DBTYPE,tvshow)</visible>
             </control>
             <control type="button" id="903">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32562]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=seasonready)</onclick>
@@ -94,168 +93,168 @@
             <!-- 2.1.50: the other options of the video add-on for its library titles, in the add-on's own order; texts from the
                  add-on (update 87+). Window(home).Property(lucent.skin.libctx.all) (startup.py) hides the add-on's own copies -->
             <control type="button" id="904">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32130]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=source)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)]</visible>
             </control>
             <control type="button" id="905">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32131]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=watched)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,episode)] + Integer.IsEqual(ListItem.PlayCount,0)</visible>
             </control>
             <control type="button" id="906">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32132]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=watched)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,episode)] + Integer.IsGreater(ListItem.PlayCount,0)</visible>
             </control>
             <control type="button" id="907">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32299]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=resume)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)] + ListItem.IsResumable</visible>
             </control>
             <control type="button" id="908">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32133]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=watchlist_add)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)]</visible>
             </control>
             <control type="button" id="909">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32134]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=watchlist_remove)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)]</visible>
             </control>
             <control type="button" id="910">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32135]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=trailer)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.IsEmpty(ListItem.Trailer)</visible>
             </control>
             <control type="button" id="911">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32136]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=cast)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)]</visible>
             </control>
             <control type="button" id="912">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32137]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=similar)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)]</visible>
             </control>
             <control type="button" id="913">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32179]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=removelib)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)]</visible>
             </control>
             <control type="button" id="914">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32186]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=skiplib)</onclick>
                 <visible>String.IsEmpty(Window(home).Property(lucent.ctx.own)) + [String.Contains(ListItem.Path,plugin.video.lucent/library) | String.Contains(ListItem.FolderPath,plugin.video.lucent/library) | String.Contains(ListItem.FileNameAndPath,plugin.video.lucent/library)] + System.HasAddon(plugin.video.lucent) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
             </control>
             <control type="button" id="915">
-                <width>560</width>
+                <width>580</width>
                 <height>72</height>
-                <font>font_label</font>
-                <textcolor>text2</textcolor>
-                <focusedcolor>on_focus</focusedcolor>
-                <textoffsetx>28</textoffsetx>
-                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-                <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+                <font>dlg_item</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20">dlg32_item.png</texturefocus>
+                <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
                 <label>$ADDON[plugin.video.lucent 32180]</label>
                 <onclick>Dialog.Close(contextmenu)</onclick>
                 <onclick>RunPlugin(plugin://plugin.video.lucent/?action=library_ctx&amp;what=rate)</onclick>
@@ -263,8 +262,8 @@
             </control>
         </control>
         <control type="scrollbar" id="60">
-            <left>586</left>
-            <top>20</top>
+            <left>606</left>
+            <top>34</top>
             <height>640</height>
             <onleft>996</onleft>
             <onright>996</onright>
@@ -274,14 +273,14 @@
              (999) could be sized for fewer options than the menu has (Wilfried, source list of the video add-on); the
              options below it then still sit on the panel colour instead of over the list. -->
         <control type="button" id="1000">
-            <width>560</width>
+            <width>580</width>
             <height>72</height>
-            <font>font_label</font>
-            <textcolor>text2</textcolor>
-            <focusedcolor>on_focus</focusedcolor>
-            <textoffsetx>28</textoffsetx>
-            <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
-            <texturenofocus colordiffuse="modal">white.png</texturenofocus>
+            <font>dlg_item</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <focusedcolor>FF0B1119</focusedcolor>
+            <textoffsetx>20</textoffsetx>
+            <texturefocus border="20">dlg32_item.png</texturefocus>
+            <texturenofocus colordiffuse="F5161E2A">white.png</texturenofocus>
         </control>
     </controls>
 </window>
