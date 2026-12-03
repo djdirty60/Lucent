@@ -92,7 +92,9 @@ elif kind in ("sm", "ss", "se", "th", "thn"):
     NOID = kind == "thn"                      # 2.1.12: like TMDb Movies, no tvshow.tmdb_id at all                         # #19: episodes like TMDb Helper sends them (tvshow.tmdb_id, no Lucent properties)
     kind = "se" if TH else kind
     items = []
-    for i, title in enumerate(SHOW):
+    BIG = "big=1" in sys.argv[2]                # 3.0.35: more than 12 titles, sorted by name, for the letter bar
+    names = sorted(SHOW + [t + " II" for t in SHOW]) if BIG else SHOW
+    for i, title in enumerate(names):
         li = xbmcgui.ListItem(title, offscreen=True)
         tag = li.getVideoInfoTag()
         tag.setTitle(title)
@@ -137,6 +139,8 @@ elif kind in ("sm", "ss", "se", "th", "thn"):
         li.setProperty("IsPlayable", "true")
         items.append((f"plugin://plugin.video.fakeseren/?play={kind}{i}", li, False))
     xbmcplugin.setContent(handle, {"sm": "movies", "ss": "tvshows", "se": "episodes"}[kind])
+    if BIG:
+        xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_LABEL)
     xbmcplugin.addDirectoryItems(handle, items, len(items))
     xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
 else:

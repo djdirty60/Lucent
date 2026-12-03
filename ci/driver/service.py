@@ -14547,6 +14547,7 @@ def posters35_test():
     xbmc.executebuiltin("Dialog.Close(all,true)")
     for name, url in (("addon-films", "plugin://plugin.video.fakeseren/?list=sm"),
                       ("addon-series", "plugin://plugin.video.fakeseren/?list=ss"),
+                      ("addon-big", "plugin://plugin.video.fakeseren/?list=sm&big=1"),
                       ("lib-films", "videodb://movies/titles/"),
                       ("lib-series", "videodb://tvshows/titles/")):
         xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
@@ -14564,10 +14565,10 @@ def posters35_test():
                      "tech": lab("$VAR[LucentEpTech]"), "letters": cond("ControlGroup(5150).HasFocus() | Control.IsVisible(5150)"),
                      "topbar": cond("Control.IsVisible(9050)")}
         shot("35-posters-" + name)
-        if name == "lib-films":
+        if name == "addon-big":
             key("Right")
             mon.waitForAbort(2)
-            shot("35-posters-lib-films-2")
+            shot("35-posters-big-2")
             key("Down")
             mon.waitForAbort(2)
             out["letter_focus"] = lab("System.CurrentControlId")
