@@ -14387,6 +14387,63 @@ def look29_test():
     log("look29: " + json.dumps(out))
 
 
+def look30_test():
+    """3.0.30: year and dot separators, tech line on the info page, calm focus on Home."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    rpc = lambda m, p: json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p})))
+    movies = rpc("VideoLibrary.GetMovies", {"properties": ["title"]}).get("result", {}).get("movies") or []
+    if movies:
+        mid = movies[0]["movieid"]
+        rpc("VideoLibrary.SetMovieDetails", {"movieid": mid, "runtime": 6840, "premiered": "2024-03-01", "year": 2024,
+            "genre": ["Thriller", "Drama"], "art": {"fanart": "/tmp/ci/art/fanart3.jpg"}})
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+        mon.waitForAbort(3)
+        xbmc.executebuiltin("SetFocus(50)")
+        for _ in range(30):
+            if lab("ListItem.DBID") == str(mid):
+                break
+            key("Down")
+            mon.waitForAbort(0.4)
+        xbmc.executebuiltin("Action(Info)")
+        t0 = time.time()
+        while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 10:
+            mon.waitForAbort(0.2)
+        mon.waitForAbort(4)
+        out["date"] = lab("$VAR[LucentInfoDate]")
+        out["tech"] = lab("$VAR[LucentInfoTech]")
+        out["audio"] = HOME.getProperty("lucent.mf.info.audio")
+        shot("30-info")
+        xbmc.executebuiltin("Skin.SetBool(nuvio.fulldate)")
+        mon.waitForAbort(1.5)
+        out["date_full"] = lab("$VAR[LucentInfoDate]")
+        shot("30-info-fulldate")
+        xbmc.executebuiltin("Skin.Reset(nuvio.fulldate)")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+    for n in range(1, 11):
+        HOME.setProperty(f"lucent.rowok.{n}", "1")
+        HOME.setProperty(f"lucent.load.{n}", "1")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(3)
+    for _ in range(5):
+        if cond("System.HasVisibleModalDialog"):
+            xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+    xbmc.executebuiltin("Skin.SetBool(ci.fixedbg)")
+    xbmc.executebuiltin("SetFocus(8101)")
+    mon.waitForAbort(2)
+    shot("30-home-normal")
+    xbmc.executebuiltin("Skin.SetBool(lucent.focus.calm)")
+    key("Right")
+    mon.waitForAbort(2)
+    shot("30-home-calm")
+    xbmc.executebuiltin("Skin.Reset(lucent.focus.calm)")
+    xbmc.executebuiltin("Skin.Reset(ci.fixedbg)")
+    log("look30: " + json.dumps(out))
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14463,6 +14520,7 @@ def main():
     safe(creditsmark_test)
     safe(look28_test)
     safe(look29_test)
+    safe(look30_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)
