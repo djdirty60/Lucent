@@ -14553,6 +14553,12 @@ def look32_test():
     mon.waitForAbort(5)
     out["series_content"] = lab("Container.Content")
     out["series_view56"] = cond("Control.IsVisible(56)")
+    xbmc.executebuiltin("SetFocus(56)")
+    mon.waitForAbort(1)
+    if lab("Container(56).ListItem.Label") == "..":
+        key("Right")
+        mon.waitForAbort(3)
+    out["series_tab"] = lab("Container(56).ListItem.Label")
     shot("32-series")
     xbmc.executebuiltin("SetFocus(5601)")
     mon.waitForAbort(2)
