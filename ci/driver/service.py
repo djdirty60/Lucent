@@ -14757,6 +14757,12 @@ def rows36_test():
     hdr = "8641" if first == "8101" else "8741"
     out["before"] = {"focus": lab("System.CurrentControlID"), "vis": cond(f"Control.IsVisible({hdr})"), "first": first,
                      "btn": cond(f"Control.IsVisible({int(hdr) - 40})"), "c": cond(f"Control.HasFocus({first}) | ControlGroup({hdr}).HasFocus()"), "lbl": lab(f"Control.GetLabel({int(hdr) - 40})")}
+    xbmc.executebuiltin(f"SetFocus({int(hdr) - 40})")
+    mon.waitForAbort(0.5)
+    out["setfocus"] = {"f": lab("System.CurrentControlID"), "en": cond(f"Control.IsEnabled({int(hdr) - 40})"),
+                       "pos": lab(f"Control.GetLabel({hdr})"), "g": cond(f"Control.IsVisible({hdr})")}
+    xbmc.executebuiltin(f"SetFocus({first})")
+    mon.waitForAbort(0.5)
     key("Up")
     mon.waitForAbort(0.2)
     out["up0"] = lab("System.CurrentControlID")
