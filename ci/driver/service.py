@@ -14458,6 +14458,7 @@ def seasonopts_test():
                 sid = x["tvshowid"]
                 break
         out["picked"] = sid
+        rpc("Settings.SetSettingValue", {"setting": "videolibrary.flattentvshows", "value": 0})
         xbmc.executebuiltin("Dialog.Close(all,true)")
         xbmc.executebuiltin(f"ActivateWindow(Videos,videodb://tvshows/titles/{sid}/,return)")
         mon.waitForAbort(4)
