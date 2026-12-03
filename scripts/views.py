@@ -10,7 +10,7 @@ import time
 import xbmc
 
 OFF = "Skin.HasSetting(lucent.view.remember.off)"
-WINDOWS = {"videos": (56, 51, 52, 57, 55, 53, 50, 71, 73, 74, 75, 76, 77, 78, 79, 80, 86, 87), "music": (50, 54, 52, 81, 82, 83, 84, 85)}
+WINDOWS = {"videos": (56, 58, 51, 52, 57, 55, 53, 50, 71, 73, 74, 75, 76, 77, 78, 79, 80, 86, 87), "music": (50, 54, 52, 81, 82, 83, 84, 85)}
 STATE = {"key": "", "path": "", "since": 0.0, "view": 0, "applied": 0, "until": 0.0, "restore": None, "wait": ""}
 # 3.0.21 (#44): the media window hides its list until the remembered view is on screen (MediaViews in
 # Includes_Views.xml), so a new folder no longer shows the default view for a moment first. 'done' says for which
@@ -51,6 +51,11 @@ def tick():
     # 'movies', so Files and the Movies library shared one view: List in Files made Movies a list too.
     files = not path.startswith(("videodb://", "musicdb://", "library://", "plugin://", "special://"))
     key = f"lucent.view.{window}.{'files.' if files else ''}{content}"
+    if window == "videos" and content == "episodes":
+        if path == STATE["path"] and STATE["key"] == SEASON_KEY:
+            key = SEASON_KEY
+        elif path != STATE["path"] and season_folder(path):
+            key = SEASON_KEY                                  # 3.0.35: one season's episodes always as the series page
     view = visible_view(WINDOWS[window])
     now = time.time()
     if path != STATE["path"] or key != STATE["key"]:
@@ -59,7 +64,7 @@ def tick():
         # a new folder: bring the view chosen for this kind, once
         STATE.update(path=path, key=key, since=now, view=view, applied=0, until=0.0, again=0, wait="",
                      restore=POSITIONS.get(path) if opened else None)
-        saved = label(f"Skin.String({key})")
+        saved = "58" if key == SEASON_KEY else label(f"Skin.String({key})")
         if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window]:
             done("")                                          # #44: keep the list hidden until the view is on
             xbmc.executebuiltin(f"Container.SetViewMode({saved})")
@@ -90,16 +95,57 @@ def tick():
         # sometimes sets its own view again on a slow add-on list (it loads in steps or refreshes); that was saved as
         # "your choice" and your view became List (50) again. Then bring the remembered view back instead.
         pressed = not cond(f"System.IdleTime({max(1, int(now - STATE['since']))})")
+        if pressed and key == SEASON_KEY:
+            return                                            # another view for now, the next season opens as the page
         if pressed:
             xbmc.executebuiltin(f"Skin.SetString({key},{view})")
             xbmc.log(f"[skin.lucent] views: {key} = {view}", xbmc.LOGINFO)
             return
-        saved = label(f"Skin.String({key})")
+        saved = "58" if key == SEASON_KEY else label(f"Skin.String({key})")
         if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window] and STATE.get("again", 0) < 3:
             STATE["again"] = STATE.get("again", 0) + 1
             xbmc.executebuiltin(f"Container.SetViewMode({saved})")
             STATE.update(applied=int(saved), until=now + 2.0)
             xbmc.log(f"[skin.lucent] views: Kodi set {view} by itself, back to {saved}", xbmc.LOGINFO)
+
+
+SEASON_KEY = "lucent.view.videos.seasonfolder"
+
+
+def season_folder(path):
+    """3.0.35: is this folder the episodes of one season of one series? Then it shows as the series page (view 58),
+    with on its first button where to go on (lucent.s58.*)."""
+    import xbmcgui
+    home = xbmcgui.Window(HOME_ID)
+    total = int(label("Container.NumItems") or 0)
+    if not total:
+        return False
+    items = []
+    for i in range(min(total + 1, 400)):
+        name = label(f"Container.ListItemAbsolute({i}).Label")
+        if not name or name == "..":
+            continue
+        items.append(i)
+    if not items:
+        return False
+    first, last = items[0], items[-1]
+    show = label(f"Container.ListItemAbsolute({first}).TVShowTitle")
+    season = label(f"Container.ListItemAbsolute({first}).Season")
+    if not show or season == "" or show != label(f"Container.ListItemAbsolute({last}).TVShowTitle") \
+            or season != label(f"Container.ListItemAbsolute({last}).Season"):
+        if home.getProperty("lucent.seasonfolder") == path:
+            home.clearProperty("lucent.seasonfolder")
+        return False
+    seen = [cond(f"Integer.IsGreater(Container.ListItemAbsolute({i}).PlayCount,0)") for i in items]
+    nxt = next((i for i, w in zip(items, seen) if not w), None)
+    state = "again" if all(seen) else ("continue" if any(seen) or cond("Integer.IsGreater(Container.ListItemAbsolute(%d).PercentPlayed,0)" % items[0]) else "play")
+    pick = nxt if nxt is not None else items[0]
+    home.setProperty("lucent.s58.state", state)
+    home.setProperty("lucent.s58.idx", str(pick))
+    home.setProperty("lucent.s58.next", f"S{season} A{label(f'Container.ListItemAbsolute({pick}).Episode')}")
+    home.setProperty("lucent.s58.left", str(seen.count(False)) if 0 < seen.count(False) < len(seen) else "")
+    home.setProperty("lucent.seasonfolder", path)
+    return True
 
 
 def done(path):

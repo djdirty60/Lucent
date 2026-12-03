@@ -28,6 +28,7 @@ CLOSE = (9, 10, 92, 216, 247, 257, 275, 61467, 61448)
 LIBRARY = "library"
 LV = "plugin.video.lucent"
 ROWS = (301, 302, 303, 304, 305)
+LETTERS = [chr(c) for c in range(ord("A"), ord("Z") + 1)] + ["␣", "⌫"]
 KEYS = ("movie", "tvshow", "people", "libmovie", "libtvshow")      # the rows, in the same order
 
 # the add-ons the screen knows, in the order of the button: (id, movies, shows); {q} = the search term, url-encoded
@@ -192,6 +193,9 @@ class Search(xbmcgui.WindowXMLDialog):
         for key in ("heading", "sub", "hint", "new", "empty", "busy", "none", "nothing"):
             self.setProperty(key, tr(key))
         self.setProperty("recent", tr("recent_title"))
+        keys = self.getControl(400)                     # the letters: filled here, so OK on one reaches onClick
+        keys.reset()
+        keys.addItems([xbmcgui.ListItem(k, offscreen=True) for k in LETTERS])
         self.typed = ""
         self.typed_at = 0.0
         self.show_provider()

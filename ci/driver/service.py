@@ -14539,6 +14539,57 @@ def seasonopts_test():
     mon.waitForAbort(2)
 
 
+def info35_test():
+    """3.0.35: the info page as the series page (film and series) and a season folder (view 58)."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    for name, url in (("film", "videodb://movies/titles/"), ("serie", "videodb://tvshows/titles/")):
+        xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
+        mon.waitForAbort(4)
+        xbmc.executebuiltin("Container.SetViewMode(51)")
+        mon.waitForAbort(2)
+        xbmc.executebuiltin("SetFocus(51)")
+        mon.waitForAbort(1)
+        if lab("ListItem.Label") == "..":
+            key("Right")
+            mon.waitForAbort(1)
+        xbmc.executebuiltin("Action(Info)")
+        t0 = time.time()
+        while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 10:
+            mon.waitForAbort(0.2)
+        mon.waitForAbort(4)
+        out[name] = {"open": cond("Window.IsVisible(movieinformation)"), "kicker": lab("$VAR[InfoKicker]"), "focus": lab("System.CurrentControlID"),
+                     "tab1": cond("$EXP[NuvioTab1]"), "tab5": cond("$EXP[NuvioTab5]"), "btn": lab("Control.GetLabel(8)")}
+        shot(f"35-info-{name}")
+        key("Down")
+        mon.waitForAbort(2)
+        out[name]["down"] = lab("System.CurrentControlID")
+        shot(f"35-info-{name}-tabs")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(2)
+    # a season folder of the library series
+    sid = lab("ListItem.DBID")
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://tvshows/titles/,return)")
+    mon.waitForAbort(3)
+    for i in range(int(lab("Container.NumItems") or 0) + 1):
+        if lab(f"Container.ListItemAbsolute({i}).Label") == "Lib Show":
+            sid = lab(f"Container.ListItemAbsolute({i}).DBID")
+    xbmc.executebuiltin(f"ActivateWindow(Videos,videodb://tvshows/titles/{sid}/1/,return)")
+    mon.waitForAbort(6)
+    out["season"] = {"path": lab("Container.FolderPath"), "content": lab("Container.Content"), "view": lab("Container.ViewMode"),
+                     "vis58": cond("Control.IsVisible(58)"), "prop": HOME.getProperty("lucent.seasonfolder"),
+                     "state": HOME.getProperty("lucent.s58.state"), "next": HOME.getProperty("lucent.s58.next"), "focus": lab("System.CurrentControlID")}
+    shot("35-season-folder")
+    xbmc.executebuiltin("SetFocus(58)")
+    mon.waitForAbort(1.5)
+    shot("35-season-folder-episodes")
+    log("info35: " + json.dumps(out))
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -14853,6 +14904,7 @@ def main():
     safe(look32_test)
     safe(posters35_test)
     safe(search35_test)
+    safe(info35_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)

@@ -1994,4 +1994,29 @@
         <value condition="Control.HasFocus(305)">FFFFFFFF</value>
         <value>FF999999</value>
     </variable>
+    <!-- 3.0.35: the info page as the series page -->
+    <variable name="InfoKicker">
+        <value condition="String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.Duration(mins),0)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,] · $VAR[LucentWallTime]</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31976]$INFO[ListItem.Property(TotalSeasons), · , $LOCALIZE[31562]]$VAR[InfoStatus]</value>
+        <value condition="String.IsEqual(ListItem.DBType,season)">$LOCALIZE[31976]$INFO[ListItem.TVShowTitle, · ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[ItemSE]$INFO[ListItem.TVShowTitle, · ,]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="InfoStatus">
+        <value condition="String.Contains(ListItem.Status,ended)"> · $LOCALIZE[31557]</value>
+        <value condition="String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)"> · $LOCALIZE[31558]</value>
+        <value condition="String.Contains(ListItem.Status,cancel)"> · $LOCALIZE[31559]</value>
+        <value condition="String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)"> · $LOCALIZE[31560]</value>
+    </variable>
+    <variable name="InfoAge">
+        <value condition="!String.IsEmpty(ListItem.MPAA)">$INFO[ListItem.MPAA]</value>
+        <value>$INFO[Window(home).Property(nuvio.info.mpaa)]</value>
+    </variable>
+    <!-- 3.0.35: a season folder (view 58) -->
+    <variable name="S58Play">
+        <value condition="String.IsEqual(Window(home).Property(lucent.s58.state),continue)">$LOCALIZE[31998]: $INFO[Window(home).Property(lucent.s58.next)]</value>
+        <value condition="String.IsEqual(Window(home).Property(lucent.s58.state),again)">$LOCALIZE[31989]</value>
+        <value>$LOCALIZE[31990]</value>
+    </variable>
 </includes>
