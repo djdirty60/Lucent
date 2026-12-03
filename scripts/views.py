@@ -58,6 +58,8 @@ def tick():
             key = SEASON_KEY                                  # 3.0.35: one season's episodes always as the series page
     view = visible_view(WINDOWS[window])
     now = time.time()
+    if view == 58 and key == SEASON_KEY:
+        season_focus(path)
     if path != STATE["path"] or key != STATE["key"]:
         if not int(label("Container.NumItems") or 0):
             return                                            # #44: not filled yet, so its kind is not known yet
@@ -144,8 +146,30 @@ def season_folder(path):
     home.setProperty("lucent.s58.idx", str(pick))
     home.setProperty("lucent.s58.next", f"S{season} A{label(f'Container.ListItemAbsolute({pick}).Episode')}")
     home.setProperty("lucent.s58.left", str(seen.count(False)) if 0 < seen.count(False) < len(seen) else "")
+    one = lambda name: label(f"Container.ListItemAbsolute({first}).{name}")   # noqa: E731
+    home.setProperty("lucent.s58.show", show)
+    home.setProperty("lucent.s58.season", season)
+    home.setProperty("lucent.s58.year", one("Year"))
+    home.setProperty("lucent.s58.mpaa", one("MPAA"))
+    home.setProperty("lucent.s58.logo", one("Art(tvshow.clearlogo)"))
+    home.setProperty("lucent.s58.fanart", one("Art(tvshow.fanart)") or one("Art(fanart)"))
+    home.setProperty("lucent.s58.parent", "1" if first > 0 else "")
+    home.setProperty("lucent.s58.count", str(len(items)))
     home.setProperty("lucent.seasonfolder", path)
+    STATE["s58"] = ""
     return True
+
+
+def season_focus(path):
+    """View 58 hides the '..' item left of the first episode: start on the first episode, and Left from it goes to the
+    side menu, as on the series page."""
+    if not cond("Control.HasFocus(58)") or label("ListItem.Label") != "..":
+        return
+    if STATE.get("s58") != path:
+        STATE["s58"] = path
+        xbmc.executebuiltin("Control.SetFocus(58,1,absolute)")
+    else:
+        xbmc.executebuiltin("SetFocus(9050)")
 
 
 def done(path):

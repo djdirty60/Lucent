@@ -2910,25 +2910,25 @@
         <control type="group">
             <visible>Control.IsVisible(58)</visible>
             <include>Anim_SlideLeft</include>
-            <control type="label"><left>96</left><top>110</top><width>1200</width><height>24</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$LOCALIZE[31976] · $LOCALIZE[20373] $INFO[Container(58).ListItem.Season][/UPPERCASE]</label></control>
-            <control type="image"><left>96</left><top>142</top><width>640</width><height>96</height><aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$INFO[Container(58).ListItem.Art(tvshow.clearlogo)]</texture></control>
-            <control type="label"><left>96</left><top>142</top><width>1300</width><height>92</height><font>s56_title</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(58).ListItem.TVShowTitle]</label><visible>String.IsEmpty(Container(58).ListItem.Art(tvshow.clearlogo))</visible></control>
+            <control type="label"><left>96</left><top>110</top><width>1200</width><height>24</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$LOCALIZE[31976] · $LOCALIZE[20373] $INFO[Window(home).Property(lucent.s58.season)][/UPPERCASE]</label></control>
+            <control type="image"><left>96</left><top>142</top><width>640</width><height>96</height><aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$INFO[Window(home).Property(lucent.s58.logo)]</texture></control>
+            <control type="label"><left>96</left><top>142</top><width>1300</width><height>92</height><font>s56_title</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window(home).Property(lucent.s58.show)]</label><visible>String.IsEmpty(Window(home).Property(lucent.s58.logo))</visible></control>
             <control type="grouplist">
                 <left>96</left><top>252</top><width>1400</width><height>34</height>
                 <orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Container(58).ListItem.Year]</label><visible>!String.IsEmpty(Container(58).ListItem.Year)</visible></control>
-                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Container(58).ListItem.Year)</visible></control>
-                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$LOCALIZE[20373] $INFO[Container(58).ListItem.Season]</label><visible>true</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window(home).Property(lucent.s58.year)]</label><visible>!String.IsEmpty(Window(home).Property(lucent.s58.year))</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Window(home).Property(lucent.s58.year))</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$LOCALIZE[20373] $INFO[Window(home).Property(lucent.s58.season)]</label><visible>true</visible></control>
                 <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>true</visible></control>
-                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Container(58).NumItems] $LOCALIZE[31563]</label><visible>true</visible></control>
-                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Container(58).ListItem.MPAA)</visible></control>
-                <control type="button"><width>auto</width><height>32</height><top>1</top><font>s56_age</font><textoffsetx>9</textoffsetx><textcolor>FFDCE2E7</textcolor><disabledcolor>FFDCE2E7</disabledcolor><align>center</align><aligny>center</aligny><texturenofocus border="8">s56_age.png</texturenofocus><texturefocus border="8">s56_age.png</texturefocus><enable>false</enable><label>$INFO[Container(58).ListItem.MPAA]</label><visible>!String.IsEmpty(Container(58).ListItem.MPAA)</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window(home).Property(lucent.s58.count)] $LOCALIZE[31563]</label><visible>true</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Window(home).Property(lucent.s58.mpaa))</visible></control>
+                <control type="button"><width>auto</width><height>32</height><top>1</top><font>s56_age</font><textoffsetx>9</textoffsetx><textcolor>FFDCE2E7</textcolor><disabledcolor>FFDCE2E7</disabledcolor><align>center</align><aligny>center</aligny><texturenofocus border="8">s56_age.png</texturenofocus><texturefocus border="8">s56_age.png</texturefocus><enable>false</enable><label>$INFO[Window(home).Property(lucent.s58.mpaa)]</label><visible>!String.IsEmpty(Window(home).Property(lucent.s58.mpaa))</visible></control>
                 <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Window(home).Property(lucent.s58.left))</visible></control>
                 <control type="label"><width>auto</width><height>34</height><font>s56_metab</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31978] $INFO[Window(home).Property(lucent.s58.left)] $LOCALIZE[31979]</label><visible>!String.IsEmpty(Window(home).Property(lucent.s58.left))</visible></control>
             </control>
             <!-- the season as an underlined tab, as the series page -->
             <control type="grouplist"><left>96</left><top>596</top><width>800</width><height>52</height><orientation>horizontal</orientation>
-                <control type="button"><width>auto</width><height>52</height><font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>FFFFFFFF</textcolor><disabledcolor>FFFFFFFF</disabledcolor><enable>false</enable><texturenofocus border="4,0,4,8">info_tab_ul.png</texturenofocus><texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><label>$LOCALIZE[20373] $INFO[Container(58).ListItem.Season]</label></control>
+                <control type="button"><width>auto</width><height>52</height><font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>FFFFFFFF</textcolor><disabledcolor>FFFFFFFF</disabledcolor><enable>false</enable><texturenofocus border="4,0,4,8">info_tab_ul.png</texturenofocus><texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><label>$LOCALIZE[20373] $INFO[Window(home).Property(lucent.s58.season)]</label></control>
             </control>
         </control>
         <control type="group" id="9258">
@@ -2969,6 +2969,7 @@
                 <onleft>9050</onleft>
                 <scrolltime tween="cubic" easing="out">260</scrolltime>
                 <preloaditems>1</preloaditems>
+                <animation effect="slide" start="0,0" end="-410,0" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.s58.parent))">Conditional</animation>
                 <viewtype label="$LOCALIZE[31997]">list</viewtype>
                 <visible>Container.Content(episodes) + String.IsEqual(Window(home).Property(lucent.seasonfolder),Container.FolderPath)</visible>
                 <itemlayout width="410" height="340">
