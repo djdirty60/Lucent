@@ -14539,6 +14539,51 @@ def seasonopts_test():
     mon.waitForAbort(2)
 
 
+def direct35_test():
+    """3.0.35: Lucent Direct - Home rows from Lucent's copy: the row path, the items with their info, a tab switch."""
+    out = {}
+    W = "plugin://plugin.video.fakeseren/?list="
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(1.5)
+    for k, v in (("label", "Series"), ("w1.label", "Nieuw"), ("w1.path", W + "ss"), ("w1.style", "poster"),
+                 ("w2.label", "Films"), ("w2.path", W + "sm"), ("w2.style", "poster")):
+        xbmc.executebuiltin(f"Skin.SetString(nuvio.tab3.{k},{v})")
+
+    def fill_time(cid, limit=15):
+        t0 = time.time()
+        while time.time() - t0 < limit:
+            if int(lab(f"Container({cid}).NumItems") or 0) > 0:
+                return round(time.time() - t0, 2)
+            mon.waitForAbort(0.05)
+        return None
+
+    for mode in ("off", "on"):
+        xbmc.executebuiltin("Skin.SetBool(lucent.direct)" if mode == "on" else "Skin.Reset(lucent.direct)")
+        mon.waitForAbort(1)
+        xbmc.executebuiltin("Control.SetFocus(9000,0)")
+        mon.waitForAbort(3)
+        xbmc.executebuiltin("Control.SetFocus(9000,2)")
+        first = fill_time(8101)
+        mon.waitForAbort(3)
+        xbmc.executebuiltin("Control.SetFocus(9000,0)")
+        mon.waitForAbort(2)
+        xbmc.executebuiltin("Control.SetFocus(9000,2)")
+        again = fill_time(8101)
+        mon.waitForAbort(2)
+        out[mode] = {"first": first, "again": again, "path": lab("Container(8101).FolderPath")[:110],
+                     "n": lab("Container(8101).NumItems"), "label": lab("Container(8101).ListItem(0).Label"),
+                     "year": lab("Container(8101).ListItem(0).Year"), "poster": lab("Container(8101).ListItem(0).Art(poster)")[-30:],
+                     "file": lab("Container(8101).ListItem(0).FileNameAndPath")[:80], "plot": lab("Container(8101).ListItem(0).Plot")[:30],
+                     "dbtype": lab("Container(8101).ListItem(0).DBType")}
+        shot(f"35-direct-{mode}")
+    folder = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/direct/")
+    out["copies"] = len(os.listdir(folder)) if os.path.isdir(folder) else 0
+    xbmc.executebuiltin("Skin.Reset(lucent.direct)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab3.label,Streaming)")
+    log("direct35: " + json.dumps(out))
+
+
 def info35_test():
     """3.0.35: the info page as the series page (film and series) and a season folder (view 58)."""
     out = {}
@@ -14914,6 +14959,7 @@ def main():
     safe(posters35_test)
     safe(search35_test)
     safe(info35_test)
+    safe(direct35_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)

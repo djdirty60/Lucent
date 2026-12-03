@@ -323,6 +323,10 @@ def open_title(kind, tmdb_id):
 
 def main():
     handle = int(sys.argv[1])
+    if sys.argv[2].startswith("?direct=1"):           # 3.0.35: Lucent Direct, a Home row from Lucent's copy
+        import direct
+        direct.serve(handle, sys.argv[2])
+        return
     params = dict(urllib.parse.parse_qsl(sys.argv[2].lstrip("?")))
     if params.get("open"):                              # 3.0.10: a TMDB row item: open its page
         open_title(params["open"], params.get("tmdb", ""))
