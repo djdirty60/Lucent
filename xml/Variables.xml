@@ -1936,4 +1936,34 @@
         <value condition="Control.HasFocus(1906)">on_focus</value>
         <value>text4</value>
     </variable>
+    <!-- 3.0.35: posters view (51) as the examples -->
+    <variable name="Pst51Kicker">
+        <value condition="Container.Content(tvshows) + String.Contains(ListItem.Status,ended)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31557]</value>
+        <value condition="Container.Content(tvshows) + [String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)]">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31558]</value>
+        <value condition="Container.Content(tvshows) + String.Contains(ListItem.Status,cancel)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31559]</value>
+        <value condition="Container.Content(tvshows) + [String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)]">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31560]</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,]</value>
+        <value condition="Container.Content(movies) + Integer.IsGreater(ListItem.Duration(mins),0)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,] · $VAR[LucentWallTime]</value>
+        <value condition="Container.Content(movies)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,]</value>
+        <value condition="Container.Content(seasons)">$LOCALIZE[31976] · $INFO[ListItem.TVShowTitle]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="Pst51Genre">
+        <value>$INFO[ListItem.Genre]</value>
+    </variable>
+    <variable name="Pst51Tmdb">
+        <value condition="!String.IsEmpty(ListItem.Rating(tmdb))">$INFO[ListItem.Rating(tmdb)]</value>
+        <value>$INFO[ListItem.Rating(themoviedb)]</value>
+    </variable>
+    <!-- the third score: Rotten Tomatoes (tomato) for films, the audience score (popcorn) for series -->
+    <variable name="Pst51RtLogo">
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(home).Property(lucent.omdbl.rta)) + !Skin.HasSetting(lucent.rate.hide.rta)">$VAR[LucentLogoRtaList]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(lucent.omdbl.rt)) + !Skin.HasSetting(lucent.rate.hide.rt)">$VAR[LucentLogoRtList]</value>
+        <value>$VAR[LucentLogoRtaList]</value>
+    </variable>
+    <variable name="Pst51RtValue">
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(home).Property(lucent.omdbl.rta)) + !Skin.HasSetting(lucent.rate.hide.rta)">$INFO[Window(home).Property(lucent.omdbl.rta)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(lucent.omdbl.rt)) + !Skin.HasSetting(lucent.rate.hide.rt)">$INFO[Window(home).Property(lucent.omdbl.rt)]</value>
+        <value condition="!Skin.HasSetting(lucent.rate.hide.rta)">$INFO[Window(home).Property(lucent.omdbl.rta)]</value>
+    </variable>
 </includes>
