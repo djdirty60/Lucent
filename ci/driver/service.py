@@ -14754,7 +14754,12 @@ def rows36_test():
     xbmc.executebuiltin(f"SetFocus({first})")
     mon.waitForAbort(1.5)
     shot("36-rows-row")
+    hdr = "8641" if first == "8101" else "8741"
+    out["before"] = {"focus": lab("System.CurrentControlID"), "vis": cond(f"Control.IsVisible({hdr})"), "first": first,
+                     "btn": cond(f"Control.IsVisible({int(hdr) - 40})"), "lbl": lab(f"Control.GetLabel({int(hdr) - 40})")}
     key("Up")
+    mon.waitForAbort(0.2)
+    out["up0"] = lab("System.CurrentControlID")
     mon.waitForAbort(1)
     out["up"] = lab("System.CurrentControlID")
     shot("36-rows-header")

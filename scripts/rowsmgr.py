@@ -182,7 +182,7 @@ class Manager(xbmcgui.WindowXMLDialog):
         out = []
         for entry in (items or [])[:12]:
             try:
-                out.append(direct.build(entry))
+                out.append(direct.build(entry)[1])
             except Exception:  # noqa: BLE001
                 pass
         lst.addItems(out)
