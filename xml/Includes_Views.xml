@@ -2973,6 +2973,7 @@
                 <viewtype label="$LOCALIZE[31997]">list</viewtype>
                 <visible>Container.Content(episodes) + String.IsEqual(Window(home).Property(lucent.seasonfolder),Container.FolderPath)</visible>
                 <itemlayout width="410" height="340">
+                    <control type="group"><visible>!String.IsEqual(ListItem.Label,..)</visible>
                     <control type="group">
                         <visible>String.IsEmpty(Skin.String(lucent.s56.eps))</visible>
                         <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
@@ -3153,9 +3154,10 @@
                             <font>font10_bold</font><textcolor>text3</textcolor>
                             <label>$INFO[ListItem.VideoResolution]$INFO[ListItem.HdrType,  ·  ]$INFO[ListItem.AudioChannels,  ·  , ch]$INFO[ListItem.SubtitleLanguage,  ·  CC ]</label>
                         </control>
-                    </control>
+                    </control>                    </control>
                 </itemlayout>
                 <focusedlayout width="410" height="340">
+                    <control type="group"><visible>!String.IsEqual(ListItem.Label,..)</visible>
                     <control type="group">
                         <visible>String.IsEmpty(Skin.String(lucent.s56.eps))</visible>
                         <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
@@ -3360,7 +3362,7 @@
                             <font>font10_bold</font><textcolor>focus</textcolor>
                             <label>$INFO[ListItem.VideoResolution]$INFO[ListItem.HdrType,  ·  ]$INFO[ListItem.AudioChannels,  ·  , ch]$INFO[ListItem.SubtitleLanguage,  ·  CC ]</label>
                         </control>
-                    </control>
+                    </control>                    </control>
                 </focusedlayout>
             </control>
         </control>
