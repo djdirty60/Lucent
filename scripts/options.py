@@ -77,10 +77,22 @@ def info(label):
 
 
 def _show_from_path(path):
-    """videodb://tvshows/titles/901/ (also with a genre or year in front) -> 901."""
-    import re
-    m = re.search(r"/(\d+)/?(?:\?.*)?$", str(path or ""))
-    return int(m.group(1)) if m and str(path).startswith("videodb://tvshows/") else 0
+    """videodb://tvshows/titles/901/ or .../titles/901/-1/ (all episodes) or .../genres/3/901/ -> 901."""
+    path = str(path or "")
+    if not path.startswith("videodb://tvshows/"):
+        return 0
+    parts = [p for p in path[len("videodb://tvshows/"):].split("?")[0].split("/") if p]
+    numbers = [p for p in parts[1:] if p.isdigit()]
+    if not numbers:
+        return 0
+    return int(numbers[0] if parts[0] == "titles" or len(numbers) == 1 else numbers[1])
+
+
+def _show_from_title(title):
+    if not title:
+        return 0
+    shows = (rpc("VideoLibrary.GetTVShows", {"filter": {"field": "title", "operator": "is", "value": title}}) or {}).get("tvshows") or []
+    return shows[0]["tvshowid"] if len(shows) == 1 else 0
 
 
 class Item:
@@ -89,8 +101,9 @@ class Item:
         if show:
             # 3.0.30: the Options button of the seasons page: the series itself, not the season under the cursor
             self.kind = "tvshow"
-            self.dbid = int(info("TvShowDBID") or 0) or _show_from_path(xbmc.getInfoLabel("Container.FolderPath"))
             self.title = info("TVShowTitle") or xbmc.getInfoLabel("Container.ShowTitle")
+            self.dbid = (int(info("TvShowDBID") or 0) or _show_from_path(xbmc.getInfoLabel("Container.FolderPath"))
+                         or _show_from_title(self.title))
             self.season = 0
             self.episode = 0
             self.show_dbid = self.dbid
