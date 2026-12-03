@@ -84,10 +84,8 @@
             <onup>11</onup>
             <ondown>50</ondown>
             <progresstexture border="0,0,3,0" colordiffuse="FFFF5A5A">epg_now.png</progresstexture>
-            <!-- the date above the channels: not in the example -->
-            <rulerdatelayout height="0" width="244"></rulerdatelayout>
             <rulerlayout height="56" width="360">
-                <control type="label"><left>0</left><top>0</top><width>350</width><height>32</height><font>guide_ruler</font><textcolor>FF9AA6B2</textcolor><selectedcolor>FF9AA6B2</selectedcolor><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
+                <control type="label"><left>0</left><top>0</top><width>350</width><height>32</height><font>guide_ruler</font><textcolor>FF9AA6B2</textcolor><selectedcolor>FF9AA6B2</selectedcolor><aligny>center</aligny><label>$INFO[ListItem.Label]</label><visible>String.Contains(ListItem.Label,:)</visible></control>
             </rulerlayout>
             <channellayout height="100" width="244">
                 <control type="image"><left>0</left><top>0</top><width>230</width><height>84</height><texture border="16">guide32_chan.png</texture><colordiffuse>0FFFFFFF</colordiffuse></control>
