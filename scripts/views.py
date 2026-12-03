@@ -165,11 +165,16 @@ def season_focus(path):
     side menu, as on the series page."""
     if not cond("Control.HasFocus(58)") or label("ListItem.Label") != "..":
         return
+    now = time.time()
     if STATE.get("s58") != path:
-        STATE["s58"] = path
+        STATE["s58"], STATE["s58_at"] = path, now
         xbmc.executebuiltin("Control.SetFocus(58,1,absolute)")
-    else:
+    elif now - STATE.get("s58_at", 0) > 1.0 and not cond("System.IdleTime(1)"):
+        STATE["s58_at"] = now                             # you pressed Left on the first episode: the side menu
         xbmc.executebuiltin("SetFocus(9050)")
+    elif now - STATE.get("s58_at", 0) > 1.0:
+        STATE["s58_at"] = now                             # focus came here by itself (Kodi, a refresh): first episode
+        xbmc.executebuiltin("Control.SetFocus(58,1,absolute)")
 
 
 def done(path):
