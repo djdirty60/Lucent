@@ -137,7 +137,7 @@ def video_versions():
             label = (entry.get("label") if NL else entry.get("label_en") or entry.get("label")) or str(entry.get("v", ""))
             short, long = nice_date(entry.get("date", ""))
             if label and items:
-                out.append({"v": label, "tag": "", "short": short, "long": long, "items": items, "video": True,
+                out.append({"v": label, "ver": str(entry.get("v", "")), "tag": "", "short": short, "long": long, "items": items, "video": True,
                             "date": entry.get("date", ""), "at": entry.get("at", "")})
         except Exception:  # noqa: BLE001
             continue
@@ -160,8 +160,18 @@ def merge_video(skin):
     rows = [(known.get(e["v"], ""), 0, i, e) for i, e in enumerate(skin)]
     # 3.0.31: within the video add-on a higher version is never below a lower one, even when its 'at' times are off
     # (a newer version gets at least the time of the version before it, an older one at most that of the one after it)
-    def _key(e):                        # '1.0.0~rc12' -> [1, 0, 0, 12]: rc after nothing is fine for ordering rc's
-        return [int(x) for x in re.findall(r"\d+", str(e["v"]))]
+    def _key(e):
+        # 3.0.34: the real version number, not the label ('Beta 1 · update 91'): 1.0.23 > 1.0.0 > 1.0.0~rc… > 1.0.0~beta…
+        ver = str(e.get("ver") or e["v"])
+        base, _, pre = ver.partition("~")
+        nums = [int(x) for x in re.findall(r"\d+", base)]
+        if not pre:
+            stage = 2
+        elif pre.lower().startswith("rc"):
+            stage = 1
+        else:
+            stage = 0
+        return (nums, stage, [int(x) for x in re.findall(r"\d+", pre)])
     stamps = {}
     newest = None
     for e in sorted(video, key=_key, reverse=True):

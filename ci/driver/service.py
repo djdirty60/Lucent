@@ -14623,7 +14623,7 @@ def guide32_test():
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(TVGuide)")
     mon.waitForAbort(10)
-    log(f"guide32: active={cond('Window.IsActive(tvguide)')} items={lab('Container(50).NumItems')} title={lab('ListItem.EpgEventTitle')!r} kicker={lab('$VAR[Guide32Kicker]')!r}")
+    log(f"guide32: active={cond('Window.IsActive(tvguide)')} items={lab('Container(50).NumItems')} title={lab('ListItem.EpgEventTitle')!r} kicker={lab('$VAR[Guide32Kicker]')!r} rem={lab('ListItem.EpgEventRemainingTime')!r} remm={lab('ListItem.EpgEventRemainingTime(mins)')!r}")
     shot("33-guide")
     xbmc.executebuiltin("SetFocus(11)")
     mon.waitForAbort(2)
