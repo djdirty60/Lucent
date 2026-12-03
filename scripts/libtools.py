@@ -137,9 +137,11 @@ def show_info():
         xbmc.executebuiltin("SetFocus(56)")
         xbmc.executebuiltin("Action(Info)")
         return
-    li = xbmcgui.ListItem(show.get("title", ""), offscreen=True)
+    # 3.0.34: the library path of the series (videodb://), not its folder on disk: with the folder Kodi 22 tried to add
+    # the series again ('ShowInfo: could not add episode ... tvshow does not exist yet') and showed nothing
+    li = xbmcgui.ListItem(show.get("title", ""), path=f"videodb://tvshows/titles/{dbid}/", offscreen=True)
     li.setArt(show.get("art") or {})
-    li.setPath(show.get("file", ""))
+    li.setIsFolder(True)
     li.setProperty("TotalEpisodes", str(show.get("episode") or 0))
     li.setProperty("WatchedEpisodes", str(show.get("watchedepisodes") or 0))
     li.setProperty("UnWatchedEpisodes", str(max(0, (show.get("episode") or 0) - (show.get("watchedepisodes") or 0))))
