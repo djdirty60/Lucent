@@ -893,8 +893,22 @@
             <texture background="true">$VAR[LucentHomeFanart]</texture>
             <visible>!$EXP[LucentKenBurns]</visible>
         </control>
+        <!-- 3.0.28: the background zooms and drifts very slowly, like a documentary (Skin settings > Home and menu; not in
+             light mode). 3.0.29: with the picture in the top-right corner (fullscreen backdrop off) its left and bottom edge
+             stay where they are, under the soft fades: it only grows to the right and up, out of the screen -->
         <control type="image">
-            <!-- 3.0.28: a little bigger than the screen, so the slow drift never shows an edge -->
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <fadetime>500</fadetime>
+            <texture background="true">$VAR[LucentHomeFanart]</texture>
+            <visible>$EXP[LucentKenBurns] + !Skin.HasSetting(nuvio.fullbackdrop)</visible>
+            <animation effect="zoom" start="100" end="110" center="0,1080" time="28000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
+        </control>
+        <control type="image">
+            <!-- fullscreen backdrop: a little bigger than the screen, so the slow drift never shows an edge -->
             <left>-60</left>
             <top>-34</top>
             <width>2040</width>
@@ -902,9 +916,7 @@
             <aspectratio scalediffuse="false">scale</aspectratio>
             <fadetime>500</fadetime>
             <texture background="true">$VAR[LucentHomeFanart]</texture>
-            <visible>$EXP[LucentKenBurns]</visible>
-            <!-- 3.0.28: the background zooms and drifts very slowly, like a documentary (Skin settings > Home; not in
-                 light mode, to spare small boxes) -->
+            <visible>$EXP[LucentKenBurns] + Skin.HasSetting(nuvio.fullbackdrop)</visible>
             <animation effect="zoom" start="100" end="112" center="auto" time="28000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
             <animation effect="slide" start="0,0" end="-54,-30" time="37000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
         </control>
