@@ -196,6 +196,9 @@ def apply(tab, why=""):
     """Put the rows of a tab in the slots (and the lists they show in their files)."""
     with STATE["lock"]:
         rows = plan(tab)
+        configured = "1" if any(not r.get("hidden") for r in rows_of(tab)) else ""
+        if HOME.getProperty("lucent.rows.set") != configured:
+            HOME.setProperty("lucent.rows.set", configured)
         os.makedirs(xbmcvfs.translatePath(FINAL), exist_ok=True)
         rule_names = {"morning": 32004, "afternoon": 32005, "evening": 32006, "night": 32007, "weekend": 32008}
         for slot in range(1, NW + 1):

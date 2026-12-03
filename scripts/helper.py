@@ -93,7 +93,7 @@ def run():
     import bestep
     import views
     import mediaflags
-    import direct
+    import rows
     import updater
 
     sport_state = {}
@@ -210,6 +210,7 @@ def run():
     threading.Thread(target=beat, daemon=True).start()
     threading.Thread(target=worker, daemon=True).start()
     threading.Thread(target=views.fast_loop, args=(monitor, stop), daemon=True).start()   # 3.0.21 (#44)
+    threading.Thread(target=rows.RowService(monitor, stop).run, daemon=True).start()     # 3.0.36: the rows of Home
     try:
         import watchdog                              # 2.1.35 (#22): writes to the log when Kodi stops reacting
         watchdog.Watchdog(stop).start()
@@ -248,12 +249,13 @@ def run():
         if not home_on_top():
             return
         top_row()
-        own = xbmc.getInfoLabel("Container(9000).ListItem.Property(w1.path)")
         for n in range(1, 11):
-            path = xbmc.getInfoLabel(f"Container(9000).ListItem.Property(w{n}.path)") if own else \
-                xbmc.getInfoLabel(f"Skin.String(nuvio.home.w{n}.path)")
+            # 3.0.36: the rows service (rows.py) puts the rows of the tab in slots; a slot with a known count is never empty
+            path = HOME.getProperty(f"lucent.slot.{n}.path")
             if rowstate["path"].get(n) != path:
                 rowstate["path"][n] = path
+                rowstate["fresh"][n] = now + 4.0
+            if path and HOME.getProperty(f"lucent.slot.{n}.count"):
                 rowstate["fresh"][n] = now + 4.0
             ok = bool(path) and now < rowstate["fresh"].get(n, 0)
             if rowstate["ok"].get(n) != ok:
@@ -466,7 +468,6 @@ def run():
                         job.maybe(now)
                 try:
                     pause_clean()
-                    direct.tick()                    # 3.0.35: Lucent Direct notes that a video plays (rows after it)
                 except Exception as error:  # noqa: BLE001
                     log(f"pause clean: {error}")
                 if monitor.waitForAbort(1) or quitting["v"]:
@@ -501,10 +502,6 @@ def run():
                 bestep.tick()                        # 3.0.10: the best episode of the season in the list
             except Exception as error:  # noqa: BLE001
                 log(f"home extra: {error}")
-            try:
-                direct.tick()                        # 3.0.35: Lucent Direct keeps its copies of the Home rows fresh
-            except Exception as error:  # noqa: BLE001
-                log(f"direct: {error}")
             # views.tick() (the view you chose, for every folder of that kind, issue #5) runs in its own quick thread
             try:
                 mediaflags.tick()                    # flags of the title under the cursor in the lists (issue #9)

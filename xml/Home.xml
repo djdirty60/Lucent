@@ -320,7 +320,7 @@
                     <height>120</height>
                     <font>font_body</font>
                     <label>$LOCALIZE[31104]</label>
-                    <visible>String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEmpty(Skin.String(nuvio.home.w1.path))</visible>
+                    <visible>String.IsEmpty(Window(home).Property(lucent.rows.set))</visible>
 <include>TextAutoScroll</include>
 </control>
                 <control type="textbox">
@@ -330,7 +330,7 @@
                     <height>120</height>
                     <font>font_body</font>
                     <label>$LOCALIZE[31089]</label>
-                    <visible>![String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEmpty(Skin.String(nuvio.home.w1.path))] + !System.HasAddon(plugin.video.lucent)</visible>
+                    <visible>!String.IsEmpty(Window(home).Property(lucent.rows.set)) + !System.HasAddon(plugin.video.lucent)</visible>
 <include>TextAutoScroll</include>
 </control>
                 <control type="textbox">
@@ -340,7 +340,7 @@
                     <height>120</height>
                     <font>font_body</font>
                     <label>$LOCALIZE[31834]</label>
-                    <visible>![String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEmpty(Skin.String(nuvio.home.w1.path))] + System.HasAddon(plugin.video.lucent)</visible>
+                    <visible>!String.IsEmpty(Window(home).Property(lucent.rows.set)) + System.HasAddon(plugin.video.lucent)</visible>
 <include>TextAutoScroll</include>
 </control>
             </control>

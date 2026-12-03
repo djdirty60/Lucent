@@ -14723,6 +14723,72 @@ def lists36_test():
     log("lists36: " + json.dumps(out))
 
 
+def rows36_test():
+    """3.0.36: the new rows system: slots, empty and double rows gone, order, a tab with its own rows, Only not seen."""
+    out = {}
+    W = "plugin://plugin.video.fakeseren/?list="
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(1.5)
+    old = {f"w{n}.{k}": lab(f"Skin.String(nuvio.home.w{n}.{k})") for n in range(1, 6) for k in ("label", "path", "style")}
+    conf = {"w1.label": "Films", "w1.path": W + "sm", "w1.style": "poster",
+            "w2.label": "Leeg", "w2.path": W + "empty", "w2.style": "poster",
+            "w3.label": "Series", "w3.path": W + "ss", "w3.style": "land",
+            "w4.label": "Dubbel", "w4.path": W + "sm&x=1", "w4.style": "poster",
+            "w5.label": "", "w5.path": "", "w5.style": ""}
+    for k, v in conf.items():
+        xbmc.executebuiltin(f"Skin.SetString(nuvio.home.{k},{v})" if v else f"Skin.Reset(nuvio.home.{k})")
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    def slots():
+        return [{k: HOME.getProperty(f"lucent.slot.{n}.{k}") for k in ("id", "label", "count", "style")} for n in range(1, 6)]
+    t0 = time.time()
+    while time.time() - t0 < 40 and not (HOME.getProperty("lucent.slot.1.count") and HOME.getProperty("lucent.slot.2.count")):
+        mon.waitForAbort(0.5)
+    mon.waitForAbort(6)
+    out["first"] = {"secs": round(time.time() - t0, 1), "slots": slots(), "set": HOME.getProperty("lucent.rows.set"),
+                    "n8101": lab("Container(8101).NumItems"), "n8202": lab("Container(8202).NumItems"), "vis8101": cond("Control.IsVisible(8101)"),
+                    "vis8103": cond("Control.IsVisible(8103) | Control.IsVisible(8203)"), "lbl": lab("Container(8101).ListItem(0).Label"),
+                    "plot": lab("Container(8101).ListItem(0).Plot")[:20], "path": lab("Container(8101).FolderPath")[:90]}
+    shot("36-rows-home")
+    # a tab switch away and back: at once
+    xbmc.executebuiltin("Control.SetFocus(9000,3)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    t1 = time.time()
+    while time.time() - t1 < 10 and int(lab("Container(8101).NumItems") or 0) == 0:
+        mon.waitForAbort(0.05)
+    out["back"] = round(time.time() - t1, 2)
+    # Only not seen on row 1
+    xbmc.executebuiltin("RunScript(special://skin/scripts/rows.py,unwatched,1)")
+    mon.waitForAbort(4)
+    out["unwatched"] = {"slot": HOME.getProperty("lucent.slot.1.unwatched"), "count": HOME.getProperty("lucent.slot.1.count")}
+    xbmc.executebuiltin("RunScript(special://skin/scripts/rows.py,unwatched,1)")
+    mon.waitForAbort(3)
+    # a time rule that fits now puts Series on top
+    path = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/rows.json")
+    try:
+        data = json.load(open(path))
+    except Exception:  # noqa: BLE001
+        data = {"rows": {}, "stats": {}, "seen": {}}
+    rule = "weekend" if time.localtime().tm_wday >= 5 else ("morning" if 6 <= time.localtime().tm_hour < 12 else "afternoon" if 12 <= time.localtime().tm_hour < 18 else "evening" if 18 <= time.localtime().tm_hour < 23 else "night")
+    data["rows"].setdefault("home.3", {})["rule"] = rule
+    json.dump(data, open(path, "w"))
+    HOME.setProperty("lucent.rows.dirty", str(time.time()))
+    mon.waitForAbort(3)
+    out["rule"] = {"rule": rule, "slots": slots()}
+    shot("36-rows-rule")
+    data["rows"]["home.3"].pop("rule", None)
+    json.dump(data, open(path, "w"))
+    HOME.setProperty("lucent.rows.dirty", str(time.time()))
+    mon.waitForAbort(2)
+    log("rows36: " + json.dumps(out))
+    for k, v in old.items():
+        xbmc.executebuiltin(f"Skin.SetString(nuvio.home.{k},{v})" if v else f"Skin.Reset(nuvio.home.{k})")
+    mon.waitForAbort(2)
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -15041,6 +15107,7 @@ def main():
     safe(direct35_test)
     safe(ctx36_test)
     safe(lists36_test)
+    safe(rows36_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)
