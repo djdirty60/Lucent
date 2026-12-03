@@ -687,4 +687,130 @@
         <value condition="System.HasAddon(plugin.video.seren)">$INFO[System.AddonTitle(plugin.video.seren)]</value>
         <value>$LOCALIZE[31920]</value>
     </variable>
+    <!-- 3.1.0: the rows manager (Lucent_Rows.xml): the badge at the right of a row (time rule, sources, hide?) and the
+         buttons under the preview. The badge has a few widths; rowsmgr.py picks one that fits the text (bw). -->
+    <include name="RowsBadge">
+        <param name="bg">FF2A3440</param>
+        <definition>
+            <control type="group">
+                <left>724</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),rule) + String.IsEqual(ListItem.Property(bw),110)</visible>
+                <control type="image"><width>110</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>30</left><width>68</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>724</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),grey) + String.IsEqual(ListItem.Property(bw),110)</visible>
+                <control type="image"><width>110</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>86</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>724</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),warn) + String.IsEqual(ListItem.Property(bw),110)</visible>
+                <control type="image"><width>110</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>FFF5A524</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FF0B1119">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>86</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FF0B1119</textcolor><selectedcolor>FF0B1119</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>684</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),rule) + String.IsEqual(ListItem.Property(bw),150)</visible>
+                <control type="image"><width>150</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>30</left><width>108</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>684</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),grey) + String.IsEqual(ListItem.Property(bw),150)</visible>
+                <control type="image"><width>150</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>126</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>684</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),warn) + String.IsEqual(ListItem.Property(bw),150)</visible>
+                <control type="image"><width>150</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>FFF5A524</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FF0B1119">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>126</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FF0B1119</textcolor><selectedcolor>FF0B1119</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>644</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),rule) + String.IsEqual(ListItem.Property(bw),190)</visible>
+                <control type="image"><width>190</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>30</left><width>148</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>644</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),grey) + String.IsEqual(ListItem.Property(bw),190)</visible>
+                <control type="image"><width>190</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>166</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>644</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),warn) + String.IsEqual(ListItem.Property(bw),190)</visible>
+                <control type="image"><width>190</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>FFF5A524</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FF0B1119">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>166</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FF0B1119</textcolor><selectedcolor>FF0B1119</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>604</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),rule) + String.IsEqual(ListItem.Property(bw),230)</visible>
+                <control type="image"><width>230</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>30</left><width>188</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>604</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),grey) + String.IsEqual(ListItem.Property(bw),230)</visible>
+                <control type="image"><width>230</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>206</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>604</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),warn) + String.IsEqual(ListItem.Property(bw),230)</visible>
+                <control type="image"><width>230</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>FFF5A524</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FF0B1119">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>206</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FF0B1119</textcolor><selectedcolor>FF0B1119</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>564</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),rule) + String.IsEqual(ListItem.Property(bw),270)</visible>
+                <control type="image"><width>270</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>30</left><width>228</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>564</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),grey) + String.IsEqual(ListItem.Property(bw),270)</visible>
+                <control type="image"><width>270</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>$PARAM[bg]</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FFFFFFFF">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>246</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+            <control type="group">
+                <left>564</left><top>32</top>
+                <visible>String.IsEqual(ListItem.Property(kind),warn) + String.IsEqual(ListItem.Property(bw),270)</visible>
+                <control type="image"><width>270</width><height>32</height><texture border="14">rr14.png</texture><colordiffuse>FFF5A524</colordiffuse></control>
+                <control type="image"><left>12</left><top>9</top><width>14</width><height>14</height><texture colordiffuse="FF0B1119">icons/clock.png</texture><visible>String.IsEqual(ListItem.Property(kind),rule)</visible></control>
+                <control type="label"><left>12</left><width>246</width><height>32</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FF0B1119</textcolor><selectedcolor>FF0B1119</selectedcolor><label>$INFO[ListItem.Property(badge)]</label></control>
+            </control>
+        </definition>
+    </include>
+    <include name="RowsPill">
+        <param name="id"/>
+        <param name="label"/>
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <width>auto</width><height>52</height>
+                <font>dlg_set</font><textoffsetx>22</textoffsetx>
+                <textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor>
+                <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
+                <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
+                <label>$PARAM[label]</label>
+            </control>
+        </definition>
+    </include>
 </includes>

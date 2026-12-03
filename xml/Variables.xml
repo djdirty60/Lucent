@@ -374,6 +374,23 @@
         <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)] u $INFO[ListItem.Duration(mm)] min</value>
         <value>$INFO[ListItem.Duration(mins)] min</value>
     </variable>
+    <!-- 3.1.0: rows manager (Lucent_Rows.xml) -->
+    <variable name="RowsMgrFg">
+        <value condition="Control.HasFocus(200)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="RowsMgrFg2">
+        <value condition="Control.HasFocus(200)">FF4D5763</value>
+        <value>FF8A96A3</value>
+    </variable>
+    <variable name="RowsBadgeBgF">
+        <value condition="Control.HasFocus(200)">FF0B1119</value>
+        <value>FF2A3440</value>
+    </variable>
+    <variable name="RowsMgrHide">
+        <value condition="!String.IsEmpty(Window.Property(p.hidden))">$LOCALIZE[31028]</value>
+        <value>$LOCALIZE[31027]</value>
+    </variable>
     <variable name="Dlg32Fg3">
         <value condition="Control.HasFocus(3)">FF0B1119</value>
         <value>FFFFFFFF</value>

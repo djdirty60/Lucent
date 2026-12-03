@@ -14724,68 +14724,81 @@ def lists36_test():
 
 
 def rows36_test():
-    """3.0.36: the new rows system: slots, empty and double rows gone, order, a tab with its own rows, Only not seen."""
+    """3.1.0: the new rows system: slots, order, Only not seen, a time rule, header buttons, new counter, rows manager."""
     out = {}
-    W = "plugin://plugin.video.fakeseren/?list="
     if not HOME.getProperty("lucent.helper"):
         xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(home)")
-    mon.waitForAbort(1.5)
-    old = {f"w{n}.{k}": lab(f"Skin.String(nuvio.home.w{n}.{k})") for n in range(1, 6) for k in ("label", "path", "style")}
-    conf = {"w1.label": "Films", "w1.path": W + "sm", "w1.style": "poster",
-            "w2.label": "Leeg", "w2.path": W + "empty", "w2.style": "poster",
-            "w3.label": "Series", "w3.path": W + "ss", "w3.style": "land",
-            "w4.label": "Dubbel", "w4.path": W + "sm&x=1", "w4.style": "poster",
-            "w5.label": "", "w5.path": "", "w5.style": ""}
-    for k, v in conf.items():
-        xbmc.executebuiltin(f"Skin.SetString(nuvio.home.{k},{v})" if v else f"Skin.Reset(nuvio.home.{k})")
+    mon.waitForAbort(2)
     xbmc.executebuiltin("Control.SetFocus(9000,0)")
     def slots():
-        return [{k: HOME.getProperty(f"lucent.slot.{n}.{k}") for k in ("id", "label", "count", "style")} for n in range(1, 6)]
+        return [{k: HOME.getProperty(f"lucent.slot.{n}.{k}") for k in ("id", "label", "count", "style", "sub", "unwatched")} for n in range(1, 8)]
     t0 = time.time()
     while time.time() - t0 < 40 and not (HOME.getProperty("lucent.slot.1.count") and HOME.getProperty("lucent.slot.2.count")):
         mon.waitForAbort(0.5)
-    mon.waitForAbort(6)
+    mon.waitForAbort(8)
     out["first"] = {"secs": round(time.time() - t0, 1), "slots": slots(), "set": HOME.getProperty("lucent.rows.set"),
-                    "n8101": lab("Container(8101).NumItems"), "n8202": lab("Container(8202).NumItems"), "vis8101": cond("Control.IsVisible(8101)"),
-                    "vis8103": cond("Control.IsVisible(8103) | Control.IsVisible(8203)"), "lbl": lab("Container(8101).ListItem(0).Label"),
-                    "plot": lab("Container(8101).ListItem(0).Plot")[:20], "path": lab("Container(8101).FolderPath")[:90]}
-    shot("36-rows-home")
-    # a tab switch away and back: at once
+                    "n8101": lab("Container(8101).NumItems"), "lbl": lab("Container(8101).ListItem(0).Label")}
     xbmc.executebuiltin("Control.SetFocus(9000,3)")
     mon.waitForAbort(2)
     xbmc.executebuiltin("Control.SetFocus(9000,0)")
     t1 = time.time()
-    while time.time() - t1 < 10 and int(lab("Container(8101).NumItems") or 0) == 0:
+    while time.time() - t1 < 10 and int(lab("Container(8101).NumItems") or 0) == 0 and int(lab("Container(8201).NumItems") or 0) == 0:
         mon.waitForAbort(0.05)
     out["back"] = round(time.time() - t1, 2)
-    # Only not seen on row 1
-    xbmc.executebuiltin("RunScript(special://skin/scripts/rows.py,unwatched,1)")
-    mon.waitForAbort(4)
-    out["unwatched"] = {"slot": HOME.getProperty("lucent.slot.1.unwatched"), "count": HOME.getProperty("lucent.slot.1.count")}
-    xbmc.executebuiltin("RunScript(special://skin/scripts/rows.py,unwatched,1)")
-    mon.waitForAbort(3)
-    # a time rule that fits now puts Series on top
-    path = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/rows.json")
-    try:
-        data = json.load(open(path))
-    except Exception:  # noqa: BLE001
-        data = {"rows": {}, "stats": {}, "seen": {}}
-    rule = "weekend" if time.localtime().tm_wday >= 5 else ("morning" if 6 <= time.localtime().tm_hour < 12 else "afternoon" if 12 <= time.localtime().tm_hour < 18 else "evening" if 18 <= time.localtime().tm_hour < 23 else "night")
-    data["rows"].setdefault("home.3", {})["rule"] = rule
-    json.dump(data, open(path, "w"))
-    HOME.setProperty("lucent.rows.dirty", str(time.time()))
-    mon.waitForAbort(3)
-    out["rule"] = {"rule": rule, "slots": slots()}
-    shot("36-rows-rule")
-    data["rows"]["home.3"].pop("rule", None)
-    json.dump(data, open(path, "w"))
-    HOME.setProperty("lucent.rows.dirty", str(time.time()))
     mon.waitForAbort(2)
+    shot("36-rows-menu")
+    # into the first row, Up to its buttons
+    first = "8101" if cond("Control.IsVisible(8101)") else "8201"
+    xbmc.executebuiltin(f"SetFocus({first})")
+    mon.waitForAbort(1.5)
+    shot("36-rows-row")
+    key("Up")
+    mon.waitForAbort(1)
+    out["up"] = lab("System.CurrentControlID")
+    shot("36-rows-header")
+    key("Right")
+    mon.waitForAbort(0.5)
+    out["right"] = lab("System.CurrentControlID")
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(4)
+    out["unwatched"] = {"slot": HOME.getProperty("lucent.slot.1.unwatched"), "id": HOME.getProperty("lucent.slot.1.id"), "count": HOME.getProperty("lucent.slot.1.count")}
+    shot("36-rows-unwatched")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/rows.py,unwatched,1)")
+    mon.waitForAbort(3)
+    # a time rule that fits now puts row 3 on top (at the next visit of the tab)
+    rid = HOME.getProperty("lucent.slot.3.id")
+    path = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/rows.json")
+    data = json.load(open(path))
+    h = time.localtime().tm_hour
+    rule = "weekend" if time.localtime().tm_wday >= 5 else ("morning" if 6 <= h < 12 else "afternoon" if 12 <= h < 18 else "evening" if 18 <= h < 23 else "night")
+    data["rows"].setdefault(rid, {})["rule"] = rule
+    json.dump(data, open(path, "w"))
+    xbmc.executebuiltin("Control.SetFocus(9000,3)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    mon.waitForAbort(3)
+    out["rule"] = {"rid": rid, "rule": rule, "slot1": HOME.getProperty("lucent.slot.1.id"), "sub1": HOME.getProperty("lucent.slot.1.sub")}
+    shot("36-rows-rule")
+    # the rows manager
+    xbmc.executebuiltin("RunScript(special://skin/scripts/rowsmgr.py,1)")
+    mon.waitForAbort(4)
+    out["mgr"] = {"open": cond("Window.IsVisible(Lucent_Rows.xml)"), "n": lab("Container(200).NumItems"), "p": lab("Container(400).NumItems")}
+    shot("36-rows-manager")
+    key("Down")
+    mon.waitForAbort(1.5)
+    key("Right")
+    mon.waitForAbort(1)
+    out["mgr"]["pill"] = lab("System.CurrentControlID")
+    shot("36-rows-manager-pills")
+    xbmc.executebuiltin("Action(Back)")
+    mon.waitForAbort(2)
+    data = json.load(open(path))
+    data["rows"].get(rid, {}).pop("rule", None)
+    json.dump(data, open(path, "w"))
     log("rows36: " + json.dumps(out))
-    for k, v in old.items():
-        xbmc.executebuiltin(f"Skin.SetString(nuvio.home.{k},{v})" if v else f"Skin.Reset(nuvio.home.{k})")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
     mon.waitForAbort(2)
 
 

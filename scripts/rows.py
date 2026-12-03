@@ -31,6 +31,10 @@ import xbmcvfs
 import direct
 
 HOME = xbmcgui.Window(10000)
+NL = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
+RULE_TEXT = {"morning": ("on top in the morning", "'s ochtends bovenaan"), "afternoon": ("on top in the afternoon", "'s middags bovenaan"),
+             "evening": ("on top in the evening", "'s avonds bovenaan"), "night": ("on top at night", "'s nachts bovenaan"),
+             "weekend": ("on top at the weekend", "weekend bovenaan")}
 NW = 10
 KEYS = ("label", "path", "style", "sort", "limit", "timg", "bg", "notitle")
 DATA = "special://profile/addon_data/skin.lucent/"
@@ -61,10 +65,11 @@ def load_extra():
             data.setdefault("rows", {})
             data.setdefault("stats", {})
             data.setdefault("seen", {})
+            data.setdefault("since", {})
             return data
     except (OSError, ValueError):
         pass
-    return {"rows": {}, "stats": {}, "seen": {}}
+    return {"rows": {}, "stats": {}, "seen": {}, "since": {}}
 
 
 def save_extra(data):
@@ -75,13 +80,18 @@ def save_extra(data):
     os.replace(path + ".tmp", path)
 
 
+def row_id(tab, path):
+    """A row keeps its id (and so its settings in rows.json) when it moves to another place on its tab."""
+    return f"{tab}_{hashlib.md5(path.encode('utf-8')).hexdigest()[:10]}"
+
+
 def tabs():
-    """['home', '1', '2', ...]: Home and every tab that has rows of its own."""
-    out = ["home"]
+    """['1', '2', ...]: every tab that has rows of its own ('home' when none has)."""
+    out = []
     for t in range(1, 13):
         if label(f"Skin.String(nuvio.tab{t}.w1.path)") or any(label(f"Skin.String(nuvio.tab{t}.w{n}.path)") for n in range(2, NW + 1)):
             out.append(str(t))
-    return out
+    return out or ["home"]
 
 
 def current_tab():
@@ -89,6 +99,9 @@ def current_tab():
     t = label("Container(9000).ListItem.Property(tab)")
     if t and label(f"Skin.String(nuvio.tab{t}.w1.path)"):
         return t
+    start = label("Skin.String(nuvio.hometab)")             # Home's rows are a copy of the rows of the start tab
+    if start.isdigit() and label(f"Skin.String(nuvio.tab{start}.w1.path)"):
+        return start
     return "home"
 
 
@@ -100,10 +113,40 @@ def rows_of(tab):
         cfg = {k: label(f"Skin.String({base}.w{n}.{k})") for k in KEYS}
         if not cfg["path"]:
             continue
-        rid = f"{tab}.{n}"
+        rid = row_id(tab, cfg["path"])
         cfg.update(id=rid, n=n, tab=tab, **{k: v for k, v in (extra.get(rid) or {}).items() if k in ("hidden", "rule", "sources", "unwatched")})
         out.append(cfg)
     return out
+
+
+def tr(pair, *args):
+    text = pair[1 if NL else 0]
+    return text.format(*args) if args else text
+
+
+def source_name(src):
+    """'your library', or the name of the add-on a row comes from."""
+    if src.startswith(("videodb://", "library://", "plugin://skin.lucent/")):
+        return tr(("your library", "je bibliotheek"))
+    if src.startswith("plugin://"):
+        addon = src[9:].split("/")[0]
+        return label(f"System.AddonTitle({addon})") or addon
+    return tr(("a folder", "een map"))
+
+
+def sub_text(row):
+    """The grey text next to the title of a row on Home: its time rule, or its sources when it has more than one."""
+    if row.get("rule") in RULE_TEXT:
+        return tr(RULE_TEXT[row["rule"]])
+    srcs = sources_of(row)
+    if len(srcs) > 1:
+        names = []
+        for src in srcs:
+            name = source_name(src)
+            if name not in names:
+                names.append(name)
+        return " + ".join(names)
+    return ""
 
 
 def sources_of(row):
@@ -161,7 +204,7 @@ def rule_now(rule):
     return (start <= now.tm_hour < end) if start < end else (now.tm_hour >= start or now.tm_hour < end)
 
 
-def plan(tab):
+def plan(tab, keep=None):
     """[(row, items)] in the order of the slots: rule rows first, then rows with something new, then as you set them;
     doubles out (a title shows in the highest row only); empty rows left out; rows without a copy yet kept (they load)."""
     extra = load_extra()
@@ -173,7 +216,10 @@ def plan(tab):
         items = lists[r["id"]] or []
         fresh = bool(seen) and any(item_key(i) not in seen for i in items)
         return (0 if rule_now(r.get("rule")) else 1, 0 if fresh else 1, r["n"])
-    rows.sort(key=rank)
+    if keep:                                                    # the same visit: the order stays, rows do not jump
+        rows.sort(key=lambda r: (keep.index(r["id"]) if r["id"] in keep else len(keep), r["n"]))
+    else:
+        rows.sort(key=rank)
     used, out = set(), []
     for r in rows:
         items = lists[r["id"]]
@@ -193,19 +239,21 @@ def final_path(rid):
 
 
 def apply(tab, why=""):
-    """Put the rows of a tab in the slots (and the lists they show in their files)."""
+    """Put the rows of a tab in the slots (and the lists they show in their files). The order is worked out when you
+    come to a tab (why='tab'); while you stay, new content only changes the lists, not the order."""
     with STATE["lock"]:
-        rows = plan(tab)
+        orders = STATE.setdefault("order", {})
+        rows = plan(tab, None if why == "tab" else orders.get(tab))
+        orders[tab] = [r["id"] for r, _i in rows]
         configured = "1" if any(not r.get("hidden") for r in rows_of(tab)) else ""
         if HOME.getProperty("lucent.rows.set") != configured:
             HOME.setProperty("lucent.rows.set", configured)
         os.makedirs(xbmcvfs.translatePath(FINAL), exist_ok=True)
-        rule_names = {"morning": 32004, "afternoon": 32005, "evening": 32006, "night": 32007, "weekend": 32008}
         for slot in range(1, NW + 1):
             pre = f"lucent.slot.{slot}."
             if slot > len(rows):
                 if HOME.getProperty(pre + "id"):
-                    for k in KEYS + ("id", "src", "rule", "unwatched", "count"):
+                    for k in KEYS + ("id", "src", "sub", "unwatched", "count"):
                         HOME.clearProperty(pre + k)
                 continue
             row, items = rows[slot - 1]
@@ -227,15 +275,15 @@ def apply(tab, why=""):
             values["path"] = f"plugin://skin.lucent/?rows=1&id={row['id']}&rev={rev}"
             values["src"] = row["path"]
             values["id"] = row["id"]
-            values["rule"] = f"$ADDON[skin.lucent {rule_names[row['rule']]}]" if row.get("rule") in rule_names else ""
+            values["sub"] = sub_text(row)
             values["unwatched"] = "1" if row.get("unwatched") else ""
             values["count"] = str(len(items)) if items is not None else ""
             for k, v in values.items():
                 if HOME.getProperty(pre + k) != v:
                     HOME.setProperty(pre + k, v)
         STATE["applied"] = tab
-        if why:
-            log(f"tab {tab}: {len(rows)} rows ({why})")
+        if why == "tab":
+            log(f"tab {tab}: {len(rows)} rows")
 
 
 def serve(handle, query):
@@ -249,7 +297,7 @@ def serve(handle, query):
         with open(final_path(rid), encoding="utf-8") as fh:
             items = json.load(fh)
     except (OSError, ValueError):
-        tab, _, n = rid.partition(".")
+        tab = rid.partition("_")[0]
         row = next((r for r in rows_of(tab) if r["id"] == rid), None)
         if row:
             for src in sources_of(row):
@@ -343,11 +391,13 @@ class RowService:
         self.playing = playing
         if cond("Window.IsActive(home)") and not cond("System.HasActiveModalDialog"):
             tab = current_tab()
-            if tab != STATE["tab"] or HOME.getProperty("lucent.rows.dirty") != STATE.get("dirty_seen"):
-                STATE["dirty_seen"] = HOME.getProperty("lucent.rows.dirty")
-                STATE["tab"] = tab
-                STATE["visit"] = (tab, now)
+            dirty = HOME.getProperty("lucent.rows.dirty")
+            if tab != STATE["tab"]:
+                STATE.update(tab=tab, visit=(tab, now), dirty_seen=dirty)
                 apply(tab, "tab")
+            elif dirty != STATE.get("dirty_seen"):
+                STATE["dirty_seen"] = dirty
+                apply(tab, "update")
             elif STATE["visit"][0] == tab and STATE["visit"][1] and now - STATE["visit"][1] > 4:
                 STATE["visit"] = (tab, 0.0)
                 threading.Thread(target=visited, args=(tab,), daemon=True).start()
@@ -399,6 +449,12 @@ class RowService:
             if changed:
                 HOME.setProperty("lucent.rows.dirty", str(time.time()))
             new_counts()
+            extra = load_extra()                                    # when each row was first seen (rows manager: never used)
+            ids = [r["id"] for tab in tabs() for r in rows_of(tab)]
+            if any(rid not in extra["since"] for rid in ids):
+                for rid in ids:
+                    extra["since"].setdefault(rid, time.time())
+                save_extra(extra)
         except Exception as error:  # noqa: BLE001
             log(f"round: {type(error).__name__}: {error}")
         finally:
