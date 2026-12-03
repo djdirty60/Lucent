@@ -893,8 +893,22 @@
             <texture background="true">$VAR[LucentHomeFanart]</texture>
             <visible>!$EXP[LucentKenBurns]</visible>
         </control>
+        <!-- 3.0.28: the background zooms and drifts very slowly, like a documentary (Skin settings > Home and menu; not in
+             light mode). 3.0.29: with the picture in the top-right corner (fullscreen backdrop off) its left and bottom edge
+             stay where they are, under the soft fades: it only grows to the right and up, out of the screen -->
         <control type="image">
-            <!-- 3.0.28: a little bigger than the screen, so the slow drift never shows an edge -->
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <fadetime>500</fadetime>
+            <texture background="true">$VAR[LucentHomeFanart]</texture>
+            <visible>$EXP[LucentKenBurns] + !Skin.HasSetting(nuvio.fullbackdrop)</visible>
+            <animation effect="zoom" start="100" end="110" center="0,1080" time="28000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
+        </control>
+        <control type="image">
+            <!-- fullscreen backdrop: a little bigger than the screen, so the slow drift never shows an edge -->
             <left>-60</left>
             <top>-34</top>
             <width>2040</width>
@@ -902,9 +916,7 @@
             <aspectratio scalediffuse="false">scale</aspectratio>
             <fadetime>500</fadetime>
             <texture background="true">$VAR[LucentHomeFanart]</texture>
-            <visible>$EXP[LucentKenBurns]</visible>
-            <!-- 3.0.28: the background zooms and drifts very slowly, like a documentary (Skin settings > Home; not in
-                 light mode, to spare small boxes) -->
+            <visible>$EXP[LucentKenBurns] + Skin.HasSetting(nuvio.fullbackdrop)</visible>
             <animation effect="zoom" start="100" end="112" center="auto" time="28000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
             <animation effect="slide" start="0,0" end="-54,-30" time="37000" tween="sine" easing="inout" pulse="true" condition="$EXP[LucentKenBurns]">Conditional</animation>
         </control>
@@ -1401,7 +1413,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8101).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8101).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8101).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8101).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -1410,7 +1422,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8101).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8101).ListItem.Premiered) + !String.IsEmpty(Container(8101).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8101).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8101).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -1427,7 +1439,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8101).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8101).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8101).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -1445,7 +1457,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8101).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8101).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8101).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8101).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -1463,7 +1475,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8101).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8101).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8101).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8101).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -1768,7 +1780,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8201).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8201).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8201).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8201).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -1777,7 +1789,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8201).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8201).ListItem.Premiered) + !String.IsEmpty(Container(8201).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8201).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8201).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -1794,7 +1806,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8201).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8201).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8201).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -1812,7 +1824,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8201).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8201).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8201).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8201).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -1830,7 +1842,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8201).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8201).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8201).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8201).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -2135,7 +2147,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8102).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8102).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8102).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8102).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -2144,7 +2156,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8102).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8102).ListItem.Premiered) + !String.IsEmpty(Container(8102).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8102).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8102).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -2161,7 +2173,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8102).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8102).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8102).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -2179,7 +2191,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8102).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8102).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8102).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8102).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -2197,7 +2209,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8102).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8102).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8102).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8102).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -2502,7 +2514,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8202).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8202).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8202).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8202).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -2511,7 +2523,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8202).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8202).ListItem.Premiered) + !String.IsEmpty(Container(8202).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8202).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8202).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -2528,7 +2540,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8202).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8202).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8202).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -2546,7 +2558,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8202).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8202).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8202).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8202).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -2564,7 +2576,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8202).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8202).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8202).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8202).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -2869,7 +2881,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8103).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8103).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8103).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8103).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -2878,7 +2890,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8103).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8103).ListItem.Premiered) + !String.IsEmpty(Container(8103).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8103).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8103).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -2895,7 +2907,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8103).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8103).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8103).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -2913,7 +2925,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8103).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8103).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8103).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8103).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -2931,7 +2943,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8103).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8103).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8103).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8103).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -3236,7 +3248,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8203).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8203).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8203).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8203).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -3245,7 +3257,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8203).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8203).ListItem.Premiered) + !String.IsEmpty(Container(8203).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8203).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8203).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -3262,7 +3274,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8203).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8203).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8203).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -3280,7 +3292,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8203).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8203).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8203).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8203).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -3298,7 +3310,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8203).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8203).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8203).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8203).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -3603,7 +3615,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8104).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8104).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8104).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8104).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -3612,7 +3624,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8104).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8104).ListItem.Premiered) + !String.IsEmpty(Container(8104).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8104).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8104).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -3629,7 +3641,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8104).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8104).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8104).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -3647,7 +3659,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8104).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8104).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8104).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8104).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -3665,7 +3677,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8104).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8104).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8104).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8104).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -3970,7 +3982,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8204).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8204).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8204).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8204).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -3979,7 +3991,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8204).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8204).ListItem.Premiered) + !String.IsEmpty(Container(8204).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8204).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8204).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -3996,7 +4008,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8204).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8204).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8204).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -4014,7 +4026,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8204).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8204).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8204).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8204).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -4032,7 +4044,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8204).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8204).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8204).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8204).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -4337,7 +4349,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8105).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8105).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8105).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8105).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -4346,7 +4358,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8105).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8105).ListItem.Premiered) + !String.IsEmpty(Container(8105).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8105).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8105).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -4363,7 +4375,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8105).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8105).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8105).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -4381,7 +4393,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8105).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8105).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8105).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8105).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -4399,7 +4411,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8105).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8105).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8105).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8105).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -4704,7 +4716,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8205).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8205).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8205).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8205).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -4713,7 +4725,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8205).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8205).ListItem.Premiered) + !String.IsEmpty(Container(8205).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8205).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8205).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -4730,7 +4742,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8205).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8205).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8205).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -4748,7 +4760,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8205).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8205).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8205).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8205).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -4766,7 +4778,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8205).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8205).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8205).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8205).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -5071,7 +5083,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8106).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8106).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8106).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8106).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -5080,7 +5092,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8106).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8106).ListItem.Premiered) + !String.IsEmpty(Container(8106).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8106).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8106).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -5097,7 +5109,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8106).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8106).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8106).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -5115,7 +5127,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8106).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8106).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8106).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8106).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -5133,7 +5145,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8106).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8106).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8106).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8106).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -5438,7 +5450,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8206).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8206).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8206).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8206).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -5447,7 +5459,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8206).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8206).ListItem.Premiered) + !String.IsEmpty(Container(8206).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8206).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8206).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -5464,7 +5476,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8206).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8206).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8206).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -5482,7 +5494,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8206).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8206).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8206).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8206).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -5500,7 +5512,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8206).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8206).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8206).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8206).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -5805,7 +5817,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8107).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8107).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8107).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8107).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -5814,7 +5826,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8107).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8107).ListItem.Premiered) + !String.IsEmpty(Container(8107).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8107).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8107).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -5831,7 +5843,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8107).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8107).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8107).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -5849,7 +5861,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8107).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8107).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8107).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8107).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -5867,7 +5879,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8107).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8107).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8107).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8107).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -6172,7 +6184,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8207).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8207).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8207).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8207).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -6181,7 +6193,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8207).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8207).ListItem.Premiered) + !String.IsEmpty(Container(8207).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8207).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8207).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -6198,7 +6210,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8207).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8207).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8207).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -6216,7 +6228,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8207).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8207).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8207).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8207).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -6234,7 +6246,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8207).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8207).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8207).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8207).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -6539,7 +6551,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8108).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8108).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8108).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8108).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -6548,7 +6560,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8108).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8108).ListItem.Premiered) + !String.IsEmpty(Container(8108).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8108).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8108).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -6565,7 +6577,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8108).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8108).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8108).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -6583,7 +6595,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8108).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8108).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8108).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8108).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -6601,7 +6613,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8108).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8108).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8108).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8108).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -6906,7 +6918,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8208).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8208).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8208).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8208).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -6915,7 +6927,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8208).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8208).ListItem.Premiered) + !String.IsEmpty(Container(8208).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8208).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8208).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -6932,7 +6944,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8208).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8208).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8208).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -6950,7 +6962,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8208).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8208).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8208).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8208).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -6968,7 +6980,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8208).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8208).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8208).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8208).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -7273,7 +7285,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8109).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8109).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8109).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8109).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -7282,7 +7294,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8109).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8109).ListItem.Premiered) + !String.IsEmpty(Container(8109).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8109).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8109).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -7299,7 +7311,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8109).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8109).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8109).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -7317,7 +7329,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8109).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8109).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8109).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8109).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -7335,7 +7347,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8109).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8109).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8109).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8109).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -7640,7 +7652,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8209).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8209).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8209).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8209).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -7649,7 +7661,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8209).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8209).ListItem.Premiered) + !String.IsEmpty(Container(8209).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8209).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8209).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -7666,7 +7678,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8209).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8209).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8209).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -7684,7 +7696,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8209).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8209).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8209).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8209).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -7702,7 +7714,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8209).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8209).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8209).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8209).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -8007,7 +8019,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8110).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8110).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8110).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8110).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -8016,7 +8028,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8110).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8110).ListItem.Premiered) + !String.IsEmpty(Container(8110).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8110).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8110).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -8033,7 +8045,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8110).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8110).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8110).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -8051,7 +8063,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8110).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8110).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8110).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8110).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -8069,7 +8081,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8110).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8110).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8110).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8110).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -8374,7 +8386,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8210).ListItem.Premiered]</label>
-                    <visible>!String.IsEmpty(Container(8210).ListItem.Premiered)</visible>
+                    <visible>!String.IsEmpty(Container(8210).ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8210).ListItem.Year)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -8383,7 +8395,7 @@
                     <textcolor>text2</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
                     <label>$INFO[Container(8210).ListItem.Year]</label>
-                    <visible>String.IsEmpty(Container(8210).ListItem.Premiered) + !String.IsEmpty(Container(8210).ListItem.Year)</visible>
+                    <visible>!String.IsEmpty(Container(8210).ListItem.Year) + [!Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(Container(8210).ListItem.Premiered)]</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
@@ -8400,7 +8412,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8210).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8210).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8210).ListItem.PercentPlayed,100)</visible>
                 </control>
                 <control type="label">
@@ -8418,7 +8430,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>[Integer.IsGreater(Container(8210).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8210).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8210).ListItem.PercentPlayed,100) + Integer.IsGreater(Container(8210).ListItem.Duration(secs),0)</visible>
                 </control>
                 <control type="label">
@@ -8436,7 +8448,7 @@
                     <font>font12</font>
                     <textcolor>text5</textcolor>
                     <shadowcolor>$VAR[LucentTextShadow]</shadowcolor>
-                    <label>|</label>
+                    <label>·</label>
                     <visible>![[Integer.IsGreater(Container(8210).ListItem.PercentPlayed,0) | Integer.IsGreater(Container(8210).ListItem.Property(WatchedProgress),0)] + Integer.IsLess(Container(8210).ListItem.PercentPlayed,100)] + Integer.IsGreater(Container(8210).ListItem.Duration(mins),0)</visible>
                 </control>
                 <control type="label">
@@ -9007,6 +9019,7 @@
                     <onfocus>SetProperty(nuvio.row,8101,home)</onfocus><onfocus>SetProperty(lucent.load.2,1,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8101)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -9141,6 +9154,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -9219,6 +9233,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -9580,10 +9595,11 @@
                     <onback condition="!Integer.IsGreater(Container(8201).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8201)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8201).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8201)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8201,home)</onfocus><onfocus>SetProperty(lucent.load.2,1,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w1.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w1.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w1.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w1.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8201)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8201)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w1.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w1.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8201)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w1.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w1.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8201)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8201)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8201)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -9756,6 +9772,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -10044,6 +10061,7 @@
                     <onfocus>SetProperty(nuvio.row,8102,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8102)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -10177,6 +10195,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -10255,6 +10274,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -10616,10 +10636,11 @@
                     <onback condition="!Integer.IsGreater(Container(8202).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8202)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8202).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8202)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8202,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w2.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w2.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w2.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w2.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8202)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8202)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w2.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w2.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8202)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w2.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w2.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8202)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8202)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8202)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -10792,6 +10813,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -11080,6 +11102,7 @@
                     <onfocus>SetProperty(nuvio.row,8103,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8103)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -11213,6 +11236,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -11291,6 +11315,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -11652,10 +11677,11 @@
                     <onback condition="!Integer.IsGreater(Container(8203).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8203)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8203).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8203)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8203,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w3.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w3.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w3.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w3.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8203)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8203)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w3.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w3.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8203)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w3.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w3.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8203)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8203)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8203)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -11828,6 +11854,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -12116,6 +12143,7 @@
                     <onfocus>SetProperty(nuvio.row,8104,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8104)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -12249,6 +12277,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -12327,6 +12356,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -12688,10 +12718,11 @@
                     <onback condition="!Integer.IsGreater(Container(8204).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8204)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8204).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8204)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8204,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w4.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w4.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w4.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w4.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8204)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8204)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w4.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w4.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8204)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w4.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w4.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8204)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8204)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8204)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -12864,6 +12895,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -13152,6 +13184,7 @@
                     <onfocus>SetProperty(nuvio.row,8105,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8105)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -13285,6 +13318,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -13363,6 +13397,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -13724,10 +13759,11 @@
                     <onback condition="!Integer.IsGreater(Container(8205).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8205)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8205).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8205)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8205,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w5.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w5.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w5.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w5.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8205)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8205)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w5.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w5.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8205)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w5.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w5.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8205)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8205)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8205)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -13900,6 +13936,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -14188,6 +14225,7 @@
                     <onfocus>SetProperty(nuvio.row,8106,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8106)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -14321,6 +14359,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -14399,6 +14438,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -14761,10 +14801,11 @@
                     <onback condition="!Integer.IsGreater(Container(8206).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8206)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8206).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8206)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8206,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w6.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w6.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w6.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w6.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8206)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8206)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w6.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w6.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8206)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w6.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w6.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8206)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8206)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8206)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -14937,6 +14978,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -15229,6 +15271,7 @@
                     <onfocus>SetProperty(nuvio.row,8107,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8107)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -15362,6 +15405,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -15440,6 +15484,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -15801,10 +15846,11 @@
                     <onback condition="!Integer.IsGreater(Container(8207).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8207)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8207).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8207)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8207,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w7.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w7.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w7.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w7.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8207)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8207)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w7.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w7.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8207)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w7.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w7.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8207)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8207)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8207)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -15977,6 +16023,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -16265,6 +16312,7 @@
                     <onfocus>SetProperty(nuvio.row,8108,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8108)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -16398,6 +16446,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -16476,6 +16525,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -16837,10 +16887,11 @@
                     <onback condition="!Integer.IsGreater(Container(8208).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8208)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8208).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8208)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8208,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w8.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w8.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w8.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w8.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8208)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8208)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w8.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w8.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8208)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w8.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w8.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8208)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8208)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8208)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -17013,6 +17064,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -17301,6 +17353,7 @@
                     <onfocus>SetProperty(nuvio.row,8109,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8109)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -17434,6 +17487,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -17512,6 +17566,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -17873,10 +17928,11 @@
                     <onback condition="!Integer.IsGreater(Container(8209).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8209)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8209).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8209)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8209,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w9.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w9.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w9.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w9.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8209)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8209)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w9.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w9.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8209)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w9.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w9.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8209)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8209)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8209)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -18049,6 +18105,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -18337,6 +18394,7 @@
                     <onfocus>SetProperty(nuvio.row,8110,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8110)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -18470,6 +18528,7 @@
                     </itemlayout>
                     <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -18548,6 +18607,7 @@
                     </focusedlayout>
                     <focusedlayout width="248" height="370" condition="!String.IsEqual(Skin.String(nuvio.posterfocus),expand)">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -18909,10 +18969,11 @@
                     <onback condition="!Integer.IsGreater(Container(8210).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8210)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8210).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8210)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8210,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w10.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w10.style),icon)]"><control type="group"><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
-                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w10.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w10.style),icon)]"><control type="group"><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8210)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8210)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w10.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w10.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8210)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="222" height="289" condition="[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Skin.String(nuvio.home.w10.style),icon)] | [!String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.IsEqual(Container(9000).ListItem.Property(w10.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8210)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8210)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8210)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -19085,6 +19146,7 @@
                     </itemlayout>
                     <focusedlayout width="428" height="289">
                         <control type="group">
+                            <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>

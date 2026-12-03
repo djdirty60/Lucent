@@ -736,16 +736,16 @@
                         <height>44</height>
                         <font>font_label</font>
                         <textcolor>text4</textcolor>
-                        <label>•</label>
-                        <visible>!String.IsEmpty(ListItem.Genre) + !String.IsEmpty(ListItem.Premiered)</visible>
+                        <label>·</label>
+                        <visible>!String.IsEmpty(ListItem.Genre) + [!String.IsEmpty(ListItem.Premiered) | !String.IsEmpty(ListItem.Year)]</visible>
                     </control>
                     <control type="label">
                         <width>auto</width>
                         <height>44</height>
                         <font>font_label</font>
                         <textcolor>text2</textcolor>
-                        <label>$INFO[ListItem.Premiered]</label>
-                        <visible>!String.IsEmpty(ListItem.Premiered)</visible>
+                        <label>$VAR[LucentInfoDate]</label>
+                        <visible>!String.IsEmpty(ListItem.Premiered) | !String.IsEmpty(ListItem.Year)</visible>
                     </control>
                 </control>
 
@@ -784,7 +784,7 @@
                         <height>44</height>
                         <font>font_label</font>
                         <textcolor>text4</textcolor>
-                        <label>•</label>
+                        <label>·</label>
                         <visible>$EXP[LucentShowEndTime]</visible>
                     </control>
                     <control type="label">
@@ -800,7 +800,7 @@
                         <height>44</height>
                         <font>font_label</font>
                         <textcolor>text4</textcolor>
-                        <label>•</label>
+                        <label>·</label>
                         <visible>Integer.IsGreater(ListItem.Duration(mins),0) + !String.IsEmpty(ListItem.Country)</visible>
                     </control>
                     <control type="label">
@@ -816,7 +816,7 @@
                         <height>44</height>
                         <font>font_label</font>
                         <textcolor>text4</textcolor>
-                        <label>•</label>
+                        <label>·</label>
                         <visible>!String.IsEmpty(ListItem.Status)</visible>
                     </control>
                     <control type="label">
@@ -833,7 +833,7 @@
                         <height>44</height>
                         <font>font_label</font>
                         <textcolor>text4</textcolor>
-                        <label>•</label>
+                        <label>·</label>
                         <visible>!String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
                     </control>
                     <control type="label">
@@ -844,26 +844,17 @@
                         <label>$INFO[Window(home).Property(nuvio.info.next)]</label>
                         <visible>!String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
                     </control>
-                    <include content="InfoPill">
-                        <param name="label">$INFO[ListItem.VideoResolution]$INFO[ListItem.VideoCodec,  ·  ,]</param>
-                        <param name="bg">glass</param>
-                        <param name="color">text2</param>
-                        <param name="visible">!String.IsEmpty(ListItem.VideoResolution)</param>
-                    </include>
-                    <!-- 3.0.26: HDR with the Dolby Vision profile (Kodi 22: 'P7 FEL') and the audio languages; also for titles of
-                         a video add-on that filled in the stream details before playing -->
-                    <include content="InfoPill">
-                        <param name="label">$VAR[LucentInfoHdr]</param>
-                        <param name="bg">glass</param>
-                        <param name="color">text2</param>
-                        <param name="visible">!String.IsEmpty(ListItem.HdrType)</param>
-                    </include>
-                    <include content="InfoPill">
-                        <param name="label">$INFO[Window(home).Property(lucent.mf.info.alang)]</param>
-                        <param name="bg">glass</param>
-                        <param name="color">text2</param>
-                        <param name="visible">!String.IsEmpty(Window(home).Property(lucent.mf.info.alang))</param>
-                    </include>
+                </control>
+                <!-- 3.0.29: picture and sound on one quiet line in small capitals, like the back of a disc case -->
+                <control type="label">
+                    <left>96</left>
+                    <top>982</top>
+                    <width>1500</width>
+                    <height>30</height>
+                    <font>font_caps</font>
+                    <textcolor>text3</textcolor>
+                    <label>[UPPERCASE]$VAR[LucentInfoTech][/UPPERCASE]</label>
+                    <visible>!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.HdrType) | !String.IsEmpty(Window(home).Property(lucent.mf.info.alang))</visible>
                 </control>
             </control>
 

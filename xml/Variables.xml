@@ -269,6 +269,18 @@
         <value condition="ListItem.IsResumable">$INFO[ListItem.EndTimeResume]</value>
         <value>$INFO[ListItem.EndTime]</value>
     </variable>
+    <!-- 3.0.29: the year on the info page; the full date with Skin settings > Home and menu > Show full release date -->
+    <variable name="LucentInfoDate">
+        <value condition="!String.IsEmpty(ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(ListItem.Year)]">$INFO[ListItem.Premiered]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <!-- 3.0.29: picture and sound line of the info page: 4K | HEVC | DOLBY VISION P7 FEL | TRUEHD 7.1 | EN · NL -->
+    <variable name="LucentInfoTech">
+        <value>$INFO[ListItem.VideoResolution]$INFO[ListItem.VideoCodec,   |   ,]$VAR[LucentInfoHdrPart]$INFO[Window(home).Property(lucent.mf.info.audio),   |   ,]$INFO[Window(home).Property(lucent.mf.info.alang),   |   ,]</value>
+    </variable>
+    <variable name="LucentInfoHdrPart">
+        <value condition="!String.IsEmpty(ListItem.HdrType)">   |   $VAR[LucentInfoHdr]</value>
+    </variable>
     <variable name="ItemDuration">
         <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)]u $INFO[ListItem.Duration(mm)]m</value>
         <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins)] min</value>

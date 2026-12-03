@@ -14343,6 +14343,48 @@ def look28_test():
     mon.waitForAbort(2)
 
 
+def look29_test():
+    """3.0.29: moving background in both backdrop modes (corner and full screen), calm focus, info page tech line."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.home.w1.path,plugin://plugin.video.fakefen/?mode=list)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.home.w1.label,CI films)")
+    for n in range(1, 11):
+        HOME.setProperty(f"lucent.rowok.{n}", "1")
+        HOME.setProperty(f"lucent.load.{n}", "1")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(3)
+    for _ in range(5):
+        if cond("System.HasVisibleModalDialog"):
+            xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+    xbmc.executebuiltin("SetFocus(9000,0,absolute)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("SetFocus(8101)")
+    mon.waitForAbort(4)
+    out["row1"] = lab("Container(8101).NumItems")
+    out["fanart"] = lab("Container(8101).ListItem.Art(fanart)")[-14:]
+    for mode in ("corner", "full"):
+        if mode == "full":
+            xbmc.executebuiltin("Skin.SetBool(nuvio.fullbackdrop)")
+        else:
+            xbmc.executebuiltin("Skin.Reset(nuvio.fullbackdrop)")
+        mon.waitForAbort(2)
+        shot(f"29-home-{mode}-a")
+        mon.waitForAbort(13)
+        shot(f"29-home-{mode}-b")
+    xbmc.executebuiltin("Skin.Reset(nuvio.fullbackdrop)")
+    xbmc.executebuiltin("Skin.SetBool(lucent.focus.calm)")
+    mon.waitForAbort(1)
+    key("Right")
+    mon.waitForAbort(2)
+    shot("29-home-calmfocus")
+    xbmc.executebuiltin("Skin.Reset(lucent.focus.calm)")
+    log("look29: " + json.dumps(out))
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14418,6 +14460,7 @@ def main():
     safe(kodi22_test)
     safe(creditsmark_test)
     safe(look28_test)
+    safe(look29_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)
