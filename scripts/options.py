@@ -21,6 +21,7 @@ LV = "plugin.video.lucent"          # its library: special://profile/addon_data/
 T = {
     "options": ("Options", "Opties"),
     "saved": ("Saved", "Opgeslagen"),
+    "not_saved": ("Not saved: {0}", "Niet opgeslagen: {0}"),
     "none": ("None (remove this picture)", "Geen (deze afbeelding weghalen)"),
     "nothing": ("No pictures found for this type", "Geen afbeeldingen gevonden voor dit soort"),
     "remove_q": ("Remove [B]{0}[/B] from the library?", "[B]{0}[/B] uit de bibliotheek halen?"),
@@ -61,15 +62,20 @@ def log(text):
     xbmc.log(f"[skin.lucent] options: {text}", xbmc.LOGINFO)
 
 
+LAST_ERROR = [""]
+
+
 def rpc(method, params):
     request = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
     try:
         answer = json.loads(xbmc.executeJSONRPC(json.dumps(request)))
     except Exception as error:  # noqa: BLE001
         log(f"{method}: {error}")
+        LAST_ERROR[0] = str(error)
         return None
     if "error" in answer:
-        log(f"{method}: {answer['error']}")
+        log(f"{method} {json.dumps(params)[:200]}: {answer['error']}")
+        LAST_ERROR[0] = str((answer["error"].get("data") or {}).get("stack", {}).get("message") or answer["error"].get("message") or "")
         return None
     return answer.get("result")
 
@@ -169,6 +175,8 @@ def save(item, fields):
     if result is not None:
         xbmcgui.Dialog().notification(tr("options"), tr("saved"), xbmcgui.NOTIFICATION_INFO, 2000)
         return True
+    # 3.0.31: say so when Kodi refuses the change (before, the menu just came back as if nothing happened)
+    xbmcgui.Dialog().notification(tr("options"), tr("not_saved", LAST_ERROR[0] or "?"), xbmcgui.NOTIFICATION_ERROR, 6000)
     return False
 
 
@@ -176,6 +184,7 @@ def edit_text(item, field, heading):
     details = rpc(KIND[item.kind][1], dict(item.ref(), properties=[field])) or {}
     current = next(iter(details.values()), {}).get(field, "") if details else ""
     new = xbmcgui.Dialog().input(heading, defaultt=current or (item.title if field == "title" else ""))
+    log(f"edit {item.kind} {item.dbid} {field}: {current!r} -> {new!r}")
     if new is None or new == current or (field == "title" and not new.strip()):
         return False
     return save(item, {field: new.strip()})
@@ -351,6 +360,20 @@ def run(show=False):
             return
 
 
+BUSY = "lucent.options.busy"
+
+
 if __name__ == "__main__":
     import sys
-    run(show=len(sys.argv) > 1 and sys.argv[1] == "show")
+    # 3.0.31: one Options menu at a time. On a slow box the menu takes about 2 s to come up; pressing OK again started a
+    # second copy, and two copies sharing Kodi's one keyboard kept closing and reopening it (Kodi had to be restarted).
+    _home = xbmcgui.Window(10000)
+    _busy = _home.getProperty(BUSY)
+    if _busy and time.time() - float(_busy or 0) < 600:
+        log("already open, second press ignored")
+    else:
+        _home.setProperty(BUSY, str(time.time()))
+        try:
+            run(show=len(sys.argv) > 1 and sys.argv[1] == "show")
+        finally:
+            _home.clearProperty(BUSY)

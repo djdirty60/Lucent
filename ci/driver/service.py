@@ -14506,6 +14506,21 @@ def seasonopts_test():
         out["info_cast1"] = lab("Container(50).ListItem(0).Label")
         shot("32-seasons-more-info")
         xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("RunScript(special://skin/scripts/options.py,show)")
+        xbmc.executebuiltin("RunScript(special://skin/scripts/options.py,show)")
+        mon.waitForAbort(4)
+        out["double_busy"] = HOME.getProperty("lucent.options.busy") != ""
+        out["double_dialog"] = cond("Window.IsVisible(selectdialog)")
+        shot("33-options-double-press")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(2)
+        out["double_cleared"] = HOME.getProperty("lucent.options.busy") == ""
+        before = rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": sid, "properties": ["title"]})
+        out["set_title"] = rpc("VideoLibrary.SetTVShowDetails", {"tvshowid": sid, "title": "Lucent CI title"})
+        out["after_title"] = rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": sid, "properties": ["title"]})
+        old_title = ((before.get("result") or {}).get("tvshowdetails") or {}).get("title")
+        if old_title:
+            rpc("VideoLibrary.SetTVShowDetails", {"tvshowid": sid, "title": old_title})
     log("seasonopts: " + json.dumps(out))
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)

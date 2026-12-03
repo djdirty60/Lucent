@@ -27,6 +27,8 @@ def log(text):
 
 def rpc(method, params):
     answer = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
+    if "error" in answer:
+        log(f"{method}: {answer['error']}")
     return answer.get("result") or {}
 
 
@@ -103,8 +105,8 @@ def show_info():
     season under the cursor, which has almost no information)."""
     dbid = _show_from_path(xbmc.getInfoLabel("Container.FolderPath")) or int(xbmc.getInfoLabel("Container(56).ListItem.TvShowDBID") or 0)
     props = ["title", "originaltitle", "plot", "year", "premiered", "rating", "votes", "genre", "studio", "mpaa", "cast",
-             "art", "file", "uniqueid", "tag", "episode", "watchedepisodes", "season", "playcount", "trailer", "runtime",
-             "status", "sorttitle", "dateadded", "lastplayed", "imdbnumber"]
+             "art", "file", "uniqueid", "tag", "episode", "watchedepisodes", "season", "playcount", "runtime",
+             "sorttitle", "dateadded", "lastplayed", "imdbnumber"]
     show = rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": dbid, "properties": props}).get("tvshowdetails") if dbid else None
     if not show:
         log(f"showinfo: no library series ({dbid}), info of the season instead")
@@ -133,8 +135,6 @@ def show_info():
     tag.setStudios(show.get("studio") or [])
     tag.setTags(show.get("tag") or [])
     tag.setMpaa(show.get("mpaa", ""))
-    tag.setTvShowStatus(show.get("status", ""))
-    tag.setTrailer(show.get("trailer", ""))
     tag.setDuration(int(show.get("runtime") or 0))
     tag.setPlaycount(int(show.get("playcount") or 0))
     tag.setDateAdded(show.get("dateadded", ""))
