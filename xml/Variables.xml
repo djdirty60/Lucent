@@ -395,8 +395,7 @@
         <value>$INFO[ListItem.ChannelName]$INFO[ListItem.StartTime, · ,]</value>
     </variable>
     <variable name="Guide32Left">
-        <value condition="!String.IsEmpty(ListItem.EpgEventRemainingTime(mins))"> · $LOCALIZE[31978] $INFO[ListItem.EpgEventRemainingTime(mins)] min</value>
-        <value condition="!String.IsEmpty(ListItem.EpgEventRemainingTime)"> · $LOCALIZE[31978] $INFO[ListItem.EpgEventRemainingTime]</value>
+        <value condition="!String.IsEmpty(ListItem.EndTime)"> · $LOCALIZE[31993] $INFO[ListItem.EndTime]</value>
     </variable>
     <variable name="Guide32Episode">
         <value condition="!String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode)">[COLOR FF6F7B87]  ·  [/COLOR]S$INFO[ListItem.Season] $LOCALIZE[31992]$INFO[ListItem.Episode]</value>

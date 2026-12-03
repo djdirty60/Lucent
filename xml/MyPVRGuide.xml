@@ -85,7 +85,7 @@
             <ondown>50</ondown>
             <progresstexture border="0,0,3,0" colordiffuse="FFFF5A5A">epg_now.png</progresstexture>
             <!-- the date above the channels: not in the example -->
-            <rulerdatelayout height="56" width="244"></rulerdatelayout>
+            <rulerdatelayout height="0" width="244"></rulerdatelayout>
             <rulerlayout height="56" width="360">
                 <control type="label"><left>0</left><top>0</top><width>350</width><height>32</height><font>guide_ruler</font><textcolor>FF9AA6B2</textcolor><selectedcolor>FF9AA6B2</selectedcolor><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
             </rulerlayout>
@@ -101,15 +101,15 @@
                 <control type="image" id="2"><left>0</left><top>0</top><width>60</width><height>84</height><texture border="14,14,22,14">guide32_block.png</texture><colordiffuse>0FFFFFFF</colordiffuse></control>
                 <control type="image" id="2"><left>0</left><top>0</top><width>60</width><height>84</height><texture border="14,14,22,14">guide32_block.png</texture><colordiffuse>14FFFFFF</colordiffuse><visible>Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)</visible></control>
                 <control type="label" id="1"><left>16</left><top>12</top><width>30</width><height>28</height><font>guide_prog</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                <control type="label"><left>16</left><top>44</top><width>70</width><height>22</height><font>guide_time</font><textcolor>B3FFFFFF</textcolor><selectedcolor>B3FFFFFF</selectedcolor><label>$INFO[ListItem.StartTime]</label></control>
+                <control type="label" id="1"><left>16</left><top>44</top><width>70</width><height>22</height><font>guide_time</font><textcolor>B3FFFFFF</textcolor><selectedcolor>B3FFFFFF</selectedcolor><label>$INFO[ListItem.StartTime]</label></control>
             </itemlayout>
             <focusedlayout height="100" width="60">
                 <control type="image" id="2"><left>0</left><top>0</top><width>60</width><height>84</height><texture border="14,14,22,14">guide32_block.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Control.HasFocus(50)</visible></control>
                 <control type="image" id="2"><left>0</left><top>0</top><width>60</width><height>84</height><texture border="14,14,22,14">guide32_block.png</texture><colordiffuse>24FFFFFF</colordiffuse><visible>!Control.HasFocus(50)</visible></control>
                 <control type="label" id="1"><left>16</left><top>12</top><width>30</width><height>28</height><font>guide_prog</font><textcolor>FF0B1119</textcolor><selectedcolor>FF0B1119</selectedcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(50)</visible></control>
                 <control type="label" id="1"><left>16</left><top>12</top><width>30</width><height>28</height><font>guide_prog</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(50)</visible></control>
-                <control type="label"><left>16</left><top>44</top><width>70</width><height>22</height><font>guide_time</font><textcolor>B30B1119</textcolor><selectedcolor>B30B1119</selectedcolor><label>$INFO[ListItem.StartTime]</label><visible>Control.HasFocus(50)</visible></control>
-                <control type="label"><left>16</left><top>44</top><width>70</width><height>22</height><font>guide_time</font><textcolor>B3FFFFFF</textcolor><selectedcolor>B3FFFFFF</selectedcolor><label>$INFO[ListItem.StartTime]</label><visible>!Control.HasFocus(50)</visible></control>
+                <control type="label" id="1"><left>16</left><top>44</top><width>70</width><height>22</height><font>guide_time</font><textcolor>B30B1119</textcolor><selectedcolor>B30B1119</selectedcolor><label>$INFO[ListItem.StartTime]</label><visible>Control.HasFocus(50)</visible></control>
+                <control type="label" id="1"><left>16</left><top>44</top><width>70</width><height>22</height><font>guide_time</font><textcolor>B3FFFFFF</textcolor><selectedcolor>B3FFFFFF</selectedcolor><label>$INFO[ListItem.StartTime]</label><visible>!Control.HasFocus(50)</visible></control>
             </focusedlayout>
         </control>
         <control type="scrollbar" id="60">
