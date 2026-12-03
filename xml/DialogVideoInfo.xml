@@ -6,6 +6,7 @@
     <onload>ClearProperty(nuvio.info.kw.count,home)</onload>
     <onload>ClearProperty(nuvio.info.mpaa,home)</onload>
     <onload>ClearProperty(nuvio.info.next,home)</onload>
+    <onload>ClearProperty(nuvio.info.status,home)</onload>
     <onload>ClearProperty(nuvio.info.plot,home)</onload>
     <onload>ClearProperty(nuvio.info.out,home)</onload>
     <onload>ClearProperty(nuvio.info.studio.1,home)</onload>
@@ -591,7 +592,7 @@
                         <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>$VAR[NuvioAgendaBell]</label>
                         <onclick>RunScript(special://skin/scripts/agenda.py,follow)</onclick>
-                        <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + [[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] | !String.IsEmpty(ListItem.Property(trakt_show_id))] + ![String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.DBID,0)] + ![String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(Window(home).Property(nuvio.info.out))]</visible>
+                        <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + [[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] | !String.IsEmpty(ListItem.Property(trakt_show_id))] + ![String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.DBID,0)] + ![String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(Window(home).Property(nuvio.info.out))] + ![String.IsEqual(ListItem.DBType,tvshow) + [String.Contains(ListItem.Status,ended) | String.Contains(ListItem.Status,cancel) | String.IsEqual(Window(home).Property(nuvio.info.status),Ended) | String.IsEqual(Window(home).Property(nuvio.info.status),Canceled)]]</visible>
                         <!-- a film in the Kodi library is already there: no calendar notification needed; 3.0.12: neither a film that is out (scripts/info.py film_is_out) -->
                     </control>
                     <control type="button" id="14">

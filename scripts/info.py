@@ -876,6 +876,8 @@ def load_extras(item):
                 if block.get("rating") and (not rating or block.get("iso_3166_1") == country):
                     rating = block["rating"]
         HOME.setProperty("nuvio.info.mpaa", rating)
+    if kind == "tv":                     # 3.0.35: ended or cancelled series get no calendar button
+        HOME.setProperty("nuvio.info.status", data.get("status") or "")
     nxt = data.get("next_episode_to_air") or {}
     if kind == "tv" and nxt.get("air_date"):
         code = f"S{nxt.get('season_number')} {'A' if _NL else 'E'}{nxt.get('episode_number')}"
