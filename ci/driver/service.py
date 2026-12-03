@@ -14562,7 +14562,7 @@ def search35_test():
         mon.waitForAbort(0.4)
         subprocess.run(["xdotool", "key", "Return"], timeout=5)
         mon.waitForAbort(0.4)
-    out["typed"] = lab("Control.GetLabel(4011)")
+    out["typed"] = xbmcgui.Window(xbmcgui.getCurrentWindowDialogId()).getProperty("typed")
     for _ in range(20):
         if mon.waitForAbort(0.5) or int(lab("Container(301).NumItems") or 0) > 0:
             break
@@ -14574,7 +14574,7 @@ def search35_test():
     mon.waitForAbort(0.4)
     subprocess.run(["xdotool", "key", "Return"], timeout=5)
     mon.waitForAbort(0.5)
-    out["after_del"] = lab("Window(Lucent_Search.xml).Property(typed)")
+    out["after_del"] = xbmcgui.Window(xbmcgui.getCurrentWindowDialogId()).getProperty("typed")
     xbmc.executebuiltin("SetFocus(301)")
     mon.waitForAbort(1.5)
     out["row_focus"] = lab("System.CurrentControlID")
