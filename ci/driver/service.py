@@ -14684,6 +14684,45 @@ def ctx36_test():
     mon.waitForAbort(2)
 
 
+def lists36_test():
+    """3.0.36: the choice windows: is every chosen line marked (multiselect, select with preselect, with details, compact)?"""
+    import threading
+    out = {}
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("RunScript(special://skin/scripts/settings.py,osdbuttons)")
+    mon.waitForAbort(3)
+    out["osd"] = {"open": cond("Window.IsVisible(selectdialog)"), "sel0": cond("Container(3).ListItem(0).IsSelected"),
+                  "sel1": cond("Container(3).ListItemAbsolute(1).IsSelected"), "n": lab("Container(3).NumItems")}
+    shot("36-list-osd")
+    key("Down")
+    mon.waitForAbort(1)
+    shot("36-list-osd-down")
+    xbmc.executebuiltin("Action(close)")
+    mon.waitForAbort(1.5)
+    def details():
+        items = []
+        for i in range(5):
+            li = xbmcgui.ListItem(f"Keuze {i + 1}", f"Uitleg bij keuze {i + 1}")
+            items.append(li)
+        xbmcgui.Dialog().multiselect("Met uitleg", items, preselect=[0, 2], useDetails=True)
+    cases = (("multi", lambda: xbmcgui.Dialog().multiselect("Meerdere", ["Een", "Twee", "Drie", "Vier"], preselect=[0, 2])),
+             ("select", lambda: xbmcgui.Dialog().select("Een kiezen", ["Een", "Twee", "Drie", "Vier"], preselect=1)),
+             ("details", details),
+             ("small", lambda: (HOME.setProperty("lucent.smallselect", "1"), xbmcgui.Dialog().select("Klein", ["Een", "Twee", "Drie"], preselect=2))))
+    for name, fn in cases:
+        threading.Thread(target=fn, daemon=True).start()
+        mon.waitForAbort(2.5)
+        out[name] = {"open": cond("Window.IsVisible(selectdialog)"), "list": lab("System.CurrentControlID"),
+                     "sel": [cond(f"Container({lab('System.CurrentControlID') or 3}).ListItemAbsolute({i}).IsSelected") for i in range(4)]}
+        shot(f"36-list-{name}")
+        xbmc.executebuiltin("Action(close)")
+        mon.waitForAbort(1.5)
+        HOME.clearProperty("lucent.smallselect")
+    log("lists36: " + json.dumps(out))
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -15001,6 +15040,7 @@ def main():
     safe(info35_test)
     safe(direct35_test)
     safe(ctx36_test)
+    safe(lists36_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)
