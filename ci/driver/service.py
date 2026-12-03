@@ -14756,7 +14756,7 @@ def rows36_test():
     shot("36-rows-row")
     hdr = "8641" if first == "8101" else "8741"
     out["before"] = {"focus": lab("System.CurrentControlID"), "vis": cond(f"Control.IsVisible({hdr})"), "first": first,
-                     "btn": cond(f"Control.IsVisible({int(hdr) - 40})"), "lbl": lab(f"Control.GetLabel({int(hdr) - 40})")}
+                     "btn": cond(f"Control.IsVisible({int(hdr) - 40})"), "c": cond(f"Control.HasFocus({first}) | ControlGroup({hdr}).HasFocus()"), "lbl": lab(f"Control.GetLabel({int(hdr) - 40})")}
     key("Up")
     mon.waitForAbort(0.2)
     out["up0"] = lab("System.CurrentControlID")
