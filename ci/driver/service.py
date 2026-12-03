@@ -14366,6 +14366,7 @@ def look29_test():
     mon.waitForAbort(4)
     out["row1"] = lab("Container(8101).NumItems")
     out["fanart"] = lab("Container(8101).ListItem.Art(fanart)")[-14:]
+    xbmc.executebuiltin("Skin.SetBool(ci.fixedbg)")
     for mode in ("corner", "full"):
         if mode == "full":
             xbmc.executebuiltin("Skin.SetBool(nuvio.fullbackdrop)")
@@ -14376,6 +14377,7 @@ def look29_test():
         mon.waitForAbort(13)
         shot(f"29-home-{mode}-b")
     xbmc.executebuiltin("Skin.Reset(nuvio.fullbackdrop)")
+    xbmc.executebuiltin("Skin.Reset(ci.fixedbg)")
     xbmc.executebuiltin("Skin.SetBool(lucent.focus.calm)")
     mon.waitForAbort(1)
     key("Right")
