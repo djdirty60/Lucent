@@ -14539,6 +14539,46 @@ def seasonopts_test():
     mon.waitForAbort(2)
 
 
+def posters35_test():
+    """3.0.35: the posters view (51) as the examples: films and series, from an add-on and from the library."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    for name, url in (("addon-films", "plugin://plugin.video.fakeseren/?list=sm"),
+                      ("addon-series", "plugin://plugin.video.fakeseren/?list=ss"),
+                      ("lib-films", "videodb://movies/titles/"),
+                      ("lib-series", "videodb://tvshows/titles/")):
+        xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
+        mon.waitForAbort(4)
+        xbmc.executebuiltin("Container.SetViewMode(51)")
+        mon.waitForAbort(2)
+        xbmc.executebuiltin("SetFocus(51)")
+        mon.waitForAbort(1)
+        if lab("ListItem.Label") == "..":
+            key("Right")
+        mon.waitForAbort(3)
+        out[name] = {"view": lab("Container.ViewMode"), "vis51": cond("Control.IsVisible(51)"), "n": lab("Container.NumItems"),
+                     "kicker": lab("$VAR[Pst51Kicker]"), "title": lab("ListItem.Label"), "genre": lab("ListItem.Genre"),
+                     "seasons": lab("ListItem.Property(TotalSeasons)"), "eps": lab("ListItem.Property(TotalEpisodes)"),
+                     "tech": lab("$VAR[LucentEpTech]"), "letters": cond("ControlGroup(5150).HasFocus() | Control.IsVisible(5150)"),
+                     "topbar": cond("Control.IsVisible(9050)")}
+        shot("35-posters-" + name)
+        if name == "lib-films":
+            key("Right")
+            mon.waitForAbort(2)
+            shot("35-posters-lib-films-2")
+            key("Down")
+            mon.waitForAbort(2)
+            out["letter_focus"] = lab("System.CurrentControlId")
+            shot("35-posters-letters")
+            key("Up")
+            mon.waitForAbort(1)
+    log("posters35: " + json.dumps(out))
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def look32_test():
     """3.0.32: new style of the poster wall, the series page (view 56) and the player bar."""
     out = {}
@@ -14747,6 +14787,7 @@ def main():
     safe(look30_test)
     safe(seasonopts_test)
     safe(look32_test)
+    safe(posters35_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)
