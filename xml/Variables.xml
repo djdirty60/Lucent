@@ -294,6 +294,10 @@
         <value condition="VideoPlayer.Content(movies)">$LOCALIZE[31971]</value>
         <value condition="Player.Paused">$LOCALIZE[31973]</value>
     </variable>
+    <variable name="PlayerChapter">
+        <value condition="!String.IsEmpty(Player.ChapterName)">$INFO[Player.ChapterName]</value>
+        <value>$LOCALIZE[31975] $INFO[Player.Chapter]</value>
+    </variable>
     <variable name="PlayerTechHdr">
         <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">   |   Dolby Vision</value>
         <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">   |   HDR10+</value>
