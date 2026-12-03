@@ -39,9 +39,9 @@ def season_page():
 
 
 # 3.0.32: the player bar of the new style shows by default only the buttons of the example: previous, 10 s back,
-# play, 30 s forward, next, subtitles, audio and video settings. The others are turned off once; you can turn them on
+# play, 30 s forward, next, subtitles, audio and video settings (stop can be turned on again). The others are turned off once; you can turn them on
 # again in the skin settings (buttons of the player bar), Lucent does not touch them after that.
-OSD_EXAMPLE_OFF = ("subsearch", "bookmarks", "stats", "sleep", "info", "replay", "intromark", "creditsmark")
+OSD_EXAMPLE_OFF = ("stop", "subsearch", "bookmarks", "stats", "sleep", "info", "replay", "intromark", "creditsmark")
 
 
 def osd_example():

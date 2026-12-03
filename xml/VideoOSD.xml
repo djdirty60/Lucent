@@ -10,6 +10,7 @@
     <animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
     <controls>
+        <!-- live TV keeps its own shading -->
         <control type="image">
             <left>0</left>
             <top>0</top>
@@ -17,6 +18,7 @@
             <height>360</height>
             <texture>osd_grad_top.png</texture>
             <colordiffuse>E6000000</colordiffuse>
+            <visible>Pvr.IsPlayingTV</visible>
         </control>
         <control type="image">
             <left>0</left>
@@ -25,189 +27,163 @@
             <height>520</height>
             <texture>osd_grad_bottom.png</texture>
             <colordiffuse>F2000000</colordiffuse>
+            <visible>Pvr.IsPlayingTV</visible>
+        </control>
+        <!-- 3.0.32: the player bar exactly as the example: shading top and bottom, a small line (FILM · GEPAUZEERD), the
+             title, the clock; picture and sound, time, bar with chapters and knob, chapter and end time; eight round buttons -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <texture>osd32_shade.png</texture>
+            <visible>!Pvr.IsPlayingTV</visible>
         </control>
         <control type="group">
             <visible>!Pvr.IsPlayingTV</visible>
             <animation effect="slide" start="0,-40" end="0,0" time="300" tween="cubic" easing="out">WindowOpen</animation>
-        <!-- 3.0.32: small line above the title: FILM · GEPAUZEERD -->
-        <control type="label">
-            <left>96</left>
-            <top>56</top>
-            <width>1200</width>
-            <height>36</height>
-            <font>font_caps</font>
-            <textcolor>text2</textcolor>
-            <label>[UPPERCASE]$VAR[PlayerKicker][/UPPERCASE]</label>
-        </control>
-        <!-- Logo / title -->
-        <control type="group">
-            <left>96</left>
-            <top>92</top>
-            <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <width>440</width>
-                <height>150</height>
-                <aspectratio align="left" aligny="center">keep</aspectratio>
-                <texture background="true">$VAR[PlayerLogo]</texture>
+            <control type="label">
+                <left>96</left>
+                <top>56</top>
+                <width>1300</width>
+                <height>24</height>
+                <font>osd32_kick</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>[UPPERCASE]$VAR[PlayerKicker][/UPPERCASE]</label>
             </control>
             <control type="label">
-                <left>0</left>
-                <top>0</top>
+                <left>96</left>
+                <top>86</top>
                 <width>1300</width>
                 <height>56</height>
-                <font>font36</font>
+                <font>osd32_title</font>
+                <textcolor>FFFFFFFF</textcolor>
                 <label>$VAR[PlayerTitle]</label>
-                <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
             </control>
             <control type="label">
-                <left>0</left>
-                <top>160</top>
+                <left>96</left>
+                <top>146</top>
                 <width>1300</width>
-                <height>40</height>
-                <font>font13_bold</font>
-                <textcolor>text2</textcolor>
+                <height>28</height>
+                <font>osd32_small</font>
+                <textcolor>FFB8C2CC</textcolor>
                 <label>$VAR[PlayerSubtitle]</label>
-                <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+                <visible>VideoPlayer.Content(episodes) | !String.IsEmpty(VideoPlayer.TVShowTitle)</visible>
             </control>
             <control type="label">
-                <left>0</left>
-                <top>60</top>
-                <width>1300</width>
-                <height>40</height>
-                <font>font13_bold</font>
-                <textcolor>text2</textcolor>
-                <label>$VAR[PlayerSubtitle]</label>
-                <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+                <right>96</right>
+                <top>46</top>
+                <width>500</width>
+                <height>42</height>
+                <align>right</align>
+                <font>osd32_clock</font>
+                <textcolor>FFDCE2E7</textcolor>
+                <label>$INFO[System.Time]</label>
             </control>
-        </control>
-
-        <control type="label">
-            <right>96</right>
-            <top>56</top>
-            <width>500</width>
-            <height>44</height>
-            <align>right</align>
-            <font>font_clock</font>
-            <label>$INFO[System.Time]</label>
-        </control>
         </control>
         <control type="group">
             <animation effect="slide" start="0,60" end="0,0" time="320" tween="cubic" easing="out">WindowOpen</animation>
             <animation effect="slide" start="0,0" end="0,60" time="220" tween="cubic" easing="in">WindowClose</animation>
         <control type="group">
             <left>96</left>
-            <top>892</top>
+            <top>0</top>
             <width>1728</width>
             <visible>!Pvr.IsPlayingTV</visible>
-            <!-- 3.0.32: picture and sound on one quiet line above the time -->
             <control type="label">
                 <left>0</left>
-                <top>-62</top>
+                <top>771</top>
                 <width>1728</width>
-                <height>30</height>
-                <font>font_caps</font>
-                <textcolor>text3</textcolor>
+                <height>22</height>
+                <font>osd32_tech</font>
+                <textcolor>FFB8C2CC</textcolor>
                 <label>[UPPERCASE]$VAR[LiveRes]$VAR[PlayerTechHdr]$VAR[PlayerTechAudio]$VAR[PlayerTechSubs][/UPPERCASE]</label>
                 <visible>!String.IsEmpty(VideoPlayer.VideoResolution)</visible>
             </control>
             <control type="label">
                 <left>0</left>
-                <top>-17</top>
-                <width>124</width>
-                <height>40</height>
+                <top>814</top>
+                <width>90</width>
+                <height>29</height>
                 <aligny>center</aligny>
-                <font>font13_bold</font>
+                <font>osd32_time</font>
+                <textcolor>FFFFFFFF</textcolor>
                 <label>$INFO[Player.Time]</label>
             </control>
             <control type="label">
                 <right>0</right>
-                <top>-17</top>
-                <width>170</width>
-                <aligny>center</aligny>
-                <height>40</height>
+                <top>814</top>
+                <width>200</width>
+                <height>29</height>
                 <align>right</align>
-                <font>font13</font>
-                <textcolor>text3</textcolor>
+                <aligny>center</aligny>
+                <font>osd32_rem</font>
+                <textcolor>FFB8C2CC</textcolor>
                 <label>−$INFO[Player.TimeRemaining]</label>
             </control>
-            <control type="progress">
-                <left>134</left>
-                <top>0</top>
-                <width>1414</width>
-                <height>6</height>
-                <info>Player.ProgressCache</info>
-                <texturebg border="3" colordiffuse="26FFFFFF">pill6.png</texturebg>
-                <midtexture border="3" colordiffuse="40FFFFFF">pill6.png</midtexture>
+            <control type="image">
+                <left>90</left>
+                <top>824</top>
+                <width>1519</width>
+                <height>8</height>
+                <texture border="3">pill6.png</texture>
+                <colordiffuse>2EFFFFFF</colordiffuse>
             </control>
             <control type="progress">
-                <left>134</left>
-                <top>0</top>
-                <width>1414</width>
-                <height>6</height>
+                <left>90</left>
+                <top>824</top>
+                <width>1519</width>
+                <height>8</height>
                 <info>Player.Progress</info>
                 <texturebg border="3" colordiffuse="transparent">pill6.png</texturebg>
-                <midtexture border="3" colordiffuse="text">pill6.png</midtexture>
+                <midtexture border="3" colordiffuse="FFFFFFFF">pill6.png</midtexture>
             </control>
-            <control type="progress">
-                <left>134</left>
-                <top>-3</top>
-                <width>1414</width>
-                <height>12</height>
-                <info>Player.Progress</info>
-                <texturebg border="3" colordiffuse="transparent">pill6.png</texturebg>
-                <midtexture border="3" colordiffuse="text">pill6.png</midtexture>
-                <visible>Control.HasFocus(87)</visible>
-            </control>
-            <!-- 3.0.32: a round knob where you are in the film -->
-            <control type="slider">
-                <left>134</left>
-                <top>-9</top>
-                <width>1414</width>
-                <height>24</height>
-                <info>Player.Progress</info>
-                <texturesliderbar colordiffuse="00FFFFFF">white.png</texturesliderbar>
-                <textureslidernib colordiffuse="FFFFFFFF">nib40.png</textureslidernib>
-                <textureslidernibfocus colordiffuse="FFFFFFFF">nib40.png</textureslidernibfocus>
-            </control>
-            <!-- 3.0.32: chapters as small gaps in the bar, the chapter you are in and the end time under it -->
             <control type="ranges">
-                <left>134</left>
-                <top>0</top>
-                <width>1414</width>
-                <height>6</height>
+                <left>90</left>
+                <top>824</top>
+                <width>1519</width>
+                <height>8</height>
                 <texturebg colordiffuse="00FFFFFF">white.png</texturebg>
-                <righttexture colordiffuse="E6000000">chapter_gap.png</righttexture>
+                <righttexture colordiffuse="FF0B1119">osd32_gap.png</righttexture>
                 <info>Player.Chapters</info>
                 <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
             </control>
+            <control type="slider">
+                <left>78</left>
+                <top>816</top>
+                <width>1543</width>
+                <height>24</height>
+                <info>Player.Progress</info>
+                <texturesliderbar colordiffuse="00FFFFFF">white.png</texturesliderbar>
+                <textureslidernib>osd32_knob.png</textureslidernib>
+                <textureslidernibfocus>osd32_knob.png</textureslidernibfocus>
+            </control>
             <control type="label">
                 <left>0</left>
-                <top>26</top>
+                <top>857</top>
                 <width>1100</width>
-                <height>30</height>
-                <font>font10</font>
-                <textcolor>text3</textcolor>
+                <height>24</height>
+                <font>osd32_small</font>
+                <textcolor>FFB8C2CC</textcolor>
                 <label>$VAR[PlayerChapter]</label>
                 <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
             </control>
             <control type="label">
                 <right>0</right>
-                <top>26</top>
+                <top>857</top>
                 <width>600</width>
-                <height>30</height>
+                <height>24</height>
                 <align>right</align>
-                <font>font10</font>
-                <textcolor>text3</textcolor>
+                <font>osd32_small</font>
+                <textcolor>FFB8C2CC</textcolor>
                 <label>$LOCALIZE[31957] $INFO[Player.FinishTime]</label>
                 <visible>Player.HasDuration</visible>
             </control>
             <!-- the progress bar: Left / Right jump 10 s back / forward, Down goes to the buttons.
                  A Kodi slider ate Left / Right without moving the film and kept Down, so this is a button now. -->
             <control type="button" id="87">
-                <left>134</left>
-                <top>-10</top>
-                <width>1414</width>
+                <left>90</left>
+                <top>815</top>
+                <width>1519</width>
                 <height>26</height>
                 <label></label>
                 <texturefocus>slider_track26.png</texturefocus>
@@ -301,9 +277,9 @@
         </control>
             <control type="grouplist" id="100">
                 <left>96</left>
-                <top>948</top>
+                <top>914</top>
                 <width>1728</width>
-                <height>104</height>
+                <height>96</height>
                 <orientation>horizontal</orientation>
                 <align>center</align>
                 <itemgap>22</itemgap>
@@ -312,76 +288,79 @@
                 <visible>!Pvr.IsPlayingTV</visible>
                 <usecontrolcoords>false</usecontrolcoords>
             <control type="button" id="101">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/prev_fo.png</texturefocus>
-                <texturenofocus>buttons/prev_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_prev_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_prev_nf.png</texturenofocus>
                 <onclick>PlayerControl(Previous)</onclick>
-                <visible>[VideoPlayer.Content(episodes) | !String.IsEmpty(VideoPlayer.TVShowTitle)] + !Skin.HasSetting(lucent.osd.hide.prev)</visible>
+                <visible>!Skin.HasSetting(lucent.osd.hide.prev)</visible>
             </control>
             <control type="button" id="102">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/rewind_fo.png</texturefocus>
-                <texturenofocus>buttons/rewind_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_rewind_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_rewind_nf.png</texturenofocus>
                 <onclick>Seek(-10)</onclick>
                 <visible>!Skin.HasSetting(lucent.osd.hide.rewind)</visible>
             </control>
             <control type="button" id="116">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stop_fo.png</texturefocus>
                 <texturenofocus>buttons/stop_nf.png</texturenofocus>
                 <onclick>PlayerControl(Stop)</onclick>
-                <visible>true</visible>
+                <visible>!Skin.HasSetting(lucent.osd.hide.stop)</visible>
             </control>
             <!-- one button for play and pause (two buttons that swap made the focus jump to the first button);
                  a button cannot change its picture, so the pictures are images on top of an empty button -->
             <control type="group" id="1031">
-                <width>104</width>
-                <height>104</height>
+                <width>96</width>
+                <height>96</height>
                 <defaultcontrol>103</defaultcontrol>
                 <control type="button" id="103">
                     <left>0</left>
                     <top>0</top>
-                    <width>104</width>
-                    <height>104</height>
+                    <width>96</width>
+                    <height>96</height>
                     <label></label>
                     <texturefocus/>
                     <texturenofocus/>
                     <onclick>PlayerControl(Play)</onclick>
                     <!-- inside a group the grouplist does not link it to its neighbours, so it is done here -->
-                    <onleft>116</onleft>
+                    <onleft condition="Control.IsVisible(116)">116</onleft>
+                    <onleft condition="!Control.IsVisible(116)">102</onleft>
                     <onright>105</onright>
                     <onup>87</onup>
                 </control>
-                <control type="image"><left>0</left><top>0</top><width>104</width><height>104</height><texture>buttons/pause_fo.png</texture><visible>Control.HasFocus(103) + !$EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>104</width><height>104</height><texture>buttons/pause_nf.png</texture><visible>!Control.HasFocus(103) + !$EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>104</width><height>104</height><texture>buttons/play_fo.png</texture><visible>Control.HasFocus(103) + $EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>104</width><height>104</height><texture>buttons/play_nf.png</texture><visible>!Control.HasFocus(103) + $EXP[OSDShowPlay]</visible></control>
+                <control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_pause_fo.png</texture><visible>Control.HasFocus(103) + !$EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_pause_nf.png</texture><visible>!Control.HasFocus(103) + !$EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_play_fo.png</texture><visible>Control.HasFocus(103) + $EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_play_nf.png</texture><visible>!Control.HasFocus(103) + $EXP[OSDShowPlay]</visible></control>
             </control>
             <control type="button" id="105">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/forward_fo.png</texturefocus>
-                <texturenofocus>buttons/forward_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_forward_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_forward_nf.png</texturenofocus>
                 <onclick>Seek(30)</onclick>
                 <visible>!Skin.HasSetting(lucent.osd.hide.forward)</visible>
             </control>
             <control type="button" id="106">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/next_fo.png</texturefocus>
-                <texturenofocus>buttons/next_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_next_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_next_nf.png</texturenofocus>
                 <onclick>PlayerControl(Next)</onclick>
-                <visible>[VideoPlayer.Content(episodes) | !String.IsEmpty(VideoPlayer.TVShowTitle)] + !Skin.HasSetting(lucent.osd.hide.next)</visible>
+                <visible>!Skin.HasSetting(lucent.osd.hide.next)</visible>
             </control>
+            <!-- 3.0.32: no space between the two groups of buttons, as in the example -->
             <control type="label" id="190">
-                <width>120</width>
-                <height>84</height>
+                <width>0</width>
+                <height>76</height>
                 <label></label>
+                <visible>false</visible>
             </control>
             <!-- 2.1.34 (#26): the right-hand buttons in your own order (Settings > Watching > Order of the buttons).
                  Every place (slot 1-8) holds all eight buttons; Skin.String(lucent.osd.slotN) says which one shows there,
@@ -389,18 +368,18 @@
             <!-- slot 1 -->
             <control type="button" id="2011">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>[String.IsEqual(Skin.String(lucent.osd.slot1),subtitles) | String.IsEmpty(Skin.String(lucent.osd.slot1))] + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2012">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -408,26 +387,26 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot1),subsearch) + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2013">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot1),audio) + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2014">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot1),video) + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2015">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -435,8 +414,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot1),bookmarks) + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2016">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -444,8 +423,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot1),stats) + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2017">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -453,8 +432,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot1),sleep) + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2018">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -465,18 +444,18 @@
             <!-- slot 2 -->
             <control type="button" id="2021">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot2),subtitles) + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2022">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -484,26 +463,26 @@
                 <visible>[String.IsEqual(Skin.String(lucent.osd.slot2),subsearch) | String.IsEmpty(Skin.String(lucent.osd.slot2))] + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2023">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot2),audio) + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2024">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot2),video) + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2025">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -511,8 +490,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot2),bookmarks) + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2026">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -520,8 +499,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot2),stats) + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2027">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -529,8 +508,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot2),sleep) + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2028">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -540,8 +519,8 @@
             </control>
             <!-- "What did they say?": the video add-on goes 10 s back with the subtitles on for a moment -->
             <control type="button" id="120">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/replay_fo.png</texturefocus>
                 <texturenofocus>buttons/replay_nf.png</texturenofocus>
@@ -551,8 +530,8 @@
             </control>
             <!-- "Mark intro": press at the start and at the end of a missing intro; the video add-on sends it to TheIntroDB -->
             <control type="button" id="121">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/intromark_fo.png</texturefocus>
                 <texturenofocus>buttons/intromark_nf.png</texturenofocus>
@@ -562,8 +541,8 @@
             <!-- 3.0.27: "Credits start here": in the last 10 minutes; the video add-on remembers the point for the whole series
                  and shows its "Next episode" card at once, so the player bar closes first -->
             <control type="button" id="122">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/credits_fo.png</texturefocus>
                 <texturenofocus>buttons/credits_nf.png</texturenofocus>
@@ -574,18 +553,18 @@
             <!-- slot 3 -->
             <control type="button" id="2031">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot3),subtitles) + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2032">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -593,26 +572,26 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot3),subsearch) + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2033">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>[String.IsEqual(Skin.String(lucent.osd.slot3),audio) | String.IsEmpty(Skin.String(lucent.osd.slot3))] + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2034">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot3),video) + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2035">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -620,8 +599,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot3),bookmarks) + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2036">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -629,8 +608,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot3),stats) + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2037">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -638,8 +617,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot3),sleep) + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2038">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -650,18 +629,18 @@
             <!-- slot 4 -->
             <control type="button" id="2041">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot4),subtitles) + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2042">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -669,26 +648,26 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot4),subsearch) + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2043">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot4),audio) + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2044">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>[String.IsEqual(Skin.String(lucent.osd.slot4),video) | String.IsEmpty(Skin.String(lucent.osd.slot4))] + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2045">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -696,8 +675,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot4),bookmarks) + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2046">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -705,8 +684,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot4),stats) + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2047">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -714,8 +693,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot4),sleep) + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2048">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -726,18 +705,18 @@
             <!-- slot 5 -->
             <control type="button" id="2051">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot5),subtitles) + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2052">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -745,26 +724,26 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot5),subsearch) + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2053">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot5),audio) + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2054">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot5),video) + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2055">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -772,8 +751,8 @@
                 <visible>[String.IsEqual(Skin.String(lucent.osd.slot5),bookmarks) | String.IsEmpty(Skin.String(lucent.osd.slot5))] + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2056">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -781,8 +760,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot5),stats) + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2057">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -790,8 +769,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot5),sleep) + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2058">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -802,18 +781,18 @@
             <!-- slot 6 -->
             <control type="button" id="2061">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot6),subtitles) + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2062">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -821,26 +800,26 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot6),subsearch) + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2063">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot6),audio) + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2064">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot6),video) + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2065">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -848,8 +827,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot6),bookmarks) + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2066">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -857,8 +836,8 @@
                 <visible>[String.IsEqual(Skin.String(lucent.osd.slot6),stats) | String.IsEmpty(Skin.String(lucent.osd.slot6))] + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2067">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -866,8 +845,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot6),sleep) + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2068">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -878,18 +857,18 @@
             <!-- slot 7 -->
             <control type="button" id="2071">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot7),subtitles) + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2072">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -897,26 +876,26 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot7),subsearch) + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2073">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot7),audio) + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2074">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot7),video) + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2075">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -924,8 +903,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot7),bookmarks) + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2076">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -933,8 +912,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot7),stats) + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2077">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -942,8 +921,8 @@
                 <visible>[String.IsEqual(Skin.String(lucent.osd.slot7),sleep) | String.IsEmpty(Skin.String(lucent.osd.slot7))] + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2078">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -954,18 +933,18 @@
             <!-- slot 8 -->
             <control type="button" id="2081">
                 <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/subtitles_fo.png</texturefocus>
-                <texturenofocus>buttons/subtitles_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
                 <onclick condition="System.AddonIsEnabled(plugin.video.lucent)">RunPlugin(plugin://plugin.video.lucent/?action=subtitles)</onclick>
                 <onclick condition="!System.AddonIsEnabled(plugin.video.lucent)">ActivateWindow(osdsubtitlesettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot8),subtitles) + [!Skin.HasSetting(lucent.osd.hide.subtitles)]</visible>
             </control>
             <control type="button" id="2082">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/search_fo.png</texturefocus>
                 <texturenofocus>buttons/search_nf.png</texturenofocus>
@@ -973,26 +952,26 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot8),subsearch) + [[!System.AddonIsEnabled(plugin.video.lucent)] + !Skin.HasSetting(lucent.osd.hide.subsearch)]</visible>
             </control>
             <control type="button" id="2083">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/audio_fo.png</texturefocus>
-                <texturenofocus>buttons/audio_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdaudiosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot8),audio) + [!Skin.HasSetting(lucent.osd.hide.audio)]</visible>
             </control>
             <control type="button" id="2084">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
-                <texturefocus>buttons/videosettings_fo.png</texturefocus>
-                <texturenofocus>buttons/videosettings_nf.png</texturenofocus>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
                 <onclick>ActivateWindow(osdvideosettings)</onclick>
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot8),video) + [!Skin.HasSetting(lucent.osd.hide.video)]</visible>
             </control>
             <control type="button" id="2085">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/bookmark_fo.png</texturefocus>
                 <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
@@ -1000,8 +979,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot8),bookmarks) + [!Skin.HasSetting(lucent.osd.hide.bookmarks)]</visible>
             </control>
             <control type="button" id="2086">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/stats_fo.png</texturefocus>
                 <texturenofocus>buttons/stats_nf.png</texturenofocus>
@@ -1009,8 +988,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot8),stats) + [!Skin.HasSetting(lucent.osd.hide.stats)]</visible>
             </control>
             <control type="button" id="2087">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/sleep_fo.png</texturefocus>
                 <texturenofocus>buttons/sleep_nf.png</texturenofocus>
@@ -1018,8 +997,8 @@
                 <visible>String.IsEqual(Skin.String(lucent.osd.slot8),sleep) + [!Skin.HasSetting(lucent.osd.hide.sleep)]</visible>
             </control>
             <control type="button" id="2088">
-                <width>84</width>
-                <height>84</height>
+                <width>76</width>
+                <height>76</height>
                 <label></label>
                 <texturefocus>buttons/info_fo.png</texturefocus>
                 <texturenofocus>buttons/info_nf.png</texturenofocus>
@@ -1028,9 +1007,9 @@
                 <onclick>ActivateWindow(fullscreeninfo)</onclick>
             </control>
             </control>
-            <!-- Focused button name -->
+            <!-- Focused button name (3.0.32: not in the example of the new player bar) -->
             <control type="label">
-                <visible>!Pvr.IsPlayingTV</visible>
+                <visible>false</visible>
                 <left>96</left>
                 <top>1050</top>
                 <width>1728</width>

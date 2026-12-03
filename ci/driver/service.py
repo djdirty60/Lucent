@@ -14584,8 +14584,9 @@ def look32_test():
         xbmc.executebuiltin("Action(ShowOSD)")
         mon.waitForAbort(3)
     out["osd_open"] = cond("Window.IsVisible(videoosd)")
-    xbmc.executebuiltin("SetFocus(87)")
-    mon.waitForAbort(1)
+    xbmc.executebuiltin("SetFocus(103)")
+    mon.waitForAbort(1.5)
+    out["osd_hidden_btn"] = [k for k in ("stop", "subsearch", "info") if cond(f"Skin.HasSetting(lucent.osd.hide.{k})")]
     shot("32-osd-playing")
     out["osd_kicker"] = lab("$VAR[PlayerKicker]")
     out["osd_tech"] = lab("$VAR[LiveRes]$VAR[PlayerTechHdr]$VAR[PlayerTechAudio]$VAR[PlayerTechSubs]")

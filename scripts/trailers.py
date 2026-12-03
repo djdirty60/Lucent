@@ -149,6 +149,13 @@ class Trailers(xbmc.Player):
 
     # -- player callbacks: anything we did not start is not ours
     def onAVStarted(self):
+        # 3.0.32: the Dolby Vision profile for the player bar (Kodi 22: VideoPlayer.HdrDetail '7FEL' -> 'P7 FEL')
+        try:
+            from mediaflags import dv_detail
+            dv = dv_detail(xbmc.getInfoLabel("VideoPlayer.HdrDetail")) if xbmc.getInfoLabel("VideoPlayer.HdrType") == "dolbyvision" else ""
+            xbmcgui.Window(10000).setProperty("lucent.player.dv", dv)
+        except Exception as error:  # noqa: BLE001
+            log(f"player dv: {error}")
         # the YouTube add-on needs a few seconds to resolve; anything that starts much
         # later than our request was started by someone else
         if not (self.ours or self.requested):
@@ -311,8 +318,9 @@ class Trailers(xbmc.Player):
 
     def zoom(self):
         """3.0.25: Lucent Trailers zooms a trailer in (lucent.trailers.zoom, e.g. 1.33) to hide burnt-in black bars, but
-        Kodi only zooms full screen. The skin makes its trailer window that much bigger instead (Home.xml and the cards,
-        conditional zoom on lucent.trailer.zoom); the background around the window covers what sticks out."""
+        Kodi only zooms full screen. The skin makes its trailer window that much bigger instead (Home.xml: the Window and Hero
+        modes, a bigger video window per step); the background around the window covers what sticks out. Not in the
+        Expand mode: nothing covers the card there."""
         want = ""
         if HOME.getProperty(PLAYING):
             try:

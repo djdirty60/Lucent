@@ -107,6 +107,7 @@ OSDCLOSE = [("", ("Never (Back closes it)", "Nooit (Terug sluit het)")), ("3", (
             ("10", ("After 10 seconds", "Na 10 seconden")), ("15", ("After 15 seconds", "Na 15 seconden"))]
 # 2.1.33 (#26): the buttons of the player bar (VideoOSD.xml) you can hide; play/pause and stop always stay
 OSD_BUTTONS = [("prev", ("Previous episode", "Vorige aflevering")), ("rewind", ("Back 10 seconds", "10 seconden terug")),
+               ("stop", ("Stop", "Stoppen")),
                ("forward", ("Forward 30 seconds", "30 seconden vooruit")), ("next", ("Next episode", "Volgende aflevering")),
                ("subtitles", ("Subtitles", "Ondertitels")), ("subsearch", ("Search subtitles", "Ondertitels zoeken")),
                ("audio", ("Audio", "Audio")), ("video", ("Video settings", "Video-instellingen")),
