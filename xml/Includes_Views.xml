@@ -3557,7 +3557,7 @@
                 <left>87</left>
                 <top>681</top>
                 <width>1833</width>
-                <height>330</height>
+                <height>350</height>
                 <orientation>horizontal</orientation>
                 <onfocus>RunScript(special://skin/scripts/agenda.py,state56)</onfocus>
                 <onback>SetFocus(56)</onback>
@@ -3565,7 +3565,7 @@
                 <onleft>9050</onleft>
                 <scrolltime tween="cubic" easing="out">260</scrolltime>
                 <preloaditems>1</preloaditems>
-                <itemlayout width="410" height="320">
+                <itemlayout width="410" height="340">
                     <control type="group">
                         <visible>String.IsEmpty(Skin.String(lucent.s56.eps))</visible>
                         <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
@@ -3607,6 +3607,12 @@
                             <left>9</left><top>269</top><width>380</width><height>32</height>
                             <font>s56_ept</font><textcolor>FFFFFFFF</textcolor>
                             <label>$INFO[ListItem.Title]</label>
+                        </control>
+                        <!-- 3.0.34: picture and sound of the episode (4K | DOLBY VISION | TRUEHD ATMOS 7.1), when Kodi knows them -->
+                        <control type="label">
+                            <left>9</left><top>306</top><width>380</width><height>22</height>
+                            <font>wall_tech</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$VAR[LucentEpTech][/UPPERCASE]</label>
                         </control>
                     </control>
                     <control type="group">
@@ -3742,7 +3748,7 @@
                         </control>
                     </control>
                 </itemlayout>
-                <focusedlayout width="410" height="320">
+                <focusedlayout width="410" height="340">
                     <control type="group">
                         <visible>String.IsEmpty(Skin.String(lucent.s56.eps))</visible>
                         <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
@@ -3790,6 +3796,12 @@
                             <left>9</left><top>269</top><width>380</width><height>32</height>
                             <font>s56_ept</font><textcolor>FFFFFFFF</textcolor>
                             <label>$INFO[ListItem.Title]</label>
+                        </control>
+                        <!-- 3.0.34: picture and sound of the episode (4K | DOLBY VISION | TRUEHD ATMOS 7.1), when Kodi knows them -->
+                        <control type="label">
+                            <left>9</left><top>306</top><width>380</width><height>22</height>
+                            <font>wall_tech</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$VAR[LucentEpTech][/UPPERCASE]</label>
                         </control>
                     </control>
                     <control type="group">
