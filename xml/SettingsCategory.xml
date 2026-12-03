@@ -88,38 +88,22 @@
             <colordiffuse>separator</colordiffuse>
         </control>
 
-        <!-- Right: title, explanation and the settings (3.0.33: in a panel like the example) -->
-        <control type="image">
-            <left>582</left>
-            <top>112</top>
-            <width>1280</width>
-            <height>936</height>
-            <texture border="32">dlg32_panel.png</texture>
-        </control>
+        <!-- Right: title, explanation and the settings -->
         <control type="group">
             <left>620</left>
             <include>Anim_SlideLeft</include>
             <control type="label">
                 <left>0</left>
-                <top>146</top>
+                <top>150</top>
                 <width>1200</width>
-                <height>24</height>
-                <font>osd32_kick</font>
-                <textcolor>FFB8C2CC</textcolor>
-                <label>[UPPERCASE]$LOCALIZE[5][/UPPERCASE]</label>
-            </control>
-            <control type="label">
-                <left>0</left>
-                <top>176</top>
-                <width>1200</width>
-                <height>44</height>
-                <font>dlg_head</font>
-                <textcolor>FFFFFFFF</textcolor>
+                <height>60</height>
+                <font>font37</font>
+                <textcolor>text</textcolor>
                 <label>$INFO[Control.GetLabel(2)]</label>
             </control>
             <control type="label">
                 <left>0</left>
-                <top>222</top>
+                <top>208</top>
                 <width>1200</width>
                 <height>36</height>
                 <font>font10</font>
@@ -141,7 +125,7 @@
                 <top>290</top>
                 <width>1200</width>
                 <height>640</height>
-                <itemgap>0</itemgap>
+                <itemgap>10</itemgap>
                 <pagecontrol>60</pagecontrol>
                 <onleft>3</onleft>
                 <onup>5</onup>

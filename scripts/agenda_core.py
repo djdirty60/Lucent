@@ -625,6 +625,7 @@ def season_watch():
     except Exception as error:  # noqa: BLE001
         log(f"season watch: {error}")
         dbid = 0
+    log(f"season watch: series {dbid} ({xbmc.getInfoLabel('Container.FolderPath')})")
     if not dbid:
         for k in keys:
             HOME.clearProperty(f"lucent.s56.eps.{k}")

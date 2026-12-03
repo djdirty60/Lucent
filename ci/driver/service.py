@@ -14616,6 +14616,52 @@ def look32_test():
     mon.waitForAbort(2)
 
 
+def guide32_test():
+    """3.0.33: the TV guide as the example."""
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(TVGuide)")
+    mon.waitForAbort(10)
+    log(f"guide32: active={cond('Window.IsActive(tvguide)')} items={lab('Container(50).NumItems')} title={lab('ListItem.EpgEventTitle')!r} kicker={lab('$VAR[Guide32Kicker]')!r}")
+    shot("33-guide")
+    xbmc.executebuiltin("SetFocus(11)")
+    mon.waitForAbort(2)
+    shot("33-guide-groups")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
+def dialogs33_test():
+    """3.0.33: the choice windows and settings as the example."""
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    home = xbmcgui.Window(10000)
+    home.setProperty("lucent.smallselect", "1")
+    home.setProperty("lucent.select.kicker", "Het Lage Land")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/ci_select.py)") if False else None
+    import threading
+    threading.Thread(target=lambda: xbmcgui.Dialog().select("Opties", ["Afspelen", "Afspelen vanaf begin", "Bron kiezen", "Markeer als bekeken", "Op mijn lijst", "Uit bibliotheek"], preselect=1)).start()
+    mon.waitForAbort(3)
+    shot("33-select-compact")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    mon.waitForAbort(1)
+    home.clearProperty("lucent.smallselect")
+    home.clearProperty("lucent.select.kicker")
+    threading.Thread(target=lambda: xbmcgui.Dialog().select("Choose a source", [f"Source {n}" for n in range(1, 15)])).start()
+    mon.waitForAbort(3)
+    shot("33-select-long")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    mon.waitForAbort(1)
+    threading.Thread(target=lambda: xbmcgui.Dialog().contextmenu(["Play", "Resume", "Mark as watched", "Add to favourites"])).start()
+    mon.waitForAbort(3)
+    shot("33-contextmenu")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("ActivateWindow(playersettings)")
+    mon.waitForAbort(4)
+    shot("33-settings")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14695,6 +14741,8 @@ def main():
     safe(look30_test)
     safe(seasonopts_test)
     safe(look32_test)
+    safe(guide32_test)
+    safe(dialogs33_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)

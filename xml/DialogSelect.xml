@@ -3,162 +3,64 @@
     <defaultcontrol always="true">3</defaultcontrol>
     <include>Anim_Dialog</include>
     <controls>
-        <!-- 3.0.33: the choice window of the example: the screen dimmed, a dark panel with rounded corners, a small line
-             with the title (when Lucent knows it), the heading, choices of 72 px that turn white when chosen -->
-        <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>1080</height>
-            <texture>white.png</texture>
-            <colordiffuse>99050812</colordiffuse>
-            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
-            <animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
-        </control>
+        <include>DialogDim</include>
         <control type="group">
-            <left>650</left>
-            <top>423</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,1)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>394</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>234</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>387</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,2)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>466</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>306</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>351</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,3)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>538</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>378</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>315</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,4)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>610</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>450</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>279</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,5)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>682</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>522</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>243</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,6)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>754</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>594</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>207</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,7)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>826</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>666</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>171</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,8)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>898</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>738</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>135</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,9)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>970</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>810</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
-            <top>135</top>
-            <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsGreater(Container(3).NumItems,9)</visible>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>970</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>810</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <control type="group">
-            <left>650</left>
+            <left>460</left>
             <top>90</top>
-            <visible>String.IsEmpty(Window(home).Property(lucent.smallselect))</visible>
+            <!-- choosing a picture (Lucent Options > Choose art): the list moves left, a big preview sits next to it -->
             <animation effect="slide" start="0,0" end="-400,0" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.artpick))">Conditional</animation>
-            <control type="image"><left>-80</left><top>-40</top><width>780</width><height>1060</height><texture border="120">dlg32_shadow.png</texture></control>
-            <control type="image"><left>0</left><top>0</top><width>620</width><height>900</height><texture border="32">dlg32_panel.png</texture></control>
-        </control>
-        <!-- the compact window (Lucent's own short menus) -->
+            <!-- a short menu (Lucent Options): a compact panel in the middle of the screen (3.0.0: room for 5 choices, Refresh) -->
+            <animation effect="slide" start="0,0" end="0,105" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect))">Conditional</animation>
         <control type="group">
-            <left>650</left>
-            <top>0</top>
+            <visible>!!String.IsEmpty(Window(home).Property(lucent.smallselect))</visible>
+        <include content="GlassPanel">
+            <param name="left">0</param>
+            <param name="top">0</param>
+            <param name="width">1000</param>
+            <param name="height">900</param>
+            <param name="body">modal</param>
+        </include>
+        </control>
+        <control type="group">
             <visible>!String.IsEmpty(Window(home).Property(lucent.smallselect))</visible>
-            <animation effect="slide" start="0,0" end="0,423" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,1)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,387" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,351" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,315" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,279" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,243" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,207" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,171" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,8)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,135" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,9)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,135" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsGreater(Container(3).NumItems,9)">Conditional</animation>
-            <control type="label">
-                <left>38</left><top>34</top><width>544</width><height>24</height>
-                <font>osd32_kick</font><textcolor>FFB8C2CC</textcolor>
-                <label>[UPPERCASE]$INFO[Window(home).Property(lucent.select.kicker)][/UPPERCASE]</label>
-            </control>
-            <control type="label">
-                <left>38</left><top>64</top><width>544</width><height>44</height>
-                <font>dlg_head</font><textcolor>FFFFFFFF</textcolor>
-                <label>$INFO[Control.GetLabel(1)]</label>
-            </control>
+        <include content="GlassPanel">
+            <param name="left">0</param>
+            <param name="top">0</param>
+            <param name="width">1000</param>
+            <param name="height">690</param>
+            <param name="body">modal</param>
+        </include>
         </control>
-        <control type="group">
-            <left>650</left>
-            <top>90</top>
-            <visible>String.IsEmpty(Window(home).Property(lucent.smallselect))</visible>
-            <animation effect="slide" start="0,0" end="-400,0" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.artpick))">Conditional</animation>
-            <control type="label">
-                <left>38</left><top>34</top><width>544</width><height>24</height>
-                <font>osd32_kick</font><textcolor>FFB8C2CC</textcolor>
-                <label>[UPPERCASE]$INFO[Window(home).Property(lucent.select.kicker)][/UPPERCASE]</label>
-            </control>
+        <control type="label" id="1">
+            <left>50</left>
+            <top>36</top>
+            <width>760</width>
+            <height>56</height>
+            <font>font32</font>
+            <label></label>
         </control>
-        <control type="group">
-            <left>650</left>
-            <top>90</top>
-            <animation effect="slide" start="0,0" end="-400,0" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.artpick))">Conditional</animation>
-            <!-- compact: the same controls 140 px to the right and at the height of the compact panel -->
-            <animation effect="slide" start="0,0" end="0,-90" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect))">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,423" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,1)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,387" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,351" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,315" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,279" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,243" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,207" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,171" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,8)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,135" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsEqual(Container(3).NumItems,9)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,135" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect)) + Integer.IsGreater(Container(3).NumItems,9)">Conditional</animation>
-            <control type="label" id="1">
-                <left>38</left><top>64</top><width>544</width><height>44</height>
-                <font>dlg_head</font><textcolor>FFFFFFFF</textcolor>
-                <label></label>
-                <visible>String.IsEmpty(Window(home).Property(lucent.smallselect))</visible>
-            </control>
+        <control type="image">
+            <left>50</left>
+            <top>108</top>
+            <width>760</width>
+            <height>1</height>
+            <texture>white.png</texture>
+            <colordiffuse>separator</colordiffuse>
+        </control>
             <control type="label" id="2">
-                <left>282</left><top>34</top><width>300</width><height>24</height>
+                <left>760</left>
+                <top>36</top>
+                <width>190</width>
+                <height>56</height>
                 <align>right</align>
-                <font>dlg_desc</font><textcolor>FF9AA6B2</textcolor>
+                <font>font10</font>
+                <textcolor>text4</textcolor>
             </control>
             <control type="list" id="3">
-                <left>20</left>
+                <left>50</left>
                 <top>130</top>
-                <width>580</width>
-                <height>648</height>
+                <width>900</width>
+                <height>560</height>
                 <pagecontrol>60</pagecontrol>
                 <onright condition="Control.IsVisible(60)">60</onright>
                 <onright>noop</onright>
@@ -167,58 +69,209 @@
                 <ondown condition="Control.IsVisible(5)">9000</ondown>
                 <ondown>3</ondown>
                 <onup>3</onup>
-                <animation effect="zoom" start="100,100" end="100,100" time="0" condition="true">Conditional</animation>
-                <itemlayout height="72" width="580">
-                    <control type="label"><left>20</left><top>0</top><width>490</width><height>72</height><aligny>center</aligny><font>dlg_item</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>524</left><top>0</top><width>36</width><height>72</height><aligny>center</aligny><align>center</align><font>dlg_item</font><textcolor>FFFFFFFF</textcolor><label>✓</label><visible>ListItem.IsSelected</visible></control>
+                <itemlayout height="84" width="900">
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>900</width>
+                        <height>76</height>
+                        <texture border="20">card_soft.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>28</left>
+                        <top>0</top>
+                        <width>782</width>
+                        <height>76</height>
+                        <font>font_label_bold</font>
+                        <textcolor>text2</textcolor>
+                        <selectedcolor>text2</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>836</left>
+                        <top>18</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>buttons/check_nf.png</texture>
+                        <visible>ListItem.IsSelected</visible>
+                    </control>
                 </itemlayout>
-                <focusedlayout height="72" width="580">
-                    <control type="image"><left>0</left><top>0</top><width>580</width><height>72</height><texture border="20">dlg32_item.png</texture><visible>Control.HasFocus(3)</visible></control>
-                    <control type="image"><left>0</left><top>0</top><width>580</width><height>72</height><texture border="20">dlg32_item.png</texture><colordiffuse>14FFFFFF</colordiffuse><visible>!Control.HasFocus(3)</visible></control>
-                    <control type="label"><left>20</left><top>0</top><width>490</width><height>72</height><aligny>center</aligny><font>dlg_item</font><textcolor>$VAR[Dlg32Fg3]</textcolor><selectedcolor>$VAR[Dlg32Fg3]</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>524</left><top>0</top><width>36</width><height>72</height><aligny>center</aligny><align>center</align><font>dlg_item</font><textcolor>FF0B1119</textcolor><label>✓</label><visible>ListItem.IsSelected</visible></control>
+                <focusedlayout height="84" width="900">
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>900</width>
+                        <height>76</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                        <visible>Control.HasFocus(3)</visible>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>900</width>
+                        <height>76</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>glass_strong</colordiffuse>
+                        <visible>!Control.HasFocus(3)</visible>
+                    </control>
+                    <control type="label">
+                        <left>28</left>
+                        <top>0</top>
+                        <width>782</width>
+                        <height>76</height>
+                        <font>font_label_bold</font>
+                        <textcolor>on_focus</textcolor>
+                        <selectedcolor>on_focus</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>836</left>
+                        <top>18</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>buttons/check_nf.png</texture><colordiffuse>red</colordiffuse>
+                        <visible>ListItem.IsSelected</visible>
+                    </control>
                 </focusedlayout>
             </control>
             <control type="list" id="6">
-                <left>20</left>
+                <left>50</left>
                 <top>130</top>
-                <width>580</width>
-                <height>648</height>
+                <width>900</width>
+                <height>560</height>
                 <pagecontrol>60</pagecontrol>
                 <onright condition="Control.IsVisible(60)">60</onright>
                 <onright>noop</onright>
                 <onleft>noop</onleft>
+                <!-- 3.0.21 (#43): the list goes round both ways; with an OK button (choose several) Down still reaches the buttons -->
                 <ondown condition="Control.IsVisible(5)">9000</ondown>
                 <ondown>6</ondown>
                 <onup>6</onup>
-                <itemlayout height="96" width="580">
-                    <control type="image"><left>20</left><top>33</top><width>30</width><height>30</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control>
-                    <control type="label"><left>70</left><top>14</top><width>440</width><height>36</height><font>dlg_item</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>70</left><top>50</top><width>440</width><height>30</height><font>dlg_desc</font><textcolor>FF9AA6B2</textcolor><selectedcolor>FF9AA6B2</selectedcolor><label>$INFO[ListItem.Label2]</label></control>
-                    <control type="label"><left>524</left><top>0</top><width>36</width><height>96</height><aligny>center</aligny><align>center</align><font>dlg_item</font><textcolor>FFFFFFFF</textcolor><label>✓</label><visible>ListItem.IsSelected</visible></control>
+                <itemlayout height="112" width="900">
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>900</width>
+                        <height>104</height>
+                        <texture border="20">card_soft.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>14</top>
+                        <width>76</width>
+                        <height>76</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>108</left>
+                        <top>8</top>
+                        <width>702</width>
+                        <height>48</height>
+                        <font>font_label_bold</font>
+                        <textcolor>text2</textcolor>
+                        <selectedcolor>text2</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>108</left>
+                        <top>52</top>
+                        <width>702</width>
+                        <height>40</height>
+                        <font>font10</font>
+                        <textcolor>text4</textcolor>
+                        <selectedcolor>text4</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="image">
+                        <left>836</left>
+                        <top>32</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>buttons/check_nf.png</texture>
+                        <visible>ListItem.IsSelected</visible>
+                    </control>
                 </itemlayout>
-                <focusedlayout height="96" width="580">
-                    <control type="image"><left>0</left><top>0</top><width>580</width><height>96</height><texture border="20">dlg32_item.png</texture><visible>Control.HasFocus(6)</visible></control>
-                    <control type="image"><left>0</left><top>0</top><width>580</width><height>96</height><texture border="20">dlg32_item.png</texture><colordiffuse>14FFFFFF</colordiffuse><visible>!Control.HasFocus(6)</visible></control>
-                    <control type="image"><left>20</left><top>33</top><width>30</width><height>30</height><aspectratio>keep</aspectratio><texture background="true" colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(6)</visible></control>
-                    <control type="image"><left>20</left><top>33</top><width>30</width><height>30</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(6)</visible></control>
-                    <control type="label"><left>70</left><top>14</top><width>440</width><height>36</height><font>dlg_item</font><textcolor>$VAR[Dlg32Fg6]</textcolor><selectedcolor>$VAR[Dlg32Fg6]</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>70</left><top>50</top><width>440</width><height>30</height><font>dlg_desc</font><textcolor>FF4D5763</textcolor><selectedcolor>FF4D5763</selectedcolor><label>$INFO[ListItem.Label2]</label></control>
-                    <control type="label"><left>524</left><top>0</top><width>36</width><height>96</height><aligny>center</aligny><align>center</align><font>dlg_item</font><textcolor>FF0B1119</textcolor><label>✓</label><visible>ListItem.IsSelected</visible></control>
+                <focusedlayout height="112" width="900">
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>900</width>
+                        <height>104</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                        <visible>Control.HasFocus(6)</visible>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>900</width>
+                        <height>104</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>glass_strong</colordiffuse>
+                        <visible>!Control.HasFocus(6)</visible>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>14</top>
+                        <width>76</width>
+                        <height>76</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true" colordiffuse="on_focus">$INFO[ListItem.Icon]</texture>
+                        <visible>$EXP[NuvioGlyphIcon] + Control.HasFocus(6)</visible>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>14</top>
+                        <width>76</width>
+                        <height>76</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                        <visible>!$EXP[NuvioGlyphIcon] + Control.HasFocus(6)</visible>
+                    </control>
+                    <control type="label">
+                        <left>108</left>
+                        <top>8</top>
+                        <width>702</width>
+                        <height>48</height>
+                        <font>font_label_bold</font>
+                        <textcolor>on_focus</textcolor>
+                        <selectedcolor>on_focus</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>108</left>
+                        <top>52</top>
+                        <width>702</width>
+                        <height>40</height>
+                        <font>font10</font>
+                        <textcolor>on_focus2</textcolor>
+                        <selectedcolor>on_focus2</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="image">
+                        <left>836</left>
+                        <top>32</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>buttons/check_nf.png</texture><colordiffuse>red</colordiffuse>
+                        <visible>ListItem.IsSelected</visible>
+                    </control>
                 </focusedlayout>
             </control>
             <control type="scrollbar" id="60">
-                <left>604</left>
+                <left>960</left>
                 <top>130</top>
-                <width>6</width>
-                <height>648</height>
+                <height>560</height>
                 <onleft>3</onleft>
                 <onleft>6</onleft>
             </control>
             <control type="grouplist" id="9000">
-                <left>38</left>
+                <left>50</left>
                 <top>800</top>
-                <width>544</width>
+                <animation effect="slide" start="0,0" end="0,-200" time="0" condition="!String.IsEmpty(Window(home).Property(lucent.smallselect))">Conditional</animation>
+                <width>900</width>
                 <height>64</height>
                 <orientation>horizontal</orientation>
                 <align>right</align>
@@ -227,27 +280,14 @@
                 <onup>3</onup>
                 <ondown condition="Control.IsVisible(6)">SetFocus(6,0,absolute)</ondown>
                 <ondown>SetFocus(3,0,absolute)</ondown>
-                <visible>String.IsEmpty(Window(home).Property(lucent.smallselect))</visible>
             <control type="button" id="5">
                 <width>auto</width>
                 <height>64</height>
-                <font>dlg_item</font>
-                <textoffsetx>28</textoffsetx>
-                <textcolor>FFFFFFFF</textcolor>
-                <focusedcolor>FF0B1119</focusedcolor>
-                <texturefocus border="20">dlg32_item.png</texturefocus>
-                <texturenofocus border="20" colordiffuse="1AFFFFFF">dlg32_item.png</texturenofocus>
                 <label></label>
             </control>
             <control type="button" id="7">
                 <width>auto</width>
                 <height>64</height>
-                <font>dlg_item</font>
-                <textoffsetx>28</textoffsetx>
-                <textcolor>FFFFFFFF</textcolor>
-                <focusedcolor>FF0B1119</focusedcolor>
-                <texturefocus border="20">dlg32_item.png</texturefocus>
-                <texturenofocus border="20" colordiffuse="1AFFFFFF">dlg32_item.png</texturenofocus>
                 <label>$LOCALIZE[222]</label>
             </control>
             </control>
