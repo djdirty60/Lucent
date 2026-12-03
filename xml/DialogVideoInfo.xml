@@ -67,6 +67,37 @@
                     <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
                 </control>
 
+                <!-- 3.0.28: a film or series with a disc picture (fanart.tv, mostly in your Kodi library): the disc slides half
+                     out from behind the poster and turns slowly (Skin settings > Lists and info page > Details page) -->
+                <control type="group">
+                    <right>96</right>
+                    <top>120</top>
+                    <width>500</width>
+                    <height>400</height>
+                    <visible>!String.IsEmpty(ListItem.Art(discart)) + !String.IsEmpty(ListItem.Art(poster)) + !Skin.HasSetting(lucent.discart.off)</visible>
+                    <animation effect="fade" start="0" end="100" time="400" delay="200">Visible</animation>
+                    <control type="group">
+                        <left>40</left>
+                        <top>24</top>
+                        <animation effect="slide" start="0,0" end="150,0" time="900" delay="500" tween="cubic" easing="out">Visible</animation>
+                        <animation effect="slide" start="0,0" end="150,0" time="900" delay="500" tween="cubic" easing="out">WindowOpen</animation>
+                        <control type="image">
+                            <width>352</width>
+                            <height>352</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$INFO[ListItem.Art(discart)]</texture>
+                            <animation effect="rotate" start="0" end="-360" center="auto" time="30000" loop="true" condition="!Skin.HasSetting(lucent.lite)">Conditional</animation>
+                        </control>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>272</width>
+                        <height>400</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture background="true" diffuse="mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+                    </control>
+                </control>
                 <!-- Buttons -->
                 <control type="grouplist" id="9000">
                     <left>96</left>
@@ -159,9 +190,32 @@
                     <visible>!String.IsEmpty(ListItem.Director)</visible>
                 </control>
 
+                <!-- 3.0.28: the scores as rings (scripts/mediaflags.py rings), instead of the two rows of logos -->
+                <control type="grouplist">
+                    <visible>[Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
+                    <left>96</left>
+                    <top>528</top>
+                    <width>1600</width>
+                    <height>100</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>26</itemgap>
+                    <usecontrolcoords>true</usecontrolcoords>
+                    <include content="InfoPill">
+                        <param name="label">$VAR[ItemSE]</param>
+                        <param name="bg">glass_strong</param>
+                        <param name="color">text</param>
+                        <param name="visible">!String.IsEmpty(ListItem.Season) + [String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)]</param>
+                    </include>
+                    <include content="LucentScoreRing"><param name="n">1</param></include>
+                    <include content="LucentScoreRing"><param name="n">2</param></include>
+                    <include content="LucentScoreRing"><param name="n">3</param></include>
+                    <include content="LucentScoreRing"><param name="n">4</param></include>
+                    <include content="LucentScoreRing"><param name="n">5</param></include>
+                    <include content="LucentScoreRing"><param name="n">6</param></include>
+                </control>
                 <!-- Ratings + season/episode -->
                 <control type="grouplist">
-                    <visible>!Skin.HasSetting(nuvio.info.hideratings) | !String.IsEmpty(ListItem.Season)</visible>
+                    <visible>[!Skin.HasSetting(nuvio.info.hideratings) | !String.IsEmpty(ListItem.Season)] + ![Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
                     <left>96</left>
                     <top>532</top>
                     <width>1600</width>
@@ -432,7 +486,7 @@
                 </control>
                 <!-- MDBList scores (issue #8) on a row of their own, so the first row never gets cut off -->
                 <control type="grouplist">
-                    <visible>!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]</visible>
+                    <visible>!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]] + ![Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
                     <left>96</left>
                     <top>588</top>
                     <width>1600</width>
@@ -560,7 +614,7 @@
                     <textcolor>text</textcolor>
                     <label>$INFO[ListItem.Title]</label>
                     <visible>String.IsEqual(ListItem.DBType,episode)</visible>
-                    <animation effect="slide" start="0,0" end="0,56" time="0" condition="!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]">Conditional</animation>
+                    <animation effect="slide" start="0,0" end="0,56" time="0" condition="[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]">Conditional</animation>
                 </control>
 
                 <!-- Plot -->
@@ -573,7 +627,7 @@
                     <textcolor>text</textcolor>
                     <label>$VAR[LucentInfoPlot]</label>
                     <include>TextAutoScroll</include>
-                    <visible>![!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]]</visible>
+                    <visible>![[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]]</visible>
                     <animation effect="slide" start="0,0" end="0,56" time="0" condition="String.IsEqual(ListItem.DBType,episode)">Conditional</animation>
                 </control>
                 <!-- the same plot one row lower, when the MDBList row shows -->
@@ -586,7 +640,7 @@
                     <textcolor>text</textcolor>
                     <label>$VAR[LucentInfoPlot]</label>
                     <include>TextAutoScroll</include>
-                    <visible>!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]</visible>
+                    <visible>[!Skin.HasSetting(nuvio.info.hideratings) + [[!String.IsEmpty(Window(home).Property(lucent.omdb.mcu)) + !Skin.HasSetting(lucent.rate.hide.mcu)] | [!String.IsEmpty(Window(home).Property(lucent.omdb.lb)) + !Skin.HasSetting(lucent.rate.hide.lb)]]] | [Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
                     <animation effect="slide" start="0,0" end="0,56" time="0" condition="String.IsEqual(ListItem.DBType,episode)">Conditional</animation>
                 </control>
 
@@ -723,6 +777,23 @@
                         <textcolor>text2</textcolor>
                         <label>$VAR[ItemDuration]</label>
                         <visible>Integer.IsGreater(ListItem.Duration(mins),0)</visible>
+                    </control>
+                    <!-- 3.0.28: when the film or episode ends if you start (or resume) it now; Kodi works out the time -->
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font_label</font>
+                        <textcolor>text4</textcolor>
+                        <label>•</label>
+                        <visible>$EXP[LucentShowEndTime]</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font_label</font>
+                        <textcolor>text</textcolor>
+                        <label>$LOCALIZE[31957] $VAR[LucentEndTime]</label>
+                        <visible>$EXP[LucentShowEndTime]</visible>
                     </control>
                     <control type="label">
                         <width>auto</width>

@@ -264,6 +264,11 @@
         <value condition="!String.IsEmpty(Window(home).Property(nuvio.info.plot))">$INFO[Window(home).Property(nuvio.info.plot)]</value>
         <value>$INFO[ListItem.Plot]</value>
     </variable>
+    <!-- 3.0.28: "ends at" on the info page (Skin settings > Lists and info page > Details page) -->
+    <variable name="LucentEndTime">
+        <value condition="ListItem.IsResumable">$INFO[ListItem.EndTimeResume]</value>
+        <value>$INFO[ListItem.EndTime]</value>
+    </variable>
     <variable name="ItemDuration">
         <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)]u $INFO[ListItem.Duration(mm)]m</value>
         <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins)] min</value>
@@ -709,6 +714,66 @@
     </variable>
     <variable name="SSF1238_text4">
         <value condition="Control.HasFocus(1238)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1239_text">
+        <value condition="Control.HasFocus(1239)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1239_text3">
+        <value condition="Control.HasFocus(1239)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1239_text4">
+        <value condition="Control.HasFocus(1239)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1240_text">
+        <value condition="Control.HasFocus(1240)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1240_text3">
+        <value condition="Control.HasFocus(1240)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1240_text4">
+        <value condition="Control.HasFocus(1240)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1241_text">
+        <value condition="Control.HasFocus(1241)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1241_text3">
+        <value condition="Control.HasFocus(1241)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1241_text4">
+        <value condition="Control.HasFocus(1241)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1242_text">
+        <value condition="Control.HasFocus(1242)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1242_text3">
+        <value condition="Control.HasFocus(1242)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1242_text4">
+        <value condition="Control.HasFocus(1242)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1243_text">
+        <value condition="Control.HasFocus(1243)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1243_text3">
+        <value condition="Control.HasFocus(1243)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1243_text4">
+        <value condition="Control.HasFocus(1243)">on_focus</value>
         <value>text4</value>
     </variable>
     <variable name="SSF1216_text">
@@ -1294,6 +1359,8 @@
     <variable name="SvcPillBg713"><value condition="String.IsEqual(Window.Property(svc.cat),top)">FFFFFFFF</value><value>1FFFFFFF</value></variable>
     <variable name="SvcPillText713"><value condition="String.IsEqual(Window.Property(svc.cat),top)">FF111111</value><value>FFFFFFFF</value></variable>
     <!-- player menu: the play / pause button shows play while paused -->
+    <expression name="LucentShowEndTime">Integer.IsGreater(ListItem.Duration(mins),0) + !Skin.HasSetting(lucent.endtime.off) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]</expression>
+    <expression name="LucentKenBurns">!Skin.HasSetting(lucent.kenburns.off) + !Skin.HasSetting(lucent.lite)</expression>
     <expression name="OSDShowPlay">Player.Paused | Player.Forwarding | Player.Rewinding</expression>
     <!-- side menu: Lucent's own icons take the text colour, a picture of your own keeps its colours -->
     <variable name="MenuIconText3">

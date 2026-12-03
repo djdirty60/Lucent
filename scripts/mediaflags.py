@@ -251,9 +251,53 @@ def fill(ident):
     HOME.setProperty(P + "for", ident)
 
 
+# 3.0.28: the scores of the info page as rings that fill up (Skin settings > Lists and info page > Details page)
+RINGS = (("imdb", "IMDb", "FFF5C518", 10), ("tmdb", "TMDb", "FF01B4E4", 10), ("trakt", "Trakt", "FFED2224", 10),
+         ("rt", "RT", "FFFA320A", 100), ("rta", "Popcorn", "FFF7B500", 100), ("mc", "MC", "FF66CC33", 100),
+         ("mcu", "MC users", "FF66CC33", 10), ("lb", "Letterboxd", "FF00E054", 5))
+MAX_RINGS = 6
+
+
+def _number(text):
+    m = re.search(r"\d+(?:[.,]\d+)?", str(text or ""))
+    return float(m.group(0).replace(",", ".")) if m else None
+
+
+def rings(shown):
+    """Fill lucent.ring.N.{v,s,c,n} (value as shown, ring step 5-100, colour, name) for the scores of this title."""
+    out = []
+    if shown and cond("Skin.HasSetting(lucent.scores.rings) + !Skin.HasSetting(nuvio.info.hideratings)"):
+        for key, name, colour, scale in RINGS:
+            if cond(f"Skin.HasSetting(lucent.rate.hide.{key})"):
+                continue
+            if key in ("tmdb", "trakt"):
+                value = label(f"ListItem.Rating({key})")
+            elif key == "imdb":
+                value = label("ListItem.Rating(imdb)") or HOME.getProperty("lucent.omdb.imdb")
+            else:
+                value = HOME.getProperty(f"lucent.omdb.{key}")
+            number = _number(value)
+            if not number:
+                continue
+            pct = max(0, min(100, number * 100 / scale))
+            shown_value = f"{number:.1f}" if scale in (10, 5) and key not in ("tmdb", "trakt") else f"{round(pct)}"
+            out.append((shown_value, str(max(5, int(round(pct / 5)) * 5)), colour, name))
+            if len(out) == MAX_RINGS:
+                break
+    for n in range(1, MAX_RINGS + 1):
+        values = out[n - 1] if n <= len(out) else ("", "", "", "")
+        for part, value in zip("vscn", values):
+            if HOME.getProperty(f"lucent.ring.{n}.{part}") != value:
+                HOME.setProperty(f"lucent.ring.{n}.{part}", value)
+    count = str(len(out)) if out else ""
+    if HOME.getProperty("lucent.ring.count") != count:
+        HOME.setProperty("lucent.ring.count", count)
+
+
 def info_tick():
     """3.0.26: the audio languages and the Dolby Vision profile (Kodi 22) of the title on the info page (pills)."""
     shown = cond("Window.IsVisible(movieinformation)")
+    rings(shown)
     for prop, text in (("info.alang", langs(label("ListItem.AudioLanguage")) if shown else ""),
                        ("info.dv", dv_detail(label("ListItem.HdrDetail")) if shown and label("ListItem.HdrType") == "dolbyvision" else "")):
         if HOME.getProperty(P + prop) != text:
