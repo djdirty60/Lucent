@@ -611,6 +611,36 @@ def season_state():
     else:
         HOME.clearProperty("lucent.s56.bell")
     season_status(ref)
+    season_watch()
+
+
+def season_watch():
+    """3.0.33: what you saw of the series on the season page (Kodi library): lucent.s56.eps.total / .watched /
+    .unwatched / .inprogress. The first button says Verder kijken, Afspelen or Opnieuw kijken from these; an add-on's
+    series (not in the library) clears them."""
+    keys = ("total", "watched", "unwatched", "inprogress")
+    try:
+        import libtools
+        dbid = libtools._find_show()
+    except Exception as error:  # noqa: BLE001
+        log(f"season watch: {error}")
+        dbid = 0
+    if not dbid:
+        for k in keys:
+            HOME.clearProperty(f"lucent.s56.eps.{k}")
+        return
+    def call(method, params):
+        try:
+            return json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}))).get("result") or {}
+        except Exception:  # noqa: BLE001
+            return {}
+    show = call("VideoLibrary.GetTVShowDetails", {"tvshowid": dbid, "properties": ["episode", "watchedepisodes"]}).get("tvshowdetails") or {}
+    total = int(show.get("episode") or 0)
+    watched = int(show.get("watchedepisodes") or 0)
+    busy = call("VideoLibrary.GetEpisodes", {"tvshowid": dbid, "filter": {"field": "inprogress", "operator": "true", "value": ""},
+                                             "limits": {"start": 0, "end": 1}}).get("limits", {}).get("total", 0)
+    for k, v in zip(keys, (total, watched, max(0, total - watched), busy)):
+        HOME.setProperty(f"lucent.s56.eps.{k}", str(v))
 
 
 SHOW_STATUS = {"ended": "Ended", "returning series": "Continuing", "canceled": "Cancelled", "cancelled": "Cancelled",

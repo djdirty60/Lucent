@@ -3288,6 +3288,15 @@
                 <textcolor>FFB8C2CC</textcolor>
                 <label>[UPPERCASE]$LOCALIZE[31976] · $INFO[Container(56).NumItems] $LOCALIZE[31562][/UPPERCASE]</label>
             </control>
+            <!-- 3.0.33: the logo of the series when there is one, else the title in big letters -->
+            <control type="image">
+                <left>96</left>
+                <top>142</top>
+                <width>640</width>
+                <height>96</height>
+                <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                <texture background="true">$INFO[Container(56).ListItem.Art(tvshow.clearlogo)]</texture>
+            </control>
             <control type="label">
                 <left>96</left>
                 <top>142</top>
@@ -3296,6 +3305,7 @@
                 <font>s56_title</font>
                 <textcolor>FFFFFFFF</textcolor>
                 <label>$INFO[Container(56).ListItem.TVShowTitle]</label>
+                <visible>String.IsEmpty(Container(56).ListItem.Art(tvshow.clearlogo))</visible>
             </control>
             <control type="grouplist">
                 <left>96</left>
@@ -3359,15 +3369,15 @@
                     <font>s56_meta</font>
                     <textcolor>FF6F7B87</textcolor>
                     <label>  ·  </label>
-                    <visible>Integer.IsGreater(Container(5698).ListItem.Property(UnWatchedEpisodes),0)</visible>
+                    <visible>Integer.IsGreater(Window(home).Property(lucent.s56.eps.watched),0) + Integer.IsGreater(Window(home).Property(lucent.s56.eps.unwatched),0)</visible>
                 </control>
                 <control type="label">
                     <width>auto</width>
                     <height>34</height>
                     <font>s56_metab</font>
                     <textcolor>FFFFFFFF</textcolor>
-                    <label>$LOCALIZE[31978] $INFO[Container(5698).ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31979]</label>
-                    <visible>Integer.IsGreater(Container(5698).ListItem.Property(UnWatchedEpisodes),0)</visible>
+                    <label>$LOCALIZE[31978] $INFO[Window(home).Property(lucent.s56.eps.unwatched)] $LOCALIZE[31979]</label>
+                    <visible>Integer.IsGreater(Window(home).Property(lucent.s56.eps.watched),0) + Integer.IsGreater(Window(home).Property(lucent.s56.eps.unwatched),0)</visible>
                 </control>
             </control>
             <control type="grouplist">
@@ -3420,7 +3430,7 @@
                         <texturenofocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
                         <animation effect="zoom" start="100" end="104" center="auto" time="150" tween="cubic" easing="out">Focus</animation>
                         <animation effect="zoom" start="104" end="100" center="auto" time="150" tween="cubic" easing="out">Unfocus</animation>
-                        <label>▶  $LOCALIZE[31565]</label>
+                        <label>▶  $VAR[LucentS56Play]</label>
                         <onfocus>RunScript(special://skin/scripts/agenda.py,state56)</onfocus>
                         <onclick>RunScript(special://skin/scripts/info.py,resumeshow)</onclick>
                     </control>

@@ -374,6 +374,29 @@
         <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)] u $INFO[ListItem.Duration(mm)] min</value>
         <value>$INFO[ListItem.Duration(mins)] min</value>
     </variable>
+    <variable name="Dlg32Fg3">
+        <value condition="Control.HasFocus(3)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="Dlg32Fg6">
+        <value condition="Control.HasFocus(6)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <!-- 3.0.33: the first button of the series page says what it does: Verder kijken only when an episode is half
+         seen or some episodes are seen and some not; Afspelen when nothing is seen yet; Opnieuw kijken when all are seen -->
+    <variable name="LucentS56Play">
+        <value condition="Integer.IsGreater(Window(home).Property(lucent.s56.eps.inprogress),0)">$LOCALIZE[31565]</value>
+        <value condition="Integer.IsGreater(Window(home).Property(lucent.s56.eps.watched),0) + Integer.IsGreater(Window(home).Property(lucent.s56.eps.unwatched),0)">$LOCALIZE[31565]</value>
+        <value condition="Integer.IsGreater(Window(home).Property(lucent.s56.eps.watched),0)">$LOCALIZE[31989]</value>
+        <value>$LOCALIZE[31990]</value>
+    </variable>
+    <variable name="Guide32Kicker">
+        <value condition="Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)">$LOCALIZE[31991] $INFO[ListItem.ChannelName] · $LOCALIZE[31978] $INFO[ListItem.EpgEventRemainingTime(mins)] min</value>
+        <value>$INFO[ListItem.ChannelName]$INFO[ListItem.StartTime, · ,]</value>
+    </variable>
+    <variable name="Guide32Episode">
+        <value condition="!String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode)">[COLOR FF6F7B87]  ·  [/COLOR]S$INFO[ListItem.Season] $LOCALIZE[31992]$INFO[ListItem.Episode]</value>
+    </variable>
     <variable name="LiveRes">
         <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
         <value>$INFO[VideoPlayer.VideoResolution]P</value>

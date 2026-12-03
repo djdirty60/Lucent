@@ -334,11 +334,13 @@ def run(show=False):
     while not monitor.abortRequested():                          # back from a choice returns here, back here closes
         home = xbmcgui.Window(10000)
         home.setProperty("lucent.smallselect", "1")             # DialogSelect: compact, in the middle of the screen
+        home.setProperty("lucent.select.kicker", item.title or item.show_title or "")   # 3.0.33: small line above 'Opties'
         shown = time.time()
         try:
             pick = xbmcgui.Dialog().select(tr("options"), [label for _key, label in choices], preselect=pick)
         finally:
             home.clearProperty("lucent.smallselect")
+            home.clearProperty("lucent.select.kicker")
         if pick < 0:
             return
         # 3.0.31: a menu that answers at once was closed by something else (Kodi closing its dialogs, a second copy):

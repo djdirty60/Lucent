@@ -281,7 +281,7 @@ def _number(text):
 
 
 def rings(shown):
-    """Fill lucent.ring.N.{v,s,c,n} (value as shown, ring step 5-100, colour, name) for the scores of this title."""
+    """Fill lucent.ring.N.{v,s,c,n,l} (value as shown, ring step 5-100, colour, name, logo) for the scores of this title."""
     out = []
     if shown and cond("Skin.HasSetting(lucent.scores.rings) + !Skin.HasSetting(nuvio.info.hideratings)"):
         for key, name, colour, scale in RINGS:
@@ -298,12 +298,17 @@ def rings(shown):
                 continue
             pct = max(0, min(100, number * 100 / scale))
             shown_value = f"{number:.1f}" if scale in (10, 5) and key not in ("tmdb", "trakt") else f"{round(pct)}"
-            out.append((shown_value, str(max(5, int(round(pct / 5)) * 5)), colour, name))
+            # 3.0.33: the logo of the site instead of its name, when you have the rating logos (Skin settings)
+            logo_key = key
+            if key in ("rt", "rta") and HOME.getProperty(f"lucent.omdb.{key}c") == "FFE5484D":
+                logo_key = "rt_rotten" if key == "rt" else "rta_spilt"
+            logo = HOME.getProperty(f"nuvio.logo.{logo_key}") or HOME.getProperty(f"nuvio.logo.{key}")
+            out.append((shown_value, str(max(5, int(round(pct / 5)) * 5)), colour, name, logo))
             if len(out) == MAX_RINGS:
                 break
     for n in range(1, MAX_RINGS + 1):
-        values = out[n - 1] if n <= len(out) else ("", "", "", "")
-        for part, value in zip("vscn", values):
+        values = out[n - 1] if n <= len(out) else ("", "", "", "", "")
+        for part, value in zip("vscnl", values):
             if HOME.getProperty(f"lucent.ring.{n}.{part}") != value:
                 HOME.setProperty(f"lucent.ring.{n}.{part}", value)
     count = str(len(out)) if out else ""
