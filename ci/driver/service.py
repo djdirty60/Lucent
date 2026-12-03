@@ -14444,6 +14444,36 @@ def look30_test():
     log("look30: " + json.dumps(out))
 
 
+def seasonopts_test():
+    """3.0.30: Options button on the seasons page of a series in the library."""
+    out = {}
+    rpc = lambda m, p: json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p})))
+    shows = rpc("VideoLibrary.GetTVShows", {"properties": ["title"]}).get("result", {}).get("tvshows") or []
+    out["shows"] = [(x["tvshowid"], x["label"]) for x in shows[:3]]
+    if shows:
+        sid = shows[0]["tvshowid"]
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin(f"ActivateWindow(Videos,videodb://tvshows/titles/{sid}/,return)")
+        mon.waitForAbort(4)
+        out["content"] = lab("Container.Content")
+        out["view"] = lab("Container.ViewMode")
+        out["showdbid"] = lab("Container(56).ListItem.TvShowDBID")
+        out["button"] = cond("Control.IsVisible(5615)")
+        xbmc.executebuiltin("SetFocus(5615)")
+        mon.waitForAbort(1)
+        out["focus"] = lab("System.CurrentControlId")
+        shot("30-seasons-options")
+        xbmc.executebuiltin("RunScript(special://skin/scripts/options.py,show)")
+        mon.waitForAbort(3)
+        out["dialog"] = cond("Window.IsVisible(selectdialog)")
+        out["items"] = [lab(f"Container(3).ListItemAbsolute({n}).Label") for n in range(5)]
+        shot("30-seasons-options-menu")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+    log("seasonopts: " + json.dumps(out))
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
+
 def safe(test):
     if ONLY is not None and test.__name__ not in ONLY:
         return
@@ -14521,6 +14551,7 @@ def main():
     safe(look28_test)
     safe(look29_test)
     safe(look30_test)
+    safe(seasonopts_test)
     safe(iconstyle_test)
     safe(wrap43_test)
     safe(viewflash_test)

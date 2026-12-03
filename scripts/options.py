@@ -2,6 +2,7 @@
 """Lucent: the Options button on the info page of a film, series, season, episode or collection in the Kodi library.
 
     RunScript(special://skin/scripts/options.py)
+    RunScript(special://skin/scripts/options.py,show)    3.0.30: the series of the seasons page (Options button there)
 
 The same choices as Kodi's own Manage menu (which Kodi only offers from a list's context menu):
   Edit title  ·  Edit sort title  ·  Choose art  ·  Remove from library
@@ -76,7 +77,21 @@ def info(label):
 
 
 class Item:
-    def __init__(self):
+    def __init__(self, show=False):
+        self.show_mode = show
+        if show:
+            # 3.0.30: the Options button of the seasons page: the series itself, not the season under the cursor
+            self.kind = "tvshow"
+            self.dbid = int(info("TvShowDBID") or 0)
+            self.title = info("TVShowTitle")
+            self.season = 0
+            self.episode = 0
+            self.show_dbid = self.dbid
+            self.show_title = self.title
+            details = (rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": self.dbid, "properties": ["file", "uniqueid"]}) or {}).get("tvshowdetails") or {} if self.dbid else {}
+            self.tmdb = str((details.get("uniqueid") or {}).get("tmdb") or "")
+            self.file = str(details.get("file") or "").replace("\\", "/")
+            return
         self.kind = info("DBType")
         self.dbid = int(info("DBID") or 0)
         self.title = info("Title") or info("Label")
@@ -112,7 +127,8 @@ class Item:
         out.append(("art", loc(CHOOSE_ART)))
         if self.kind in ("movie", "tvshow", "episode") or (self.kind == "season" and self.season >= 0):
             out.append(("remove", loc(REMOVE)))
-        out.append(("refresh", loc(184)))                  # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
+        if not self.show_mode:                              # the seasons page has no info page Refresh to click
+            out.append(("refresh", loc(184)))              # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
         return out
 
     def show_tmdb(self):
@@ -240,8 +256,8 @@ def reopen(item):
             return
 
 
-def run():
-    item = Item()
+def run(show=False):
+    item = Item(show)
     if not item.ok:
         log(f"not a library item ({item.kind} {item.dbid})")
         return
@@ -266,6 +282,8 @@ def run():
             changed = choose_art(item)
         elif key == "remove":
             if remove(item):
+                if item.show_mode:                          # the seasons of a removed series: back to the list
+                    xbmc.executebuiltin("Action(ParentDir)")
                 return
             continue
         elif key == "refresh":
@@ -273,9 +291,13 @@ def run():
             return
         if changed:
             time.sleep(0.2)
-            reopen(item)
+            if item.show_mode:
+                xbmc.executebuiltin("Container.Refresh")
+            else:
+                reopen(item)
             return
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    run(show=len(sys.argv) > 1 and sys.argv[1] == "show")

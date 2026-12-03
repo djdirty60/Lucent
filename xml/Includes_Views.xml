@@ -3430,6 +3430,22 @@
                         <onclick>SetFocus(56)</onclick>
                         <onclick>Action(Info)</onclick>
                     </control>
+                    <!-- 3.0.30: Options of the series (edit title, choose art, remove from library), as on its info page; only for a
+                         series in your Kodi library -->
+                    <control type="button" id="5615">
+                        <onback>SetFocus(56)</onback>
+                        <width>auto</width>
+                        <height>64</height>
+                        <font>font12_bold</font>
+                        <textcolor>text</textcolor>
+                        <focusedcolor>on_focus</focusedcolor>
+                        <textoffsetx>30</textoffsetx>
+                        <texturefocus border="32" colordiffuse="focus">pill64.png</texturefocus>
+                        <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
+                        <label>$LOCALIZE[31619]</label>
+                        <onclick>RunScript(special://skin/scripts/options.py,show)</onclick>
+                        <visible>!Skin.HasSetting(lucent.kids) + Integer.IsGreater(Container(56).ListItem.TvShowDBID,0)</visible>
+                    </control>
             </control>
             <!-- season tabs: the real container of this window -->
             <control type="list" id="56">
@@ -4455,9 +4471,11 @@
     <include name="MediaViews">
         <!-- 3.0.21 (#44): with "Remember view per kind" on, the list stays see-through until the remembered view is on
              screen (scripts/views.py marks the folder done), so a new folder no longer shows the default view first.
-             At most one second after the last key press; only while the helper's quick view loop runs. -->
+             At most one second after the last key press; only while the helper's quick view loop runs.
+             3.0.30: not while the new folder still loads - Kodi keeps the old list on screen then, so a slow add-on
+             (Lucent Video on a Fire TV Cube needs about a second) no longer leaves an empty screen while you browse -->
         <control type="group">
-        <animation effect="fade" start="100" end="0" time="0" condition="!Skin.HasSetting(lucent.view.remember.off) + !String.IsEmpty(Window(home).Property(lucent.view.guard)) + !String.IsEqual(Window(home).Property(lucent.view.done),Container.FolderPath) + !System.IdleTime(1)">Conditional</animation>
+        <animation effect="fade" start="100" end="0" time="0" condition="!Skin.HasSetting(lucent.view.remember.off) + !String.IsEmpty(Window(home).Property(lucent.view.guard)) + !String.IsEqual(Window(home).Property(lucent.view.done),Container.FolderPath) + !Container.IsUpdating + !System.IdleTime(1)">Conditional</animation>
         <include>View_56</include>
         <include>View_57</include>
         <include>View_51</include>
