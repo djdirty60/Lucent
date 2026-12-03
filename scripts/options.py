@@ -30,6 +30,8 @@ T = {
                     "[B]{0}[/B] van {1} uit de bibliotheek halen?\n\nHij blijft weg, ook na de volgende bibliotheekronde van de video-add-on. "
                     "Op je account verandert niets."),
     "season_word": ("season {0}", "seizoen {0}"),
+    "refresh_eps": ("Refresh the information of all episodes too?", "Ook de informatie van alle afleveringen vernieuwen?"),
+    "refreshing": ("Refreshing {0}...", "{0} wordt vernieuwd..."),
 }
 ART = {"poster": ("Poster", "Poster"), "fanart": ("Background", "Achtergrond"), "clearlogo": ("Logo", "Logo"),
        "landscape": ("Landscape", "Liggend"), "banner": ("Banner", "Banner"), "clearart": ("Clear art", "Clearart"),
@@ -147,8 +149,7 @@ class Item:
         out.append(("art", loc(CHOOSE_ART)))
         if self.kind in ("movie", "tvshow", "episode") or (self.kind == "season" and self.season >= 0):
             out.append(("remove", loc(REMOVE)))
-        if not self.show_mode:                              # the seasons page has no info page Refresh to click
-            out.append(("refresh", loc(184)))              # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
+        out.append(("refresh", loc(184)))                  # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
         return out
 
     def show_tmdb(self):
@@ -276,6 +277,35 @@ def reopen(item):
             return
 
 
+class _Watch(xbmc.Monitor):
+    """Notes when the video library changes (the refresh job of Kodi writes the series and its episodes)."""
+    def __init__(self):
+        super().__init__()
+        self.last = 0.0
+
+    def onNotification(self, sender, method, data):  # noqa: N802
+        if method in ("VideoLibrary.OnUpdate", "VideoLibrary.OnScanFinished"):
+            self.last = time.time()
+
+
+def refresh_show(item):
+    """3.0.31: Refresh on the seasons page: Kodi's own library refresh of the series (like Refresh on its info page),
+    optionally with all its episodes; afterwards the seasons page is reloaded."""
+    episodes = xbmcgui.Dialog().yesno(loc(184), tr("refresh_eps"))
+    watch = _Watch()
+    if rpc("VideoLibrary.RefreshTVShow", {"tvshowid": item.dbid, "refreshepisodes": bool(episodes)}) is None:
+        return
+    log(f"refresh tvshow {item.dbid} (episodes: {bool(episodes)})")
+    xbmcgui.Dialog().notification(item.title or loc(184), tr("refreshing", item.title or ""), xbmcgui.NOTIFICATION_INFO, 3000, False)
+    start = time.time()
+    while not watch.abortRequested() and time.time() - start < 180:   # wait for the job: first change, then 3 quiet s
+        if watch.waitForAbort(0.5):
+            return
+        if watch.last and time.time() - watch.last > 3:
+            break
+    xbmc.executebuiltin("Container.Refresh")
+
+
 def run(show=False):
     item = Item(show)
     if not item.ok:
@@ -307,7 +337,10 @@ def run(show=False):
                 return
             continue
         elif key == "refresh":
-            xbmc.executebuiltin("SendClick(movieinformation,6)")   # the info page's own Refresh (control 6)
+            if item.show_mode:                              # 3.0.31: the seasons page has no info page: refresh the series itself
+                refresh_show(item)
+            else:
+                xbmc.executebuiltin("SendClick(movieinformation,6)")   # the info page's own Refresh (control 6)
             return
         if changed:
             time.sleep(0.2)

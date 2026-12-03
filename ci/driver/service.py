@@ -14475,6 +14475,27 @@ def seasonopts_test():
         out["items"] = [lab(f"Container(3).ListItemAbsolute({n}).Label") for n in range(5)]
         shot("30-seasons-options-menu")
         xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+
+        class W(xbmc.Monitor):
+            def __init__(self):
+                super().__init__()
+                self.seen = []
+
+            def onNotification(self, sender, method, data):  # noqa: N802
+                if method.startswith("VideoLibrary."):
+                    self.seen.append(method)
+        w = W()
+        out["refresh_rpc"] = rpc("VideoLibrary.RefreshTVShow", {"tvshowid": sid, "refreshepisodes": False})
+        start = time.time()
+        while time.time() - start < 60 and not (w.seen and time.time() - start > 8):
+            mon.waitForAbort(0.5)
+        out["refresh_notes"] = w.seen[:10]
+        out["refresh_secs"] = round(time.time() - start, 1)
+        xbmc.executebuiltin("Container.Refresh")
+        mon.waitForAbort(3)
+        out["after_content"] = lab("Container.Content")
+        shot("31-seasons-after-refresh")
     log("seasonopts: " + json.dumps(out))
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
