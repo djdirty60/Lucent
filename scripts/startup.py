@@ -38,6 +38,26 @@ def season_page():
     xbmc.executebuiltin("Skin.SetString(lucent.flattenset,1)")
 
 
+# 3.0.32: the player bar of the new style shows by default only the buttons of the example: previous, 10 s back,
+# play, 30 s forward, next, subtitles, audio and video settings. The others are turned off once; you can turn them on
+# again in the skin settings (buttons of the player bar), Lucent does not touch them after that.
+OSD_EXAMPLE_OFF = ("subsearch", "bookmarks", "stats", "sleep", "info", "replay", "intromark", "creditsmark")
+
+
+def osd_example():
+    if _skin("lucent.osd.example"):
+        return
+    for key in OSD_EXAMPLE_OFF:
+        xbmc.executebuiltin(f"Skin.SetBool(lucent.osd.hide.{key})")
+    xbmc.executebuiltin("Skin.SetString(lucent.osd.example,1)")
+    try:
+        import settings
+        settings.osd_label()
+    except Exception as error:  # noqa: BLE001
+        log(f"osd label: {error}")
+    log("player bar: buttons of the example (" + ", ".join(OSD_EXAMPLE_OFF) + " turned off once)")
+
+
 LUCENT_ADDONS = ("skin.lucent", "plugin.video.lucent", "service.subtitles.lucent", "repository.lucent", "screensaver.lucent")
 
 
@@ -192,6 +212,7 @@ def run():
     if first_start():
         return
     step("season page", season_page)
+    step("player bar buttons", osd_example)
     step("fresh icons", fresh_icons)
     import keymap
     step("keymap", keymap.main)
