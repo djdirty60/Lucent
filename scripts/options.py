@@ -21,6 +21,7 @@ LV = "plugin.video.lucent"          # its library: special://profile/addon_data/
 T = {
     "options": ("Options", "Opties"),
     "saved": ("Saved", "Opgeslagen"),
+    "not_saved": ("Not saved: {0}", "Niet opgeslagen: {0}"),
     "none": ("None (remove this picture)", "Geen (deze afbeelding weghalen)"),
     "nothing": ("No pictures found for this type", "Geen afbeeldingen gevonden voor dit soort"),
     "remove_q": ("Remove [B]{0}[/B] from the library?", "[B]{0}[/B] uit de bibliotheek halen?"),
@@ -30,6 +31,8 @@ T = {
                     "[B]{0}[/B] van {1} uit de bibliotheek halen?\n\nHij blijft weg, ook na de volgende bibliotheekronde van de video-add-on. "
                     "Op je account verandert niets."),
     "season_word": ("season {0}", "seizoen {0}"),
+    "refresh_eps": ("Refresh the information of all episodes too?", "Ook de informatie van alle afleveringen vernieuwen?"),
+    "refreshing": ("Refreshing {0}...", "{0} wordt vernieuwd..."),
 }
 ART = {"poster": ("Poster", "Poster"), "fanart": ("Background", "Achtergrond"), "clearlogo": ("Logo", "Logo"),
        "landscape": ("Landscape", "Liggend"), "banner": ("Banner", "Banner"), "clearart": ("Clear art", "Clearart"),
@@ -59,15 +62,20 @@ def log(text):
     xbmc.log(f"[skin.lucent] options: {text}", xbmc.LOGINFO)
 
 
+LAST_ERROR = [""]
+
+
 def rpc(method, params):
     request = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
     try:
         answer = json.loads(xbmc.executeJSONRPC(json.dumps(request)))
     except Exception as error:  # noqa: BLE001
         log(f"{method}: {error}")
+        LAST_ERROR[0] = str(error)
         return None
     if "error" in answer:
-        log(f"{method}: {answer['error']}")
+        log(f"{method} {json.dumps(params)[:200]}: {answer['error']}")
+        LAST_ERROR[0] = str((answer["error"].get("data") or {}).get("stack", {}).get("message") or answer["error"].get("message") or "")
         return None
     return answer.get("result")
 
@@ -147,8 +155,7 @@ class Item:
         out.append(("art", loc(CHOOSE_ART)))
         if self.kind in ("movie", "tvshow", "episode") or (self.kind == "season" and self.season >= 0):
             out.append(("remove", loc(REMOVE)))
-        if not self.show_mode:                              # the seasons page has no info page Refresh to click
-            out.append(("refresh", loc(184)))              # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
+        out.append(("refresh", loc(184)))                  # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
         return out
 
     def show_tmdb(self):
@@ -168,13 +175,23 @@ def save(item, fields):
     if result is not None:
         xbmcgui.Dialog().notification(tr("options"), tr("saved"), xbmcgui.NOTIFICATION_INFO, 2000)
         return True
+    # 3.0.31: say so when Kodi refuses the change (before, the menu just came back as if nothing happened)
+    xbmcgui.Dialog().notification(tr("options"), tr("not_saved", LAST_ERROR[0] or "?"), xbmcgui.NOTIFICATION_ERROR, 6000)
     return False
+
+
+class _Closed(Exception):
+    """A dialog closed before anyone could use it."""
 
 
 def edit_text(item, field, heading):
     details = rpc(KIND[item.kind][1], dict(item.ref(), properties=[field])) or {}
     current = next(iter(details.values()), {}).get(field, "") if details else ""
+    shown = time.time()
     new = xbmcgui.Dialog().input(heading, defaultt=current or (item.title if field == "title" else ""))
+    if not new and time.time() - shown < 0.3:                # closed at once by something else: stop (see run)
+        raise _Closed()
+    log(f"edit {item.kind} {item.dbid} {field}: {current!r} -> {new!r}")
     if new is None or new == current or (field == "title" and not new.strip()):
         return False
     return save(item, {field: new.strip()})
@@ -276,6 +293,35 @@ def reopen(item):
             return
 
 
+class _Watch(xbmc.Monitor):
+    """Notes when the video library changes (the refresh job of Kodi writes the series and its episodes)."""
+    def __init__(self):
+        super().__init__()
+        self.last = 0.0
+
+    def onNotification(self, sender, method, data):  # noqa: N802
+        if method in ("VideoLibrary.OnUpdate", "VideoLibrary.OnScanFinished"):
+            self.last = time.time()
+
+
+def refresh_show(item):
+    """3.0.31: Refresh on the seasons page: Kodi's own library refresh of the series (like Refresh on its info page),
+    optionally with all its episodes; afterwards the seasons page is reloaded."""
+    episodes = xbmcgui.Dialog().yesno(loc(184), tr("refresh_eps"))
+    watch = _Watch()
+    if rpc("VideoLibrary.RefreshTVShow", {"tvshowid": item.dbid, "refreshepisodes": bool(episodes)}) is None:
+        return
+    log(f"refresh tvshow {item.dbid} (episodes: {bool(episodes)})")
+    xbmcgui.Dialog().notification(item.title or loc(184), tr("refreshing", item.title or ""), xbmcgui.NOTIFICATION_INFO, 3000, False)
+    start = time.time()
+    while not watch.abortRequested() and time.time() - start < 180:   # wait for the job: first change, then 3 quiet s
+        if watch.waitForAbort(0.5):
+            return
+        if watch.last and time.time() - watch.last > 3:
+            break
+    xbmc.executebuiltin("Container.Refresh")
+
+
 def run(show=False):
     item = Item(show)
     if not item.ok:
@@ -283,22 +329,35 @@ def run(show=False):
         return
     choices = item.choices()
     pick = 0
-    while True:                                                  # back from a choice returns here, back here closes
+    monitor = xbmc.Monitor()
+    quick = 0
+    while not monitor.abortRequested():                          # back from a choice returns here, back here closes
         home = xbmcgui.Window(10000)
         home.setProperty("lucent.smallselect", "1")             # DialogSelect: compact, in the middle of the screen
+        shown = time.time()
         try:
             pick = xbmcgui.Dialog().select(tr("options"), [label for _key, label in choices], preselect=pick)
         finally:
             home.clearProperty("lucent.smallselect")
         if pick < 0:
             return
+        # 3.0.31: a menu that answers at once was closed by something else (Kodi closing its dialogs, a second copy):
+        # nobody chose. Without this check the menu and the keyboard kept opening and closing each other.
+        quick = quick + 1 if time.time() - shown < 0.3 else 0
+        if quick >= 2:
+            log("menu closed by something else, stopped")
+            return
         key = choices[pick][0]
         changed = False
-        if key == "title":
-            changed = edit_text(item, "title", loc(EDIT_TITLE))
-        elif key == "sorttitle":
-            changed = edit_text(item, "sorttitle", loc(EDIT_SORT))
-        elif key == "art":
+        try:
+            if key == "title":
+                changed = edit_text(item, "title", loc(EDIT_TITLE))
+            elif key == "sorttitle":
+                changed = edit_text(item, "sorttitle", loc(EDIT_SORT))
+        except _Closed:
+            log("keyboard closed by something else, stopped")
+            return
+        if key == "art":
             changed = choose_art(item)
         elif key == "remove":
             if remove(item):
@@ -307,7 +366,10 @@ def run(show=False):
                 return
             continue
         elif key == "refresh":
-            xbmc.executebuiltin("SendClick(movieinformation,6)")   # the info page's own Refresh (control 6)
+            if item.show_mode:                              # 3.0.31: the seasons page has no info page: refresh the series itself
+                refresh_show(item)
+            else:
+                xbmc.executebuiltin("SendClick(movieinformation,6)")   # the info page's own Refresh (control 6)
             return
         if changed:
             time.sleep(0.2)
@@ -318,6 +380,20 @@ def run(show=False):
             return
 
 
+BUSY = "lucent.options.busy"
+
+
 if __name__ == "__main__":
     import sys
-    run(show=len(sys.argv) > 1 and sys.argv[1] == "show")
+    # 3.0.31: one Options menu at a time. On a slow box the menu takes about 2 s to come up; pressing OK again started a
+    # second copy, and two copies sharing Kodi's one keyboard kept closing and reopening it (Kodi had to be restarted).
+    _home = xbmcgui.Window(10000)
+    _busy = _home.getProperty(BUSY)
+    if _busy and time.time() - float(_busy or 0) < 600:
+        log("already open, second press ignored")
+    else:
+        _home.setProperty(BUSY, str(time.time()))
+        try:
+            run(show=len(sys.argv) > 1 and sys.argv[1] == "show")
+        finally:
+            _home.clearProperty(BUSY)

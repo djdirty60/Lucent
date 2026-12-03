@@ -3427,8 +3427,10 @@
                         <texturefocus border="32" colordiffuse="focus">pill64.png</texturefocus>
                         <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
                         <label>$LOCALIZE[31566]</label>
-                        <onclick>SetFocus(56)</onclick>
-                        <onclick>Action(Info)</onclick>
+                        <!-- 3.0.31: a series in the library: its own info page (the season under the cursor has almost no info) -->
+                        <onclick condition="String.StartsWith(Container.FolderPath,videodb://tvshows/)">RunScript(special://skin/scripts/libtools.py,showinfo)</onclick>
+                        <onclick condition="!String.StartsWith(Container.FolderPath,videodb://tvshows/)">SetFocus(56)</onclick>
+                        <onclick condition="!String.StartsWith(Container.FolderPath,videodb://tvshows/)">Action(Info)</onclick>
                     </control>
                     <!-- 3.0.30: Options of the series (edit title, choose art, remove from library), as on its info page; only for a
                          series in your Kodi library -->
