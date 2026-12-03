@@ -285,6 +285,95 @@
         <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)]u $INFO[ListItem.Duration(mm)]m</value>
         <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins)] min</value>
     </variable>
+    <!-- 3.0.32: player bar in the new style: a small line above the title (FILM · GEPAUZEERD) and one quiet line with
+         picture and sound above the progress bar (4K | DOLBY VISION | TRUEHD ATMOS 7.1 | NL ONDERTITELS) -->
+    <variable name="PlayerKicker">
+        <value condition="VideoPlayer.Content(episodes) + Player.Paused">$LOCALIZE[31972] · $LOCALIZE[31973]</value>
+        <value condition="VideoPlayer.Content(episodes)">$LOCALIZE[31972]</value>
+        <value condition="VideoPlayer.Content(movies) + Player.Paused">$LOCALIZE[31971] · $LOCALIZE[31973]</value>
+        <value condition="VideoPlayer.Content(movies)">$LOCALIZE[31971]</value>
+        <value condition="Player.Paused">$LOCALIZE[31973]</value>
+    </variable>
+    <variable name="PlayerChapter">
+        <value condition="String.IsEqual(Player.Chapter,01) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 1 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,02) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 2 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,03) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 3 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,04) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 4 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,05) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 5 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,06) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 6 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,07) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 7 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,08) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 8 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,09) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 9 · $INFO[Player.ChapterName]</value>
+        <value condition="!String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] $INFO[Player.Chapter] · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,01)">$LOCALIZE[31975] 1</value>
+        <value condition="String.IsEqual(Player.Chapter,02)">$LOCALIZE[31975] 2</value>
+        <value condition="String.IsEqual(Player.Chapter,03)">$LOCALIZE[31975] 3</value>
+        <value condition="String.IsEqual(Player.Chapter,04)">$LOCALIZE[31975] 4</value>
+        <value condition="String.IsEqual(Player.Chapter,05)">$LOCALIZE[31975] 5</value>
+        <value condition="String.IsEqual(Player.Chapter,06)">$LOCALIZE[31975] 6</value>
+        <value condition="String.IsEqual(Player.Chapter,07)">$LOCALIZE[31975] 7</value>
+        <value condition="String.IsEqual(Player.Chapter,08)">$LOCALIZE[31975] 8</value>
+        <value condition="String.IsEqual(Player.Chapter,09)">$LOCALIZE[31975] 9</value>
+        <value>$LOCALIZE[31975] $INFO[Player.Chapter]</value>
+    </variable>
+    <variable name="PlayerTechHdr">
+        <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">   [COLOR FF4D5763]|[/COLOR]   Dolby Vision$INFO[Window(home).Property(lucent.player.dv), ,]</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">   [COLOR FF4D5763]|[/COLOR]   HDR10+</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">   [COLOR FF4D5763]|[/COLOR]   HDR10</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">   [COLOR FF4D5763]|[/COLOR]   HLG</value>
+        <value condition="!String.IsEmpty(VideoPlayer.HdrType)">   [COLOR FF4D5763]|[/COLOR]   $INFO[VideoPlayer.HdrType]</value>
+    </variable>
+    <variable name="PlayerTechCodec">
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,truehd)">TrueHD</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,eac3)">DD+</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,ac3)">DD</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma)">DTS-HD MA</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_hra)">DTS-HD HRA</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dts)">DTS</value>
+        <value>$INFO[VideoPlayer.AudioCodec]</value>
+    </variable>
+    <variable name="PlayerTechAudio">
+        <value condition="String.IsEmpty(VideoPlayer.AudioCodec)"></value>
+        <value condition="String.Contains(VideoPlayer.AudioCodec,atmos)">   [COLOR FF4D5763]|[/COLOR]   $VAR[PlayerTechCodec] Atmos$VAR[PlayerTechCh]</value>
+        <value>   [COLOR FF4D5763]|[/COLOR]   $VAR[PlayerTechCodec]$VAR[PlayerTechCh]</value>
+    </variable>
+    <variable name="PlayerTechCh">
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,8)"> 7.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,6)"> 5.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,2)"> 2.0</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,1)"> 1.0</value>
+    </variable>
+    <variable name="PlayerTechSubs">
+        <value condition="!VideoPlayer.SubtitlesEnabled | String.IsEmpty(VideoPlayer.SubtitlesLanguage)"></value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,Dutch) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Nederlands) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Flemish)">   [COLOR FF4D5763]|[/COLOR]   NL $LOCALIZE[31974]</value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,English) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Engels)">   [COLOR FF4D5763]|[/COLOR]   EN $LOCALIZE[31974]</value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,German) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Duits)">   [COLOR FF4D5763]|[/COLOR]   DE $LOCALIZE[31974]</value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,French) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Frans)">   [COLOR FF4D5763]|[/COLOR]   FR $LOCALIZE[31974]</value>
+        <value>   [COLOR FF4D5763]|[/COLOR]   $INFO[VideoPlayer.SubtitlesLanguage] $LOCALIZE[31974]</value>
+    </variable>
+    <!-- 3.0.32: picture and sound of the chosen poster on the poster wall (4K | DOLBY VISION | TRUEHD 7.1) -->
+    <variable name="LucentWallTech">
+        <value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]$VAR[LucentWallHdr]$VAR[LucentWallAudio]</value>
+    </variable>
+    <variable name="LucentWallHdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">   [COLOR FF4D5763]|[/COLOR]   DV</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">   [COLOR FF4D5763]|[/COLOR]   HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">   [COLOR FF4D5763]|[/COLOR]   HDR10</value>
+        <value condition="!String.IsEmpty(ListItem.HdrType)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.HdrType]</value>
+    </variable>
+    <variable name="LucentWallAudio">
+        <value condition="String.Contains(ListItem.AudioCodec,atmos)">   [COLOR FF4D5763]|[/COLOR]   Atmos</value>
+        <value condition="!String.IsEmpty(ListItem.AudioCodec)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.AudioCodec]</value>
+    </variable>
+    <variable name="LucentWallKind">
+        <value condition="Container.Content(movies)">$LOCALIZE[31986]</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31987]</value>
+        <value condition="Container.Content(sets)">$LOCALIZE[31988]</value>
+    </variable>
+    <variable name="LucentWallTime">
+        <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)] u $INFO[ListItem.Duration(mm)] min</value>
+        <value>$INFO[ListItem.Duration(mins)] min</value>
+    </variable>
     <variable name="LiveRes">
         <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
         <value>$INFO[VideoPlayer.VideoResolution]P</value>

@@ -149,6 +149,13 @@ class Trailers(xbmc.Player):
 
     # -- player callbacks: anything we did not start is not ours
     def onAVStarted(self):
+        # 3.0.32: the Dolby Vision profile for the player bar (Kodi 22: VideoPlayer.HdrDetail '7FEL' -> 'P7 FEL')
+        try:
+            from mediaflags import dv_detail
+            dv = dv_detail(xbmc.getInfoLabel("VideoPlayer.HdrDetail")) if xbmc.getInfoLabel("VideoPlayer.HdrType") == "dolbyvision" else ""
+            xbmcgui.Window(10000).setProperty("lucent.player.dv", dv)
+        except Exception as error:  # noqa: BLE001
+            log(f"player dv: {error}")
         # the YouTube add-on needs a few seconds to resolve; anything that starts much
         # later than our request was started by someone else
         if not (self.ours or self.requested):

@@ -530,7 +530,7 @@
     <!-- Top bar of media windows: folder name, item count, view / sort pills, clock -->
     <include name="MediaTopBar">
         <control type="label">
-            <visible>!Control.IsVisible(56) + !Skin.HasSetting(lucent.hidetopbar)</visible>
+            <visible>!Control.IsVisible(56) + !Control.IsVisible(52) + !Skin.HasSetting(lucent.hidetopbar)</visible>
             <left>96</left>
             <top>40</top>
             <width>1100</width>
@@ -548,7 +548,7 @@
             <font>font10</font>
             <textcolor>text4</textcolor>
             <label>$INFO[Container.NumItems,, $LOCALIZE[31036]]$VAR[LucentSortSuffix]</label>
-            <visible>!Control.IsVisible(56) + !Skin.HasSetting(lucent.hidetopbar) + ![String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.IsEqual(Container.FolderPath,videodb://movies/sets/)]</visible>
+            <visible>!Control.IsVisible(56) + !Control.IsVisible(52) + !Skin.HasSetting(lucent.hidetopbar) + ![String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.IsEqual(Container.FolderPath,videodb://movies/sets/)]</visible>
             <include>Anim_Window</include>
         </control>
         <!-- a film collection: how far you are; Kijk de volgende sits in the side menu -->
@@ -589,7 +589,7 @@
             <onleft>SetFocus(50)</onleft>
             <onleft>SetFocus(52)</onleft>
             <onleft>SetFocus(55)</onleft>
-            <visible>Control.IsVisible(50) | Control.IsVisible(52) | Control.IsVisible(55)</visible>
+            <visible>Control.IsVisible(50) | Control.IsVisible(55)</visible>
         </control>
     </include>
     <!-- Left side menu of media windows; included last so it sits on top -->
@@ -2365,273 +2365,374 @@
     </include>
     <!-- View 52: poster wall -->
     <include name="View_52">
+        <!-- 3.0.32: the poster wall exactly as the example: FILMS · 248, the name of the list, the quick choices (Kodi
+             library), five posters across, the chosen title at the right and a thin line that shows where you are -->
         <control type="group">
             <visible>Control.IsVisible(52)</visible>
             <control type="label">
                 <left>96</left>
-                <top>150</top>
-                <width>1300</width>
-                <height>48</height>
-                <font>font32</font>
-                <label>$VAR[ItemTitle]</label>
+                <top>60</top>
+                <width>1200</width>
+                <height>24</height>
+                <font>osd32_kick</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>[UPPERCASE]$VAR[LucentWallKind]$INFO[Container.NumItems, · ,][/UPPERCASE]</label>
             </control>
             <control type="label">
                 <left>96</left>
-                <top>198</top>
+                <top>90</top>
                 <width>1300</width>
-                <height>36</height>
-                <font>font12</font>
-                <textcolor>text3</textcolor>
-                <label>$INFO[ListItem.Year]$INFO[ListItem.Rating,   ★ ,]$VAR[LucentListScores]$INFO[ListItem.Genre,   ,]</label>
+                <height>66</height>
+                <font>wall_title</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Container.FolderName]</label>
             </control>
+            <control type="group">
+                <left>1420</left>
+                <top>290</top>
+                <control type="label">
+                    <left>0</left><top>0</top><width>410</width><height>24</height>
+                    <font>osd32_kick</font><textcolor>FFB8C2CC</textcolor>
+                    <label>[UPPERCASE]$LOCALIZE[31977][/UPPERCASE]</label>
+                </control>
+                <control type="label">
+                    <left>0</left><top>32</top><width>410</width><height>50</height>
+                    <font>wall_stitle</font><textcolor>FFFFFFFF</textcolor>
+                    <scroll>true</scroll>
+                    <label>$VAR[ItemTitle]</label>
+                </control>
+                <control type="grouplist">
+                    <left>0</left><top>96</top><width>410</width><height>30</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>0</itemgap>
+                    <usecontrolcoords>true</usecontrolcoords>
+                    <control type="label"><width>auto</width><height>30</height><font>wall_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[ListItem.Year]</label><visible>!String.IsEmpty(ListItem.Year)</visible></control>
+                    <control type="label"><width>auto</width><height>30</height><font>wall_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(ListItem.Year) + Integer.IsGreater(ListItem.Duration(mins),0)</visible></control>
+                    <control type="label"><width>auto</width><height>30</height><font>wall_meta</font><textcolor>FFDCE2E7</textcolor><label>$VAR[LucentWallTime]</label><visible>Integer.IsGreater(ListItem.Duration(mins),0)</visible></control>
+                    <control type="label"><width>auto</width><height>30</height><font>wall_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(ListItem.MPAA) + [!String.IsEmpty(ListItem.Year) | Integer.IsGreater(ListItem.Duration(mins),0)]</visible></control>
+                    <control type="button"><width>auto</width><height>28</height><top>1</top><font>s56_age</font><textoffsetx>9</textoffsetx><textcolor>FFDCE2E7</textcolor><disabledcolor>FFDCE2E7</disabledcolor><align>center</align><aligny>center</aligny><texturenofocus border="8">s56_age.png</texturenofocus><texturefocus border="8">s56_age.png</texturefocus><enable>false</enable><label>$INFO[ListItem.MPAA]</label><visible>!String.IsEmpty(ListItem.MPAA)</visible></control>
+                </control>
+                <control type="label">
+                    <left>0</left><top>138</top><width>410</width><height>22</height>
+                    <font>wall_tech</font><textcolor>FFB8C2CC</textcolor>
+                    <label>[UPPERCASE]$VAR[LucentWallTech][/UPPERCASE]</label>
+                </control>
+                <control type="textbox">
+                    <left>0</left><top>176</top><width>410</width><height>190</height>
+                    <font>wall_plot</font><textcolor>FFDCE2E7</textcolor>
+                    <autoscroll>false</autoscroll>
+                    <label>$INFO[ListItem.Plot]</label>
+                </control>
+                <control type="group">
+                    <left>0</left><top>386</top><width>134</width><height>44</height>
+                    <visible>!String.IsEmpty(ListItem.Rating(imdb)) | !String.IsEmpty(ListItem.Rating)</visible>
+                    <control type="image"><left>0</left><top>0</top><width>134</width><height>44</height><texture border="22">pill44.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                    <control type="image"><left>16</left><top>9</top><width>59</width><height>26</height><texture>s56_imdb.png</texture><visible>!String.IsEmpty(ListItem.Rating(imdb))</visible></control>
+                    <control type="label"><left>85</left><top>0</top><width>60</width><height>44</height><aligny>center</aligny><font>s56_score</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Rating(imdb)]</label><visible>!String.IsEmpty(ListItem.Rating(imdb))</visible></control>
+                    <control type="label"><left>16</left><top>0</top><width>110</width><height>44</height><aligny>center</aligny><font>s56_score</font><textcolor>FFFFFFFF</textcolor><label>★ $INFO[ListItem.Rating]</label><visible>String.IsEmpty(ListItem.Rating(imdb))</visible></control>
+                </control>
+            </control>
+            <control type="scrollbar" id="6052">
+                <left>96</left>
+                <top>1036</top>
+                <width>1304</width>
+                <height>4</height>
+                <orientation>horizontal</orientation>
+                <texturesliderbackground border="2" colordiffuse="1FFFFFFF">pill6.png</texturesliderbackground>
+                <texturesliderbar border="2" colordiffuse="FFFFFFFF">pill6.png</texturesliderbar>
+                <texturesliderbarfocus border="2" colordiffuse="FFFFFFFF">pill6.png</texturesliderbarfocus>
+                <showonepage>false</showonepage>
+                <onup>52</onup>
+                <ondown>52</ondown>
+                <onleft>52</onleft>
+                <onright>52</onright>
+            </control>
+        </control>
+        <control type="grouplist" id="5200">
+            <left>96</left>
+            <top>178</top>
+            <width>1300</width>
+            <height>48</height>
+            <orientation>horizontal</orientation>
+            <itemgap>12</itemgap>
+            <ondown>52</ondown>
+            <onleft>9050</onleft>
+            <visible>Control.IsVisible(52) + [String.StartsWith(Container.FolderPath,videodb://movies/titles) | String.StartsWith(Container.FolderPath,videodb://tvshows/titles)]</visible>
+                <control type="button" id="5201">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FF0B1119</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31981]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,all)</onclick>
+                    <visible>!String.Contains(Container.FolderPath,xsp=)</visible>
+                </control>
+                <control type="button" id="5211">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31981]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,all)</onclick>
+                    <visible>![!String.Contains(Container.FolderPath,xsp=)]</visible>
+                </control>
+                <control type="button" id="5202">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FF0B1119</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31982]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,unwatched)</onclick>
+                    <visible>String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),unwatched)</visible>
+                </control>
+                <control type="button" id="5212">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31982]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,unwatched)</onclick>
+                    <visible>![String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),unwatched)]</visible>
+                </control>
+                <control type="button" id="5203">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FF0B1119</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31983]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,new)</onclick>
+                    <visible>String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),new)</visible>
+                </control>
+                <control type="button" id="5213">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31983]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,new)</onclick>
+                    <visible>![String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),new)]</visible>
+                </control>
+                <control type="button" id="5204">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FF0B1119</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>4K</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,4k)</onclick>
+                    <visible>String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),4k)</visible>
+                </control>
+                <control type="button" id="5214">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>4K</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,4k)</onclick>
+                    <visible>![String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),4k)]</visible>
+                </control>
+                <control type="button" id="5205">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FF0B1119</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31984]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,short)</onclick>
+                    <visible>String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),short)</visible>
+                </control>
+                <control type="button" id="5215">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31984]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,short)</onclick>
+                    <visible>![String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),short)]</visible>
+                </control>
+                <control type="button" id="5206">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FF0B1119</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31985]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,az)</onclick>
+                    <visible>String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),az)</visible>
+                </control>
+                <control type="button" id="5216">
+                    <width>auto</width>
+                    <height>48</height>
+                    <font>wall_chip</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <focusedcolor>FF0B1119</focusedcolor>
+                    <texturenofocus border="24" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <texturefocus border="24" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <label>$LOCALIZE[31985]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,chip,az)</onclick>
+                    <visible>![String.Contains(Container.FolderPath,xsp=) + String.IsEqual(Window(home).Property(lucent.chip),az)]</visible>
+                </control>
         </control>
         <control type="group" id="9252">
             <control type="panel" id="52">
-                <left>72</left>
-                <top>244</top>
-                <width>1672</width>
-                <height>836</height>
+                <left>87</left>
+                <top>281</top>
+                <width>1280</width>
+                <height>760</height>
                 <orientation>vertical</orientation>
                 <preloaditems>2</preloaditems>
                 <ondown>52</ondown>
-                <onup>52</onup>
-                <onright>60</onright>
+                <onup condition="Control.IsVisible(5200)">5200</onup>
+                <onup condition="!Control.IsVisible(5200)">52</onup>
+                <onright>52</onright>
                 <onleft>9050</onleft>
-                <pagecontrol>60</pagecontrol>
+                <pagecontrol>6052</pagecontrol>
                 <viewtype label="$LOCALIZE[31033]">icon</viewtype>
                 <visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | [Container.Content(seasons) + Skin.HasSetting(lucent.seasontabs.off)]</visible>
                 <include>Anim_SlideUp</include>
-                <itemlayout width="236" height="343">
+                <itemlayout width="256" height="364">
                     <control type="group">
-                        <left>24</left>
-                        <top>24</top>
-                        <width>206</width>
-                        <height>309</height>
+                        <left>9</left>
+                        <top>9</top>
                         <control type="image">
-                            <left>0</left>
-                            <top>0</top>
-                            <width>206</width>
-                            <height>309</height>
-                            <texture diffuse="mask_poster.png">default_poster.png</texture>
+                            <left>0</left><top>0</top><width>226</width><height>330</height>
+                            <texture diffuse="wall_mask.png">white.png</texture>
+                            <colordiffuse>FF1A2230</colordiffuse>
                         </control>
                         <control type="image">
-                            <left>0</left>
-                            <top>0</top>
-                            <width>206</width>
-                            <height>309</height>
+                            <left>0</left><top>0</top><width>226</width><height>330</height>
                             <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
-                            <visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Art(thumb)) | !String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(landscape))</visible>
-                        </control>
-                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
-                            <control type="image"><left>0</left><top>0</top><width>206</width><height>309</height><texture diffuse="mask_poster.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
-                        <control type="image">
-                            <left>47</left>
-                            <top>98</top>
-                            <width>112</width>
-                            <height>112</height>
-                            <aspectratio>keep</aspectratio>
-                            <texture background="true">$INFO[ListItem.Icon]</texture>
-                            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape))</visible>
+                            <texture diffuse="wall_mask.png" background="true">$VAR[ItemPoster]</texture>
                         </control>
                         <control type="label">
-                            <left>16</left>
-                            <top>239</top>
-                            <width>174</width>
-                            <height>56</height>
-                            <font>font12_bold</font>
-                            <align>center</align>
-                            <selectedcolor>text</selectedcolor>
+                            <left>16</left><top>284</top><width>198</width><height>32</height>
+                            <font>wall_ptitle</font><textcolor>FFFFFFFF</textcolor><shadowcolor>80000000</shadowcolor>
+                            <aligny>bottom</aligny>
                             <label>$INFO[ListItem.Label]</label>
-                            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape))</visible>
-                        </control>
-                        <control type="image">
-                            <left>0</left>
-                            <top>0</top>
-                            <width>206</width>
-                            <height>309</height>
-                            <texture border="14">rr14.png</texture>
-                            <colordiffuse>26000000</colordiffuse>
                         </control>
                         <control type="progress">
-                            <left>16</left>
-                            <top>289</top>
-                            <width>174</width>
-                            <height>6</height>
+                            <left>16</left><top>318</top><width>194</width><height>6</height>
                             <info>ListItem.PercentPlayed</info>
                             <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
                         </control>
-                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
-                        <control type="progress">
-                            <left>16</left>
-                            <top>289</top>
-                            <width>174</width>
-                            <height>6</height>
-                            <info>ListItem.Property(WatchedProgress)</info>
-                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
-                        </control>
-                        <!-- Percentage watched (issue #7) -->
-                        <control type="group"><left>16</left><top>249</top><visible>!Skin.HasSetting(lucent.pct.off) + !$EXP[LucentBadgePoster] + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[LucentPct]%</label></control></control>
                         <control type="image">
-                            <left>154</left>
-                            <top>12</top>
-                            <width>40</width>
-                            <height>40</height>
+                            <left>176</left><top>10</top><width>40</width><height>40</height>
                             <texture colordiffuse="$VAR[LucentWatchedColour]">$VAR[LucentWatchedTick]</texture>
-                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(lucent.watched.size))">Conditional</animation>
                             <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
                         </control>
-                        <!-- lucent-newbadge: a series you watch with episodes you have not seen yet -->
                         <control type="image">
-                            <left>82</left>
-                            <top>14</top>
-                            <width>112</width>
-                            <height>36</height>
-                            <texture border="18" colordiffuse="red">pill44.png</texture>
-                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
-                        </control>
-                        <control type="label">
-                            <left>82</left>
-                            <top>14</top>
-                            <width>112</width>
-                            <height>36</height>
-                            <align>center</align>
-                            <aligny>center</aligny>
-                            <font>font10_bold</font>
-                            <textcolor>white</textcolor>
-                            <selectedcolor>white</selectedcolor>
-                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
-                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
-                        </control>
-                        <control type="image">
-                            <left>12</left>
-                            <top>12</top>
-                            <width>40</width>
-                            <height>40</height>
-                            <texture>buttons/play_fo.png</texture>
-                            <visible>ListItem.IsPlaying</visible>
+                            <left>0</left><top>0</top><width>226</width><height>330</height>
+                            <texture diffuse="wall_mask.png">white.png</texture>
+                            <colordiffuse>66000000</colordiffuse>
                         </control>
                     </control>
                 </itemlayout>
-                <focusedlayout width="236" height="343">
+                <focusedlayout width="256" height="364">
                     <control type="group">
-                        <left>24</left>
-                        <top>24</top>
-                        <width>206</width>
-                        <height>309</height>
-                        <animation effect="zoom" start="100" end="106" center="auto" time="200" tween="cubic" easing="out">Focus</animation>
-                        <animation effect="zoom" start="106" end="100" center="auto" time="160" tween="cubic" easing="out">UnFocus</animation>
+                        <left>9</left>
+                        <top>9</top>
                         <control type="image">
-                            <left>-24</left>
-                            <top>-24</top>
-                            <width>254</width>
-                            <height>357</height>
-                            <texture border="38">rr14_glow.png</texture>
-                            <colordiffuse>glow</colordiffuse>
+                            <left>0</left><top>0</top><width>226</width><height>330</height>
+                            <texture diffuse="wall_mask.png">white.png</texture>
+                            <colordiffuse>FF1A2230</colordiffuse>
                         </control>
                         <control type="image">
-                            <left>0</left>
-                            <top>0</top>
-                            <width>206</width>
-                            <height>309</height>
-                            <texture diffuse="mask_poster.png">default_poster.png</texture>
-                        </control>
-                        <control type="image">
-                            <left>0</left>
-                            <top>0</top>
-                            <width>206</width>
-                            <height>309</height>
+                            <left>0</left><top>0</top><width>226</width><height>330</height>
                             <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
-                            <visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Art(thumb)) | !String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(landscape))</visible>
-                        </control>
-                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
-                            <control type="image"><left>0</left><top>0</top><width>206</width><height>309</height><texture diffuse="mask_poster.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
-                        <control type="image">
-                            <left>47</left>
-                            <top>98</top>
-                            <width>112</width>
-                            <height>112</height>
-                            <aspectratio>keep</aspectratio>
-                            <texture background="true">$INFO[ListItem.Icon]</texture>
-                            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape))</visible>
+                            <texture diffuse="wall_mask.png" background="true">$VAR[ItemPoster]</texture>
                         </control>
                         <control type="label">
-                            <left>16</left>
-                            <top>239</top>
-                            <width>174</width>
-                            <height>56</height>
-                            <font>font12_bold</font>
-                            <align>center</align>
-                            <selectedcolor>text</selectedcolor>
+                            <left>16</left><top>284</top><width>198</width><height>32</height>
+                            <font>wall_ptitle</font><textcolor>FFFFFFFF</textcolor><shadowcolor>80000000</shadowcolor>
+                            <aligny>bottom</aligny>
                             <label>$INFO[ListItem.Label]</label>
-                            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape))</visible>
-                        </control>
-                        <control type="image">
-                            <left>0</left>
-                            <top>0</top>
-                            <width>206</width>
-                            <height>309</height>
-                            <texture border="14">rr14_edge.png</texture>
-                            <colordiffuse>text</colordiffuse>
                         </control>
                         <control type="progress">
-                            <left>16</left>
-                            <top>289</top>
-                            <width>174</width>
-                            <height>6</height>
+                            <left>16</left><top>318</top><width>194</width><height>6</height>
                             <info>ListItem.PercentPlayed</info>
                             <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
                         </control>
-                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
-                        <control type="progress">
-                            <left>16</left>
-                            <top>289</top>
-                            <width>174</width>
-                            <height>6</height>
-                            <info>ListItem.Property(WatchedProgress)</info>
-                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
-                        </control>
-                        <!-- Percentage watched (issue #7) -->
-                        <control type="group"><left>16</left><top>249</top><visible>!Skin.HasSetting(lucent.pct.off) + !$EXP[LucentBadgePoster] + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[LucentPct]%</label></control></control>
                         <control type="image">
-                            <left>154</left>
-                            <top>12</top>
-                            <width>40</width>
-                            <height>40</height>
+                            <left>176</left><top>10</top><width>40</width><height>40</height>
                             <texture colordiffuse="$VAR[LucentWatchedColour]">$VAR[LucentWatchedTick]</texture>
-                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(lucent.watched.size))">Conditional</animation>
                             <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
                         </control>
-                        <!-- lucent-newbadge: a series you watch with episodes you have not seen yet -->
                         <control type="image">
-                            <left>82</left>
-                            <top>14</top>
-                            <width>112</width>
-                            <height>36</height>
-                            <texture border="18" colordiffuse="red">pill44.png</texture>
-                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
-                        </control>
-                        <control type="label">
-                            <left>82</left>
-                            <top>14</top>
-                            <width>112</width>
-                            <height>36</height>
-                            <align>center</align>
-                            <aligny>center</aligny>
-                            <font>font10_bold</font>
-                            <textcolor>white</textcolor>
-                            <selectedcolor>white</selectedcolor>
-                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
-                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                            <left>-9</left><top>-9</top><width>244</width><height>348</height>
+                            <texture border="24">wall_outline.png</texture>
+                            <visible>Control.HasFocus(52)</visible>
                         </control>
                         <control type="image">
-                            <left>12</left>
-                            <top>12</top>
-                            <width>40</width>
-                            <height>40</height>
-                            <texture>buttons/play_fo.png</texture>
-                            <visible>ListItem.IsPlaying</visible>
+                            <left>0</left><top>0</top><width>226</width><height>330</height>
+                            <texture diffuse="wall_mask.png">white.png</texture>
+                            <colordiffuse>66000000</colordiffuse>
+                            <visible>!Control.HasFocus(52)</visible>
                         </control>
                     </control>
                 </focusedlayout>
@@ -3173,190 +3274,125 @@
 
     <!-- View 56: a series page - the seasons as tabs, the episodes of the chosen season below (an add-on season list) -->
     <include name="View_56">
+        <!-- 3.0.32: the series page exactly as the example: SERIE · 3 SEIZOENEN, the title, year · genre · age · episodes
+             to go, the scores, the buttons, the seasons as underlined tabs and the episodes as cards -->
         <control type="group">
             <visible>Control.IsVisible(56)</visible>
             <include>Anim_SlideLeft</include>
-            <control type="image">
+            <control type="label">
                 <left>96</left>
-                <top>60</top>
-                <width>640</width>
-                <height>160</height>
-                <aspectratio align="left" aligny="bottom">keep</aspectratio>
-                <texture background="true">$INFO[Container(56).ListItem.Art(tvshow.clearlogo)]</texture>
+                <top>110</top>
+                <width>1200</width>
+                <height>24</height>
+                <font>osd32_kick</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>[UPPERCASE]$LOCALIZE[31976] · $INFO[Container(56).NumItems] $LOCALIZE[31562][/UPPERCASE]</label>
             </control>
-            <control type="textbox">
+            <control type="label">
                 <left>96</left>
-                <top>60</top>
+                <top>142</top>
                 <width>1300</width>
-                <height>160</height>
-                <font>font60</font>
-                <aligny>bottom</aligny>
+                <height>92</height>
+                <font>s56_title</font>
+                <textcolor>FFFFFFFF</textcolor>
                 <label>$INFO[Container(56).ListItem.TVShowTitle]</label>
-                <visible>String.IsEmpty(Container(56).ListItem.Art(tvshow.clearlogo))</visible>
             </control>
             <control type="grouplist">
                 <left>96</left>
-                <top>240</top>
-                <width>1700</width>
+                <top>252</top>
+                <width>1400</width>
+                <height>34</height>
+                <orientation>horizontal</orientation>
+                <itemgap>0</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>s56_meta</font>
+                    <textcolor>FFDCE2E7</textcolor>
+                    <label>$INFO[Container(56).ListItem.Year]</label>
+                    <visible>!String.IsEmpty(Container(56).ListItem.Year)</visible>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>s56_meta</font>
+                    <textcolor>FF6F7B87</textcolor>
+                    <label>  ·  </label>
+                    <visible>!String.IsEmpty(Container(56).ListItem.Year) + !String.IsEmpty(Container(56).ListItem.Genre)</visible>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>s56_meta</font>
+                    <textcolor>FFDCE2E7</textcolor>
+                    <label>$INFO[Container(56).ListItem.Genre]</label>
+                    <visible>!String.IsEmpty(Container(56).ListItem.Genre)</visible>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>s56_meta</font>
+                    <textcolor>FF6F7B87</textcolor>
+                    <label>  ·  </label>
+                    <visible>!String.IsEmpty(Container(56).ListItem.MPAA) + [!String.IsEmpty(Container(56).ListItem.Year) | !String.IsEmpty(Container(56).ListItem.Genre)]</visible>
+                </control>
+                <control type="button">
+                    <width>auto</width>
+                    <height>32</height>
+                    <top>1</top>
+                    <font>s56_age</font>
+                    <textoffsetx>9</textoffsetx>
+                    <textcolor>FFDCE2E7</textcolor>
+                    <disabledcolor>FFDCE2E7</disabledcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <texturenofocus border="8">s56_age.png</texturenofocus>
+                    <texturefocus border="8">s56_age.png</texturefocus>
+                    <enable>false</enable>
+                    <label>$INFO[Container(56).ListItem.MPAA]</label>
+                    <visible>!String.IsEmpty(Container(56).ListItem.MPAA)</visible>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>s56_meta</font>
+                    <textcolor>FF6F7B87</textcolor>
+                    <label>  ·  </label>
+                    <visible>Integer.IsGreater(Container(5698).ListItem.Property(UnWatchedEpisodes),0)</visible>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>s56_metab</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$LOCALIZE[31978] $INFO[Container(5698).ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31979]</label>
+                    <visible>Integer.IsGreater(Container(5698).ListItem.Property(UnWatchedEpisodes),0)</visible>
+                </control>
+            </control>
+            <control type="grouplist">
+                <left>96</left>
+                <top>306</top>
+                <width>1400</width>
                 <height>44</height>
                 <orientation>horizontal</orientation>
                 <itemgap>12</itemgap>
-                    <include content="InfoPill">
-                        <param name="label">$LOCALIZE[31558]</param>
-                        <param name="bg">green</param>
-                        <param name="color">white</param>
-                        <param name="font">font10_bold</param>
-                        <param name="visible">String.Contains(Container(56).ListItem.Status,returning) | String.Contains(Window(home).Property(lucent.s56.status),returning) | String.Contains(Container(56).ListItem.Status,continuing) | String.Contains(Window(home).Property(lucent.s56.status),continuing)</param>
-                    </include>
-                    <include content="InfoPill">
-                        <param name="label">$LOCALIZE[31557]</param>
-                        <param name="bg">glass_strong</param>
-                        <param name="color">text</param>
-                        <param name="font">font10_bold</param>
-                        <param name="visible">String.Contains(Container(56).ListItem.Status,ended) | String.Contains(Window(home).Property(lucent.s56.status),ended)</param>
-                    </include>
-                    <include content="InfoPill">
-                        <param name="label">$LOCALIZE[31559]</param>
-                        <param name="bg">red</param>
-                        <param name="color">white</param>
-                        <param name="font">font10_bold</param>
-                        <param name="visible">String.Contains(Container(56).ListItem.Status,cancel) | String.Contains(Window(home).Property(lucent.s56.status),cancel)</param>
-                    </include>
-                    <include content="InfoPill">
-                        <param name="label">$LOCALIZE[31560]</param>
-                        <param name="bg">amber</param>
-                        <param name="color">black</param>
-                        <param name="font">font10_bold</param>
-                        <param name="visible">String.Contains(Container(56).ListItem.Status,production) | String.Contains(Window(home).Property(lucent.s56.status),production) | String.Contains(Container(56).ListItem.Status,planned) | String.Contains(Window(home).Property(lucent.s56.status),planned) | String.Contains(Container(56).ListItem.Status,upcoming) | String.Contains(Window(home).Property(lucent.s56.status),upcoming) | String.Contains(Container(56).ListItem.Status,pilot) | String.Contains(Window(home).Property(lucent.s56.status),pilot)</param>
-                    </include>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[Container(56).ListItem.Year]</label>
-                        <visible>!String.IsEmpty(Container(56).ListItem.Year)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>true</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[Container(56).NumItems] $LOCALIZE[31562]</label>
-                        <visible>true</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>[!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))] | [!String.IsEmpty(Container(56).ListItem.Rating(trakt)) | !String.IsEmpty(Container(5699).ListItem.Rating(trakt))] | [!String.IsEmpty(Container(56).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(56).ListItem.Rating(themoviedb)) | !String.IsEmpty(Container(5699).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(themoviedb))]</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text2</textcolor>
-                        <label>IMDb $VAR[LucentS56Imdb]</label>
-                        <visible>[!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))]</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text2</textcolor>
-                        <label>Trakt $VAR[LucentS56Trakt]</label>
-                        <visible>[!String.IsEmpty(Container(56).ListItem.Rating(trakt)) | !String.IsEmpty(Container(5699).ListItem.Rating(trakt))]</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text2</textcolor>
-                        <label>TMDb $VAR[LucentS56Tmdb]</label>
-                        <visible>![!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))] + ![!String.IsEmpty(Container(56).ListItem.Rating(trakt)) | !String.IsEmpty(Container(5699).ListItem.Rating(trakt))] + [!String.IsEmpty(Container(56).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(56).ListItem.Rating(themoviedb)) | !String.IsEmpty(Container(5699).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(themoviedb))]</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>!String.IsEmpty(Container(56).ListItem.MPAA)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text2</textcolor>
-                        <label>$INFO[Container(56).ListItem.MPAA]</label>
-                        <visible>!String.IsEmpty(Container(56).ListItem.MPAA)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>!String.IsEmpty(Container(56).ListItem.Genre)</visible>
-                    </control>
-                    <control type="label">
-                        <width>auto</width>
-                        <height>44</height>
-                        <font>font12</font>
-                        <textcolor>text3</textcolor>
-                        <label>$INFO[Container(56).ListItem.Genre]</label>
-                        <visible>!String.IsEmpty(Container(56).ListItem.Genre)</visible>
-                    </control>
-            </control>
-            <control type="textbox">
-                <left>96</left>
-                <top>298</top>
-                <width>900</width>
-                <height>80</height>
-                <font>font_body</font>
-                <textcolor>text3</textcolor>
-                <label>$VAR[LucentS56Plot]</label>
-<include>TextAutoScroll</include>
-</control>
-            <!-- season summary: its own dark capsule at the right; the capsule grows and shrinks with the text -->
-            <control type="grouplist">
-                <left>1080</left>
-                <top>536</top>
-                <width>744</width>
-                <height>64</height>
-                <orientation>horizontal</orientation>
-                <align>right</align>
-                <control type="button">
-                    <width>auto</width>
-                    <height>64</height>
-                    <font>font12</font>
-                    <textoffsetx>30</textoffsetx>
-                    <textcolor>text</textcolor>
-                    <disabledcolor>text</disabledcolor>
-                    <texturenofocus border="32" colordiffuse="D91A1F27">pill64.png</texturenofocus>
-                    <texturefocus border="32" colordiffuse="D91A1F27">pill64.png</texturefocus>
-                    <enable>false</enable>
-                    <label>$VAR[LucentSeasonSummary]</label>
-                    <visible>!String.IsEmpty(Container(56).ListItem.Label)</visible>
+                <control type="group">
+                    <width>134</width>
+                    <height>44</height>
+                    <visible>!String.IsEmpty(Container(56).ListItem.Rating(imdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(imdb))</visible>
+                    <control type="image"><left>0</left><top>0</top><width>134</width><height>44</height><texture border="22">pill44.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                    <control type="image"><left>16</left><top>9</top><width>59</width><height>26</height><texture>s56_imdb.png</texture></control>
+                    <control type="label"><left>85</left><top>0</top><width>60</width><height>44</height><aligny>center</aligny><font>s56_score</font><textcolor>FFFFFFFF</textcolor><label>$VAR[LucentS56Imdb]</label></control>
                 </control>
-            </control>
-            <control type="image">
-                <left>96</left>
-                <top>604</top>
-                <width>1728</width>
-                <height>2</height>
-                <texture>white.png</texture>
-                <colordiffuse>separator</colordiffuse>
+                <control type="group">
+                    <width>154</width>
+                    <height>44</height>
+                    <visible>!String.IsEmpty(Container(56).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(56).ListItem.Rating(themoviedb)) | !String.IsEmpty(Container(5699).ListItem.Rating(tmdb)) | !String.IsEmpty(Container(5699).ListItem.Rating(themoviedb))</visible>
+                    <control type="image"><left>0</left><top>0</top><width>154</width><height>44</height><texture border="22">pill44.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                    <control type="image"><left>16</left><top>9</top><width>66</width><height>26</height><texture>s56_tmdb.png</texture></control>
+                    <control type="label"><left>92</left><top>0</top><width>60</width><height>44</height><aligny>center</aligny><font>s56_score</font><textcolor>FFFFFFFF</textcolor><label>$VAR[LucentS56Tmdb]</label></control>
+                </control>
             </control>
         </control>
         <control type="group" id="9256">
@@ -3364,24 +3400,26 @@
             <!-- buttons -->
             <control type="grouplist" id="5610">
                 <left>96</left>
-                <top>404</top>
+                <top>381</top>
                 <width>1728</width>
-                <height>64</height>
+                <height>72</height>
                 <orientation>horizontal</orientation>
-                <itemgap>16</itemgap>
+                <itemgap>14</itemgap>
                 <ondown>56</ondown>
                 <onleft>9050</onleft>
                 <onup>5610</onup>
                     <control type="button" id="5611">
                         <onback>SetFocus(56)</onback>
                         <width>auto</width>
-                        <height>64</height>
-                        <font>font12_bold</font>
-                        <textcolor>text</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
+                        <height>72</height>
+                        <font>s56_btn</font>
+                        <textcolor>FF0B1119</textcolor>
+                        <focusedcolor>FF0B1119</focusedcolor>
                         <textoffsetx>30</textoffsetx>
-                        <texturefocus border="32" colordiffuse="focus">pill64.png</texturefocus>
-                        <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
+                        <texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                        <texturenofocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturenofocus>
+                        <animation effect="zoom" start="100" end="104" center="auto" time="150" tween="cubic" easing="out">Focus</animation>
+                        <animation effect="zoom" start="104" end="100" center="auto" time="150" tween="cubic" easing="out">Unfocus</animation>
                         <label>▶  $LOCALIZE[31565]</label>
                         <onfocus>RunScript(special://skin/scripts/agenda.py,state56)</onfocus>
                         <onclick>RunScript(special://skin/scripts/info.py,resumeshow)</onclick>
@@ -3389,28 +3427,30 @@
                     <control type="button" id="5612">
                         <onback>SetFocus(56)</onback>
                         <width>auto</width>
-                        <height>64</height>
-                        <font>font12_bold</font>
-                        <textcolor>text</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
+                        <height>72</height>
+                        <font>s56_btn</font>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <focusedcolor>FF0B1119</focusedcolor>
                         <textoffsetx>30</textoffsetx>
-                        <texturefocus border="32" colordiffuse="focus">pill64.png</texturefocus>
-                        <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
+                        <texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                        <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>+  $LOCALIZE[31114]</label>
                         <onclick>RunScript(special://skin/scripts/info.py,lists,56)</onclick>
+                        <!-- 3.0.32: not for a series in the Kodi library; for an add-on's series it stays -->
+                        <visible>!String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,library://video/)</visible>
                     </control>
                     <!-- calendar notification: only for series that still get new seasons (not ended or cancelled). The TMDB status the season page
                          looks up decides (add-on lists often have no show title or status); without it, the list itself decides -->
                     <control type="button" id="5614">
                         <onback>SetFocus(56)</onback>
                         <width>auto</width>
-                        <height>64</height>
-                        <font>font12_bold</font>
-                        <textcolor>text</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
+                        <height>72</height>
+                        <font>s56_btn</font>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <focusedcolor>FF0B1119</focusedcolor>
                         <textoffsetx>30</textoffsetx>
-                        <texturefocus border="32" colordiffuse="focus">pill64.png</texturefocus>
-                        <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
+                        <texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                        <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>$VAR[LucentS56Bell]</label>
                         <onfocus>RunScript(special://skin/scripts/agenda.py,state56)</onfocus>
                         <onclick>RunScript(special://skin/scripts/agenda.py,follow56)</onclick>
@@ -3419,41 +3459,39 @@
                     <control type="button" id="5613">
                         <onback>SetFocus(56)</onback>
                         <width>auto</width>
-                        <height>64</height>
-                        <font>font12_bold</font>
-                        <textcolor>text</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
+                        <height>72</height>
+                        <font>s56_btn</font>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <focusedcolor>FF0B1119</focusedcolor>
                         <textoffsetx>30</textoffsetx>
-                        <texturefocus border="32" colordiffuse="focus">pill64.png</texturefocus>
-                        <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
+                        <texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                        <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>$LOCALIZE[31566]</label>
                         <!-- 3.0.31: a series in the library: its own info page (the season under the cursor has almost no info) -->
-                        <onclick condition="String.StartsWith(Container.FolderPath,videodb://tvshows/)">RunScript(special://skin/scripts/libtools.py,showinfo)</onclick>
-                        <onclick condition="!String.StartsWith(Container.FolderPath,videodb://tvshows/)">SetFocus(56)</onclick>
-                        <onclick condition="!String.StartsWith(Container.FolderPath,videodb://tvshows/)">Action(Info)</onclick>
+                        <onclick>RunScript(special://skin/scripts/libtools.py,showinfo)</onclick>
                     </control>
                     <!-- 3.0.30: Options of the series (edit title, choose art, remove from library), as on its info page; only for a
                          series in your Kodi library -->
                     <control type="button" id="5615">
                         <onback>SetFocus(56)</onback>
                         <width>auto</width>
-                        <height>64</height>
-                        <font>font12_bold</font>
-                        <textcolor>text</textcolor>
-                        <focusedcolor>on_focus</focusedcolor>
+                        <height>72</height>
+                        <font>s56_btn</font>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <focusedcolor>FF0B1119</focusedcolor>
                         <textoffsetx>30</textoffsetx>
-                        <texturefocus border="32" colordiffuse="focus">pill64.png</texturefocus>
-                        <texturenofocus border="32" colordiffuse="glass_strong">pill64.png</texturenofocus>
+                        <texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                        <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
                         <label>$LOCALIZE[31619]</label>
                         <onclick>RunScript(special://skin/scripts/options.py,show)</onclick>
-                        <visible>!Skin.HasSetting(lucent.kids) + String.StartsWith(Container.FolderPath,videodb://tvshows/)</visible>
+                        <visible>!Skin.HasSetting(lucent.kids) + [String.StartsWith(Container.FolderPath,videodb://) | String.StartsWith(Container.FolderPath,library://video/)]</visible>
                     </control>
             </control>
             <!-- season tabs: the real container of this window -->
             <control type="list" id="56">
-                <left>84</left>
-                <top>536</top>
-                <width>950</width>
+                <left>96</left>
+                <top>600</top>
+                <width>1300</width>
                 <height>64</height>
                 <orientation>horizontal</orientation>
                 <onup>5610</onup>
@@ -3464,35 +3502,23 @@
                 <visible>Container.Content(seasons) + !Skin.HasSetting(lucent.seasontabs.off)</visible>
                 <onfocus>RunScript(special://skin/scripts/agenda.py,state56)</onfocus>
                 <onclick>SetFocus(5601)</onclick>
-                <itemlayout width="190" height="64">
+                <itemlayout width="160" height="64">
                     <control type="label">
-                        <left>12</left><top>0</top><width>166</width><height>64</height>
-                        <font>font_label_bold</font><textcolor>text4</textcolor><align>center</align>
+                        <left>0</left><top>0</top><width>150</width><height>40</height>
+                        <font>s56_tab</font><textcolor>FF7D8894</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                 </itemlayout>
-                <focusedlayout width="190" height="64">
-                    <control type="image">
-                        <left>8</left><top>6</top><width>174</width><height>52</height>
-                        <texture border="26" colordiffuse="focus">pill64.png</texture>
-                        <visible>Control.HasFocus(56)</visible>
-                    </control>
-                    <control type="image">
-                        <left>8</left><top>6</top><width>174</width><height>52</height>
-                        <texture border="26" colordiffuse="glass_strong">pill64.png</texture>
-                        <visible>!Control.HasFocus(56)</visible>
-                    </control>
+                <focusedlayout width="160" height="64">
                     <control type="label">
-                        <left>12</left><top>0</top><width>166</width><height>64</height>
-                        <font>font_label_bold</font><textcolor>on_focus</textcolor><align>center</align>
+                        <left>0</left><top>0</top><width>150</width><height>40</height>
+                        <font>s56_tab</font><textcolor>FFFFFFFF</textcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <visible>Control.HasFocus(56)</visible>
                     </control>
-                    <control type="label">
-                        <left>12</left><top>0</top><width>166</width><height>64</height>
-                        <font>font_label_bold</font><textcolor>text</textcolor><align>center</align>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>!Control.HasFocus(56)</visible>
+                    <control type="image">
+                        <left>0</left><top>45</top><width>119</width><height>4</height>
+                        <texture border="2">pill6.png</texture>
+                        <colordiffuse>FFFFFFFF</colordiffuse>
                     </control>
                 </focusedlayout>
             </control>
@@ -3518,10 +3544,10 @@
             </control>
             <!-- the episodes of the chosen season -->
             <control type="list" id="5601">
-                <left>72</left>
-                <top>624</top>
-                <width>1848</width>
-                <height>400</height>
+                <left>87</left>
+                <top>681</top>
+                <width>1833</width>
+                <height>330</height>
                 <orientation>horizontal</orientation>
                 <onfocus>RunScript(special://skin/scripts/agenda.py,state56)</onfocus>
                 <onback>SetFocus(56)</onback>
@@ -3529,95 +3555,52 @@
                 <onleft>9050</onleft>
                 <scrolltime tween="cubic" easing="out">260</scrolltime>
                 <preloaditems>1</preloaditems>
-                <itemlayout width="446" height="340">
+                <itemlayout width="410" height="320">
                     <control type="group">
                         <visible>String.IsEmpty(Skin.String(lucent.s56.eps))</visible>
-                    <control type="group">
-                        <left>24</left><top>14</top>                            <control type="image">
-                                <left>0</left><top>0</top><width>420</width><height>236</height>
-                                <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[LucentEpThumb]</texture>
-                            </control>
-                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
-                            <control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
-                            <control type="image">
-                                <left>0</left><top>0</top><width>420</width><height>236</height>
-                                <texture diffuse="mask_landscape.png">white.png</texture>
-                                <colordiffuse>80000000</colordiffuse>
-                                <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
-                            </control>
-                            <control type="image">
-                                <left>14</left><top>12</top><width>76</width><height>34</height>
-                                <texture border="16" colordiffuse="dim">pill44.png</texture>
-                            </control>
-                            <control type="label">
-                                <left>14</left><top>12</top><width>76</width><height>34</height>
-                                <font>font10_bold</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny>
-                                <label>E$INFO[ListItem.Episode]</label>
-                            </control>
-                            <!-- 3.0.10: the score of the episode; gold with 'Best' for the best of the season -->
-                            <control type="group">
-                                <left>98</left><top>12</top>
-                                <visible>!String.IsEmpty(ListItem.Rating)</visible>
-                                <control type="image"><width>96</width><height>34</height><texture border="16" colordiffuse="dim">pill44.png</texture><visible>!$EXP[LucentBestEp]</visible></control>
-                                <control type="image"><width>176</width><height>34</height><texture border="16" colordiffuse="FFE5B33A">pill44.png</texture><visible>$EXP[LucentBestEp]</visible></control>
-                                <control type="label"><width>96</width><height>34</height><font>font10_bold</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>★ $INFO[ListItem.Rating]</label><visible>!$EXP[LucentBestEp]</visible></control>
-                                <control type="label"><width>176</width><height>34</height><font>font10_bold</font><textcolor>FF1A1A1A</textcolor><align>center</align><aligny>center</aligny><label>★ $INFO[ListItem.Rating]  ·  $LOCALIZE[31932]</label><visible>$EXP[LucentBestEp]</visible></control>
-                            </control>
-                            <control type="image">
-                                <left>374</left><top>12</top><width>34</width><height>34</height>
-                                <texture colordiffuse="$VAR[LucentWatchedColour]">$VAR[LucentWatchedTick]</texture>
-                                <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(lucent.watched.size))">Conditional</animation>
-                                <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
-                            </control>
-                            <include content="LucentReadyBadge"><param name="left">296</param><param name="top">12</param><param name="height">34</param><param name="shift">-42</param></include>
-                            <!-- lucent-newbadge: a series you watch with episodes you have not seen yet -->
-                            <control type="image">
-                                <left>296</left>
-                                <top>14</top>
-                                <width>112</width>
-                                <height>30</height>
-                                <texture border="18" colordiffuse="red">pill44.png</texture>
-                                <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
-                            </control>
-                            <control type="label">
-                                <left>296</left>
-                                <top>14</top>
-                                <width>112</width>
-                                <height>30</height>
-                                <align>center</align>
-                                <aligny>center</aligny>
-                                <font>font10_bold</font>
-                                <textcolor>white</textcolor>
-                                <selectedcolor>white</selectedcolor>
-                                <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
-                                <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
-                            </control>
-                            <control type="progress">
-                                <left>14</left><top>218</top><width>392</width><height>6</height>
-                                <info>ListItem.PercentPlayed</info>
-                                <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
-                            </control>
-                            <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
-                            <control type="progress">
-                                <left>14</left><top>218</top><width>392</width><height>6</height>
-                                <info>ListItem.Property(WatchedProgress)</info>
-                                <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0) + Integer.IsLess(ListItem.Property(WatchedProgress),100)</visible>
-                            </control>
-                            <!-- Percentage watched (issue #7) -->
-                            <control type="group"><left>14</left><top>178</top><visible>!Skin.HasSetting(lucent.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[LucentPct]%</label></control></control>
-                            <control type="label">
-                                <left>0</left><top>250</top><width>420</width><height>34</height>
-                                <font>font12_bold</font><textcolor>text</textcolor>
-                                <label>$INFO[ListItem.Title]</label>
-                            </control>
-                            <control type="label">
-                                <left>0</left><top>286</top><width>420</width><height>30</height>
-                                <font>font10</font><textcolor>text4</textcolor>
-                                <label>$INFO[ListItem.Duration(mins),, min]$INFO[ListItem.Premiered,  ·  ,]</label>
-                            </control>
+                        <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
+                             '✓ klaar' and a full bar when watched, AFLEVERING 1 · 48 MIN and the title under it -->
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>FF1A2230</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="s56_mask.png" background="true">$VAR[LucentEpThumb]</texture>
+                        </control>
+                        <control type="group">
+                            <left>9</left><top>217</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)]</visible>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>66000000</colordiffuse></control>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                            <control type="progress"><left>0</left><top>0</top><width>380</width><height>6</height><info>ListItem.PercentPlayed</info><texturebg colordiffuse="00FFFFFF">white.png</texturebg><midtexture colordiffuse="FFFFFFFF">white.png</midtexture><visible>!Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        </control>
+                        <control type="group">
+                            <left>293</left><top>21</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            <control type="image"><left>0</left><top>0</top><width>84</width><height>28</height><texture border="14">pill44.png</texture><colordiffuse>BF0B1119</colordiffuse></control>
+                            <control type="label"><left>0</left><top>0</top><width>84</width><height>28</height><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>✓ $LOCALIZE[31980]</label></control>
+                        </control>
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>66000000</colordiffuse>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>239</top><width>380</width><height>24</height>
+                            <font>s56_epk</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$LOCALIZE[31972]$INFO[ListItem.Episode, ,]$INFO[ListItem.Duration(mins), · , min][/UPPERCASE]</label>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>269</top><width>380</width><height>32</height>
+                            <font>s56_ept</font><textcolor>FFFFFFFF</textcolor>
+                            <label>$INFO[ListItem.Title]</label>
+                        </control>
                     </control>
-                                    </control>
                     <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
                         <visible>String.IsEqual(Skin.String(lucent.s56.eps),timeline)</visible>
                         <control type="image">
                             <left>24</left><top>14</top><width>420</width><height>236</height>
@@ -3664,6 +3647,7 @@
                         </control>
                     </control>
                     <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
                         <visible>String.IsEqual(Skin.String(lucent.s56.eps),cards)</visible>
                         <control type="image">
                             <left>14</left><top>4</top><width>440</width><height>334</height>
@@ -3710,6 +3694,7 @@
                         </control>
                     </control>
                     <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
                         <visible>String.IsEqual(Skin.String(lucent.s56.eps),flags)</visible>
                         <control type="image">
                             <left>24</left><top>14</top><width>420</width><height>236</height>
@@ -3747,108 +3732,58 @@
                         </control>
                     </control>
                 </itemlayout>
-                <focusedlayout width="446" height="340">
+                <focusedlayout width="410" height="320">
                     <control type="group">
                         <visible>String.IsEmpty(Skin.String(lucent.s56.eps))</visible>
-                    <control type="group">
-                        <left>24</left><top>14</top>
-                        <animation effect="zoom" start="100" end="104" center="210,118" time="200" tween="cubic" easing="out">Focus</animation>
+                        <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
+                             '✓ klaar' and a full bar when watched, AFLEVERING 1 · 48 MIN and the title under it -->
                         <control type="image">
-                            <left>-24</left><top>-24</top><width>468</width><height>284</height>
-                            <texture border="44">rr20_glow.png</texture>
-                            <colordiffuse>glow</colordiffuse>
-                            <visible>Control.HasFocus(5601)</visible>
-                        </control>                            <control type="image">
-                                <left>0</left><top>0</top><width>420</width><height>236</height>
-                                <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[LucentEpThumb]</texture>
-                            </control>
-                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
-                            <control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
-                            <control type="image">
-                                <left>0</left><top>0</top><width>420</width><height>236</height>
-                                <texture diffuse="mask_landscape.png">white.png</texture>
-                                <colordiffuse>80000000</colordiffuse>
-                                <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
-                            </control>
-                            <control type="image">
-                                <left>14</left><top>12</top><width>76</width><height>34</height>
-                                <texture border="16" colordiffuse="dim">pill44.png</texture>
-                            </control>
-                            <control type="label">
-                                <left>14</left><top>12</top><width>76</width><height>34</height>
-                                <font>font10_bold</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny>
-                                <label>E$INFO[ListItem.Episode]</label>
-                            </control>
-                            <!-- 3.0.10: the score of the episode; gold with 'Best' for the best of the season -->
-                            <control type="group">
-                                <left>98</left><top>12</top>
-                                <visible>!String.IsEmpty(ListItem.Rating)</visible>
-                                <control type="image"><width>96</width><height>34</height><texture border="16" colordiffuse="dim">pill44.png</texture><visible>!$EXP[LucentBestEp]</visible></control>
-                                <control type="image"><width>176</width><height>34</height><texture border="16" colordiffuse="FFE5B33A">pill44.png</texture><visible>$EXP[LucentBestEp]</visible></control>
-                                <control type="label"><width>96</width><height>34</height><font>font10_bold</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>★ $INFO[ListItem.Rating]</label><visible>!$EXP[LucentBestEp]</visible></control>
-                                <control type="label"><width>176</width><height>34</height><font>font10_bold</font><textcolor>FF1A1A1A</textcolor><align>center</align><aligny>center</aligny><label>★ $INFO[ListItem.Rating]  ·  $LOCALIZE[31932]</label><visible>$EXP[LucentBestEp]</visible></control>
-                            </control>
-                            <control type="image">
-                                <left>374</left><top>12</top><width>34</width><height>34</height>
-                                <texture colordiffuse="$VAR[LucentWatchedColour]">$VAR[LucentWatchedTick]</texture>
-                                <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(lucent.watched.size))">Conditional</animation>
-                                <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
-                            </control>
-                            <include content="LucentReadyBadge"><param name="left">296</param><param name="top">12</param><param name="height">34</param><param name="shift">-42</param></include>
-                            <!-- lucent-newbadge: a series you watch with episodes you have not seen yet -->
-                            <control type="image">
-                                <left>296</left>
-                                <top>14</top>
-                                <width>112</width>
-                                <height>30</height>
-                                <texture border="18" colordiffuse="red">pill44.png</texture>
-                                <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
-                            </control>
-                            <control type="label">
-                                <left>296</left>
-                                <top>14</top>
-                                <width>112</width>
-                                <height>30</height>
-                                <align>center</align>
-                                <aligny>center</aligny>
-                                <font>font10_bold</font>
-                                <textcolor>white</textcolor>
-                                <selectedcolor>white</selectedcolor>
-                                <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
-                                <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
-                            </control>
-                            <control type="progress">
-                                <left>14</left><top>218</top><width>392</width><height>6</height>
-                                <info>ListItem.PercentPlayed</info>
-                                <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
-                            </control>
-                            <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
-                            <control type="progress">
-                                <left>14</left><top>218</top><width>392</width><height>6</height>
-                                <info>ListItem.Property(WatchedProgress)</info>
-                                <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0) + Integer.IsLess(ListItem.Property(WatchedProgress),100)</visible>
-                            </control>
-                            <!-- Percentage watched (issue #7) -->
-                            <control type="group"><left>14</left><top>178</top><visible>!Skin.HasSetting(lucent.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[LucentPct]%</label></control></control>
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>FF1A2230</colordiffuse>
+                        </control>
                         <control type="image">
-                            <left>0</left><top>0</top><width>420</width><height>236</height>
-                            <texture border="20">rr20_ring.png</texture>
-                            <colordiffuse>focus</colordiffuse>
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="s56_mask.png" background="true">$VAR[LucentEpThumb]</texture>
+                        </control>
+                        <control type="group">
+                            <left>9</left><top>217</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)]</visible>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>66000000</colordiffuse></control>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                            <control type="progress"><left>0</left><top>0</top><width>380</width><height>6</height><info>ListItem.PercentPlayed</info><texturebg colordiffuse="00FFFFFF">white.png</texturebg><midtexture colordiffuse="FFFFFFFF">white.png</midtexture><visible>!Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        </control>
+                        <control type="group">
+                            <left>293</left><top>21</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            <control type="image"><left>0</left><top>0</top><width>84</width><height>28</height><texture border="14">pill44.png</texture><colordiffuse>BF0B1119</colordiffuse></control>
+                            <control type="label"><left>0</left><top>0</top><width>84</width><height>28</height><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>✓ $LOCALIZE[31980]</label></control>
+                        </control>
+                        <control type="image">
+                            <left>0</left><top>0</top><width>398</width><height>232</height>
+                            <texture border="24">s56_outline.png</texture>
                             <visible>Control.HasFocus(5601)</visible>
                         </control>
-                            <control type="label">
-                                <left>0</left><top>250</top><width>420</width><height>34</height>
-                                <font>font12_bold</font><textcolor>text</textcolor>
-                                <label>$INFO[ListItem.Title]</label>
-                            </control>
-                            <control type="label">
-                                <left>0</left><top>286</top><width>420</width><height>30</height>
-                                <font>font10</font><textcolor>text3</textcolor>
-                                <label>$INFO[ListItem.Duration(mins),, min]$INFO[ListItem.Premiered,  ·  ,]</label>
-                            </control>
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>66000000</colordiffuse>
+                            <visible>!Control.HasFocus(5601)</visible>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>239</top><width>380</width><height>24</height>
+                            <font>s56_epk</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$LOCALIZE[31972]$INFO[ListItem.Episode, ,]$INFO[ListItem.Duration(mins), · , min][/UPPERCASE]</label>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>269</top><width>380</width><height>32</height>
+                            <font>s56_ept</font><textcolor>FFFFFFFF</textcolor>
+                            <label>$INFO[ListItem.Title]</label>
+                        </control>
                     </control>
-                                    </control>
                     <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
                         <visible>String.IsEqual(Skin.String(lucent.s56.eps),timeline)</visible>
                         <control type="image">
                             <left>24</left><top>14</top><width>420</width><height>236</height>
@@ -3901,6 +3836,7 @@
                         </control>
                     </control>
                     <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
                         <visible>String.IsEqual(Skin.String(lucent.s56.eps),cards)</visible>
                         <control type="image">
                             <left>14</left><top>4</top><width>440</width><height>334</height>
@@ -3953,6 +3889,7 @@
                         </control>
                     </control>
                     <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
                         <visible>String.IsEqual(Skin.String(lucent.s56.eps),flags)</visible>
                         <control type="image">
                             <left>24</left><top>14</top><width>420</width><height>236</height>
@@ -4012,6 +3949,7 @@
                 <font>font_tiny</font>
                 <textcolor>text5</textcolor>
                 <label>$LOCALIZE[31568]</label>
+                <visible>false</visible>
             </control>
         </control>
     </include>

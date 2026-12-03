@@ -100,10 +100,34 @@ def _show_from_path(path):
     return int(numbers[0] if parts[0] == "titles" or len(numbers) == 1 else numbers[1])
 
 
+def _find_show():
+    """3.0.32: the library number of the series of the seasons page, also when the page was opened from a row on Home
+    (videodb://inprogresstvshows/12/, library://video/tvshows/titles.xml/12/) or the path has no number: then by title."""
+    import re
+    for label in ("Container(56).ListItem.TvShowDBID", "ListItem.TvShowDBID"):
+        value = xbmc.getInfoLabel(label)
+        if value.isdigit():
+            return int(value)
+    path = xbmc.getInfoLabel("Container.FolderPath")
+    dbid = _show_from_path(path)
+    if dbid:
+        return dbid
+    m = re.search(r"(?:inprogresstvshows|recentlyaddedepisodes|tvshows[^/]*/[^/]+)/(\d+)/", path.split("?")[0])
+    if m and (path.startswith("videodb://") or path.startswith("library://video/")):
+        return int(m.group(1))
+    for label in ("Container(56).ListItem.TVShowTitle", "Container.ShowTitle", "ListItem.TVShowTitle"):
+        title = xbmc.getInfoLabel(label)
+        if title:
+            shows = rpc("VideoLibrary.GetTVShows", {"filter": {"field": "title", "operator": "is", "value": title}}).get("tvshows") or []
+            if len(shows) == 1:
+                return int(shows[0]["tvshowid"])
+    return 0
+
+
 def show_info():
     """3.0.31: More info on the seasons page: the info page of the series itself (Action(Info) there showed the
     season under the cursor, which has almost no information)."""
-    dbid = _show_from_path(xbmc.getInfoLabel("Container.FolderPath")) or int(xbmc.getInfoLabel("Container(56).ListItem.TvShowDBID") or 0)
+    dbid = _find_show()
     props = ["title", "originaltitle", "plot", "year", "premiered", "rating", "votes", "genre", "studio", "mpaa", "cast",
              "art", "file", "uniqueid", "tag", "episode", "watchedepisodes", "season", "playcount", "runtime",
              "sorttitle", "dateadded", "lastplayed", "imdbnumber"]
@@ -148,6 +172,34 @@ def show_info():
     xbmcgui.Dialog().info(li)
 
 
+# 3.0.32: the quick choices above the poster wall (Kodi library): Alles, Niet gezien, Nieuw, 4K, Onder 2 uur, A–Z
+CHIPS = {
+    "unwatched": {"rules": {"and": [{"field": "playcount", "operator": "is", "value": "0"}]}},
+    "new": {"order": {"direction": "descending", "method": "dateadded"}},
+    "4k": {"rules": {"and": [{"field": "videoresolution", "operator": "is", "value": "2160"}]}},
+    "short": {"rules": {"and": [{"field": "time", "operator": "lessthan", "value": "02:00:00"}]}},
+    "az": {"order": {"direction": "ascending", "method": "sorttitle"}},
+}
+
+
+def chip(args):
+    import urllib.parse
+    name = args[0] if args else "all"
+    path = xbmc.getInfoLabel("Container.FolderPath").split("?")[0]
+    if not path.startswith(("videodb://movies/titles", "videodb://tvshows/titles")):
+        return
+    home = xbmcgui.Window(10000)
+    if name not in CHIPS:
+        home.clearProperty("lucent.chip")
+        xbmc.executebuiltin(f"Container.Update({path},replace)")
+        return
+    xsp = dict(CHIPS[name], type="movies" if path.startswith("videodb://movies/") else "tvshows")
+    home.setProperty("lucent.chip", name)
+    url = path + "?xsp=" + urllib.parse.quote(json.dumps(xsp, separators=(",", ":")))
+    log(f"chip {name}: {url}")
+    xbmc.executebuiltin(f"Container.Update({url},replace)")
+
+
 def next_in_set(args):
     match = re.search(r"videodb://movies/sets/(\d+)", ",".join(args))
     if not match:
@@ -173,5 +225,7 @@ if __name__ == "__main__":
         surprise(sys.argv[2:])
     elif action == "nextinset":
         next_in_set(sys.argv[2:])
+    elif action == "chip":
+        chip(sys.argv[2:])
     elif action == "showinfo":
         show_info()
