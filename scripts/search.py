@@ -395,10 +395,6 @@ class Search(xbmcgui.WindowXMLDialog):
             self.next_provider()
         elif control_id == 401:
             self.ask()
-        elif control_id == 400:
-            item = self.getControl(400).getSelectedItem()
-            if item:
-                self.key(item.getLabel())
         elif control_id == 200:
             pos = self.getControl(200).getSelectedPosition()
             if 0 <= pos < len(self.history):
@@ -452,6 +448,11 @@ class Search(xbmcgui.WindowXMLDialog):
                 self.fill_history()
                 if not self.history:
                     self.setFocusId(400)
+            return
+        if action.getId() in (7, 100) and focus == 400:      # OK on a letter (the panel's items have no command)
+            item = self.getControl(400).getSelectedItem()
+            if item:
+                self.key(item.getLabel())
             return
         if action.getId() == 110 and focus in (400, 401):      # backspace on a keyboard
             self.key("⌫")

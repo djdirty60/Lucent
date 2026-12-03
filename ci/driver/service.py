@@ -14562,7 +14562,7 @@ def search35_test():
         mon.waitForAbort(0.4)
         subprocess.run(["xdotool", "key", "Return"], timeout=5)
         mon.waitForAbort(0.4)
-    out["typed"] = lab("Window(Lucent_Search.xml).Property(typed)")
+    out["typed"] = lab("Control.GetLabel(4011)")
     for _ in range(20):
         if mon.waitForAbort(0.5) or int(lab("Container(301).NumItems") or 0) > 0:
             break
