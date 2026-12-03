@@ -14541,6 +14541,7 @@ def seasonopts_test():
 
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
+    import subprocess
     out = {}
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(home)")
