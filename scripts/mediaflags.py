@@ -110,6 +110,23 @@ def acodec_flag(codec):
     return None
 
 
+def audio_text(codec, channels):
+    """3.0.29: 'truehd_atmos', '8' -> 'TRUEHD ATMOS 7.1' for the picture and sound line of the info page."""
+    a = str(codec or "").lower()
+    if not a:
+        return ""
+    af = acodec_flag(a)
+    text = af[0] if af else a.upper().replace("_", " ")
+    if ("atmos" in a) and "ATMOS" not in text:
+        text += " ATMOS"
+    try:
+        ch = int(channels or 0)
+    except ValueError:
+        ch = 0
+    layout = {1: "1.0", 2: "2.0", 3: "2.1", 6: "5.1", 7: "6.1", 8: "7.1"}.get(ch)
+    return f"{text} {layout}" if layout else text
+
+
 def dv_detail(detail):
     """Kodi 22 ListItem.HdrDetail of a Dolby Vision video ('7FEL', '7MEL', '8.1', '5') -> 'P7 FEL', 'P8.1', 'P5'."""
     d = str(detail or "").strip().upper()
@@ -299,6 +316,7 @@ def info_tick():
     shown = cond("Window.IsVisible(movieinformation)")
     rings(shown)
     for prop, text in (("info.alang", langs(label("ListItem.AudioLanguage")) if shown else ""),
+                       ("info.audio", audio_text(label("ListItem.AudioCodec"), label("ListItem.AudioChannels")) if shown else ""),
                        ("info.dv", dv_detail(label("ListItem.HdrDetail")) if shown and label("ListItem.HdrType") == "dolbyvision" else "")):
         if HOME.getProperty(P + prop) != text:
             HOME.setProperty(P + prop, text)

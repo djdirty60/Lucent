@@ -11,7 +11,7 @@ import xbmc
 
 OFF = "Skin.HasSetting(lucent.view.remember.off)"
 WINDOWS = {"videos": (56, 51, 52, 57, 55, 53, 50, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 86, 87), "music": (50, 54, 52, 81, 82, 83, 84, 85)}
-STATE = {"key": "", "path": "", "since": 0.0, "view": 0, "applied": 0, "until": 0.0, "restore": None}
+STATE = {"key": "", "path": "", "since": 0.0, "view": 0, "applied": 0, "until": 0.0, "restore": None, "wait": ""}
 # 3.0.21 (#44): the media window hides its list until the remembered view is on screen (MediaViews in
 # Includes_Views.xml), so a new folder no longer shows the default view for a moment first. 'done' says for which
 # folder the view is right; 'guard' says the fast loop below is running (without it the skin never hides anything).
@@ -57,17 +57,23 @@ def tick():
         if not int(label("Container.NumItems") or 0):
             return                                            # #44: not filled yet, so its kind is not known yet
         # a new folder: bring the view chosen for this kind, once
-        STATE.update(path=path, key=key, since=now, view=view, applied=0, until=0.0, again=0,
+        STATE.update(path=path, key=key, since=now, view=view, applied=0, until=0.0, again=0, wait="",
                      restore=POSITIONS.get(path) if opened else None)
         saved = label(f"Skin.String({key})")
         if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window]:
             done("")                                          # #44: keep the list hidden until the view is on
             xbmc.executebuiltin(f"Container.SetViewMode({saved})")
-            STATE.update(applied=int(saved), until=now + 2.0)
+            STATE.update(applied=int(saved), until=now + 2.0, wait=f"view {view} -> {saved}")
         else:
             done(path)
         return
     if STATE["applied"] and (view == STATE["applied"] or now - STATE["since"] > 1.0):
+        # 3.0.30: one log line when the list stayed hidden noticeably long, so a report shows it
+        hidden = now - STATE["since"]
+        if STATE.get("wait") and hidden > 0.25:
+            ok = "on screen" if view == STATE["applied"] else "did not come, gave up"
+            xbmc.log(f"[skin.lucent] views: list hidden {hidden:.2f} s in {key} ({STATE['wait']}, {ok})", xbmc.LOGINFO)
+        STATE["wait"] = ""
         done(path)                                            # the chosen view is on screen (or we stop waiting)
     if STATE["restore"] and now - STATE["since"] > 0.4:
         restore(view)
