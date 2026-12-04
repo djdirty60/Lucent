@@ -51,10 +51,8 @@
              on an empty title left them in the order of the source (issue #9) -->
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.1.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.1.sort))">$INFO[Window(home).Property(lucent.slot.1.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW1Order">
@@ -66,10 +64,8 @@
     <variable name="NuvioW2Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.2.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.2.sort))">$INFO[Window(home).Property(lucent.slot.2.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW2Order">
@@ -81,10 +77,8 @@
     <variable name="NuvioW3Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.3.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.3.sort))">$INFO[Window(home).Property(lucent.slot.3.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW3Order">
@@ -96,10 +90,8 @@
     <variable name="NuvioW4Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.4.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.4.sort))">$INFO[Window(home).Property(lucent.slot.4.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW4Order">
@@ -111,10 +103,8 @@
     <variable name="NuvioW5Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.5.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.5.sort))">$INFO[Window(home).Property(lucent.slot.5.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW5Order">
@@ -126,10 +116,8 @@
     <variable name="NuvioW6Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.6.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.6.sort))">$INFO[Window(home).Property(lucent.slot.6.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW6Order">
@@ -141,10 +129,8 @@
     <variable name="NuvioW7Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.7.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.7.sort))">$INFO[Window(home).Property(lucent.slot.7.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW7Order">
@@ -156,10 +142,8 @@
     <variable name="NuvioW8Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.8.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.8.sort))">$INFO[Window(home).Property(lucent.slot.8.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW8Order">
@@ -171,10 +155,8 @@
     <variable name="NuvioW9Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.9.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.9.sort))">$INFO[Window(home).Property(lucent.slot.9.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW9Order">
@@ -186,10 +168,8 @@
     <variable name="NuvioW10Sort">
         <value condition="[String.IsEqual(Window(home).Property(lucent.slot.10.sort),title)]">label</value>
         <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.10.sort))">$INFO[Window(home).Property(lucent.slot.10.sort)]</value>
-        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops).
-             'playlist' and 'programcount' keep the add-on's own order; the helper switches between the two once after a
-             real video stopped (lucent.sortflip), so rows like Continue watching are read again then -->
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.sortflip))">programcount</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
         <value>playlist</value>
     </variable>
     <variable name="NuvioW10Order">
@@ -500,55 +480,45 @@
     </variable>
 
     <expression name="NuvioW1Has">!String.IsEmpty(Window(home).Property(lucent.slot.1.path))</expression>
-    <expression name="NuvioW1Icon">[String.IsEqual(Window(home).Property(lucent.slot.1.style),icon)]</expression>
     <expression name="NuvioW1Land">[String.IsEqual(Window(home).Property(lucent.slot.1.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.1.style),icon)]</expression>
     <expression name="NuvioRow8101">$EXP[NuvioW1Has] + !$EXP[NuvioW1Land] + [Integer.IsGreater(Container(8101).NumItems,0) | Container(8101).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.1))]</expression>
     <expression name="NuvioRow8201">$EXP[NuvioW1Has] + $EXP[NuvioW1Land] + [Integer.IsGreater(Container(8201).NumItems,0) | Container(8201).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.1))]</expression>
     <expression name="NuvioW2Has">[!String.IsEmpty(Window(home).Property(lucent.slot.2.path))]</expression>
-    <expression name="NuvioW2Icon">[String.IsEqual(Window(home).Property(lucent.slot.2.style),icon)]</expression>
     <expression name="NuvioW2Land">[String.IsEqual(Window(home).Property(lucent.slot.2.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.2.style),icon)]</expression>
     <expression name="NuvioRow8102">$EXP[NuvioW2Has] + !$EXP[NuvioW2Land] + [Integer.IsGreater(Container(8102).NumItems,0) | Container(8102).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.2))]</expression>
     <expression name="NuvioRow8202">$EXP[NuvioW2Has] + $EXP[NuvioW2Land] + [Integer.IsGreater(Container(8202).NumItems,0) | Container(8202).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.2))]</expression>
     <expression name="NuvioW3Has">[!String.IsEmpty(Window(home).Property(lucent.slot.3.path))]</expression>
-    <expression name="NuvioW3Icon">[String.IsEqual(Window(home).Property(lucent.slot.3.style),icon)]</expression>
     <expression name="NuvioW3Land">[String.IsEqual(Window(home).Property(lucent.slot.3.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.3.style),icon)]</expression>
     <expression name="NuvioRow8103">$EXP[NuvioW3Has] + !$EXP[NuvioW3Land] + [Integer.IsGreater(Container(8103).NumItems,0) | Container(8103).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.3))]</expression>
     <expression name="NuvioRow8203">$EXP[NuvioW3Has] + $EXP[NuvioW3Land] + [Integer.IsGreater(Container(8203).NumItems,0) | Container(8203).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.3))]</expression>
     <expression name="NuvioW4Has">[!String.IsEmpty(Window(home).Property(lucent.slot.4.path))]</expression>
-    <expression name="NuvioW4Icon">[String.IsEqual(Window(home).Property(lucent.slot.4.style),icon)]</expression>
     <expression name="NuvioW4Land">[String.IsEqual(Window(home).Property(lucent.slot.4.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.4.style),icon)]</expression>
-    <expression name="NuvioRow8104">$EXP[NuvioW4Has] + !$EXP[NuvioW4Land] + [Integer.IsGreater(Container(8104).NumItems,0) | Container(8104).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.4))]</expression>
-    <expression name="NuvioRow8204">$EXP[NuvioW4Has] + $EXP[NuvioW4Land] + [Integer.IsGreater(Container(8204).NumItems,0) | Container(8204).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.4))]</expression>
+    <expression name="NuvioRow8104">$EXP[NuvioW4Has] + !$EXP[NuvioW4Land] + [Integer.IsGreater(Container(8104).NumItems,0) | Container(8104).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.4)) | $EXP[LucentLazyWait4]]</expression>
+    <expression name="NuvioRow8204">$EXP[NuvioW4Has] + $EXP[NuvioW4Land] + [Integer.IsGreater(Container(8204).NumItems,0) | Container(8204).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.4)) | $EXP[LucentLazyWait4]]</expression>
     <expression name="NuvioW5Has">[!String.IsEmpty(Window(home).Property(lucent.slot.5.path))]</expression>
-    <expression name="NuvioW5Icon">[String.IsEqual(Window(home).Property(lucent.slot.5.style),icon)]</expression>
     <expression name="NuvioW5Land">[String.IsEqual(Window(home).Property(lucent.slot.5.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.5.style),icon)]</expression>
-    <expression name="NuvioRow8105">$EXP[NuvioW5Has] + !$EXP[NuvioW5Land] + [Integer.IsGreater(Container(8105).NumItems,0) | Container(8105).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.5))]</expression>
-    <expression name="NuvioRow8205">$EXP[NuvioW5Has] + $EXP[NuvioW5Land] + [Integer.IsGreater(Container(8205).NumItems,0) | Container(8205).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.5))]</expression>
+    <expression name="NuvioRow8105">$EXP[NuvioW5Has] + !$EXP[NuvioW5Land] + [Integer.IsGreater(Container(8105).NumItems,0) | Container(8105).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.5)) | $EXP[LucentLazyWait5]]</expression>
+    <expression name="NuvioRow8205">$EXP[NuvioW5Has] + $EXP[NuvioW5Land] + [Integer.IsGreater(Container(8205).NumItems,0) | Container(8205).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.5)) | $EXP[LucentLazyWait5]]</expression>
     <expression name="NuvioW6Has">[!String.IsEmpty(Window(home).Property(lucent.slot.6.path))]</expression>
-    <expression name="NuvioW6Icon">[String.IsEqual(Window(home).Property(lucent.slot.6.style),icon)]</expression>
     <expression name="NuvioW6Land">[String.IsEqual(Window(home).Property(lucent.slot.6.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.6.style),icon)]</expression>
-    <expression name="NuvioRow8106">$EXP[NuvioW6Has] + !$EXP[NuvioW6Land] + [Integer.IsGreater(Container(8106).NumItems,0) | Container(8106).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.6))]</expression>
-    <expression name="NuvioRow8206">$EXP[NuvioW6Has] + $EXP[NuvioW6Land] + [Integer.IsGreater(Container(8206).NumItems,0) | Container(8206).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.6))]</expression>
+    <expression name="NuvioRow8106">$EXP[NuvioW6Has] + !$EXP[NuvioW6Land] + [Integer.IsGreater(Container(8106).NumItems,0) | Container(8106).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.6)) | $EXP[LucentLazyWait6]]</expression>
+    <expression name="NuvioRow8206">$EXP[NuvioW6Has] + $EXP[NuvioW6Land] + [Integer.IsGreater(Container(8206).NumItems,0) | Container(8206).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.6)) | $EXP[LucentLazyWait6]]</expression>
     <expression name="NuvioW7Has">!Skin.HasSetting(lucent.lite) + [[!String.IsEmpty(Window(home).Property(lucent.slot.7.path))]]</expression>
-    <expression name="NuvioW7Icon">[String.IsEqual(Window(home).Property(lucent.slot.7.style),icon)]</expression>
     <expression name="NuvioW7Land">[String.IsEqual(Window(home).Property(lucent.slot.7.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.7.style),icon)]</expression>
-    <expression name="NuvioRow8107">$EXP[NuvioW7Has] + !$EXP[NuvioW7Land] + [Integer.IsGreater(Container(8107).NumItems,0) | Container(8107).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.7))]</expression>
-    <expression name="NuvioRow8207">$EXP[NuvioW7Has] + $EXP[NuvioW7Land] + [Integer.IsGreater(Container(8207).NumItems,0) | Container(8207).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.7))]</expression>
+    <expression name="NuvioRow8107">$EXP[NuvioW7Has] + !$EXP[NuvioW7Land] + [Integer.IsGreater(Container(8107).NumItems,0) | Container(8107).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.7)) | $EXP[LucentLazyWait7]]</expression>
+    <expression name="NuvioRow8207">$EXP[NuvioW7Has] + $EXP[NuvioW7Land] + [Integer.IsGreater(Container(8207).NumItems,0) | Container(8207).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.7)) | $EXP[LucentLazyWait7]]</expression>
     <expression name="NuvioW8Has">!Skin.HasSetting(lucent.lite) + [[!String.IsEmpty(Window(home).Property(lucent.slot.8.path))]]</expression>
-    <expression name="NuvioW8Icon">[String.IsEqual(Window(home).Property(lucent.slot.8.style),icon)]</expression>
     <expression name="NuvioW8Land">[String.IsEqual(Window(home).Property(lucent.slot.8.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.8.style),icon)]</expression>
-    <expression name="NuvioRow8108">$EXP[NuvioW8Has] + !$EXP[NuvioW8Land] + [Integer.IsGreater(Container(8108).NumItems,0) | Container(8108).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.8))]</expression>
-    <expression name="NuvioRow8208">$EXP[NuvioW8Has] + $EXP[NuvioW8Land] + [Integer.IsGreater(Container(8208).NumItems,0) | Container(8208).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.8))]</expression>
+    <expression name="NuvioRow8108">$EXP[NuvioW8Has] + !$EXP[NuvioW8Land] + [Integer.IsGreater(Container(8108).NumItems,0) | Container(8108).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.8)) | $EXP[LucentLazyWait8]]</expression>
+    <expression name="NuvioRow8208">$EXP[NuvioW8Has] + $EXP[NuvioW8Land] + [Integer.IsGreater(Container(8208).NumItems,0) | Container(8208).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.8)) | $EXP[LucentLazyWait8]]</expression>
     <expression name="NuvioW9Has">!Skin.HasSetting(lucent.lite) + [[!String.IsEmpty(Window(home).Property(lucent.slot.9.path))]]</expression>
-    <expression name="NuvioW9Icon">[String.IsEqual(Window(home).Property(lucent.slot.9.style),icon)]</expression>
     <expression name="NuvioW9Land">[String.IsEqual(Window(home).Property(lucent.slot.9.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.9.style),icon)]</expression>
-    <expression name="NuvioRow8109">$EXP[NuvioW9Has] + !$EXP[NuvioW9Land] + [Integer.IsGreater(Container(8109).NumItems,0) | Container(8109).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.9))]</expression>
-    <expression name="NuvioRow8209">$EXP[NuvioW9Has] + $EXP[NuvioW9Land] + [Integer.IsGreater(Container(8209).NumItems,0) | Container(8209).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.9))]</expression>
+    <expression name="NuvioRow8109">$EXP[NuvioW9Has] + !$EXP[NuvioW9Land] + [Integer.IsGreater(Container(8109).NumItems,0) | Container(8109).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.9)) | $EXP[LucentLazyWait9]]</expression>
+    <expression name="NuvioRow8209">$EXP[NuvioW9Has] + $EXP[NuvioW9Land] + [Integer.IsGreater(Container(8209).NumItems,0) | Container(8209).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.9)) | $EXP[LucentLazyWait9]]</expression>
     <expression name="NuvioW10Has">!Skin.HasSetting(lucent.lite) + [[!String.IsEmpty(Window(home).Property(lucent.slot.10.path))]]</expression>
-    <expression name="NuvioW10Icon">[String.IsEqual(Window(home).Property(lucent.slot.10.style),icon)]</expression>
     <expression name="NuvioW10Land">[String.IsEqual(Window(home).Property(lucent.slot.10.style),land)] | String.IsEqual(Skin.String(nuvio.landscape),home) | [String.IsEqual(Window(home).Property(lucent.slot.10.style),icon)]</expression>
-    <expression name="NuvioRow8110">$EXP[NuvioW10Has] + !$EXP[NuvioW10Land] + [Integer.IsGreater(Container(8110).NumItems,0) | Container(8110).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.10))]</expression>
-    <expression name="NuvioRow8210">$EXP[NuvioW10Has] + $EXP[NuvioW10Land] + [Integer.IsGreater(Container(8210).NumItems,0) | Container(8210).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.10))]</expression>
+    <expression name="NuvioRow8110">$EXP[NuvioW10Has] + !$EXP[NuvioW10Land] + [Integer.IsGreater(Container(8110).NumItems,0) | Container(8110).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.10)) | $EXP[LucentLazyWait10]]</expression>
+    <expression name="NuvioRow8210">$EXP[NuvioW10Has] + $EXP[NuvioW10Land] + [Integer.IsGreater(Container(8210).NumItems,0) | Container(8210).IsUpdating | !String.IsEmpty(Window(home).Property(lucent.rowok.10)) | $EXP[LucentLazyWait10]]</expression>
     <!-- 2.1.6: a finale - from your video add-on (lucent.season.finale) or from TMDb Helper and add-ons built on it (episode_type, #19) -->
     <expression name="LucentFinale">[!String.IsEmpty(ListItem.Property(lucent.season.finale)) | String.IsEqual(ListItem.Property(episode_type),season_finale) | String.IsEqual(ListItem.Property(episode_type),series_finale) | String.IsEqual(ListItem.Property(episode_type),mid_season_finale)]</expression>
     <!-- 2.1.31: a poster with badges of Lucent Video's poster maker has its own text at the bottom: no percentage label over it -->
@@ -585,6 +555,9 @@
     <!-- 3.0.15 (#40): the dark tile behind a picture only shows under a real poster/landscape or when there is no picture;
          a folder or add-on with its own icon (often transparent) sits straight on the background -->
     <expression name="LucentPosterTile">!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | [String.IsEmpty(ListItem.Art(thumb)) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]]</expression>
+    <!-- 3.1.3: a streaming service card (logo on a dark card): the art behind it is not drawn at all, so it cannot shine
+         through when the row is dimmed (the dark card only covered it; at 45 % in a dimmed row both logos showed) -->
+    <expression name="LucentSvcCard">!String.IsEmpty(ListItem.Property(svclogo)) | !String.IsEmpty(ListItem.Property(lucent_open))</expression>
     <expression name="LucentLandTile">!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(tvshow.landscape)) | !String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(tvshow.fanart)) | !String.IsEmpty(ListItem.Property(Fanart_Image)) | !String.IsEmpty(ListItem.ChannelName) | [String.IsEmpty(ListItem.Art(thumb)) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]]</expression>
     <expression name="LucentForYouRow">Integer.IsGreater(Window(home).Property(lucent.fy.count),0) + !Skin.HasSetting(lucent.fy.off) + String.IsEqual(Window(home).Property(lucent.fy.tab),Container(9000).ListItem.Property(tab))</expression>
     <expression name="LucentSportRow">!String.IsEmpty(Window(home).Property(lucent.hs.show)) + !Skin.HasSetting(lucent.hs.off)</expression>
@@ -9024,13 +8997,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -9269,13 +9245,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -9614,7 +9593,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -9623,6 +9602,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -9680,13 +9660,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -9827,7 +9810,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -9836,6 +9819,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -9893,13 +9877,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -10162,13 +10149,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -10406,13 +10396,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -10751,7 +10744,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -10760,6 +10753,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -10817,13 +10811,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -10964,7 +10961,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -10973,6 +10970,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -11030,13 +11028,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -11299,13 +11300,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -11543,13 +11547,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -11888,7 +11895,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -11897,6 +11904,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -11954,13 +11962,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -12101,7 +12112,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -12110,6 +12121,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -12167,13 +12179,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -12436,13 +12451,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -12680,13 +12698,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -13025,7 +13046,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -13034,6 +13055,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -13091,13 +13113,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -13238,7 +13263,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -13247,6 +13272,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -13304,13 +13330,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -13573,13 +13602,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -13817,13 +13849,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -14162,7 +14197,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -14171,6 +14206,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -14228,13 +14264,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -14375,7 +14414,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -14384,6 +14423,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -14441,13 +14481,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -14710,13 +14753,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -14954,13 +15000,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -15300,7 +15349,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -15309,6 +15358,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -15366,13 +15416,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -15513,7 +15566,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -15522,6 +15575,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -15579,13 +15633,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -15852,13 +15909,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -16096,13 +16156,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -16441,7 +16504,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -16450,6 +16513,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -16507,13 +16571,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -16654,7 +16721,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -16663,6 +16730,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -16720,13 +16788,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -16989,13 +17060,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -17233,13 +17307,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -17578,7 +17655,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -17587,6 +17664,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -17644,13 +17722,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -17791,7 +17872,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -17800,6 +17881,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -17857,13 +17939,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -18126,13 +18211,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -18370,13 +18458,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -18715,7 +18806,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -18724,6 +18815,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -18781,13 +18873,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -18928,7 +19023,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -18937,6 +19032,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -18994,13 +19090,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -19263,13 +19362,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -19507,13 +19609,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -19852,7 +19957,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -19861,6 +19966,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -19918,13 +20024,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -20065,7 +20174,7 @@
                     <width>400</width>
                     <height>225</height>
                     <texture diffuse="mask_landscape.png">default_landscape.png</texture>
-                    <visible>$EXP[LucentLandTile]</visible>
+                    <visible>$EXP[LucentLandTile] + !$EXP[LucentSvcCard]</visible>
                 </control>
                 <control type="image">
                     <left>0</left>
@@ -20074,6 +20183,7 @@
                     <height>225</height>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                    <visible>!$EXP[LucentSvcCard]</visible>
                 </control>
                 <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
                 <control type="image">
@@ -20131,13 +20241,16 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
-                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties lucent.seeall and lucent.seeall.count) -->
                 <control type="group">
                     <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
-                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
-                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
-                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
-                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+                    <control type="image"><left>168</left><top>38</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+                    <control type="image"><left>186</left><top>56</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+                    <control type="label"><left>12</left><top>118</top><width>376</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                    <control type="label"><left>12</left><top>154</top><width>376</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(lucent.seeall.count)]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">

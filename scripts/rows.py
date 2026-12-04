@@ -255,8 +255,8 @@ def plan(tab, keep=None):
     for r in rows:
         items = lists[r["id"]]
         if items is None:                               # 3.1.1: not fetched yet: no slot (and no empty cards) until
-            failed = STATE.setdefault("failed", {})              # it is fetched in the background
-            STATE.setdefault("pending", set()).update(x for x in sources_of(r) if time.time() - failed.get(x, 0) > 120)
+            STATE.setdefault("pending", set()).update(x for x in sources_of(r) if not failed_recently(x))   # fetched in
+            # the background
             continue
         keep = [i for i in items if item_key(i) not in used]
         if not keep:
@@ -288,6 +288,21 @@ def arrange(items, sort, limit):
     return items[:n] if n > 0 else items
 
 
+def failed_recently(src):
+    """A source that gave nothing is tried again later: after 2 minutes, then 4, 8 ... up to 30 minutes (an add-on
+    without an account answers with an error every time; asking it every few seconds only fills the log)."""
+    when, times = STATE.setdefault("failed", {}).get(src, (0, 0))
+    return time.time() - when < min(120 * 2 ** max(0, times - 1), 1800)
+
+
+def note_failure(src, ok):
+    failed = STATE.setdefault("failed", {})
+    if ok:
+        failed.pop(src, None)
+    else:
+        failed[src] = (time.time(), failed.get(src, (0, 0))[1] + 1)
+
+
 def final_path(rid):
     return xbmcvfs.translatePath(FINAL + rid.replace("/", "_") + ".json")
 
@@ -313,8 +328,10 @@ def apply(tab, why=""):
             row, items = rows[slot - 1]
             rev = "new"
             if items is not None:
+                total = len(items)
                 items = arrange(items, row.get("sort"), row.get("limit"))
-                body = json.dumps(items, sort_keys=True)
+                more = total - len(items)                       # the source has more than the row shows: See all
+                body = json.dumps({"items": items, "more": more, "total": total}, sort_keys=True)
                 rev = hashlib.md5(body.encode("utf-8")).hexdigest()[:10]
                 path = final_path(row["id"])
                 try:
@@ -350,28 +367,44 @@ def serve(handle, query):
     params = dict(urllib.parse.parse_qsl(query.lstrip("?")))
     rid = params.get("id", "")
     items = None
+    more, total = 0, 0
     try:
         with open(final_path(rid), encoding="utf-8") as fh:
-            items = json.load(fh)
+            data = json.load(fh)
+        if isinstance(data, dict):
+            items, more, total = data.get("items") or [], int(data.get("more") or 0), int(data.get("total") or 0)
+        else:
+            items = data
     except (OSError, ValueError):
         items = []                                      # 3.1.1: never fetch here (that kept Home waiting); the service does
     out = []
     for entry in items or []:
         try:
             out.append(direct.build(entry))
-        except Exception as error:  # noqa: BLE001
-            log(f"item: {type(error).__name__}: {error}")
+        except Exception:  # noqa: BLE001
+            # 3.1.3: never an empty row because one kind of item cannot be built: log why, show it plainly
+            import traceback
+            log(f"item {entry.get('type', '')} '{entry.get('label', '')[:40]}': " + traceback.format_exc().replace("\n", " | ")[-600:])
+            try:
+                li = xbmcgui.ListItem(entry.get("label", ""), offscreen=True)
+                li.setArt({k: v for k, v in (entry.get("art") or {}).items() if isinstance(v, str)})
+                out.append((entry.get("file", ""), li, entry.get("filetype") == "directory"))
+            except Exception:  # noqa: BLE001
+                pass
     content = "videos"
     kinds = [e.get("type") for e in items or []]
     if kinds:
         content = direct.kind_of(items)
-    if out:                                                     # 3.1.1: the last card opens the whole list
+    if out and more > 0:                                        # 3.1.3: the last card opens the whole list, only
+        # when the source has more than the row shows
         tab = rid.partition("_")[0]
         row = next((r for r in rows_of(tab) if r["id"] == rid), None)
         if row:
-            more = xbmcgui.ListItem(tr(("See all", "Alles bekijken")), offscreen=True)
-            more.setProperty("lucent.seeall", "1")
-            out.append((row["path"], more, True))
+            card = xbmcgui.ListItem(tr(("See all", "Alles bekijken")), offscreen=True)
+            card.setProperty("lucent.seeall", "1")
+            card.setProperty("lucent.seeall.count", tr(("{0} titles", "{0} titels")).format(total))
+            card.setArt({"thumb": "special://skin/media/blank.png"})     # no folder icon or tile behind the card
+            out.append((row["path"], card, True))
     xbmcplugin.setContent(handle, content)
     xbmcplugin.addDirectoryItems(handle, out, len(out))
     xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
@@ -472,7 +505,7 @@ class RowService:
         if playing or self.busy:
             return
         reasons = []
-        for prop in ("lucent.video.widgets", "lucent.lib.changed"):
+        for prop in ("lucent.video.widgets", "lucent.lib.changed", "lucent.rows.force"):
             value = HOME.getProperty(prop)
             if self.seen_props.get(prop, value) != value:
                 reasons.append(prop)
@@ -497,9 +530,8 @@ class RowService:
                 if load_copy(src) is not None:
                     continue
                 direct.refresh(src, "first")
-                if load_copy(src) is None:
-                    STATE.setdefault("failed", {})[src] = time.time()          # the source gives nothing: try later
-                else:
+                note_failure(src, load_copy(src) is not None)
+                if load_copy(src) is not None:
                     HOME.setProperty("lucent.rows.dirty", str(time.time()))  # its row shows at once
         except Exception as error:  # noqa: BLE001
             log(f"first: {type(error).__name__}: {error}")
@@ -527,12 +559,16 @@ class RowService:
                 old = data is None or now - data.get("at", 0) > (direct.FRESH_ACCOUNT if account else direct.FRESH_OTHER)
                 pushed = (("start" in reasons or "pending" in reasons) and data is None) or ("watched" in reasons and account) or \
                     ("lucent.lib.changed" in reasons and src.startswith(("videodb://", "plugin://skin.lucent/"))) or \
-                    ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src)
+                    ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src) or \
+                    "lucent.rows.force" in reasons
+                if (old or pushed) and failed_recently(src) and "lucent.rows.force" not in reasons:
+                    continue                                                  # it gave nothing a moment ago
                 if old or pushed:
+                    before = data.get("at") if data else None
                     changed = direct.refresh(src, ",".join(reasons) or "old") or changed
-                    if data is None and load_copy(src) is None:
-                        STATE.setdefault("failed", {})[src] = time.time()      # the source gives nothing: try later
-                    elif data is None:
+                    after = load_copy(src)
+                    note_failure(src, after is not None and after.get("at") != before)
+                    if data is None and after is not None:
                         HOME.setProperty("lucent.rows.dirty", str(time.time()))  # a first copy: its row shows at once
             if changed:
                 HOME.setProperty("lucent.rows.dirty", str(time.time()))

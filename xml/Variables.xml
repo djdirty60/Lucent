@@ -104,11 +104,6 @@
         <value>$LOCALIZE[31227]</value>
     </variable>
     <!-- season page: what the chosen episode is about (bold title first); on the season tabs the season text, else the first episode -->
-    <variable name="LucentS56Plot">
-        <value condition="Control.HasFocus(5601) + !String.IsEmpty(Container(5601).ListItem.Plot)">[B]$INFO[Container(5601).ListItem.Title][/B]  ·  $INFO[Container(5601).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(56).ListItem.Plot)">$INFO[Container(56).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(5601).ListItem.Plot)">[B]$INFO[Container(5601).ListItem.Title][/B]  ·  $INFO[Container(5601).ListItem.Plot]</value>
-    </variable>
     <variable name="LucentShowScoresPath">
         <value></value>
     </variable>
@@ -116,20 +111,11 @@
         <value condition="!String.IsEmpty(Container(56).ListItem.Rating(imdb))">$INFO[Container(56).ListItem.Rating(imdb)]</value>
         <value>$INFO[Container(5699).ListItem.Rating(imdb)]</value>
     </variable>
-    <variable name="LucentS56Trakt">
-        <value condition="!String.IsEmpty(Container(56).ListItem.Rating(trakt))">$INFO[Container(56).ListItem.Rating(trakt)]</value>
-        <value>$INFO[Container(5699).ListItem.Rating(trakt)]</value>
-    </variable>
     <variable name="LucentS56Tmdb">
         <value condition="!String.IsEmpty(Container(56).ListItem.Rating(tmdb))">$INFO[Container(56).ListItem.Rating(tmdb)]</value>
         <value condition="!String.IsEmpty(Container(56).ListItem.Rating(themoviedb))">$INFO[Container(56).ListItem.Rating(themoviedb)]</value>
         <value condition="!String.IsEmpty(Container(5699).ListItem.Rating(tmdb))">$INFO[Container(5699).ListItem.Rating(tmdb)]</value>
         <value>$INFO[Container(5699).ListItem.Rating(themoviedb)]</value>
-    </variable>
-    <variable name="LucentSeasonSummary">
-        <value condition="Integer.IsGreater(Container(5601).NumItems,0) + !String.IsEmpty(Container(56).ListItem.Property(WatchedEpisodes))">[B]$INFO[Container(56).ListItem.Label][/B]   [COLOR FF6F7C88]|[/COLOR]   $INFO[Container(5601).NumItems] $LOCALIZE[31563]   [COLOR FF6F7C88]|[/COLOR]   [COLOR FF4CC38A][B]✓ $INFO[Container(56).ListItem.Property(WatchedEpisodes)] $LOCALIZE[31564][/B][/COLOR]</value>
-        <value condition="Integer.IsGreater(Container(5601).NumItems,0)">[B]$INFO[Container(56).ListItem.Label][/B]   [COLOR FF6F7C88]|[/COLOR]   $INFO[Container(5601).NumItems] $LOCALIZE[31563]</value>
-        <value>[B]$INFO[Container(56).ListItem.Label][/B]</value>
     </variable>
     <variable name="LucentFilterNode">
         <value condition="Container.Content(tvshows)">tvshows</value>
@@ -270,10 +256,6 @@
         <value>$INFO[ListItem.EndTime]</value>
     </variable>
     <!-- 3.0.29: the year on the info page; the full date with Skin settings > Home and menu > Show full release date -->
-    <variable name="LucentInfoDate">
-        <value condition="!String.IsEmpty(ListItem.Premiered) + [Skin.HasSetting(nuvio.fulldate) | String.IsEmpty(ListItem.Year)]">$INFO[ListItem.Premiered]</value>
-        <value>$INFO[ListItem.Year]</value>
-    </variable>
     <!-- 3.0.29: picture and sound line of the info page: 4K | HEVC | DOLBY VISION P7 FEL | TRUEHD 7.1 | EN · NL -->
     <variable name="LucentInfoTech">
         <value>$INFO[ListItem.VideoResolution]$INFO[ListItem.VideoCodec,   |   ,]$VAR[LucentInfoHdrPart]$INFO[Window(home).Property(lucent.mf.info.audio),   |   ,]$INFO[Window(home).Property(lucent.mf.info.alang),   |   ,]</value>
@@ -1471,18 +1453,6 @@
         <value condition="Control.HasFocus(2201)">on_focus</value>
         <value>text4</value>
     </variable>
-    <variable name="SSF2202_text">
-        <value condition="Control.HasFocus(2202)">on_focus</value>
-        <value>text</value>
-    </variable>
-    <variable name="SSF2202_text3">
-        <value condition="Control.HasFocus(2202)">on_focus</value>
-        <value>text3</value>
-    </variable>
-    <variable name="SSF2202_text4">
-        <value condition="Control.HasFocus(2202)">on_focus</value>
-        <value>text4</value>
-    </variable>
     <variable name="SSF2203_text">
         <value condition="Control.HasFocus(2203)">on_focus</value>
         <value>text</value>
@@ -1505,30 +1475,6 @@
     </variable>
     <variable name="SSF2204_text4">
         <value condition="Control.HasFocus(2204)">on_focus</value>
-        <value>text4</value>
-    </variable>
-    <variable name="SSF2501_text">
-        <value condition="Control.HasFocus(2501)">on_focus</value>
-        <value>text</value>
-    </variable>
-    <variable name="SSF2501_text3">
-        <value condition="Control.HasFocus(2501)">on_focus</value>
-        <value>text3</value>
-    </variable>
-    <variable name="SSF2501_text4">
-        <value condition="Control.HasFocus(2501)">on_focus</value>
-        <value>text4</value>
-    </variable>
-    <variable name="SSF2503_text">
-        <value condition="Control.HasFocus(2503)">on_focus</value>
-        <value>text</value>
-    </variable>
-    <variable name="SSF2503_text3">
-        <value condition="Control.HasFocus(2503)">on_focus</value>
-        <value>text3</value>
-    </variable>
-    <variable name="SSF2503_text4">
-        <value condition="Control.HasFocus(2503)">on_focus</value>
         <value>text4</value>
     </variable>
     <!-- the streaming service pop-up (Lucent_Service.xml, generated by svc_xml.py) -->

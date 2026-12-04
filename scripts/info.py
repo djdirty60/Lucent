@@ -1847,32 +1847,36 @@ def load():
     bell_job = threading.Thread(target=bell, daemon=True)
     bell_job.start()
     item = Item()
-    load_logos()
-    remember_identity(item)
+
+    def step(name, job, *args):
+        # 3.1.3 (#47): one part that fails (a site that answers oddly, a field Kodi 22 gives differently) may not
+        # stop the rest of the page or show Kodi's "add-on error": it is written to the log with where it happened
+        try:
+            job(*args)
+        except Exception:  # noqa: BLE001
+            import traceback
+            log(f"{name} failed: " + traceback.format_exc().replace("\n", " | "))
+
+    step("logos", load_logos)
+    step("identity", remember_identity, item)
     if not tmdb_key() and not HOME.getProperty("nuvio.tmdb.warned"):
         HOME.setProperty("nuvio.tmdb.warned", "1")   # once per Kodi session
         xbmcgui.Dialog().notification(HEADING, tr("no_tmdb"), xbmcgui.NOTIFICATION_WARNING, 8000)
     HOME.setProperty("nuvio.info.key", item.key)
     HOME.clearProperty("nuvio.info.watched")
-    HOME.setProperty("nuvio.info.out", "1" if film_is_out(item) else "")   # 3.0.12: no calendar button for a film that is out
-    try:
+    step("out", lambda: HOME.setProperty("nuvio.info.out", "1" if film_is_out(item) else ""))   # 3.0.12: no calendar button for a film that is out
+
+    def omdb_load():
         import omdb                                 # IMDb, Rotten Tomatoes, Metacritic (your own OMDb key)
         omdb.load(item)
-    except Exception as error:  # noqa: BLE001
-        log(f"omdb: {error}")
-    load_studios()
-    load_providers(item)
-    load_credits(item)
-    load_videos(item)
-    try:
-        load_reviews(item)
-    except Exception as error:  # noqa: BLE001
-        log(f"reviews: {error}")
-    load_collection(item)
-    try:
-        load_extras(item)
-    except Exception as error:  # noqa: BLE001
-        log(f"extras: {error}")
+    step("omdb", omdb_load)
+    step("studios", load_studios)
+    step("providers", load_providers, item)
+    step("credits", load_credits, item)
+    step("videos", load_videos, item)
+    step("reviews", load_reviews, item)
+    step("collection", load_collection, item)
+    step("extras", load_extras, item)
     bell_job.join(10)
 
 

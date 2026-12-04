@@ -616,8 +616,8 @@ LAYOUT = {1: ["c"], 2: ["l", "r"], 3: ["l", "r", "lfe"], 4: ["l", "r", "sl", "sr
 
 
 def audio_tab(v):
-    acodec, chn, chs, atmos, dtsx, along = v["acodec"], v["chn"], v["chs"], v["atmos"], v["dtsx"], v["along"]
-    rate, bits, khz, adec, aq = v["rate"], v["bits"], v["khz"], v["adec"], v["aq"]
+    acodec, chn, chs, atmos, dtsx = v["acodec"], v["chn"], v["chs"], v["atmos"], v["dtsx"]
+    bits, khz, adec, aq = v["bits"], v["khz"], v["adec"], v["aq"]
     sett = kodi_settings(v["now"])
     passthrough = adec.lower().startswith("pt-") if adec else False
     long_name = {"truehd_atmos": "Dolby TrueHD", "truehd": "Dolby TrueHD", "eac3_ddp_atmos": "Dolby Digital+", "eac3": "Dolby Digital+",
