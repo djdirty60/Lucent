@@ -427,7 +427,7 @@ class RowService:
         self.started = time.time()
         self.preloaded = False
         self.busy = False
-        self.first_busy = False
+        self.inflight = set()
 
     def run(self):
         while not self.stop.is_set() and not self.monitor.abortRequested():
@@ -462,11 +462,13 @@ class RowService:
             focus = label("System.CurrentControlId")
             if focus.isdigit() and (8101 <= int(focus) <= 8110 or 8201 <= int(focus) <= 8210):
                 STATE["focus_row"] = HOME.getProperty(f"lucent.slot.{int(focus) % 100}.id")
-        if STATE.get("pending") and not playing and not self.first_busy:
-            # rows that were never fetched: at once, in their own thread (not after a whole round), then they show
-            todo, STATE["pending"] = list(STATE["pending"]), set()
-            self.first_busy = True
-            threading.Thread(target=self.first, args=(todo,), daemon=True).start()
+        if STATE.get("pending") and not playing:
+            # rows that were never fetched: at once, each in its own thread (not after a whole round or after a slow
+            # row), then they show
+            todo, STATE["pending"] = [x for x in STATE["pending"] if x not in self.inflight], set()
+            for src in todo[:6]:
+                self.inflight.add(src)
+                threading.Thread(target=self.first, args=([src],), daemon=True).start()
         if playing or self.busy:
             return
         reasons = []
@@ -502,7 +504,8 @@ class RowService:
         except Exception as error:  # noqa: BLE001
             log(f"first: {type(error).__name__}: {error}")
         finally:
-            self.first_busy = False
+            for src in sources:
+                self.inflight.discard(src)
 
     def round(self, reasons):
         """Fetch the sources that are old (or that something new happened to) and update the slots when a list changed."""
