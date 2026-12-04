@@ -1,46 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated: side menu, widget rows, hero blocks and backdrops -->
 <includes>
-    <variable name="LucentRowUnwatched1">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.1.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched2">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.2.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched3">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.3.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched4">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.4.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched5">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.5.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched6">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.6.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched7">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.7.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched8">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.8.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched9">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.9.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
-    <variable name="LucentRowUnwatched10">
-        <value condition="!String.IsEmpty(Window(home).Property(lucent.slot.10.unwatched))">✓  $LOCALIZE[31004]</value>
-        <value>$LOCALIZE[31004]</value>
-    </variable>
     <variable name="NuvioW1Label">
         <value>$INFO[Window(home).Property(lucent.slot.1.label)]</value>
         <value>$INFO[Window(home).Property(lucent.slot.1.label)]</value>
@@ -8946,48 +8906,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.1.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8641">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8101) + !ControlGroup(8641).HasFocus()">Conditional</animation>
-                    <control type="button" id="8601">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,1)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8621)</onright>
-                        <ondown>8101</ondown>
-                        <onup>8091</onup>
-                    </control>
-                    <control type="button" id="8621">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched1]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,1)</onclick>
-                        <onleft>SetFocus(8601)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8101</ondown>
-                        <onup>8091</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -9045,7 +8964,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onup>SetFocus(8601)</onup>
+                    <onup>8091</onup>
                     <onleft>9000</onleft>
                     <ondown>8201</ondown>
                     <onback condition="Integer.IsGreater(Container(8101).CurrentItem,1)">SetFocus(8101,0,absolute)</onback>
@@ -9104,6 +9023,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -9341,6 +9268,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -9602,48 +9537,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.1.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8741">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8201) + !ControlGroup(8741).HasFocus()">Conditional</animation>
-                    <control type="button" id="8701">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,1)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8721)</onright>
-                        <ondown>8201</ondown>
-                        <onup>8101</onup>
-                    </control>
-                    <control type="button" id="8721">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched1]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,1)</onclick>
-                        <onleft>SetFocus(8701)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8201</ondown>
-                        <onup>8101</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -9697,7 +9591,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8701)</onup>
+                    <onup>8101</onup>
                     <ondown>8102</ondown>
                     <onback condition="Integer.IsGreater(Container(8201).CurrentItem,1)">SetFocus(8201,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8201).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8201)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -9785,6 +9679,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -9991,6 +9893,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -10134,50 +10044,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.2.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8642">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8102) + !ControlGroup(8642).HasFocus()">Conditional</animation>
-                    <control type="button" id="8602">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,2)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8622)</onright>
-                        <ondown>8102</ondown>
-                        <onup condition="Control.IsVisible(9901)">8101</onup>
-                        <onup condition="!Control.IsVisible(9901)">8201</onup>
-                    </control>
-                    <control type="button" id="8622">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched2]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,2)</onclick>
-                        <onleft>SetFocus(8602)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8102</ondown>
-                        <onup condition="Control.IsVisible(9901)">8101</onup>
-                        <onup condition="!Control.IsVisible(9901)">8201</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -10236,7 +10103,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8602)</onup>
+                    <onup>8201</onup>
                     <ondown>8202</ondown>
                     <onback condition="Integer.IsGreater(Container(8102).CurrentItem,1)">SetFocus(8102,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8102).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8102)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -10294,6 +10161,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -10530,6 +10405,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -10791,50 +10674,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.2.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8742">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8202) + !ControlGroup(8742).HasFocus()">Conditional</animation>
-                    <control type="button" id="8702">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,2)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8722)</onright>
-                        <ondown>8202</ondown>
-                        <onup condition="Control.IsVisible(9901)">8101</onup>
-                        <onup condition="!Control.IsVisible(9901)">8201</onup>
-                    </control>
-                    <control type="button" id="8722">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched2]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,2)</onclick>
-                        <onleft>SetFocus(8702)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8202</ondown>
-                        <onup condition="Control.IsVisible(9901)">8101</onup>
-                        <onup condition="!Control.IsVisible(9901)">8201</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -10888,7 +10728,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8702)</onup>
+                    <onup>8102</onup>
                     <ondown>8103</ondown>
                     <onback condition="Integer.IsGreater(Container(8202).CurrentItem,1)">SetFocus(8202,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8202).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8202)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -10976,6 +10816,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -11182,6 +11030,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -11325,50 +11181,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.3.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8643">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8103) + !ControlGroup(8643).HasFocus()">Conditional</animation>
-                    <control type="button" id="8603">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,3)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8623)</onright>
-                        <ondown>8103</ondown>
-                        <onup condition="Control.IsVisible(9902)">8102</onup>
-                        <onup condition="!Control.IsVisible(9902)">8202</onup>
-                    </control>
-                    <control type="button" id="8623">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched3]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,3)</onclick>
-                        <onleft>SetFocus(8603)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8103</ondown>
-                        <onup condition="Control.IsVisible(9902)">8102</onup>
-                        <onup condition="!Control.IsVisible(9902)">8202</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -11427,7 +11240,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8603)</onup>
+                    <onup>8202</onup>
                     <ondown>8203</ondown>
                     <onback condition="Integer.IsGreater(Container(8103).CurrentItem,1)">SetFocus(8103,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8103).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8103)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -11485,6 +11298,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -11721,6 +11542,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -11982,50 +11811,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.3.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8743">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8203) + !ControlGroup(8743).HasFocus()">Conditional</animation>
-                    <control type="button" id="8703">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,3)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8723)</onright>
-                        <ondown>8203</ondown>
-                        <onup condition="Control.IsVisible(9902)">8102</onup>
-                        <onup condition="!Control.IsVisible(9902)">8202</onup>
-                    </control>
-                    <control type="button" id="8723">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched3]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,3)</onclick>
-                        <onleft>SetFocus(8703)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8203</ondown>
-                        <onup condition="Control.IsVisible(9902)">8102</onup>
-                        <onup condition="!Control.IsVisible(9902)">8202</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -12079,7 +11865,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8703)</onup>
+                    <onup>8103</onup>
                     <ondown>8104</ondown>
                     <onback condition="Integer.IsGreater(Container(8203).CurrentItem,1)">SetFocus(8203,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8203).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8203)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -12167,6 +11953,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -12373,6 +12167,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -12516,50 +12318,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.4.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8644">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8104) + !ControlGroup(8644).HasFocus()">Conditional</animation>
-                    <control type="button" id="8604">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,4)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8624)</onright>
-                        <ondown>8104</ondown>
-                        <onup condition="Control.IsVisible(9903)">8103</onup>
-                        <onup condition="!Control.IsVisible(9903)">8203</onup>
-                    </control>
-                    <control type="button" id="8624">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched4]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,4)</onclick>
-                        <onleft>SetFocus(8604)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8104</ondown>
-                        <onup condition="Control.IsVisible(9903)">8103</onup>
-                        <onup condition="!Control.IsVisible(9903)">8203</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -12618,7 +12377,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8604)</onup>
+                    <onup>8203</onup>
                     <ondown>8204</ondown>
                     <onback condition="Integer.IsGreater(Container(8104).CurrentItem,1)">SetFocus(8104,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8104).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8104)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -12676,6 +12435,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -12912,6 +12679,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -13173,50 +12948,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.4.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8744">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8204) + !ControlGroup(8744).HasFocus()">Conditional</animation>
-                    <control type="button" id="8704">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,4)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8724)</onright>
-                        <ondown>8204</ondown>
-                        <onup condition="Control.IsVisible(9903)">8103</onup>
-                        <onup condition="!Control.IsVisible(9903)">8203</onup>
-                    </control>
-                    <control type="button" id="8724">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched4]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,4)</onclick>
-                        <onleft>SetFocus(8704)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8204</ondown>
-                        <onup condition="Control.IsVisible(9903)">8103</onup>
-                        <onup condition="!Control.IsVisible(9903)">8203</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -13270,7 +13002,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8704)</onup>
+                    <onup>8104</onup>
                     <ondown>8105</ondown>
                     <onback condition="Integer.IsGreater(Container(8204).CurrentItem,1)">SetFocus(8204,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8204).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8204)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -13358,6 +13090,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -13564,6 +13304,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -13707,50 +13455,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.5.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8645">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8105) + !ControlGroup(8645).HasFocus()">Conditional</animation>
-                    <control type="button" id="8605">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,5)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8625)</onright>
-                        <ondown>8105</ondown>
-                        <onup condition="Control.IsVisible(9904)">8104</onup>
-                        <onup condition="!Control.IsVisible(9904)">8204</onup>
-                    </control>
-                    <control type="button" id="8625">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched5]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,5)</onclick>
-                        <onleft>SetFocus(8605)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8105</ondown>
-                        <onup condition="Control.IsVisible(9904)">8104</onup>
-                        <onup condition="!Control.IsVisible(9904)">8204</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -13809,7 +13514,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8605)</onup>
+                    <onup>8204</onup>
                     <ondown>8205</ondown>
                     <onback condition="Integer.IsGreater(Container(8105).CurrentItem,1)">SetFocus(8105,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8105).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8105)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -13867,6 +13572,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -14103,6 +13816,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -14364,50 +14085,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.5.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8745">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8205) + !ControlGroup(8745).HasFocus()">Conditional</animation>
-                    <control type="button" id="8705">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,5)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8725)</onright>
-                        <ondown>8205</ondown>
-                        <onup condition="Control.IsVisible(9904)">8104</onup>
-                        <onup condition="!Control.IsVisible(9904)">8204</onup>
-                    </control>
-                    <control type="button" id="8725">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched5]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,5)</onclick>
-                        <onleft>SetFocus(8705)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8205</ondown>
-                        <onup condition="Control.IsVisible(9904)">8104</onup>
-                        <onup condition="!Control.IsVisible(9904)">8204</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -14461,7 +14139,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8705)</onup>
+                    <onup>8105</onup>
                     <ondown>8106</ondown>
                     <onback condition="Integer.IsGreater(Container(8205).CurrentItem,1)">SetFocus(8205,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8205).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8205)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -14549,6 +14227,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -14755,6 +14441,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -14898,50 +14592,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.6.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8646">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8106) + !ControlGroup(8646).HasFocus()">Conditional</animation>
-                    <control type="button" id="8606">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,6)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8626)</onright>
-                        <ondown>8106</ondown>
-                        <onup condition="Control.IsVisible(9905)">8105</onup>
-                        <onup condition="!Control.IsVisible(9905)">8205</onup>
-                    </control>
-                    <control type="button" id="8626">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched6]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,6)</onclick>
-                        <onleft>SetFocus(8606)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8106</ondown>
-                        <onup condition="Control.IsVisible(9905)">8105</onup>
-                        <onup condition="!Control.IsVisible(9905)">8205</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -15000,7 +14651,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8606)</onup>
+                    <onup>8205</onup>
                     <ondown>8206</ondown>
                     <onback condition="Integer.IsGreater(Container(8106).CurrentItem,1)">SetFocus(8106,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8106).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8106)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -15058,6 +14709,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -15294,6 +14953,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -15555,50 +15222,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.6.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8746">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8206) + !ControlGroup(8746).HasFocus()">Conditional</animation>
-                    <control type="button" id="8706">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,6)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8726)</onright>
-                        <ondown>8206</ondown>
-                        <onup condition="Control.IsVisible(9905)">8105</onup>
-                        <onup condition="!Control.IsVisible(9905)">8205</onup>
-                    </control>
-                    <control type="button" id="8726">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched6]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,6)</onclick>
-                        <onleft>SetFocus(8706)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8206</ondown>
-                        <onup condition="Control.IsVisible(9905)">8105</onup>
-                        <onup condition="!Control.IsVisible(9905)">8205</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -15652,7 +15276,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8706)</onup>
+                    <onup>8106</onup>
                     <ondown condition="Skin.HasSetting(lucent.lite)">8090</ondown>
                     <ondown>8107</ondown>
                     <onback condition="Integer.IsGreater(Container(8206).CurrentItem,1)">SetFocus(8206,0,absolute)</onback>
@@ -15741,6 +15365,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -15947,6 +15579,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -16094,50 +15734,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.7.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8647">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8107) + !ControlGroup(8647).HasFocus()">Conditional</animation>
-                    <control type="button" id="8607">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,7)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8627)</onright>
-                        <ondown>8107</ondown>
-                        <onup condition="Control.IsVisible(9906)">8106</onup>
-                        <onup condition="!Control.IsVisible(9906)">8206</onup>
-                    </control>
-                    <control type="button" id="8627">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched7]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,7)</onclick>
-                        <onleft>SetFocus(8607)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8107</ondown>
-                        <onup condition="Control.IsVisible(9906)">8106</onup>
-                        <onup condition="!Control.IsVisible(9906)">8206</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -16196,7 +15793,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8607)</onup>
+                    <onup>8206</onup>
                     <ondown>8207</ondown>
                     <onback condition="Integer.IsGreater(Container(8107).CurrentItem,1)">SetFocus(8107,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8107).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8107)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -16254,6 +15851,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -16490,6 +16095,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -16751,50 +16364,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.7.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8747">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8207) + !ControlGroup(8747).HasFocus()">Conditional</animation>
-                    <control type="button" id="8707">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,7)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8727)</onright>
-                        <ondown>8207</ondown>
-                        <onup condition="Control.IsVisible(9906)">8106</onup>
-                        <onup condition="!Control.IsVisible(9906)">8206</onup>
-                    </control>
-                    <control type="button" id="8727">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched7]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,7)</onclick>
-                        <onleft>SetFocus(8707)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8207</ondown>
-                        <onup condition="Control.IsVisible(9906)">8106</onup>
-                        <onup condition="!Control.IsVisible(9906)">8206</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -16848,7 +16418,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8707)</onup>
+                    <onup>8107</onup>
                     <ondown>8108</ondown>
                     <onback condition="Integer.IsGreater(Container(8207).CurrentItem,1)">SetFocus(8207,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8207).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8207)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -16936,6 +16506,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -17142,6 +16720,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -17285,50 +16871,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.8.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8648">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8108) + !ControlGroup(8648).HasFocus()">Conditional</animation>
-                    <control type="button" id="8608">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,8)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8628)</onright>
-                        <ondown>8108</ondown>
-                        <onup condition="Control.IsVisible(9907)">8107</onup>
-                        <onup condition="!Control.IsVisible(9907)">8207</onup>
-                    </control>
-                    <control type="button" id="8628">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched8]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,8)</onclick>
-                        <onleft>SetFocus(8608)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8108</ondown>
-                        <onup condition="Control.IsVisible(9907)">8107</onup>
-                        <onup condition="!Control.IsVisible(9907)">8207</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -17387,7 +16930,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8608)</onup>
+                    <onup>8207</onup>
                     <ondown>8208</ondown>
                     <onback condition="Integer.IsGreater(Container(8108).CurrentItem,1)">SetFocus(8108,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8108).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8108)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -17445,6 +16988,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -17681,6 +17232,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -17942,50 +17501,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.8.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8748">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8208) + !ControlGroup(8748).HasFocus()">Conditional</animation>
-                    <control type="button" id="8708">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,8)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8728)</onright>
-                        <ondown>8208</ondown>
-                        <onup condition="Control.IsVisible(9907)">8107</onup>
-                        <onup condition="!Control.IsVisible(9907)">8207</onup>
-                    </control>
-                    <control type="button" id="8728">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched8]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,8)</onclick>
-                        <onleft>SetFocus(8708)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8208</ondown>
-                        <onup condition="Control.IsVisible(9907)">8107</onup>
-                        <onup condition="!Control.IsVisible(9907)">8207</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -18039,7 +17555,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8708)</onup>
+                    <onup>8108</onup>
                     <ondown>8109</ondown>
                     <onback condition="Integer.IsGreater(Container(8208).CurrentItem,1)">SetFocus(8208,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8208).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8208)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -18127,6 +17643,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -18333,6 +17857,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -18476,50 +18008,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.9.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8649">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8109) + !ControlGroup(8649).HasFocus()">Conditional</animation>
-                    <control type="button" id="8609">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,9)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8629)</onright>
-                        <ondown>8109</ondown>
-                        <onup condition="Control.IsVisible(9908)">8108</onup>
-                        <onup condition="!Control.IsVisible(9908)">8208</onup>
-                    </control>
-                    <control type="button" id="8629">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched9]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,9)</onclick>
-                        <onleft>SetFocus(8609)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8109</ondown>
-                        <onup condition="Control.IsVisible(9908)">8108</onup>
-                        <onup condition="!Control.IsVisible(9908)">8208</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -18578,7 +18067,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8609)</onup>
+                    <onup>8208</onup>
                     <ondown>8209</ondown>
                     <onback condition="Integer.IsGreater(Container(8109).CurrentItem,1)">SetFocus(8109,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8109).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8109)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -18636,6 +18125,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -18872,6 +18369,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -19133,50 +18638,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.9.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8749">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8209) + !ControlGroup(8749).HasFocus()">Conditional</animation>
-                    <control type="button" id="8709">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,9)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8729)</onright>
-                        <ondown>8209</ondown>
-                        <onup condition="Control.IsVisible(9908)">8108</onup>
-                        <onup condition="!Control.IsVisible(9908)">8208</onup>
-                    </control>
-                    <control type="button" id="8729">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched9]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,9)</onclick>
-                        <onleft>SetFocus(8709)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8209</ondown>
-                        <onup condition="Control.IsVisible(9908)">8108</onup>
-                        <onup condition="!Control.IsVisible(9908)">8208</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -19230,7 +18692,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8709)</onup>
+                    <onup>8109</onup>
                     <ondown>8110</ondown>
                     <onback condition="Integer.IsGreater(Container(8209).CurrentItem,1)">SetFocus(8209,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8209).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8209)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -19318,6 +18780,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -19524,6 +18994,14 @@
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
                 </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+                </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
                     <left>12</left>
@@ -19667,50 +19145,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.10.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8650">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8110) + !ControlGroup(8650).HasFocus()">Conditional</animation>
-                    <control type="button" id="8610">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,10)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8630)</onright>
-                        <ondown>8110</ondown>
-                        <onup condition="Control.IsVisible(9909)">8109</onup>
-                        <onup condition="!Control.IsVisible(9909)">8209</onup>
-                    </control>
-                    <control type="button" id="8630">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched10]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,10)</onclick>
-                        <onleft>SetFocus(8610)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8110</ondown>
-                        <onup condition="Control.IsVisible(9909)">8109</onup>
-                        <onup condition="!Control.IsVisible(9909)">8209</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -19769,7 +19204,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8610)</onup>
+                    <onup>8209</onup>
                     <ondown>8210</ondown>
                     <onback condition="Integer.IsGreater(Container(8110).CurrentItem,1)">SetFocus(8110,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8110).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8110)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -19827,6 +19262,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -20063,6 +19506,14 @@
                     <texture diffuse="mask_poster.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>74</left><top>103</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>74</left><top>103</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>187</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -20324,50 +19775,7 @@
                         <label>$INFO[Window(home).Property(lucent.slot.10.sub)]</label>
                     </control>
                 </control>
-                <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="group" id="8750">
-                    <left>1060</left>
-                    <top>-2</top>
-                    <width>700</width>
-                    <height>48</height>
-                    <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8210) + !ControlGroup(8750).HasFocus()">Conditional</animation>
-                    <control type="button" id="8710">
-                        <left>102</left>
-                        <width>204</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$LOCALIZE[31003]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,all,10)</onclick>
-                        <onleft>9000</onleft>
-                        <onright>SetFocus(8730)</onright>
-                        <ondown>8210</ondown>
-                        <onup condition="Control.IsVisible(9909)">8109</onup>
-                        <onup condition="!Control.IsVisible(9909)">8209</onup>
-                    </control>
-                    <control type="button" id="8730">
-                        <left>318</left>
-                        <width>250</width>
-                        <height>44</height>
-                        <font>rows_btn</font>
-                        <align>center</align>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>FF0B1119</focusedcolor>
-                        <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
-                        <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
-                        <label>$VAR[LucentRowUnwatched10]</label>
-                        <onclick>RunScript(special://skin/scripts/rows.py,unwatched,10)</onclick>
-                        <onleft>SetFocus(8710)</onleft>
-                        <onright>noop</onright>
-                        <ondown>8210</ondown>
-                        <onup condition="Control.IsVisible(9909)">8109</onup>
-                        <onup condition="!Control.IsVisible(9909)">8209</onup>
-                    </control>
-                </control>
+                
 
                 <control type="image">
 
@@ -20421,7 +19829,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onleft>9000</onleft>
-                    <onup>SetFocus(8710)</onup>
+                    <onup>8110</onup>
                     <ondown>8090</ondown>
                     <onback condition="Integer.IsGreater(Container(8210).CurrentItem,1)">SetFocus(8210,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8210).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8210)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -20509,6 +19917,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">
@@ -20714,6 +20130,14 @@
                     <texture diffuse="mask_landscape.png">white.png</texture>
                     <colordiffuse>A6000000</colordiffuse>
                     <visible>String.IsEqual(Skin.String(nuvio.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                </control>
+                <!-- 3.1.1: the last card of a row: "See all" opens the whole list (rows.py adds it, property lucent.seeall) -->
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(lucent.seeall))</visible>
+                    <control type="image"><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>FF1A222D</colordiffuse></control>
+                    <control type="image"><left>164</left><top>50</top><width>72</width><height>72</height><texture>mask_circle.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+                    <control type="label"><left>164</left><top>50</top><width>72</width><height>72</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>›</label></control>
+                    <control type="label"><left>10</left><top>134</top><width>380</width><height>40</height><align>center</align><aligny>center</aligny><font>rows_btn</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
                 </control>
                 <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(lucent.ready)) -->
                 <control type="group">

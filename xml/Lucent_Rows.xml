@@ -125,11 +125,17 @@
             <control type="grouplist" id="510">
                 <top>429</top><width>480</width><height>52</height>
                 <orientation>horizontal</orientation><itemgap>12</itemgap>
-                <onleft>200</onleft><onright>noop</onright><onup>500</onup><ondown>noop</ondown>
+                <onleft>200</onleft><onright>noop</onright><onup>500</onup><ondown>520</ondown>
                 <include content="RowsPill"><param name="id">511</param><param name="label">$LOCALIZE[31026]</param></include>
                 <include content="RowsPill"><param name="id">512</param><param name="label">$VAR[RowsMgrHide]</param></include>
             </control>
-            <control type="textbox"><top>505</top><width>470</width><height>120</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.hint)]</label></control>
+            <control type="grouplist" id="520">
+                <top>493</top><width>480</width><height>52</height>
+                <orientation>horizontal</orientation><itemgap>12</itemgap>
+                <onleft>200</onleft><onright>noop</onright><onup>510</onup><ondown>noop</ondown>
+                <include content="RowsPill"><param name="id">521</param><param name="label">$VAR[RowsMgrUnseen]</param></include>
+            </control>
+            <control type="textbox"><top>569</top><width>470</width><height>120</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.hint)]</label></control>
         </control>
     </controls>
 </window>

@@ -19,7 +19,7 @@ import direct
 
 NL = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
 TABS, ROWS, PREVIEW = 100, 200, 400
-B_MOVE, B_STYLE, B_RULE, B_SOURCES, B_HIDE = 501, 502, 503, 511, 512
+B_MOVE, B_STYLE, B_RULE, B_SOURCES, B_HIDE, B_UNSEEN = 501, 502, 503, 511, 512, 521
 ACTION_MENU = (101, 117)
 NEVER_DAYS = 14
 
@@ -153,7 +153,7 @@ class Manager(xbmcgui.WindowXMLDialog):
         lst = self.getControl(PREVIEW)
         lst.reset()
         if not wd:
-            for k in ("p.title", "p.info", "p.hint", "p.hidden", "p.row"):
+            for k in ("p.title", "p.info", "p.hint", "p.hidden", "p.unseen", "p.row"):
                 self.clearProperty(k)
             return
         extra, rid, own = self.extra_of(wd)
@@ -172,11 +172,14 @@ class Manager(xbmcgui.WindowXMLDialog):
         self.setProperty("p.title", wd["label"])
         self.setProperty("p.info", " · ".join(info))
         self.setProperty("p.hidden", "1" if own.get("hidden") else "")
+        self.setProperty("p.unseen", "1" if own.get("unwatched") else "")
         hint = []
         if own.get("rule") in RULE_HINT:
             hint.append(t("Time rule: {0} this row is on top.", "Tijdregel: {0} staat deze rij bovenaan.", R.tr(RULE_HINT[own["rule"]])))
         if own.get("hidden"):
             hint.append(t("This row is hidden on Home.", "Deze rij is verborgen op Home."))
+        if own.get("unwatched"):
+            hint.append(t("Only what you have not seen yet.", "Alleen wat je nog niet gezien hebt."))
         hint.append(t("Empty rows disappear by themselves.", "Lege rijen verdwijnen vanzelf."))
         self.setProperty("p.hint", " ".join(hint))
         out = []
@@ -265,6 +268,10 @@ class Manager(xbmcgui.WindowXMLDialog):
         elif control == B_HIDE:
             _e, _r, own = self.extra_of(wd)
             self.save_extra(wd, hidden=not own.get("hidden"))
+            self.fill_rows()
+        elif control == B_UNSEEN:                       # 3.1.1: only what you have not seen (was a button on Home)
+            _e, _r, own = self.extra_of(wd)
+            self.save_extra(wd, unwatched=not own.get("unwatched"))
             self.fill_rows()
         self.preview()
 

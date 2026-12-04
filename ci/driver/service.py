@@ -14897,6 +14897,70 @@ def mainsrc_test():
     mon.waitForAbort(1)
 
 
+def rows37_test():
+    """3.1.1: See all as the last card of a row, no empty cards for a row that was never fetched, Only not seen in the manager."""
+    out = {}
+    W = "plugin://plugin.video.fakeseren/?list="
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    t0 = time.time()
+    while time.time() - t0 < 30 and not HOME.getProperty("lucent.slot.1.count"):
+        mon.waitForAbort(0.5)
+    mon.waitForAbort(4)
+    first = "8201" if HOME.getProperty("lucent.slot.1.style") == "land" else "8101"
+    n = int(lab(f"Container({first}).NumItems") or 0)
+    out["n"] = {"items": n, "count": HOME.getProperty("lucent.slot.1.count"), "limit": HOME.getProperty("lucent.slot.1.limit")}
+    xbmc.executebuiltin(f"SetFocus({first},{max(0, n - 1)},absolute)")
+    mon.waitForAbort(1.5)
+    out["last"] = {"label": lab(f"Container({first}).ListItem.Label"), "seeall": lab(f"Container({first}).ListItem.Property(lucent.seeall)"),
+                   "folder": cond(f"Container({first}).ListItem.IsFolder")}
+    shot("37-rows-seeall")
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(4)
+    out["open"] = {"videos": cond("Window.IsActive(videos)"), "path": lab("Container.FolderPath")[-50:]}
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    # a new row on a slow list: no slot until it is fetched
+    slot_free = next((k for k in range(2, 11) if not lab(f"Skin.String(nuvio.tab1.w{k}.path)")), 10)
+    xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w{slot_free}.label,Nieuw traag)")
+    xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w{slot_free}.path,{W}slow&ci37={int(time.time())})")
+    xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w{slot_free}.style,poster)")
+    xbmc.executebuiltin("Control.SetFocus(9000,3)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    seen = []
+    t1 = time.time()
+    while time.time() - t1 < 40:
+        labels = [HOME.getProperty(f"lucent.slot.{k}.label") for k in range(1, 11)]
+        seen.append((round(time.time() - t1, 1), "Nieuw traag" in labels))
+        if "Nieuw traag" in labels:
+            break
+        mon.waitForAbort(1)
+    out["slow"] = {"appeared": seen[-1], "first": seen[0]}
+    xbmc.executebuiltin(f"Skin.Reset(nuvio.tab1.w{slot_free}.label)")
+    xbmc.executebuiltin(f"Skin.Reset(nuvio.tab1.w{slot_free}.path)")
+    xbmc.executebuiltin(f"Skin.Reset(nuvio.tab1.w{slot_free}.style)")
+    # the manager: Only not seen
+    xbmc.executebuiltin("RunScript(special://skin/scripts/rowsmgr.py,1)")
+    mon.waitForAbort(4)
+    xbmc.executebuiltin("SetFocus(200,0,absolute)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("SetFocus(521)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(2)
+    out["unseen"] = {"focus": lab("System.CurrentControlID"), "label": lab("Control.GetLabel(521)")}
+    shot("37-rows-manager-unseen")
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(1.5)
+    xbmc.executebuiltin("Action(Back)")
+    mon.waitForAbort(2)
+    log("rows37: " + json.dumps(out))
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -15217,6 +15281,7 @@ def main():
     safe(lists36_test)
     safe(rows36_test)
     safe(mainsrc_test)
+    safe(rows37_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)
