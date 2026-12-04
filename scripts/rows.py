@@ -510,7 +510,7 @@ class RowService:
                     if data is None and load_copy(src) is None:
                         STATE.setdefault("failed", {})[src] = time.time()      # the source gives nothing: try later
                     elif data is None:
-                        changed = True                                         # a first copy: its row can show now
+                        HOME.setProperty("lucent.rows.dirty", str(time.time()))  # a first copy: its row shows at once
             if changed:
                 HOME.setProperty("lucent.rows.dirty", str(time.time()))
             new_counts()
