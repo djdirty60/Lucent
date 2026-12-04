@@ -427,6 +427,7 @@ class RowService:
         self.started = time.time()
         self.preloaded = False
         self.busy = False
+        self.first_busy = False
 
     def run(self):
         while not self.stop.is_set() and not self.monitor.abortRequested():
@@ -461,6 +462,11 @@ class RowService:
             focus = label("System.CurrentControlId")
             if focus.isdigit() and (8101 <= int(focus) <= 8110 or 8201 <= int(focus) <= 8210):
                 STATE["focus_row"] = HOME.getProperty(f"lucent.slot.{int(focus) % 100}.id")
+        if STATE.get("pending") and not playing and not self.first_busy:
+            # rows that were never fetched: at once, in their own thread (not after a whole round), then they show
+            todo, STATE["pending"] = list(STATE["pending"]), set()
+            self.first_busy = True
+            threading.Thread(target=self.first, args=(todo,), daemon=True).start()
         if playing or self.busy:
             return
         reasons = []
@@ -472,9 +478,6 @@ class RowService:
         if self.after_play and now >= self.after_play:
             self.after_play = 0.0
             reasons.append("watched")
-        if STATE.get("pending"):                            # rows that were never fetched: at once, then they show
-            STATE["pending"] = set()
-            reasons.append("pending")
         if not self.preloaded and now - self.started > 8:
             self.preloaded = True
             reasons.append("start")
@@ -483,6 +486,23 @@ class RowService:
         self.last_round = now
         self.busy = True
         threading.Thread(target=self.round, args=(reasons,), daemon=True).start()
+
+    def first(self, sources):
+        try:
+            for src in sources:
+                if self.monitor.abortRequested() or self.stop.is_set():
+                    break
+                if load_copy(src) is not None:
+                    continue
+                direct.refresh(src, "first")
+                if load_copy(src) is None:
+                    STATE.setdefault("failed", {})[src] = time.time()          # the source gives nothing: try later
+                else:
+                    HOME.setProperty("lucent.rows.dirty", str(time.time()))  # its row shows at once
+        except Exception as error:  # noqa: BLE001
+            log(f"first: {type(error).__name__}: {error}")
+        finally:
+            self.first_busy = False
 
     def round(self, reasons):
         """Fetch the sources that are old (or that something new happened to) and update the slots when a list changed."""
