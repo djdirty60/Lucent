@@ -14763,6 +14763,21 @@ def rows36_test():
                        "pos": lab(f"Control.GetLabel({hdr})"), "g": cond(f"Control.IsVisible({hdr})")}
     xbmc.executebuiltin(f"SetFocus({first})")
     mon.waitForAbort(0.5)
+    seq = []
+    key("Up")
+    for _ in range(20):
+        seq.append(lab("System.CurrentControlID"))
+        mon.waitForAbort(0.05)
+    out["seq"] = seq
+    xbmc.executebuiltin("SetFocus(8601)")
+    mon.waitForAbort(0.5)
+    seq2 = []
+    for _ in range(10):
+        seq2.append(lab("System.CurrentControlID"))
+        mon.waitForAbort(0.1)
+    out["seq2"] = seq2
+    xbmc.executebuiltin(f"SetFocus({first})")
+    mon.waitForAbort(0.5)
     key("Up")
     mon.waitForAbort(0.2)
     out["up0"] = lab("System.CurrentControlID")
