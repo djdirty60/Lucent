@@ -14963,6 +14963,38 @@ def rows37_test():
     xbmc.executebuiltin("Dialog.Close(all,true)")
 
 
+def svc37_test():
+    """3.1.3: the streaming services row on Home (land style) through the new rows system: one logo per card."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    old = {k: lab(f"Skin.String(nuvio.tab1.w1.{k})") for k in ("label", "path", "style")}
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w1.label,Streamingdiensten)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w1.path,plugin://plugin.video.fakeseren/?list=svc&ci=37)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w1.style,land)")
+    xbmc.executebuiltin("Control.SetFocus(9000,3)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    t0 = time.time()
+    while time.time() - t0 < 30 and HOME.getProperty("lucent.slot.1.label") != "Streamingdiensten":
+        mon.waitForAbort(0.5)
+    mon.waitForAbort(4)
+    out["slot"] = {k: HOME.getProperty(f"lucent.slot.1.{k}") for k in ("label", "style", "count")}
+    out["item"] = {"svclogo": lab("Container(8201).ListItem(0).Property(svclogo)"), "open": lab("Container(8201).ListItem(0).Property(lucent_open)"),
+                   "hover": lab("Container(8201).ListItem(0).Property(svchover)"), "land": lab("Container(8201).ListItem(0).Art(landscape)")[-40:],
+                   "n": lab("Container(8201).NumItems")}
+    shot("37-svc-row")
+    xbmc.executebuiltin("SetFocus(8201,1,absolute)")
+    mon.waitForAbort(2)
+    shot("37-svc-row-focus")
+    for k, v in old.items():
+        xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w1.{k},{v})" if v else f"Skin.Reset(nuvio.tab1.w1.{k})")
+    log("svc37: " + json.dumps(out))
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -15284,6 +15316,7 @@ def main():
     safe(rows36_test)
     safe(mainsrc_test)
     safe(rows37_test)
+    safe(svc37_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)

@@ -359,8 +359,16 @@ def serve(handle, query):
     for entry in items or []:
         try:
             out.append(direct.build(entry))
-        except Exception as error:  # noqa: BLE001
-            log(f"item: {type(error).__name__}: {error}")
+        except Exception:  # noqa: BLE001
+            # 3.1.3: never an empty row because one kind of item cannot be built: log why, show it plainly
+            import traceback
+            log(f"item {entry.get('type', '')} '{entry.get('label', '')[:40]}': " + traceback.format_exc().replace("\n", " | ")[-600:])
+            try:
+                li = xbmcgui.ListItem(entry.get("label", ""), offscreen=True)
+                li.setArt({k: v for k, v in (entry.get("art") or {}).items() if isinstance(v, str)})
+                out.append((entry.get("file", ""), li, entry.get("filetype") == "directory"))
+            except Exception:  # noqa: BLE001
+                pass
     content = "videos"
     kinds = [e.get("type") for e in items or []]
     if kinds:
