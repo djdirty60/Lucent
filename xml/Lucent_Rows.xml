@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lucent 3.1.0: the rows manager (scripts/rowsmgr.py), as the example: the tabs at the left (100), the rows of the tab
+     in the middle (200, the last item adds a row; menu key = the other options of a row), at the right a preview of the
+     row (400) and what you can do with it (501-503, 511-512). -->
+<window type="dialog">
+    <defaultcontrol always="true">200</defaultcontrol>
+    <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+    <controls>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>white.png</texture><colordiffuse>FF0B1119</colordiffuse></control>
+        <control type="label">
+            <left>1424</left><top>40</top><width>400</width><height>52</height>
+            <align>right</align><font>osd32_clock</font><textcolor>FFDCE2E7</textcolor>
+            <label>$INFO[System.Time]</label>
+            <visible>!Skin.HasSetting(nuvio.hideclock)</visible>
+        </control>
+        <control type="label">
+            <left>96</left><top>68</top><width>1000</width><height>28</height>
+            <font>osd32_kick</font><textcolor>FFB8C2CC</textcolor>
+            <label>[UPPERCASE]$LOCALIZE[31014][/UPPERCASE]</label>
+        </control>
+        <control type="label">
+            <left>96</left><top>98</top><width>1200</width><height>70</height>
+            <font>osd32_title</font><textcolor>FFFFFFFF</textcolor>
+            <label>$INFO[Window.Property(tab)]</label>
+        </control>
+
+        <!-- the tabs -->
+        <control type="list" id="100">
+            <left>96</left><top>220</top><width>300</width><height>720</height>
+            <onright>200</onright>
+            <onleft>noop</onleft>
+            <orientation>vertical</orientation>
+            <scrolltime>200</scrolltime>
+            <itemlayout width="300" height="72">
+                <control type="image"><width>300</width><height>64</height><texture border="14">rr14.png</texture><colordiffuse>26FFFFFF</colordiffuse><visible>!String.IsEmpty(ListItem.Property(on))</visible></control>
+                <control type="label"><left>22</left><width>260</width><height>64</height><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFDCE2E7</textcolor><selectedcolor>FFDCE2E7</selectedcolor><label>$INFO[ListItem.Label]</label><visible>!String.IsEmpty(ListItem.Property(on))</visible></control>
+                <control type="label"><left>22</left><width>260</width><height>64</height><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FF8A96A3</textcolor><selectedcolor>FF8A96A3</selectedcolor><label>$INFO[ListItem.Label]</label><visible>String.IsEmpty(ListItem.Property(on))</visible></control>
+            </itemlayout>
+            <focusedlayout width="300" height="72">
+                <control type="image"><width>300</width><height>64</height><texture border="14">rr14.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Control.HasFocus(100)</visible></control>
+                <control type="image"><width>300</width><height>64</height><texture border="14">rr14.png</texture><colordiffuse>26FFFFFF</colordiffuse><visible>!Control.HasFocus(100) + !String.IsEmpty(ListItem.Property(on))</visible></control>
+                <control type="label"><left>22</left><width>260</width><height>64</height><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FF0B1119</textcolor><selectedcolor>FF0B1119</selectedcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(100)</visible></control>
+                <control type="label"><left>22</left><width>260</width><height>64</height><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFDCE2E7</textcolor><selectedcolor>FFDCE2E7</selectedcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(100) + !String.IsEmpty(ListItem.Property(on))</visible></control>
+                <control type="label"><left>22</left><width>260</width><height>64</height><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FF8A96A3</textcolor><selectedcolor>FF8A96A3</selectedcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(100) + String.IsEmpty(ListItem.Property(on))</visible></control>
+            </focusedlayout>
+        </control>
+
+        <!-- the rows of the tab -->
+        <control type="list" id="200">
+            <left>440</left><top>220</top><width>860</width><height>760</height>
+            <onleft>100</onleft>
+            <onright>501</onright>
+            <orientation>vertical</orientation>
+            <scrolltime tween="cubic" easing="out">200</scrolltime>
+            <itemlayout width="860" height="108">
+                <control type="group">
+                    <visible>String.IsEmpty(ListItem.Property(add))</visible>
+                    <control type="image"><width>860</width><height>96</height><texture border="14">rr14.png</texture><colordiffuse>FF161E28</colordiffuse></control>
+                    <control type="image"><left>30</left><top>35</top><width>18</width><height>26</height><texture>rows_grip.png</texture><colordiffuse>FF5C6773</colordiffuse></control>
+                    <control type="label"><left>96</left><top>14</top><width>560</width><height>38</height><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>96</left><top>52</top><width>620</width><height>30</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><selectedcolor>FF8A96A3</selectedcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <include content="RowsBadge"><param name="bg">FF2A3440</param></include>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(add))</visible>
+                    <control type="image"><width>860</width><height>80</height><texture>rows_dash.png</texture><colordiffuse>4DFFFFFF</colordiffuse></control>
+                    <control type="label"><width>860</width><height>80</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FF8A96A3</textcolor><selectedcolor>FF8A96A3</selectedcolor><label>+  $INFO[ListItem.Label]</label></control>
+                </control>
+            </itemlayout>
+            <focusedlayout width="860" height="108">
+                <control type="group">
+                    <visible>String.IsEmpty(ListItem.Property(add))</visible>
+                    <control type="image"><width>860</width><height>96</height><texture border="14">rr14.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Control.HasFocus(200)</visible></control>
+                    <control type="image"><width>860</width><height>96</height><texture border="14">rr14.png</texture><colordiffuse>FF222C38</colordiffuse><visible>!Control.HasFocus(200)</visible></control>
+                    <control type="image"><left>30</left><top>35</top><width>18</width><height>26</height><texture>rows_grip.png</texture><colordiffuse>FF8A96A3</colordiffuse></control>
+                    <control type="label"><left>96</left><top>14</top><width>560</width><height>38</height><font>font_mainmenu_small</font><textcolor>$VAR[RowsMgrFg]</textcolor><selectedcolor>$VAR[RowsMgrFg]</selectedcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>96</left><top>52</top><width>620</width><height>30</height><font>dlg_small</font><textcolor>$VAR[RowsMgrFg2]</textcolor><selectedcolor>$VAR[RowsMgrFg2]</selectedcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <include content="RowsBadge"><param name="bg">$VAR[RowsBadgeBgF]</param></include>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(ListItem.Property(add))</visible>
+                    <control type="image"><width>860</width><height>80</height><texture>rows_dash.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Control.HasFocus(200)</visible></control>
+                    <control type="image"><width>860</width><height>80</height><texture>rows_dash.png</texture><colordiffuse>4DFFFFFF</colordiffuse><visible>!Control.HasFocus(200)</visible></control>
+                    <control type="label"><width>860</width><height>80</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>+  $INFO[ListItem.Label]</label></control>
+                </control>
+            </focusedlayout>
+        </control>
+
+        <!-- the preview of the row -->
+        <control type="group">
+            <left>1350</left><top>222</top>
+            <visible>!String.IsEmpty(Window.Property(p.row))</visible>
+            <control type="label"><width>480</width><height>26</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$LOCALIZE[31015][/UPPERCASE]</label></control>
+            <control type="label"><top>30</top><width>480</width><height>50</height><font>dlg_head</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(p.title)]</label></control>
+            <control type="label"><top>80</top><width>480</width><height>30</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.info)]</label></control>
+            <control type="list" id="400">
+                <top>115</top><width>480</width><height>220</height>
+                <orientation>horizontal</orientation>
+                <onleft>noop</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+                <itemlayout width="166" height="220">
+                    <control type="image"><width>150</width><height>220</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                    <control type="group">
+                        <left>10</left><top>10</top>
+                        <visible>!String.IsEmpty(ListItem.Property(lucent.ready))</visible>
+                        <control type="image"><width>80</width><height>28</height><texture border="14">rr14.png</texture><colordiffuse>D90B1119</colordiffuse></control>
+                        <control type="image"><left>10</left><top>10</top><width>8</width><height>8</height><texture>mask_circle.png</texture><colordiffuse>FF3DD68C</colordiffuse></control>
+                        <control type="label"><left>22</left><width>54</width><height>28</height><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31013]</label></control>
+                    </control>
+                    <control type="progress"><left>12</left><top>200</top><width>126</width><height>4</height><texturebg colordiffuse="33FFFFFF">white.png</texturebg><midtexture>white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+                </itemlayout>
+                <focusedlayout width="166" height="220">
+                    <control type="image"><width>150</width><height>220</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                </focusedlayout>
+            </control>
+            <control type="label"><top>130</top><width>480</width><height>30</height><font>dlg_small</font><textcolor>FF5C6773</textcolor><label>$LOCALIZE[31016]</label><visible>Integer.IsEqual(Container(400).NumItems,0)</visible></control>
+            <control type="grouplist" id="500">
+                <top>365</top><width>480</width><height>52</height>
+                <orientation>horizontal</orientation><itemgap>12</itemgap>
+                <onleft>200</onleft><onright>noop</onright><ondown>510</ondown><onup>noop</onup>
+                <include content="RowsPill"><param name="id">501</param><param name="label">$LOCALIZE[31017]</param></include>
+                <include content="RowsPill"><param name="id">502</param><param name="label">$LOCALIZE[31019]</param></include>
+                <include content="RowsPill"><param name="id">503</param><param name="label">$LOCALIZE[31021]</param></include>
+            </control>
+            <control type="grouplist" id="510">
+                <top>429</top><width>480</width><height>52</height>
+                <orientation>horizontal</orientation><itemgap>12</itemgap>
+                <onleft>200</onleft><onright>noop</onright><onup>500</onup><ondown>noop</ondown>
+                <include content="RowsPill"><param name="id">511</param><param name="label">$LOCALIZE[31026]</param></include>
+                <include content="RowsPill"><param name="id">512</param><param name="label">$VAR[RowsMgrHide]</param></include>
+            </control>
+            <control type="textbox"><top>505</top><width>470</width><height>120</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.hint)]</label></control>
+        </control>
+    </controls>
+</window>

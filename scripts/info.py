@@ -452,7 +452,25 @@ def lv_menu(prefix="ListItem."):
         " + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)]")
     if not on_page:
         target = dict(target, all="1")
+    # 3.0.36: DialogContextMenu.xml moves the menu of More to the middle of the screen while this property is set (Kodi
+    # would put it in the top left corner); the focus stays on More. Cleared when the menu closes, or after 20 s without one.
+    place = prefix == "ListItem." and xbmc.getCondVisibility("Window.IsActive(movieinformation)")
+    if place:
+        HOME.setProperty("lucent.ctx.place", "more")
     lv_run("title_menu", **target)
+    if place:
+        monitor = xbmc.Monitor()
+        opened = False
+        try:
+            for step in range(6000):
+                if monitor.waitForAbort(0.1):
+                    break
+                if xbmc.getCondVisibility("Window.IsVisible(contextmenu)"):
+                    opened = True
+                elif opened or step > 200:
+                    break
+        finally:
+            HOME.clearProperty("lucent.ctx.place")
 
 
 LV_LISTS = (0, 30, 0)       # the first the video add-on with action=lists (asked for in the project; not in 0.29.x)

@@ -940,75 +940,81 @@ def edit_widgets(menu, tab):
                 widgets.append(new)
                 menu.save()
             continue
-        wd = widgets[choice]
-        own = lambda key: tr("own_set") if wd.get(key) else tr("own_none")  # noqa: E731
-        options = []                                # (key, text): what the action is, not where it is in the list
-        if "action=providers" in wd.get("path", "") or "name=service_row" in wd.get("path", ""):
-            options.append(("services", tr("edit_services")))
-        options += [("rename", tr("rename")),
-                    ("change", tr(G("Change to another widget…", "Wijzigen naar een andere widget…"))),
-                    ("style", f"{tr('style')}: {tr(wd['style'])}"),
-                    ("sort", f"{tr('sort')}: {sort_name(wd.get('sort', ''))}"),
-                    ("limit", f"{tr('limit')}: {limit_name(wd.get('limit', ''))}"),
-                    ("timg", f"{tr('title_img')}: {own('timg')}"),
-                    ("bg", f"{tr('bg_img')}: {own('bg')}"),
-                    ("notitle", tr("title_show") if wd.get("notitle") else tr("title_hide")),
-                    ("place", tr(G("Place: {0} of {1}", "Plaats: {0} van {1}"), choice + 1, len(widgets))),
-                    ("remove", tr("remove_widget"))]
-        pick_act = select(wd["label"], [text for _key, text in options])
-        if pick_act < 0:
-            continue
-        act = options[pick_act][0]
-        shared = True                               # the same widget on other tabs gets the same change
-        if act == "services":
-            import streamedit                       # in this script: a second script's list would clash with this one
-            streamedit.editor()
-            continue
-        if act == "rename":
-            wd["label"] = keyboard(tr("rename"), wd["label"]) or wd["label"]
-        elif act == "change":
-            new = pick_widget()
-            if not new:
-                continue
-            wd["path"], wd["label"], wd["style"] = new["path"], new["label"], new.get("style") or wd["style"]
-            wd["timg"] = ""                         # the title picture belonged to the old widget
-            shared = False                          # a new widget: the others with the old address stay as they are
-        elif act == "style":
-            wd["style"] = {"poster": "land", "land": "icon"}.get(wd["style"], "poster")
-        elif act == "sort":
-            pick = select(tr("sort"), [name for _key, name in SORTS()])
-            if pick < 0:
-                continue
-            wd["sort"] = SORTS()[pick][0]
-        elif act == "limit":
-            pick = select(tr("limit"), [name for _key, name in LIMITS()])
-            if pick < 0:
-                continue
-            wd["limit"] = LIMITS()[pick][0]
-            source_page(wd)
-        elif act in ("timg", "bg"):
-            img = pick_image(tr("title_img") if act == "timg" else tr("bg_img"), wd.get(act, ""))
-            if img is None:
-                continue
-            wd[act] = img
-        elif act == "notitle":
-            wd["notitle"] = "" if wd.get("notitle") else "1"
-        elif act == "place":
-            places = [tr(G("Place {0}", "Plaats {0}"), n + 1) + (f"  ·  {w['label']}" if n != choice else "  ·  " + tr(G("(here now)", "(nu hier)")))
-                      for n, w in enumerate(widgets)]
-            to = select(tr(G("Where should '{0}' go?", "Waar moet '{0}' komen?"), wd["label"]), places)
-            if to < 0 or to == choice:
-                continue
-            widgets.insert(to, widgets.pop(choice))
-            shared = False
-        elif act == "remove":
-            widgets.pop(choice)
-            shared = False
-        if shared:
-            same = copy_to_same(menu, tab, wd)
-            if same:
-                notify(tr("same_changed", same))
-        menu.save()
+        edit_widget(menu, tab, choice)
+
+
+def edit_widget(menu, tab, choice):
+    """The options of one row (also from the rows manager, rowsmgr.py, with the menu key)."""
+    widgets = tab["widgets"]
+    wd = widgets[choice]
+    own = lambda key: tr("own_set") if wd.get(key) else tr("own_none")  # noqa: E731
+    options = []                                # (key, text): what the action is, not where it is in the list
+    if "action=providers" in wd.get("path", "") or "name=service_row" in wd.get("path", ""):
+        options.append(("services", tr("edit_services")))
+    options += [("rename", tr("rename")),
+                ("change", tr(G("Change to another widget…", "Wijzigen naar een andere widget…"))),
+                ("style", f"{tr('style')}: {tr(wd['style'])}"),
+                ("sort", f"{tr('sort')}: {sort_name(wd.get('sort', ''))}"),
+                ("limit", f"{tr('limit')}: {limit_name(wd.get('limit', ''))}"),
+                ("timg", f"{tr('title_img')}: {own('timg')}"),
+                ("bg", f"{tr('bg_img')}: {own('bg')}"),
+                ("notitle", tr("title_show") if wd.get("notitle") else tr("title_hide")),
+                ("place", tr(G("Place: {0} of {1}", "Plaats: {0} van {1}"), choice + 1, len(widgets))),
+                ("remove", tr("remove_widget"))]
+    pick_act = select(wd["label"], [text for _key, text in options])
+    if pick_act < 0:
+        return
+    act = options[pick_act][0]
+    shared = True                               # the same widget on other tabs gets the same change
+    if act == "services":
+        import streamedit                       # in this script: a second script's list would clash with this one
+        streamedit.editor()
+        return
+    if act == "rename":
+        wd["label"] = keyboard(tr("rename"), wd["label"]) or wd["label"]
+    elif act == "change":
+        new = pick_widget()
+        if not new:
+            return
+        wd["path"], wd["label"], wd["style"] = new["path"], new["label"], new.get("style") or wd["style"]
+        wd["timg"] = ""                         # the title picture belonged to the old widget
+        shared = False                          # a new widget: the others with the old address stay as they are
+    elif act == "style":
+        wd["style"] = {"poster": "land", "land": "icon"}.get(wd["style"], "poster")
+    elif act == "sort":
+        pick = select(tr("sort"), [name for _key, name in SORTS()])
+        if pick < 0:
+            return
+        wd["sort"] = SORTS()[pick][0]
+    elif act == "limit":
+        pick = select(tr("limit"), [name for _key, name in LIMITS()])
+        if pick < 0:
+            return
+        wd["limit"] = LIMITS()[pick][0]
+        source_page(wd)
+    elif act in ("timg", "bg"):
+        img = pick_image(tr("title_img") if act == "timg" else tr("bg_img"), wd.get(act, ""))
+        if img is None:
+            return
+        wd[act] = img
+    elif act == "notitle":
+        wd["notitle"] = "" if wd.get("notitle") else "1"
+    elif act == "place":
+        places = [tr(G("Place {0}", "Plaats {0}"), n + 1) + (f"  ·  {w['label']}" if n != choice else "  ·  " + tr(G("(here now)", "(nu hier)")))
+                  for n, w in enumerate(widgets)]
+        to = select(tr(G("Where should '{0}' go?", "Waar moet '{0}' komen?"), wd["label"]), places)
+        if to < 0 or to == choice:
+            return
+        widgets.insert(to, widgets.pop(choice))
+        shared = False
+    elif act == "remove":
+        widgets.pop(choice)
+        shared = False
+    if shared:
+        same = copy_to_same(menu, tab, wd)
+        if same:
+            notify(tr("same_changed", same))
+    menu.save()
 
 
 SHARED = ("label", "style", "sort", "limit", "timg", "bg", "notitle")
@@ -1189,7 +1195,8 @@ def edit_tab(menu, tab):
         index = menu.tabs.index(tab)
         name = actions[choice]
         if choice == 0:
-            edit_widgets(menu, tab)
+            import rowsmgr                          # 3.1.0: the rows manager (Lucent_Rows.xml)
+            rowsmgr.run(menu, tab)
             continue
         if choice == 1:
             tab["label"] = keyboard(tr("rename"), tab["label"]) or tab["label"]
