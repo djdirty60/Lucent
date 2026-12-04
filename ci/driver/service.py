@@ -14750,7 +14750,9 @@ def rows36_test():
     mon.waitForAbort(2)
     shot("36-rows-menu")
     # into the first row, Up to its buttons
-    first = "8101" if cond("Control.IsVisible(9901)") else "8201"
+    out["mark"] = {"style1": HOME.getProperty("lucent.slot.1.style"), "m9901": cond("Control.IsVisible(9901)"), "m9911": cond("Control.IsVisible(9911)"),
+                   "lbl1": HOME.getProperty("lucent.slot.1.label")}
+    first = "8201" if HOME.getProperty("lucent.slot.1.style") == "land" else "8101"
     xbmc.executebuiltin(f"SetFocus({first})")
     mon.waitForAbort(1.5)
     shot("36-rows-row")
