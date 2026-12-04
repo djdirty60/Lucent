@@ -8970,6 +8970,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,1)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8621)</onright>
                     </control>
                     <control type="button" id="8621">
                         <width>auto</width>
@@ -8982,6 +8984,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched1]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,1)</onclick>
+                        <onleft>SetFocus(8601)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -9622,6 +9626,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,1)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8721)</onright>
                     </control>
                     <control type="button" id="8721">
                         <width>auto</width>
@@ -9634,6 +9640,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched1]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,1)</onclick>
+                        <onleft>SetFocus(8701)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -10137,7 +10145,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8102</ondown>
-                    <onup>8201</onup>
+                    <onup condition="Control.IsVisible(8101)">8101</onup>
+                    <onup condition="!Control.IsVisible(8101)">8201</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8102) + !ControlGroup(8642).HasFocus()">Conditional</animation>
                     <control type="button" id="8602">
                         <width>auto</width>
@@ -10150,6 +10159,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,2)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8622)</onright>
                     </control>
                     <control type="button" id="8622">
                         <width>auto</width>
@@ -10162,6 +10173,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched2]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,2)</onclick>
+                        <onleft>SetFocus(8602)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -10788,7 +10801,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8202</ondown>
-                    <onup>8102</onup>
+                    <onup condition="Control.IsVisible(8101)">8101</onup>
+                    <onup condition="!Control.IsVisible(8101)">8201</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8202) + !ControlGroup(8742).HasFocus()">Conditional</animation>
                     <control type="button" id="8702">
                         <width>auto</width>
@@ -10801,6 +10815,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,2)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8722)</onright>
                     </control>
                     <control type="button" id="8722">
                         <width>auto</width>
@@ -10813,6 +10829,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched2]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,2)</onclick>
+                        <onleft>SetFocus(8702)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -11316,7 +11334,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8103</ondown>
-                    <onup>8202</onup>
+                    <onup condition="Control.IsVisible(8102)">8102</onup>
+                    <onup condition="!Control.IsVisible(8102)">8202</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8103) + !ControlGroup(8643).HasFocus()">Conditional</animation>
                     <control type="button" id="8603">
                         <width>auto</width>
@@ -11329,6 +11348,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,3)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8623)</onright>
                     </control>
                     <control type="button" id="8623">
                         <width>auto</width>
@@ -11341,6 +11362,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched3]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,3)</onclick>
+                        <onleft>SetFocus(8603)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -11967,7 +11990,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8203</ondown>
-                    <onup>8103</onup>
+                    <onup condition="Control.IsVisible(8102)">8102</onup>
+                    <onup condition="!Control.IsVisible(8102)">8202</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8203) + !ControlGroup(8743).HasFocus()">Conditional</animation>
                     <control type="button" id="8703">
                         <width>auto</width>
@@ -11980,6 +12004,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,3)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8723)</onright>
                     </control>
                     <control type="button" id="8723">
                         <width>auto</width>
@@ -11992,6 +12018,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched3]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,3)</onclick>
+                        <onleft>SetFocus(8703)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -12495,7 +12523,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8104</ondown>
-                    <onup>8203</onup>
+                    <onup condition="Control.IsVisible(8103)">8103</onup>
+                    <onup condition="!Control.IsVisible(8103)">8203</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8104) + !ControlGroup(8644).HasFocus()">Conditional</animation>
                     <control type="button" id="8604">
                         <width>auto</width>
@@ -12508,6 +12537,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,4)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8624)</onright>
                     </control>
                     <control type="button" id="8624">
                         <width>auto</width>
@@ -12520,6 +12551,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched4]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,4)</onclick>
+                        <onleft>SetFocus(8604)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -13146,7 +13179,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8204</ondown>
-                    <onup>8104</onup>
+                    <onup condition="Control.IsVisible(8103)">8103</onup>
+                    <onup condition="!Control.IsVisible(8103)">8203</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8204) + !ControlGroup(8744).HasFocus()">Conditional</animation>
                     <control type="button" id="8704">
                         <width>auto</width>
@@ -13159,6 +13193,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,4)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8724)</onright>
                     </control>
                     <control type="button" id="8724">
                         <width>auto</width>
@@ -13171,6 +13207,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched4]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,4)</onclick>
+                        <onleft>SetFocus(8704)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -13674,7 +13712,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8105</ondown>
-                    <onup>8204</onup>
+                    <onup condition="Control.IsVisible(8104)">8104</onup>
+                    <onup condition="!Control.IsVisible(8104)">8204</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8105) + !ControlGroup(8645).HasFocus()">Conditional</animation>
                     <control type="button" id="8605">
                         <width>auto</width>
@@ -13687,6 +13726,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,5)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8625)</onright>
                     </control>
                     <control type="button" id="8625">
                         <width>auto</width>
@@ -13699,6 +13740,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched5]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,5)</onclick>
+                        <onleft>SetFocus(8605)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -14325,7 +14368,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8205</ondown>
-                    <onup>8105</onup>
+                    <onup condition="Control.IsVisible(8104)">8104</onup>
+                    <onup condition="!Control.IsVisible(8104)">8204</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8205) + !ControlGroup(8745).HasFocus()">Conditional</animation>
                     <control type="button" id="8705">
                         <width>auto</width>
@@ -14338,6 +14382,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,5)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8725)</onright>
                     </control>
                     <control type="button" id="8725">
                         <width>auto</width>
@@ -14350,6 +14396,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched5]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,5)</onclick>
+                        <onleft>SetFocus(8705)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -14853,7 +14901,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8106</ondown>
-                    <onup>8205</onup>
+                    <onup condition="Control.IsVisible(8105)">8105</onup>
+                    <onup condition="!Control.IsVisible(8105)">8205</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8106) + !ControlGroup(8646).HasFocus()">Conditional</animation>
                     <control type="button" id="8606">
                         <width>auto</width>
@@ -14866,6 +14915,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,6)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8626)</onright>
                     </control>
                     <control type="button" id="8626">
                         <width>auto</width>
@@ -14878,6 +14929,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched6]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,6)</onclick>
+                        <onleft>SetFocus(8606)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -15504,7 +15557,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8206</ondown>
-                    <onup>8106</onup>
+                    <onup condition="Control.IsVisible(8105)">8105</onup>
+                    <onup condition="!Control.IsVisible(8105)">8205</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8206) + !ControlGroup(8746).HasFocus()">Conditional</animation>
                     <control type="button" id="8706">
                         <width>auto</width>
@@ -15517,6 +15571,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,6)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8726)</onright>
                     </control>
                     <control type="button" id="8726">
                         <width>auto</width>
@@ -15529,6 +15585,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched6]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,6)</onclick>
+                        <onleft>SetFocus(8706)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -16037,7 +16095,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8107</ondown>
-                    <onup>8206</onup>
+                    <onup condition="Control.IsVisible(8106)">8106</onup>
+                    <onup condition="!Control.IsVisible(8106)">8206</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8107) + !ControlGroup(8647).HasFocus()">Conditional</animation>
                     <control type="button" id="8607">
                         <width>auto</width>
@@ -16050,6 +16109,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,7)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8627)</onright>
                     </control>
                     <control type="button" id="8627">
                         <width>auto</width>
@@ -16062,6 +16123,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched7]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,7)</onclick>
+                        <onleft>SetFocus(8607)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -16688,7 +16751,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8207</ondown>
-                    <onup>8107</onup>
+                    <onup condition="Control.IsVisible(8106)">8106</onup>
+                    <onup condition="!Control.IsVisible(8106)">8206</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8207) + !ControlGroup(8747).HasFocus()">Conditional</animation>
                     <control type="button" id="8707">
                         <width>auto</width>
@@ -16701,6 +16765,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,7)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8727)</onright>
                     </control>
                     <control type="button" id="8727">
                         <width>auto</width>
@@ -16713,6 +16779,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched7]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,7)</onclick>
+                        <onleft>SetFocus(8707)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -17216,7 +17284,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8108</ondown>
-                    <onup>8207</onup>
+                    <onup condition="Control.IsVisible(8107)">8107</onup>
+                    <onup condition="!Control.IsVisible(8107)">8207</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8108) + !ControlGroup(8648).HasFocus()">Conditional</animation>
                     <control type="button" id="8608">
                         <width>auto</width>
@@ -17229,6 +17298,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,8)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8628)</onright>
                     </control>
                     <control type="button" id="8628">
                         <width>auto</width>
@@ -17241,6 +17312,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched8]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,8)</onclick>
+                        <onleft>SetFocus(8608)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -17867,7 +17940,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8208</ondown>
-                    <onup>8108</onup>
+                    <onup condition="Control.IsVisible(8107)">8107</onup>
+                    <onup condition="!Control.IsVisible(8107)">8207</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8208) + !ControlGroup(8748).HasFocus()">Conditional</animation>
                     <control type="button" id="8708">
                         <width>auto</width>
@@ -17880,6 +17954,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,8)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8728)</onright>
                     </control>
                     <control type="button" id="8728">
                         <width>auto</width>
@@ -17892,6 +17968,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched8]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,8)</onclick>
+                        <onleft>SetFocus(8708)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -18395,7 +18473,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8109</ondown>
-                    <onup>8208</onup>
+                    <onup condition="Control.IsVisible(8108)">8108</onup>
+                    <onup condition="!Control.IsVisible(8108)">8208</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8109) + !ControlGroup(8649).HasFocus()">Conditional</animation>
                     <control type="button" id="8609">
                         <width>auto</width>
@@ -18408,6 +18487,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,9)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8629)</onright>
                     </control>
                     <control type="button" id="8629">
                         <width>auto</width>
@@ -18420,6 +18501,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched9]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,9)</onclick>
+                        <onleft>SetFocus(8609)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -19046,7 +19129,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8209</ondown>
-                    <onup>8109</onup>
+                    <onup condition="Control.IsVisible(8108)">8108</onup>
+                    <onup condition="!Control.IsVisible(8108)">8208</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8209) + !ControlGroup(8749).HasFocus()">Conditional</animation>
                     <control type="button" id="8709">
                         <width>auto</width>
@@ -19059,6 +19143,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,9)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8729)</onright>
                     </control>
                     <control type="button" id="8729">
                         <width>auto</width>
@@ -19071,6 +19157,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched9]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,9)</onclick>
+                        <onleft>SetFocus(8709)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -19574,7 +19662,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8110</ondown>
-                    <onup>8209</onup>
+                    <onup condition="Control.IsVisible(8109)">8109</onup>
+                    <onup condition="!Control.IsVisible(8109)">8209</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8110) + !ControlGroup(8650).HasFocus()">Conditional</animation>
                     <control type="button" id="8610">
                         <width>auto</width>
@@ -19587,6 +19676,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,10)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8630)</onright>
                     </control>
                     <control type="button" id="8630">
                         <width>auto</width>
@@ -19599,6 +19690,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched10]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,10)</onclick>
+                        <onleft>SetFocus(8610)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
@@ -20225,7 +20318,8 @@
                     <itemgap>12</itemgap>
                     <onleft>9000</onleft>
                     <ondown>8210</ondown>
-                    <onup>8110</onup>
+                    <onup condition="Control.IsVisible(8109)">8109</onup>
+                    <onup condition="!Control.IsVisible(8109)">8209</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8210) + !ControlGroup(8750).HasFocus()">Conditional</animation>
                     <control type="button" id="8710">
                         <width>auto</width>
@@ -20238,6 +20332,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$LOCALIZE[31003]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,all,10)</onclick>
+                        <onleft>9000</onleft>
+                        <onright>SetFocus(8730)</onright>
                     </control>
                     <control type="button" id="8730">
                         <width>auto</width>
@@ -20250,6 +20346,8 @@
                         <texturenofocus border="22" colordiffuse="26FFFFFF">rr14.png</texturenofocus>
                         <label>$VAR[LucentRowUnwatched10]</label>
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,10)</onclick>
+                        <onleft>SetFocus(8710)</onleft>
+                        <onright>noop</onright>
                     </control>
                 </control>
 
