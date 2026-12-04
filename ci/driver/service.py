@@ -15157,7 +15157,7 @@ def main():
     safe(posters35_test)
     safe(search35_test)
     safe(info35_test)
-    safe(direct35_test)
+    # safe(direct35_test)  - Lucent Direct is gone in 3.1.0
     safe(ctx36_test)
     safe(lists36_test)
     safe(rows36_test)
