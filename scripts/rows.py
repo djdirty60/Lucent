@@ -255,8 +255,8 @@ def plan(tab, keep=None):
     for r in rows:
         items = lists[r["id"]]
         if items is None:                               # 3.1.1: not fetched yet: no slot (and no empty cards) until
-            failed = STATE.setdefault("failed", {})              # it is fetched in the background
-            STATE.setdefault("pending", set()).update(x for x in sources_of(r) if time.time() - failed.get(x, 0) > 120)
+            STATE.setdefault("pending", set()).update(x for x in sources_of(r) if not failed_recently(x))   # fetched in
+            # the background
             continue
         keep = [i for i in items if item_key(i) not in used]
         if not keep:
@@ -286,6 +286,21 @@ def arrange(items, sort, limit):
     except ValueError:
         n = 25
     return items[:n] if n > 0 else items
+
+
+def failed_recently(src):
+    """A source that gave nothing is tried again later: after 2 minutes, then 4, 8 ... up to 30 minutes (an add-on
+    without an account answers with an error every time; asking it every few seconds only fills the log)."""
+    when, times = STATE.setdefault("failed", {}).get(src, (0, 0))
+    return time.time() - when < min(120 * 2 ** max(0, times - 1), 1800)
+
+
+def note_failure(src, ok):
+    failed = STATE.setdefault("failed", {})
+    if ok:
+        failed.pop(src, None)
+    else:
+        failed[src] = (time.time(), failed.get(src, (0, 0))[1] + 1)
 
 
 def final_path(rid):
@@ -515,9 +530,8 @@ class RowService:
                 if load_copy(src) is not None:
                     continue
                 direct.refresh(src, "first")
-                if load_copy(src) is None:
-                    STATE.setdefault("failed", {})[src] = time.time()          # the source gives nothing: try later
-                else:
+                note_failure(src, load_copy(src) is not None)
+                if load_copy(src) is not None:
                     HOME.setProperty("lucent.rows.dirty", str(time.time()))  # its row shows at once
         except Exception as error:  # noqa: BLE001
             log(f"first: {type(error).__name__}: {error}")
@@ -547,11 +561,14 @@ class RowService:
                     ("lucent.lib.changed" in reasons and src.startswith(("videodb://", "plugin://skin.lucent/"))) or \
                     ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src) or \
                     "lucent.rows.force" in reasons
+                if (old or pushed) and failed_recently(src) and "lucent.rows.force" not in reasons:
+                    continue                                                  # it gave nothing a moment ago
                 if old or pushed:
+                    before = data.get("at") if data else None
                     changed = direct.refresh(src, ",".join(reasons) or "old") or changed
-                    if data is None and load_copy(src) is None:
-                        STATE.setdefault("failed", {})[src] = time.time()      # the source gives nothing: try later
-                    elif data is None:
+                    after = load_copy(src)
+                    note_failure(src, after is not None and after.get("at") != before)
+                    if data is None and after is not None:
                         HOME.setProperty("lucent.rows.dirty", str(time.time()))  # a first copy: its row shows at once
             if changed:
                 HOME.setProperty("lucent.rows.dirty", str(time.time()))
