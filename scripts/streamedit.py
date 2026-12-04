@@ -79,11 +79,8 @@ def save(items):
 
 
 def reload_rows():
-    """Ask Home to load its rows again, so the services row shows the change right away."""
-    home = xbmcgui.Window(10000)
-    now = str(time.time())
-    for n in range(1, 11):
-        home.setProperty(f"lucent.wr.{n}", now)
+    """Ask the rows of Home (rows.py) to fetch their sources again, so the services row shows the change right away."""
+    xbmcgui.Window(10000).setProperty("lucent.rows.force", str(time.time()))
 
 
 def current():

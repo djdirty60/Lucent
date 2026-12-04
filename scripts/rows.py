@@ -313,8 +313,10 @@ def apply(tab, why=""):
             row, items = rows[slot - 1]
             rev = "new"
             if items is not None:
+                total = len(items)
                 items = arrange(items, row.get("sort"), row.get("limit"))
-                body = json.dumps(items, sort_keys=True)
+                more = total - len(items)                       # the source has more than the row shows: See all
+                body = json.dumps({"items": items, "more": more, "total": total}, sort_keys=True)
                 rev = hashlib.md5(body.encode("utf-8")).hexdigest()[:10]
                 path = final_path(row["id"])
                 try:
@@ -350,9 +352,14 @@ def serve(handle, query):
     params = dict(urllib.parse.parse_qsl(query.lstrip("?")))
     rid = params.get("id", "")
     items = None
+    more, total = 0, 0
     try:
         with open(final_path(rid), encoding="utf-8") as fh:
-            items = json.load(fh)
+            data = json.load(fh)
+        if isinstance(data, dict):
+            items, more, total = data.get("items") or [], int(data.get("more") or 0), int(data.get("total") or 0)
+        else:
+            items = data
     except (OSError, ValueError):
         items = []                                      # 3.1.1: never fetch here (that kept Home waiting); the service does
     out = []
@@ -373,13 +380,16 @@ def serve(handle, query):
     kinds = [e.get("type") for e in items or []]
     if kinds:
         content = direct.kind_of(items)
-    if out:                                                     # 3.1.1: the last card opens the whole list
+    if out and more > 0:                                        # 3.1.3: the last card opens the whole list, only
+        # when the source has more than the row shows
         tab = rid.partition("_")[0]
         row = next((r for r in rows_of(tab) if r["id"] == rid), None)
         if row:
-            more = xbmcgui.ListItem(tr(("See all", "Alles bekijken")), offscreen=True)
-            more.setProperty("lucent.seeall", "1")
-            out.append((row["path"], more, True))
+            card = xbmcgui.ListItem(tr(("See all", "Alles bekijken")), offscreen=True)
+            card.setProperty("lucent.seeall", "1")
+            card.setProperty("lucent.seeall.count", tr(("{0} titles", "{0} titels")).format(total))
+            card.setArt({"thumb": "special://skin/media/blank.png"})     # no folder icon or tile behind the card
+            out.append((row["path"], card, True))
     xbmcplugin.setContent(handle, content)
     xbmcplugin.addDirectoryItems(handle, out, len(out))
     xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
@@ -480,7 +490,7 @@ class RowService:
         if playing or self.busy:
             return
         reasons = []
-        for prop in ("lucent.video.widgets", "lucent.lib.changed"):
+        for prop in ("lucent.video.widgets", "lucent.lib.changed", "lucent.rows.force"):
             value = HOME.getProperty(prop)
             if self.seen_props.get(prop, value) != value:
                 reasons.append(prop)
@@ -535,7 +545,8 @@ class RowService:
                 old = data is None or now - data.get("at", 0) > (direct.FRESH_ACCOUNT if account else direct.FRESH_OTHER)
                 pushed = (("start" in reasons or "pending" in reasons) and data is None) or ("watched" in reasons and account) or \
                     ("lucent.lib.changed" in reasons and src.startswith(("videodb://", "plugin://skin.lucent/"))) or \
-                    ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src)
+                    ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src) or \
+                    "lucent.rows.force" in reasons
                 if old or pushed:
                     changed = direct.refresh(src, ",".join(reasons) or "old") or changed
                     if data is None and load_copy(src) is None:
