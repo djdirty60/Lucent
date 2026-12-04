@@ -14986,6 +14986,8 @@ def svc37_test():
     mon.waitForAbort(4)
     k = find() or 1
     lid = f"82{k:02d}"
+    HOME.setProperty(f"lucent.load.{k}", "1")             # a row lower down loads when you go near it (lazy)
+    mon.waitForAbort(3)
     out["slot"] = {x: HOME.getProperty(f"lucent.slot.{k}.{x}") for x in ("label", "style", "count")}
     out["k"] = k
     out["item"] = {"svclogo": lab(f"Container({lid}).ListItem(0).Property(svclogo)"), "open": lab(f"Container({lid}).ListItem(0).Property(lucent_open)"),
