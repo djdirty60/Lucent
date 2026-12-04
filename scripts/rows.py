@@ -254,8 +254,9 @@ def plan(tab, keep=None):
     used, out = set(), []
     for r in rows:
         items = lists[r["id"]]
-        if items is None:
-            out.append((r, None))
+        if items is None:                               # 3.1.1: not fetched yet: no slot (and no empty cards) until
+            failed = STATE.setdefault("failed", {})              # it is fetched in the background
+            STATE.setdefault("pending", set()).update(x for x in sources_of(r) if time.time() - failed.get(x, 0) > 120)
             continue
         keep = [i for i in items if item_key(i) not in used]
         if not keep:
@@ -263,6 +264,28 @@ def plan(tab, keep=None):
         used.update(item_key(i) for i in keep)
         out.append((r, keep))
     return out
+
+
+def arrange(items, sort, limit):
+    """3.1.1: sort and limit of a row in here (no longer by Kodi), so the 'See all' card stays the last one."""
+    keys = {"title": (lambda e: (e.get("title") or e.get("label") or "").lower(), False),
+            "year": (lambda e: int(e.get("year") or 0), True),
+            "rating": (lambda e: float(e.get("rating") or 0), True),
+            "dateadded": (lambda e: e.get("dateadded") or "", True),
+            "lastplayed": (lambda e: e.get("lastplayed") or "", True),
+            "playcount": (lambda e: int(e.get("playcount") or 0), True)}
+    items = list(items)
+    if sort in keys:
+        key, rev = keys[sort]
+        items.sort(key=key, reverse=rev)
+    elif sort == "random":
+        import random
+        random.Random(time.strftime("%Y-%m-%d")).shuffle(items)          # a new order each day, not on every visit
+    try:
+        n = int(limit) if limit not in ("", None) else 25
+    except ValueError:
+        n = 25
+    return items[:n] if n > 0 else items
 
 
 def final_path(rid):
@@ -290,6 +313,7 @@ def apply(tab, why=""):
             row, items = rows[slot - 1]
             rev = "new"
             if items is not None:
+                items = arrange(items, row.get("sort"), row.get("limit"))
                 body = json.dumps(items, sort_keys=True)
                 rev = hashlib.md5(body.encode("utf-8")).hexdigest()[:10]
                 path = final_path(row["id"])
@@ -303,6 +327,8 @@ def apply(tab, why=""):
                         fh.write(body)
                     os.replace(path + ".tmp", path)
             values = {k: row.get(k, "") for k in KEYS}
+            values["sort"] = ""                                 # sorted and limited here (arrange); Kodi keeps the order
+            values["limit"] = str(len(items) + 1) if items is not None else "61"
             values["path"] = f"plugin://skin.lucent/?rows=1&id={row['id']}&rev={rev}"
             values["src"] = row["path"]
             values["id"] = row["id"]
@@ -328,14 +354,7 @@ def serve(handle, query):
         with open(final_path(rid), encoding="utf-8") as fh:
             items = json.load(fh)
     except (OSError, ValueError):
-        tab = rid.partition("_")[0]
-        row = next((r for r in rows_of(tab) if r["id"] == rid), None)
-        if row:
-            for src in sources_of(row):
-                if load_copy(src) is None:
-                    direct.refresh(src, "first")
-            items = gather(row) or []
-            HOME.setProperty("lucent.rows.dirty", str(time.time()))
+        items = []                                      # 3.1.1: never fetch here (that kept Home waiting); the service does
     out = []
     for entry in items or []:
         try:
@@ -346,6 +365,13 @@ def serve(handle, query):
     kinds = [e.get("type") for e in items or []]
     if kinds:
         content = direct.kind_of(items)
+    if out:                                                     # 3.1.1: the last card opens the whole list
+        tab = rid.partition("_")[0]
+        row = next((r for r in rows_of(tab) if r["id"] == rid), None)
+        if row:
+            more = xbmcgui.ListItem(tr(("See all", "Alles bekijken")), offscreen=True)
+            more.setProperty("lucent.seeall", "1")
+            out.append((row["path"], more, True))
     xbmcplugin.setContent(handle, content)
     xbmcplugin.addDirectoryItems(handle, out, len(out))
     xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
@@ -401,6 +427,7 @@ class RowService:
         self.started = time.time()
         self.preloaded = False
         self.busy = False
+        self.inflight = set()
 
     def run(self):
         while not self.stop.is_set() and not self.monitor.abortRequested():
@@ -435,6 +462,13 @@ class RowService:
             focus = label("System.CurrentControlId")
             if focus.isdigit() and (8101 <= int(focus) <= 8110 or 8201 <= int(focus) <= 8210):
                 STATE["focus_row"] = HOME.getProperty(f"lucent.slot.{int(focus) % 100}.id")
+        if STATE.get("pending") and not playing:
+            # rows that were never fetched: at once, each in its own thread (not after a whole round or after a slow
+            # row), then they show
+            todo, STATE["pending"] = [x for x in STATE["pending"] if x not in self.inflight], set()
+            for src in todo[:6]:
+                self.inflight.add(src)
+                threading.Thread(target=self.first, args=([src],), daemon=True).start()
         if playing or self.busy:
             return
         reasons = []
@@ -455,6 +489,24 @@ class RowService:
         self.busy = True
         threading.Thread(target=self.round, args=(reasons,), daemon=True).start()
 
+    def first(self, sources):
+        try:
+            for src in sources:
+                if self.monitor.abortRequested() or self.stop.is_set():
+                    break
+                if load_copy(src) is not None:
+                    continue
+                direct.refresh(src, "first")
+                if load_copy(src) is None:
+                    STATE.setdefault("failed", {})[src] = time.time()          # the source gives nothing: try later
+                else:
+                    HOME.setProperty("lucent.rows.dirty", str(time.time()))  # its row shows at once
+        except Exception as error:  # noqa: BLE001
+            log(f"first: {type(error).__name__}: {error}")
+        finally:
+            for src in sources:
+                self.inflight.discard(src)
+
     def round(self, reasons):
         """Fetch the sources that are old (or that something new happened to) and update the slots when a list changed."""
         try:
@@ -466,17 +518,22 @@ class RowService:
                     for src in sources_of(r):
                         if src not in all_sources:
                             all_sources.append(src)
+            all_sources.sort(key=lambda x: load_copy(x) is not None)   # never fetched first: those rows wait for it
             for src in all_sources:
                 if self.monitor.abortRequested() or self.stop.is_set() or cond("Player.HasVideo"):
                     break
                 data = load_copy(src)
                 account = direct.is_account(src)
                 old = data is None or now - data.get("at", 0) > (direct.FRESH_ACCOUNT if account else direct.FRESH_OTHER)
-                pushed = ("start" in reasons and data is None) or ("watched" in reasons and account) or \
+                pushed = (("start" in reasons or "pending" in reasons) and data is None) or ("watched" in reasons and account) or \
                     ("lucent.lib.changed" in reasons and src.startswith(("videodb://", "plugin://skin.lucent/"))) or \
                     ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src)
                 if old or pushed:
                     changed = direct.refresh(src, ",".join(reasons) or "old") or changed
+                    if data is None and load_copy(src) is None:
+                        STATE.setdefault("failed", {})[src] = time.time()      # the source gives nothing: try later
+                    elif data is None:
+                        HOME.setProperty("lucent.rows.dirty", str(time.time()))  # a first copy: its row shows at once
             if changed:
                 HOME.setProperty("lucent.rows.dirty", str(time.time()))
             new_counts()
