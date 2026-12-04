@@ -8947,23 +8947,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8641">
+                <control type="group" id="8641">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8101</ondown>
-                    <onup>8091</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8101) + !ControlGroup(8641).HasFocus()">Conditional</animation>
                     <control type="button" id="8601">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -8972,12 +8967,15 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,1)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8621)</onright>
+                        <ondown>8101</ondown>
+                        <onup>8091</onup>
                     </control>
                     <control type="button" id="8621">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -8986,6 +8984,8 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,1)</onclick>
                         <onleft>SetFocus(8601)</onleft>
                         <onright>noop</onright>
+                        <ondown>8101</ondown>
+                        <onup>8091</onup>
                     </control>
                 </control>
 
@@ -9603,23 +9603,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8741">
+                <control type="group" id="8741">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8201</ondown>
-                    <onup>8101</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8201) + !ControlGroup(8741).HasFocus()">Conditional</animation>
                     <control type="button" id="8701">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -9628,12 +9623,15 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,1)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8721)</onright>
+                        <ondown>8201</ondown>
+                        <onup>8101</onup>
                     </control>
                     <control type="button" id="8721">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -9642,6 +9640,8 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,1)</onclick>
                         <onleft>SetFocus(8701)</onleft>
                         <onright>noop</onright>
+                        <ondown>8201</ondown>
+                        <onup>8101</onup>
                     </control>
                 </control>
 
@@ -10135,24 +10135,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8642">
+                <control type="group" id="8642">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8102</ondown>
-                    <onup condition="Control.IsVisible(8101)">8101</onup>
-                    <onup condition="!Control.IsVisible(8101)">8201</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8102) + !ControlGroup(8642).HasFocus()">Conditional</animation>
                     <control type="button" id="8602">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -10161,12 +10155,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,2)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8622)</onright>
+                        <ondown>8102</ondown>
+                        <onup condition="Control.IsVisible(8101)">8101</onup>
+                        <onup condition="!Control.IsVisible(8101)">8201</onup>
                     </control>
                     <control type="button" id="8622">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -10175,6 +10173,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,2)</onclick>
                         <onleft>SetFocus(8602)</onleft>
                         <onright>noop</onright>
+                        <ondown>8102</ondown>
+                        <onup condition="Control.IsVisible(8101)">8101</onup>
+                        <onup condition="!Control.IsVisible(8101)">8201</onup>
                     </control>
                 </control>
 
@@ -10791,24 +10792,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8742">
+                <control type="group" id="8742">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8202</ondown>
-                    <onup condition="Control.IsVisible(8101)">8101</onup>
-                    <onup condition="!Control.IsVisible(8101)">8201</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8202) + !ControlGroup(8742).HasFocus()">Conditional</animation>
                     <control type="button" id="8702">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -10817,12 +10812,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,2)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8722)</onright>
+                        <ondown>8202</ondown>
+                        <onup condition="Control.IsVisible(8101)">8101</onup>
+                        <onup condition="!Control.IsVisible(8101)">8201</onup>
                     </control>
                     <control type="button" id="8722">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -10831,6 +10830,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,2)</onclick>
                         <onleft>SetFocus(8702)</onleft>
                         <onright>noop</onright>
+                        <ondown>8202</ondown>
+                        <onup condition="Control.IsVisible(8101)">8101</onup>
+                        <onup condition="!Control.IsVisible(8101)">8201</onup>
                     </control>
                 </control>
 
@@ -11324,24 +11326,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8643">
+                <control type="group" id="8643">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8103</ondown>
-                    <onup condition="Control.IsVisible(8102)">8102</onup>
-                    <onup condition="!Control.IsVisible(8102)">8202</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8103) + !ControlGroup(8643).HasFocus()">Conditional</animation>
                     <control type="button" id="8603">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -11350,12 +11346,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,3)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8623)</onright>
+                        <ondown>8103</ondown>
+                        <onup condition="Control.IsVisible(8102)">8102</onup>
+                        <onup condition="!Control.IsVisible(8102)">8202</onup>
                     </control>
                     <control type="button" id="8623">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -11364,6 +11364,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,3)</onclick>
                         <onleft>SetFocus(8603)</onleft>
                         <onright>noop</onright>
+                        <ondown>8103</ondown>
+                        <onup condition="Control.IsVisible(8102)">8102</onup>
+                        <onup condition="!Control.IsVisible(8102)">8202</onup>
                     </control>
                 </control>
 
@@ -11980,24 +11983,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8743">
+                <control type="group" id="8743">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8203</ondown>
-                    <onup condition="Control.IsVisible(8102)">8102</onup>
-                    <onup condition="!Control.IsVisible(8102)">8202</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8203) + !ControlGroup(8743).HasFocus()">Conditional</animation>
                     <control type="button" id="8703">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -12006,12 +12003,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,3)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8723)</onright>
+                        <ondown>8203</ondown>
+                        <onup condition="Control.IsVisible(8102)">8102</onup>
+                        <onup condition="!Control.IsVisible(8102)">8202</onup>
                     </control>
                     <control type="button" id="8723">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -12020,6 +12021,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,3)</onclick>
                         <onleft>SetFocus(8703)</onleft>
                         <onright>noop</onright>
+                        <ondown>8203</ondown>
+                        <onup condition="Control.IsVisible(8102)">8102</onup>
+                        <onup condition="!Control.IsVisible(8102)">8202</onup>
                     </control>
                 </control>
 
@@ -12513,24 +12517,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8644">
+                <control type="group" id="8644">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8104</ondown>
-                    <onup condition="Control.IsVisible(8103)">8103</onup>
-                    <onup condition="!Control.IsVisible(8103)">8203</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8104) + !ControlGroup(8644).HasFocus()">Conditional</animation>
                     <control type="button" id="8604">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -12539,12 +12537,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,4)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8624)</onright>
+                        <ondown>8104</ondown>
+                        <onup condition="Control.IsVisible(8103)">8103</onup>
+                        <onup condition="!Control.IsVisible(8103)">8203</onup>
                     </control>
                     <control type="button" id="8624">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -12553,6 +12555,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,4)</onclick>
                         <onleft>SetFocus(8604)</onleft>
                         <onright>noop</onright>
+                        <ondown>8104</ondown>
+                        <onup condition="Control.IsVisible(8103)">8103</onup>
+                        <onup condition="!Control.IsVisible(8103)">8203</onup>
                     </control>
                 </control>
 
@@ -13169,24 +13174,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8744">
+                <control type="group" id="8744">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8204</ondown>
-                    <onup condition="Control.IsVisible(8103)">8103</onup>
-                    <onup condition="!Control.IsVisible(8103)">8203</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8204) + !ControlGroup(8744).HasFocus()">Conditional</animation>
                     <control type="button" id="8704">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -13195,12 +13194,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,4)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8724)</onright>
+                        <ondown>8204</ondown>
+                        <onup condition="Control.IsVisible(8103)">8103</onup>
+                        <onup condition="!Control.IsVisible(8103)">8203</onup>
                     </control>
                     <control type="button" id="8724">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -13209,6 +13212,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,4)</onclick>
                         <onleft>SetFocus(8704)</onleft>
                         <onright>noop</onright>
+                        <ondown>8204</ondown>
+                        <onup condition="Control.IsVisible(8103)">8103</onup>
+                        <onup condition="!Control.IsVisible(8103)">8203</onup>
                     </control>
                 </control>
 
@@ -13702,24 +13708,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8645">
+                <control type="group" id="8645">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8105</ondown>
-                    <onup condition="Control.IsVisible(8104)">8104</onup>
-                    <onup condition="!Control.IsVisible(8104)">8204</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8105) + !ControlGroup(8645).HasFocus()">Conditional</animation>
                     <control type="button" id="8605">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -13728,12 +13728,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,5)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8625)</onright>
+                        <ondown>8105</ondown>
+                        <onup condition="Control.IsVisible(8104)">8104</onup>
+                        <onup condition="!Control.IsVisible(8104)">8204</onup>
                     </control>
                     <control type="button" id="8625">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -13742,6 +13746,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,5)</onclick>
                         <onleft>SetFocus(8605)</onleft>
                         <onright>noop</onright>
+                        <ondown>8105</ondown>
+                        <onup condition="Control.IsVisible(8104)">8104</onup>
+                        <onup condition="!Control.IsVisible(8104)">8204</onup>
                     </control>
                 </control>
 
@@ -14358,24 +14365,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8745">
+                <control type="group" id="8745">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8205</ondown>
-                    <onup condition="Control.IsVisible(8104)">8104</onup>
-                    <onup condition="!Control.IsVisible(8104)">8204</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8205) + !ControlGroup(8745).HasFocus()">Conditional</animation>
                     <control type="button" id="8705">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -14384,12 +14385,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,5)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8725)</onright>
+                        <ondown>8205</ondown>
+                        <onup condition="Control.IsVisible(8104)">8104</onup>
+                        <onup condition="!Control.IsVisible(8104)">8204</onup>
                     </control>
                     <control type="button" id="8725">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -14398,6 +14403,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,5)</onclick>
                         <onleft>SetFocus(8705)</onleft>
                         <onright>noop</onright>
+                        <ondown>8205</ondown>
+                        <onup condition="Control.IsVisible(8104)">8104</onup>
+                        <onup condition="!Control.IsVisible(8104)">8204</onup>
                     </control>
                 </control>
 
@@ -14891,24 +14899,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8646">
+                <control type="group" id="8646">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8106</ondown>
-                    <onup condition="Control.IsVisible(8105)">8105</onup>
-                    <onup condition="!Control.IsVisible(8105)">8205</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8106) + !ControlGroup(8646).HasFocus()">Conditional</animation>
                     <control type="button" id="8606">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -14917,12 +14919,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,6)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8626)</onright>
+                        <ondown>8106</ondown>
+                        <onup condition="Control.IsVisible(8105)">8105</onup>
+                        <onup condition="!Control.IsVisible(8105)">8205</onup>
                     </control>
                     <control type="button" id="8626">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -14931,6 +14937,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,6)</onclick>
                         <onleft>SetFocus(8606)</onleft>
                         <onright>noop</onright>
+                        <ondown>8106</ondown>
+                        <onup condition="Control.IsVisible(8105)">8105</onup>
+                        <onup condition="!Control.IsVisible(8105)">8205</onup>
                     </control>
                 </control>
 
@@ -15547,24 +15556,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8746">
+                <control type="group" id="8746">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8206</ondown>
-                    <onup condition="Control.IsVisible(8105)">8105</onup>
-                    <onup condition="!Control.IsVisible(8105)">8205</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8206) + !ControlGroup(8746).HasFocus()">Conditional</animation>
                     <control type="button" id="8706">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -15573,12 +15576,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,6)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8726)</onright>
+                        <ondown>8206</ondown>
+                        <onup condition="Control.IsVisible(8105)">8105</onup>
+                        <onup condition="!Control.IsVisible(8105)">8205</onup>
                     </control>
                     <control type="button" id="8726">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -15587,6 +15594,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,6)</onclick>
                         <onleft>SetFocus(8706)</onleft>
                         <onright>noop</onright>
+                        <ondown>8206</ondown>
+                        <onup condition="Control.IsVisible(8105)">8105</onup>
+                        <onup condition="!Control.IsVisible(8105)">8205</onup>
                     </control>
                 </control>
 
@@ -16085,24 +16095,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8647">
+                <control type="group" id="8647">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8107</ondown>
-                    <onup condition="Control.IsVisible(8106)">8106</onup>
-                    <onup condition="!Control.IsVisible(8106)">8206</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8107) + !ControlGroup(8647).HasFocus()">Conditional</animation>
                     <control type="button" id="8607">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -16111,12 +16115,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,7)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8627)</onright>
+                        <ondown>8107</ondown>
+                        <onup condition="Control.IsVisible(8106)">8106</onup>
+                        <onup condition="!Control.IsVisible(8106)">8206</onup>
                     </control>
                     <control type="button" id="8627">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -16125,6 +16133,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,7)</onclick>
                         <onleft>SetFocus(8607)</onleft>
                         <onright>noop</onright>
+                        <ondown>8107</ondown>
+                        <onup condition="Control.IsVisible(8106)">8106</onup>
+                        <onup condition="!Control.IsVisible(8106)">8206</onup>
                     </control>
                 </control>
 
@@ -16741,24 +16752,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8747">
+                <control type="group" id="8747">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8207</ondown>
-                    <onup condition="Control.IsVisible(8106)">8106</onup>
-                    <onup condition="!Control.IsVisible(8106)">8206</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8207) + !ControlGroup(8747).HasFocus()">Conditional</animation>
                     <control type="button" id="8707">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -16767,12 +16772,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,7)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8727)</onright>
+                        <ondown>8207</ondown>
+                        <onup condition="Control.IsVisible(8106)">8106</onup>
+                        <onup condition="!Control.IsVisible(8106)">8206</onup>
                     </control>
                     <control type="button" id="8727">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -16781,6 +16790,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,7)</onclick>
                         <onleft>SetFocus(8707)</onleft>
                         <onright>noop</onright>
+                        <ondown>8207</ondown>
+                        <onup condition="Control.IsVisible(8106)">8106</onup>
+                        <onup condition="!Control.IsVisible(8106)">8206</onup>
                     </control>
                 </control>
 
@@ -17274,24 +17286,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8648">
+                <control type="group" id="8648">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8108</ondown>
-                    <onup condition="Control.IsVisible(8107)">8107</onup>
-                    <onup condition="!Control.IsVisible(8107)">8207</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8108) + !ControlGroup(8648).HasFocus()">Conditional</animation>
                     <control type="button" id="8608">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -17300,12 +17306,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,8)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8628)</onright>
+                        <ondown>8108</ondown>
+                        <onup condition="Control.IsVisible(8107)">8107</onup>
+                        <onup condition="!Control.IsVisible(8107)">8207</onup>
                     </control>
                     <control type="button" id="8628">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -17314,6 +17324,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,8)</onclick>
                         <onleft>SetFocus(8608)</onleft>
                         <onright>noop</onright>
+                        <ondown>8108</ondown>
+                        <onup condition="Control.IsVisible(8107)">8107</onup>
+                        <onup condition="!Control.IsVisible(8107)">8207</onup>
                     </control>
                 </control>
 
@@ -17930,24 +17943,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8748">
+                <control type="group" id="8748">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8208</ondown>
-                    <onup condition="Control.IsVisible(8107)">8107</onup>
-                    <onup condition="!Control.IsVisible(8107)">8207</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8208) + !ControlGroup(8748).HasFocus()">Conditional</animation>
                     <control type="button" id="8708">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -17956,12 +17963,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,8)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8728)</onright>
+                        <ondown>8208</ondown>
+                        <onup condition="Control.IsVisible(8107)">8107</onup>
+                        <onup condition="!Control.IsVisible(8107)">8207</onup>
                     </control>
                     <control type="button" id="8728">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -17970,6 +17981,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,8)</onclick>
                         <onleft>SetFocus(8708)</onleft>
                         <onright>noop</onright>
+                        <ondown>8208</ondown>
+                        <onup condition="Control.IsVisible(8107)">8107</onup>
+                        <onup condition="!Control.IsVisible(8107)">8207</onup>
                     </control>
                 </control>
 
@@ -18463,24 +18477,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8649">
+                <control type="group" id="8649">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8109</ondown>
-                    <onup condition="Control.IsVisible(8108)">8108</onup>
-                    <onup condition="!Control.IsVisible(8108)">8208</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8109) + !ControlGroup(8649).HasFocus()">Conditional</animation>
                     <control type="button" id="8609">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -18489,12 +18497,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,9)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8629)</onright>
+                        <ondown>8109</ondown>
+                        <onup condition="Control.IsVisible(8108)">8108</onup>
+                        <onup condition="!Control.IsVisible(8108)">8208</onup>
                     </control>
                     <control type="button" id="8629">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -18503,6 +18515,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,9)</onclick>
                         <onleft>SetFocus(8609)</onleft>
                         <onright>noop</onright>
+                        <ondown>8109</ondown>
+                        <onup condition="Control.IsVisible(8108)">8108</onup>
+                        <onup condition="!Control.IsVisible(8108)">8208</onup>
                     </control>
                 </control>
 
@@ -19119,24 +19134,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8749">
+                <control type="group" id="8749">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8209</ondown>
-                    <onup condition="Control.IsVisible(8108)">8108</onup>
-                    <onup condition="!Control.IsVisible(8108)">8208</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8209) + !ControlGroup(8749).HasFocus()">Conditional</animation>
                     <control type="button" id="8709">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -19145,12 +19154,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,9)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8729)</onright>
+                        <ondown>8209</ondown>
+                        <onup condition="Control.IsVisible(8108)">8108</onup>
+                        <onup condition="!Control.IsVisible(8108)">8208</onup>
                     </control>
                     <control type="button" id="8729">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -19159,6 +19172,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,9)</onclick>
                         <onleft>SetFocus(8709)</onleft>
                         <onright>noop</onright>
+                        <ondown>8209</ondown>
+                        <onup condition="Control.IsVisible(8108)">8108</onup>
+                        <onup condition="!Control.IsVisible(8108)">8208</onup>
                     </control>
                 </control>
 
@@ -19652,24 +19668,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8650">
+                <control type="group" id="8650">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8110</ondown>
-                    <onup condition="Control.IsVisible(8109)">8109</onup>
-                    <onup condition="!Control.IsVisible(8109)">8209</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8110) + !ControlGroup(8650).HasFocus()">Conditional</animation>
                     <control type="button" id="8610">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -19678,12 +19688,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,10)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8630)</onright>
+                        <ondown>8110</ondown>
+                        <onup condition="Control.IsVisible(8109)">8109</onup>
+                        <onup condition="!Control.IsVisible(8109)">8209</onup>
                     </control>
                     <control type="button" id="8630">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -19692,6 +19706,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,10)</onclick>
                         <onleft>SetFocus(8610)</onleft>
                         <onright>noop</onright>
+                        <ondown>8110</ondown>
+                        <onup condition="Control.IsVisible(8109)">8109</onup>
+                        <onup condition="!Control.IsVisible(8109)">8209</onup>
                     </control>
                 </control>
 
@@ -20308,24 +20325,18 @@
                     </control>
                 </control>
                 <!-- 3.1.0: row actions (scripts/rows.py): all of the source, only what you have not seen; Up from the row -->
-                <control type="grouplist" id="8750">
+                <control type="group" id="8750">
                     <left>1060</left>
                     <top>-2</top>
                     <width>700</width>
                     <height>48</height>
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>12</itemgap>
-                    <onleft>9000</onleft>
-                    <ondown>8210</ondown>
-                    <onup condition="Control.IsVisible(8109)">8109</onup>
-                    <onup condition="!Control.IsVisible(8109)">8209</onup>
                     <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(8210) + !ControlGroup(8750).HasFocus()">Conditional</animation>
                     <control type="button" id="8710">
-                        <width>auto</width>
+                        <left>234</left>
+                        <width>204</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -20334,12 +20345,16 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,all,10)</onclick>
                         <onleft>9000</onleft>
                         <onright>SetFocus(8730)</onright>
+                        <ondown>8210</ondown>
+                        <onup condition="Control.IsVisible(8109)">8109</onup>
+                        <onup condition="!Control.IsVisible(8109)">8209</onup>
                     </control>
                     <control type="button" id="8730">
-                        <width>auto</width>
+                        <left>450</left>
+                        <width>250</width>
                         <height>44</height>
                         <font>rows_btn</font>
-                        <textoffsetx>20</textoffsetx>
+                        <align>center</align>
                         <textcolor>FFFFFFFF</textcolor>
                         <focusedcolor>FF0B1119</focusedcolor>
                         <texturefocus border="22" colordiffuse="FFFFFFFF">rr14.png</texturefocus>
@@ -20348,6 +20363,9 @@
                         <onclick>RunScript(special://skin/scripts/rows.py,unwatched,10)</onclick>
                         <onleft>SetFocus(8710)</onleft>
                         <onright>noop</onright>
+                        <ondown>8210</ondown>
+                        <onup condition="Control.IsVisible(8109)">8109</onup>
+                        <onup condition="!Control.IsVisible(8109)">8209</onup>
                     </control>
                 </control>
 
