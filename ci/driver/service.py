@@ -14968,6 +14968,9 @@ def svc37_test():
     out = {}
     if not HOME.getProperty("lucent.helper"):
         xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("PlayerControl(Stop)")
+    mon.waitForAbort(2)
+    out["playing_before"] = cond("Player.HasVideo")
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
