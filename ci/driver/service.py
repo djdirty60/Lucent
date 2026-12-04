@@ -14901,6 +14901,8 @@ def rows37_test():
     """3.1.1: See all as the last card of a row, no empty cards for a row that was never fetched, Only not seen in the manager."""
     out = {}
     W = "plugin://plugin.video.fakeseren/?list="
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
