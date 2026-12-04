@@ -57,10 +57,41 @@ def cond(text):
 
 
 # ------------------------------------------------------------------ settings of the rows
+CACHE = {}
+
+
+def cached(path, reader):
+    """A file read once and kept while it does not change (a tab switch reads every copy of its rows: on a small box
+    parsing them again each time made the switch slow)."""
+    try:
+        stamp = os.stat(path).st_mtime_ns
+    except OSError:
+        CACHE.pop(path, None)
+        return None
+    hit = CACHE.get(path)
+    if hit and hit[0] == stamp:
+        return hit[1]
+    data = reader(path)
+    CACHE[path] = (stamp, data)
+    return data
+
+
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def load_copy(src):
+    """direct.load(), from memory while the copy on disk is the same."""
+    return cached(direct.path_of(src), read_json)
+
+
 def load_extra():
     try:
-        with open(xbmcvfs.translatePath(EXTRA), encoding="utf-8") as fh:
-            data = json.load(fh)
+        data = json.loads(json.dumps(cached(xbmcvfs.translatePath(EXTRA), read_json)))
         if isinstance(data, dict):
             data.setdefault("rows", {})
             data.setdefault("stats", {})
@@ -171,7 +202,7 @@ def gather(row):
     """The titles of a row from the copies of its sources, or None when no copy is there yet."""
     lists = []
     for src in sources_of(row):
-        data = direct.load(src)
+        data = load_copy(src)
         if data is not None:
             lists.append(data.get("items") or [])
     if not lists:
@@ -301,7 +332,7 @@ def serve(handle, query):
         row = next((r for r in rows_of(tab) if r["id"] == rid), None)
         if row:
             for src in sources_of(row):
-                if direct.load(src) is None:
+                if load_copy(src) is None:
                     direct.refresh(src, "first")
             items = gather(row) or []
             HOME.setProperty("lucent.rows.dirty", str(time.time()))
@@ -438,7 +469,7 @@ class RowService:
             for src in all_sources:
                 if self.monitor.abortRequested() or self.stop.is_set() or cond("Player.HasVideo"):
                     break
-                data = direct.load(src)
+                data = load_copy(src)
                 account = direct.is_account(src)
                 old = data is None or now - data.get("at", 0) > (direct.FRESH_ACCOUNT if account else direct.FRESH_OTHER)
                 pushed = ("start" in reasons and data is None) or ("watched" in reasons and account) or \

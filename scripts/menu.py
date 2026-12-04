@@ -36,7 +36,7 @@ T = {
     "start": ("start tab", "start-tab"),
     "manage_widgets": ("Widgets on this tab", "Widgets op deze tab"),
     "rename": ("Name", "Naam"),
-    "icon": ("Icon", "Pictogram"),
+    "tab_icon": ("Icon", "Pictogram"),
     "action": ("When clicked", "Bij klikken"),
     "up": ("Move up", "Omhoog"),
     "down": ("Move down", "Omlaag"),
@@ -1174,9 +1174,9 @@ def pick_action():
 def pick_icon(current):
     labels = [name for name in ICONS] + [tr("icon_own")]
     icons = [f"icons/{name}.png" for name in ICONS] + ["icons/pictures.png"]
-    choice = select(tr("icon"), labels, True, icons)
+    choice = select(tr("tab_icon"), labels, True, icons)
     if choice == len(ICONS):                         # a picture of your own (shown in its own colours)
-        img = pick_image(tr("icon"), "" if current.startswith("icons/") else current)
+        img = pick_image(tr("tab_icon"), "" if current.startswith("icons/") else current)
         return img if img else current
     return icons[choice] if choice >= 0 else current
 
@@ -1185,7 +1185,7 @@ def edit_tab(menu, tab):
     while True:
         start = menu.start_tab() is tab
         actions = [f"{tr('manage_widgets')}  ({len(tab['widgets'])})", f"{tr('rename')}: {tab['label']}",
-                   tr("icon"), f"{tr('action')}: {describe_action(tab['action'], tab.get('actionlabel', ''))}", tr("up"), tr("down")]
+                   tr("tab_icon"), f"{tr('action')}: {describe_action(tab['action'], tab.get('actionlabel', ''))}", tr("up"), tr("down")]
         if not start:
             actions.append(tr("make_start"))
         actions.append(tr("remove_tab"))
