@@ -14979,15 +14979,20 @@ def svc37_test():
     mon.waitForAbort(1)
     xbmc.executebuiltin("Control.SetFocus(9000,0)")
     t0 = time.time()
-    while time.time() - t0 < 30 and HOME.getProperty("lucent.slot.1.label") != "Streamingdiensten":
+    def find():
+        return next((k for k in range(1, 11) if HOME.getProperty(f"lucent.slot.{k}.label") == "Streamingdiensten"), 0)
+    while time.time() - t0 < 40 and not find():
         mon.waitForAbort(0.5)
     mon.waitForAbort(4)
-    out["slot"] = {k: HOME.getProperty(f"lucent.slot.1.{k}") for k in ("label", "style", "count")}
-    out["item"] = {"svclogo": lab("Container(8201).ListItem(0).Property(svclogo)"), "open": lab("Container(8201).ListItem(0).Property(lucent_open)"),
-                   "hover": lab("Container(8201).ListItem(0).Property(svchover)"), "land": lab("Container(8201).ListItem(0).Art(landscape)")[-40:],
-                   "n": lab("Container(8201).NumItems")}
+    k = find() or 1
+    lid = f"82{k:02d}"
+    out["slot"] = {x: HOME.getProperty(f"lucent.slot.{k}.{x}") for x in ("label", "style", "count")}
+    out["k"] = k
+    out["item"] = {"svclogo": lab(f"Container({lid}).ListItem(0).Property(svclogo)"), "open": lab(f"Container({lid}).ListItem(0).Property(lucent_open)"),
+                   "hover": lab(f"Container({lid}).ListItem(0).Property(svchover)"), "land": lab(f"Container({lid}).ListItem(0).Art(landscape)")[-40:],
+                   "n": lab(f"Container({lid}).NumItems")}
     shot("37-svc-row")
-    xbmc.executebuiltin("SetFocus(8201,1,absolute)")
+    xbmc.executebuiltin(f"SetFocus({lid},1,absolute)")
     mon.waitForAbort(2)
     shot("37-svc-row-focus")
     for k, v in old.items():
