@@ -183,19 +183,36 @@ def done(path):
 
 
 def fast_loop(monitor, stop):
-    """Run tick() quickly while a media window is open, so the remembered view is set before the folder is shown."""
+    """Run tick() quickly while a media window opens a folder, so the remembered view is set before the folder is shown.
+
+    3.1.1: only fast (20 times a second) while a folder is new or its view is still being set; after that once a second,
+    and not at all while you scroll. Every question to Kodi from a script waits for the picture being drawn, and the
+    full tick asks about 20 of them: 20 times a second that made scrolling in the library stutter on small boxes (#46).
+    """
     import xbmcgui
     home = xbmcgui.Window(HOME_ID)
     home.setProperty(GUARD, "1")
+    media = " | ".join(f"Window.IsActive({w})" for w in WINDOWS)
+    seen, changed, last = None, 0.0, 0.0
     try:
         while not stop.is_set() and not monitor.abortRequested():
-            busy = any(cond(f"Window.IsActive({w})") for w in WINDOWS)
+            busy = cond(media)
+            fast = False
             if busy:
-                try:
-                    tick()
-                except Exception as error:  # noqa: BLE001
-                    xbmc.log(f"[skin.lucent] views: {error}", xbmc.LOGINFO)
-            if monitor.waitForAbort(0.05 if busy else 0.5):
+                now = time.time()
+                path = label("Container.FolderPath")
+                if path != seen:
+                    seen, changed = path, now
+                fast = now - changed < 1.5 or (now - changed < 10 and (path != STATE["path"] or bool(STATE["wait"]) or bool(STATE["restore"])))
+                if fast or (now - last >= 1.0 and not cond("Container.Scrolling")):
+                    last = now
+                    try:
+                        tick()
+                    except Exception as error:  # noqa: BLE001
+                        xbmc.log(f"[skin.lucent] views: {error}", xbmc.LOGINFO)
+            else:
+                seen = None
+            if monitor.waitForAbort(0.05 if fast else 0.25 if busy else 0.5):
                 break
     finally:
         home.clearProperty(GUARD)

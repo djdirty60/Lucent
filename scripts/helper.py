@@ -381,7 +381,6 @@ def run():
             xbmc.executebuiltin("SetFocus(9000)")
             log("Settings had no focus - back to the list")
 
-    import xbmcaddon
     started_as = {"v": xbmcaddon.Addon("skin.lucent").getAddonInfo("version"), "t": time.time()}
 
     def updated():
