@@ -14844,6 +14844,59 @@ def rows36_test():
     mon.waitForAbort(2)
 
 
+def mainsrc_test():
+    """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
+    out = {}
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    old = lab("Skin.String(nuvio.tab1.w1.path)")
+    extra_path = "plugin://plugin.video.fakeseren/?list=ss&extra=1"
+    import hashlib
+    rid = "1_" + hashlib.md5(old.encode("utf-8")).hexdigest()[:10]
+    path = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/rows.json")
+    try:
+        data = json.load(open(path))
+    except Exception:  # noqa: BLE001
+        data = {"rows": {}, "stats": {}, "seen": {}, "since": {}}
+    data.setdefault("rows", {}).setdefault(rid, {})["sources"] = [extra_path]
+    data["rows"][rid]["names"] = {extra_path: "Extra lijst"}
+    data.setdefault("stats", {})[rid] = {"2026-12": 3}
+    json.dump(data, open(path, "w"))
+    xbmc.executebuiltin("RunScript(special://skin/scripts/rowsmgr.py,1)")
+    mon.waitForAbort(4)
+    xbmc.executebuiltin("SetFocus(200,0,absolute)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("SetFocus(511)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(2)
+    shot("37-mainsrc-list")
+    out["list"] = [lab(f"Container(3).ListItemAbsolute({i}).Label") for i in range(3)]
+    xbmc.executebuiltin("Action(Select)")            # Hoofdbron
+    mon.waitForAbort(2)
+    shot("37-mainsrc-menu")
+    key("Down")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Select)")            # Hoofdbron weghalen
+    mon.waitForAbort(3)
+    out["after"] = [lab(f"Container(3).ListItemAbsolute({i}).Label") for i in range(3)]
+    shot("37-mainsrc-after")
+    new = lab("Skin.String(nuvio.tab1.w1.path)")
+    data = json.load(open(path))
+    nrid = "1_" + hashlib.md5(new.encode("utf-8")).hexdigest()[:10]
+    out["path"] = {"old": old[-40:], "new": new[-40:], "moved": new == extra_path, "stats": data.get("stats", {}).get(nrid),
+                   "extra": (data.get("rows", {}).get(nrid) or {}).get("sources")}
+    xbmc.executebuiltin("Action(Back)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("Action(Back)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w1.path,{old})")
+    log("mainsrc: " + json.dumps(out))
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    mon.waitForAbort(1)
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -15163,6 +15216,7 @@ def main():
     safe(ctx36_test)
     safe(lists36_test)
     safe(rows36_test)
+    safe(mainsrc_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)
