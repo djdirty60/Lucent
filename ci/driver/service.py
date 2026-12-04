@@ -14750,7 +14750,7 @@ def rows36_test():
     mon.waitForAbort(2)
     shot("36-rows-menu")
     # into the first row, Up to its buttons
-    first = "8101" if cond("Control.IsVisible(8101)") else "8201"
+    first = "8101" if cond("Control.IsVisible(9901)") else "8201"
     xbmc.executebuiltin(f"SetFocus({first})")
     mon.waitForAbort(1.5)
     shot("36-rows-row")
@@ -14769,7 +14769,7 @@ def rows36_test():
         seq.append(lab("System.CurrentControlID"))
         mon.waitForAbort(0.05)
     out["seq"] = seq
-    xbmc.executebuiltin("SetFocus(8601)")
+    xbmc.executebuiltin(f"SetFocus({int(hdr) - 40})")
     mon.waitForAbort(0.5)
     seq2 = []
     for _ in range(10):
