@@ -255,8 +255,8 @@ def run():
             if rowstate["path"].get(n) != path:
                 rowstate["path"][n] = path
                 rowstate["fresh"][n] = now + 4.0
-            count = HOME.getProperty(f"lucent.slot.{n}.count")
-            if path and count and rowstate.setdefault("count", {}).get(n) != count:
+            count = HOME.getProperty(f"lucent.slot.{n}.count") + "|" + HOME.getProperty(f"lucent.load.{n}")
+            if path and count and rowstate.setdefault("count", {}).get(n) != count:   # (also when a lazy row starts)
                 rowstate["count"][n] = count               # a new list: shown while Kodi reads it (not for ever: a
                 rowstate["fresh"][n] = now + 4.0           # list that stays empty is hidden after 4 s)
             ok = bool(path) and now < rowstate["fresh"].get(n, 0)
