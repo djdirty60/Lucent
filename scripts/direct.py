@@ -9,6 +9,7 @@ happened; a fetch that fails keeps the last good copy.
 import hashlib
 import json
 import os
+import threading
 import time
 
 import xbmc
@@ -19,6 +20,8 @@ HOME = xbmcgui.Window(10000)
 FOLDER = "special://profile/addon_data/skin.lucent/direct/"
 FRESH_ACCOUNT = 5 * 60          # rows of your account (continue, next up, watchlist ...): fetched again after 5 minutes
 FRESH_OTHER = 3 * 60 * 60       # other rows (popular, new ...): after 3 hours
+ERRORS = FOLDER + "errors.json"  # 3.1.5: sources whose last fetch failed (rows manager: 'source gives an error')
+_LOCK = threading.Lock()
 ACCOUNT_WORDS = ("continue", "nextup", "next_up", "watching", "watchlist", "progress", "inprogress", "tonight",
                  "history", "collection", "trakt", "simkl", "lib_", "recent", "resume", "upnext", "up_next")
 FIELDS = ["title", "genre", "year", "rating", "playcount", "director", "trailer", "tagline", "plot", "plotoutline",
@@ -95,9 +98,40 @@ def is_account(src):
     return any(w in low for w in ACCOUNT_WORDS)
 
 
+def errors():
+    """{key(src): time of the last failed fetch} - only sources whose last fetch failed."""
+    try:
+        with open(xbmcvfs.translatePath(ERRORS), encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def note_error(src, failed):
+    with _LOCK:
+        data = errors()
+        k = key(src)
+        if not failed and k not in data:
+            return
+        if failed:
+            data[k] = time.time()
+        else:
+            data.pop(k, None)
+        try:
+            os.makedirs(xbmcvfs.translatePath(FOLDER), exist_ok=True)
+            tmp = xbmcvfs.translatePath(ERRORS) + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump(data, fh)
+            os.replace(tmp, xbmcvfs.translatePath(ERRORS))
+        except OSError:
+            pass
+
+
 def refresh(src, reason=""):
     """Fetch one row again and keep the copy; True when it is different from before."""
     items = fetch(src)
+    note_error(src, items is None)
     if items is None:
         return False
     old = load(src) or {}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="skin.lucent" version="3.1.4" name="Lucent" provider-name="Wilfried van der Voort">
+<addon id="skin.lucent" version="3.1.5" name="Lucent" provider-name="Wilfried van der Voort">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -13,13 +13,15 @@
     <!-- 2.1.17: rows the skin makes itself from the Kodi library (plugin://skin.lucent/?list=...) -->
     <extension point="xbmc.python.pluginsource" library="scripts/plugin.py">
         <provides></provides>
+        <reuselanguageinvoker>true</reuselanguageinvoker>
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Lucent - a cinematic glass skin</summary>
         <summary lang="nl_NL">Lucent - een cinematische glas-skin</summary>
         <description lang="en_GB">A dark, cinematic Kodi skin with glass panels and large backdrops. Works with every video add-on: any add-on folder can be a row on Home, with trailers on posters, a full info page, a calendar, sport and live TV.</description>
         <description lang="nl_NL">Een donkere, cinematische Kodi-skin met glazen panelen en grote achtergronden. Werkt met elke video-add-on: elke map van een add-on kan een rij op Home worden, met trailers op posters, een volledige infopagina, een kalender, sport en live tv.</description>
-        <news>3.1.4: Rows on Home exactly in your order again (no moving up for something new; late rows take their own place); no &apos;Order:&apos; item from a Trakt list in a row; Continue watching first, then next episodes; a view you pick for a season folder is remembered (#12).
+        <news>3.1.5: New page for each streaming service (the title you stand on big at the top, the rows under each other: New, Popular, Top rated, and Continue watching, Top 10 and Coming soon when the video add-on gives them; All / Films / Series); rows on Home ready sooner (top rows first, lower rows load by themselves shortly after Home opens); rows manager: preview in the row's own shape, Titles per row, status per row (last refresh, source error) and Refresh per row (often, normal, rarely, Refresh now).
+3.1.4: Rows on Home exactly in your order again (no moving up for something new; late rows take their own place); no &apos;Order:&apos; item from a Trakt list in a row; Continue watching first, then next episodes; a view you pick for a season folder is remembered (#12).
 3.1.3: An empty row (Continue watching) no longer stays with empty cards and is no longer skipped; See all only when the folder has more than the row shows, with the number of titles; one logo per streaming service card; the info page keeps loading when one part fails (#47); old parts of the previous rows system and unused texts removed.
 3.1.2: See all as the last card of every row (no buttons above the row); Only not seen and replacing or removing the main source in the rows manager; a row that was never fetched no longer shows empty cards and Home no longer waits for it.
 3.1.1: Smoother scrolling in the library and the source list (the skin no longer checks the view 20 times a second while you browse); faster tab switching on Home; the icon picker of a tab says Icon again; an unused script removed.
@@ -124,7 +126,8 @@
 1.40.2: Series page: the status of the series (Ended, Continuing, Cancelled, In production) is now also shown for series from add-ons and your Kodi library, and the text above the episodes tells what the chosen episode is about.
 1.40.1: Scores with logos (IMDb, Rotten Tomatoes fresh or rotten, RT audience, Metacritic, Letterboxd) in the lists and on the info page, via Skin settings > Rating logos > Fetch.
 1.40.0: The settings screen of add-ons is new, in three columns: groups, settings and a card that explains the focused setting (for the video add-on of the Lucent repository with a tile and picture per group). New icons of Lucent parts show as soon as Kodi starts again.</news>
-        <news lang="nl_NL">3.1.4: Rijen op Home weer precies in jouw volgorde (niet meer omhoog bij iets nieuws; late rijen op hun eigen plek); geen Volgorde-kaart van een Trakt-lijst meer in een rij; Verder kijken eerst, daarna volgende afleveringen; een gekozen weergave voor een seizoensmap wordt onthouden (#12).
+        <news lang="nl_NL">3.1.5: Nieuwe pagina per streamingdienst (groot de titel waar je op staat, de rijen onder elkaar: Nieuw, Populair, Best beoordeeld, en Verder kijken, Top 10 en Binnenkort als je video-add-on ze levert; Alles / Films / Series); rijen op Home sneller klaar (bovenste rijen eerst, rijen verderop laden kort na het openen van Home vanzelf); Rijen-beheer: voorbeeld in de vorm van de rij, Titels per rij, status per rij (laatst ververst, bron geeft fout) en Verversen per rij (vaak, normaal, zelden, Nu verversen).
+3.1.4: Rijen op Home weer precies in jouw volgorde (niet meer omhoog bij iets nieuws; late rijen op hun eigen plek); geen Volgorde-kaart van een Trakt-lijst meer in een rij; Verder kijken eerst, daarna volgende afleveringen; een gekozen weergave voor een seizoensmap wordt onthouden (#12).
 3.1.3: Een lege rij (Verder kijken) blijft niet meer met lege kaarten staan en wordt niet meer overgeslagen; Alles bekijken alleen als de map meer heeft dan de rij, met het aantal titels; één logo per kaart van een streamingdienst; de infopagina laadt door als één onderdeel misgaat (#47); oude onderdelen van het vorige rijensysteem en ongebruikte teksten opgeruimd.
 3.1.2: Alles bekijken als laatste kaart van elke rij (geen knoppen meer boven de rij); Alleen niet gezien en hoofdbron vervangen of weghalen in Rijen-beheer; een rij die nog nooit is opgehaald toont geen lege kaarten meer en Home wacht er niet meer op.
 3.1.1: Soepeler scrollen in de bibliotheek en de bronnenlijst (de skin controleert de weergave niet meer 20 keer per seconde tijdens het bladeren); sneller wisselen van tabblad op Home; bij het pictogram van een tabblad staat weer Pictogram; ongebruikt script weggehaald.

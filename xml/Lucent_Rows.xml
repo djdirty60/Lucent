@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Lucent 3.1.0: the rows manager (scripts/rowsmgr.py), as the example: the tabs at the left (100), the rows of the tab
      in the middle (200, the last item adds a row; menu key = the other options of a row), at the right a preview of the
-     row (400) and what you can do with it (501-503, 511-512). -->
+     row (400) and what you can do with it (501-503, 511-513, 522-523, 521). -->
 <window type="dialog">
     <defaultcontrol always="true">200</defaultcontrol>
     <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
@@ -93,9 +93,15 @@
             <visible>!String.IsEmpty(Window.Property(p.row))</visible>
             <control type="label"><width>480</width><height>26</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$LOCALIZE[31015][/UPPERCASE]</label></control>
             <control type="label"><top>30</top><width>480</width><height>50</height><font>dlg_head</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(p.title)]</label></control>
-            <control type="label"><top>80</top><width>480</width><height>30</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.info)]</label></control>
+            <!-- 3.1.5: status of the row: a green dot = the source works, a red one = its last fetch failed -->
+            <control type="image"><left>0</left><top>90</top><width>10</width><height>10</height><texture>mask_circle.png</texture><colordiffuse>FF21D07A</colordiffuse><visible>!String.IsEmpty(Window.Property(p.ok))</visible></control>
+            <control type="image"><left>0</left><top>90</top><width>10</width><height>10</height><texture>mask_circle.png</texture><colordiffuse>FFE5484D</colordiffuse><visible>!String.IsEmpty(Window.Property(p.err))</visible></control>
+            <control type="label"><top>80</top><width>480</width><height>30</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.info)]</label><visible>String.IsEmpty(Window.Property(p.ok)) + String.IsEmpty(Window.Property(p.err))</visible></control>
+            <control type="label"><left>20</left><top>80</top><width>460</width><height>30</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><scroll>true</scroll><label>$INFO[Window.Property(p.info)]</label><visible>!String.IsEmpty(Window.Property(p.ok))</visible></control>
+            <control type="label"><left>20</left><top>80</top><width>460</width><height>30</height><font>dlg_small</font><textcolor>FFFF8A8D</textcolor><scroll>true</scroll><label>$INFO[Window.Property(p.info)]</label><visible>!String.IsEmpty(Window.Property(p.err))</visible></control>
             <control type="list" id="400">
-                <top>115</top><width>480</width><height>220</height>
+                <top>115</top>
+                <visible>String.IsEmpty(Window.Property(p.land))</visible><width>480</width><height>220</height>
                 <orientation>horizontal</orientation>
                 <onleft>noop</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
                 <itemlayout width="166" height="220">
@@ -113,7 +119,21 @@
                     <control type="image"><width>150</width><height>220</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
                 </focusedlayout>
             </control>
-            <control type="label"><top>130</top><width>480</width><height>30</height><font>dlg_small</font><textcolor>FF5C6773</textcolor><label>$LOCALIZE[31016]</label><visible>Integer.IsEqual(Container(400).NumItems,0)</visible></control>
+            <!-- 3.1.5: a landscape row is previewed in landscape, as on Home -->
+            <control type="list" id="401">
+                <top>115</top><width>480</width><height>169</height>
+                <visible>!String.IsEmpty(Window.Property(p.land))</visible>
+                <orientation>horizontal</orientation>
+                <onleft>noop</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+                <itemlayout width="316" height="169">
+                    <control type="image"><width>300</width><height>169</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                    <control type="progress"><left>14</left><top>150</top><width>272</width><height>4</height><texturebg colordiffuse="33FFFFFF">white.png</texturebg><midtexture>white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+                </itemlayout>
+                <focusedlayout width="316" height="169">
+                    <control type="image"><width>300</width><height>169</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                </focusedlayout>
+            </control>
+            <control type="label"><top>130</top><width>480</width><height>30</height><font>dlg_small</font><textcolor>FF5C6773</textcolor><label>$LOCALIZE[31016]</label><visible>Integer.IsEqual(Container(400).NumItems,0) + Integer.IsEqual(Container(401).NumItems,0)</visible></control>
             <control type="grouplist" id="500">
                 <top>365</top><width>480</width><height>52</height>
                 <orientation>horizontal</orientation><itemgap>12</itemgap>
@@ -128,14 +148,22 @@
                 <onleft>200</onleft><onright>noop</onright><onup>500</onup><ondown>520</ondown>
                 <include content="RowsPill"><param name="id">511</param><param name="label">$LOCALIZE[31026]</param></include>
                 <include content="RowsPill"><param name="id">512</param><param name="label">$VAR[RowsMgrHide]</param></include>
+                <include content="RowsPill"><param name="id">513</param><param name="label">$INFO[Window.Property(p.limit)]</param></include>
             </control>
             <control type="grouplist" id="520">
                 <top>493</top><width>480</width><height>52</height>
                 <orientation>horizontal</orientation><itemgap>12</itemgap>
-                <onleft>200</onleft><onright>noop</onright><onup>510</onup><ondown>noop</ondown>
+                <onleft>200</onleft><onright>noop</onright><onup>510</onup><ondown>530</ondown>
+                <include content="RowsPill"><param name="id">522</param><param name="label">$INFO[Window.Property(p.refresh)]</param></include>
+                <include content="RowsPill"><param name="id">523</param><param name="label">↻  $LOCALIZE[31030]</param></include>
+            </control>
+            <control type="grouplist" id="530">
+                <top>557</top><width>480</width><height>52</height>
+                <orientation>horizontal</orientation><itemgap>12</itemgap>
+                <onleft>200</onleft><onright>noop</onright><onup>520</onup><ondown>noop</ondown>
                 <include content="RowsPill"><param name="id">521</param><param name="label">$VAR[RowsMgrUnseen]</param></include>
             </control>
-            <control type="textbox"><top>569</top><width>470</width><height>120</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.hint)]</label></control>
+            <control type="textbox"><top>633</top><width>470</width><height>120</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(p.hint)]</label></control>
         </control>
     </controls>
 </window>
