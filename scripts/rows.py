@@ -261,8 +261,8 @@ def plan(tab, ruled=None):
     for r in rows:
         items = lists[r["id"]]
         if items is None:                               # 3.1.1: not fetched yet: no slot (and no empty cards) until
-            STATE.setdefault("pending", set()).update(x for x in sources_of(r) if not failed_recently(x))   # fetched in
-            # the background
+            pend = STATE.setdefault("pending", [])               # fetched in the background, top rows first (3.1.5)
+            pend.extend(x for x in sources_of(r) if not failed_recently(x) and x not in pend)
             continue
         keep = [i for i in items if item_key(i) not in used]
         if not keep:
@@ -483,6 +483,8 @@ class RowService:
         self.preloaded = False
         self.busy = False
         self.inflight = set()
+        self.home_since = None
+        self.next_lazy = 0.0
 
     def run(self):
         while not self.stop.is_set() and not self.monitor.abortRequested():
@@ -502,6 +504,8 @@ class RowService:
         if self.playing and not playing:
             self.after_play = now + 15
         self.playing = playing
+        if not cond("Window.IsActive(home)"):
+            self.home_since = None
         if cond("Window.IsActive(home)") and not cond("System.HasActiveModalDialog"):
             tab = current_tab()
             dirty = HOME.getProperty("lucent.rows.dirty")
@@ -514,14 +518,16 @@ class RowService:
             elif STATE["visit"][0] == tab and STATE["visit"][1] and now - STATE["visit"][1] > 4:
                 STATE["visit"] = (tab, 0.0)
                 threading.Thread(target=visited, args=(tab,), daemon=True).start()
+            self.preload_lazy(now)
             focus = label("System.CurrentControlId")
             if focus.isdigit() and (8101 <= int(focus) <= 8110 or 8201 <= int(focus) <= 8210):
                 STATE["focus_row"] = HOME.getProperty(f"lucent.slot.{int(focus) % 100}.id")
         if STATE.get("pending") and not playing:
             # rows that were never fetched: at once, each in its own thread (not after a whole round or after a slow
             # row), then they show
-            todo, STATE["pending"] = [x for x in STATE["pending"] if x not in self.inflight], set()
-            for src in todo[:6]:
+            todo = [x for x in STATE["pending"] if x not in self.inflight]
+            STATE["pending"] = todo[4:]                         # at most 4 at a time, the rows highest up first
+            for src in todo[:4]:
                 self.inflight.add(src)
                 threading.Thread(target=self.first, args=([src],), daemon=True).start()
         if playing or self.busy:
@@ -543,6 +549,19 @@ class RowService:
         self.last_round = now
         self.busy = True
         threading.Thread(target=self.round, args=(reasons,), daemon=True).start()
+
+    def preload_lazy(self, now):
+        """3.1.5: rows 4-10 wait until you go near them (setting 'Load rows when you get to them'); now they also load
+        by themselves a moment after Home is shown, one by one, so there are fewer empty cards when you scroll down."""
+        if self.home_since is None:
+            self.home_since = now
+        if now - self.home_since < 1.5 or now < self.next_lazy or cond("Skin.HasSetting(lucent.lazy.off)"):
+            return
+        for n in range(4, NW + 1):
+            if HOME.getProperty(f"lucent.slot.{n}.path") and not HOME.getProperty(f"lucent.load.{n}"):
+                HOME.setProperty(f"lucent.load.{n}", "1")
+                self.next_lazy = now + 0.4
+                return
 
     def first(self, sources):
         try:
@@ -567,12 +586,13 @@ class RowService:
             changed = False
             now = time.time()
             all_sources = []
-            for tab in tabs():
+            order = [STATE.get("tab") or ""] + [t for t in tabs() if t != STATE.get("tab")]   # 3.1.5: the tab you see first
+            for tab in [t for t in order if t]:
                 for r in rows_of(tab):
                     for src in sources_of(r):
                         if src not in all_sources:
                             all_sources.append(src)
-            all_sources.sort(key=lambda x: load_copy(x) is not None)   # never fetched first: those rows wait for it
+            all_sources.sort(key=lambda x: load_copy(x) is not None)   # never fetched first (stable: in row order)
             for src in all_sources:
                 if self.monitor.abortRequested() or self.stop.is_set() or cond("Player.HasVideo"):
                     break
