@@ -212,9 +212,9 @@ class Manager(xbmcgui.WindowXMLDialog):
             hint.append(t("Only what you have not seen yet.", "Alleen wat je nog niet gezien hebt."))
         if bad:
             names = " + ".join(dict.fromkeys(R.source_name(b) for b in bad))
-            hint = [t("You now see the titles of the last time it worked. Check that you are logged in at {0} and choose "
-                      "'Refresh now'.", "Je ziet nu de titels van de laatste keer dat het lukte. Controleer of je bent "
-                      "ingelogd bij {0} en kies ‘Nu verversen’.", names)]
+            hint = [t("You now see the titles of the last time it worked.", "Je ziet nu de titels van de laatste keer dat het lukte.")] if ats else []
+            hint.append(t("Check that you are logged in at {0} and choose 'Refresh now'.",
+                          "Controleer of je bent ingelogd bij {0} en kies ‘Nu verversen’.", names))
         else:
             hint.append(t("Empty rows disappear by themselves.", "Lege rijen verdwijnen vanzelf."))
         self.setProperty("p.hint", " ".join(hint))
@@ -328,7 +328,7 @@ class Manager(xbmcgui.WindowXMLDialog):
             keys = ["often", "normal", "rarely"]
             lines = []
             for k in keys:
-                li = xbmcgui.ListItem(t(*FREQ[k][0]), " · ".join(t(*x) for x in FREQ[k][1:] if x))
+                li = xbmcgui.ListItem(t(*FREQ[k][0]) + " · " + t(*FREQ[k][1]), t(*FREQ[k][2]) if FREQ[k][2] else "")
                 lines.append(li)
             pick = xbmcgui.Dialog().select(t("How often to refresh?", "Hoe vaak verversen?"), lines, preselect=keys.index(now),
                                            useDetails=True)

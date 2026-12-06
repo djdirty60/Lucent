@@ -14871,6 +14871,9 @@ def rows315_test():
     while time.time() - t0 < 20 and not all(HOME.getProperty(f"lucent.load.{k}") for k in range(4, 11) if HOME.getProperty(f"lucent.slot.{k}.path")):
         mon.waitForAbort(0.5)
     out["lazy"] = {k: HOME.getProperty(f"lucent.load.{k}") for k in range(4, 11) if HOME.getProperty(f"lucent.slot.{k}.path")}
+    t0 = time.time()
+    while time.time() - t0 < 45 and "Traag B" not in [HOME.getProperty(f"lucent.slot.{k}.label") for k in range(1, 11)]:
+        mon.waitForAbort(1)
     xbmc.executebuiltin("RunScript(special://skin/scripts/rowsmgr.py,1)")
     mon.waitForAbort(4)
     rows = [lab(f"Skin.String(nuvio.tab1.w{k}.label)") for k in range(1, 11)]
