@@ -156,6 +156,10 @@ def addon_of(entry):
     m = re.match(r"^(?:plugin|script)://([\w.\-]+)/?$", path) or re.match(r"^addons://[^?]*/([\w.\-]+\.[\w.\-]+)/?$", path)
     if m:
         return m.group(1)
+    # 3.1.12: a film or episode of an add-on also carries addon.id (the add-on it comes from): that is no add-on tile
+    # (it got the add-on menu Openen / Instellingen, and OK started the add-on instead of the title)
+    if (entry.get("type") or "unknown") != "unknown" or "?" in path:
+        return ""
     props = {k.lower(): v for k, v in (entry.get("customproperties") or {}).items()}
     return props.get("addon.id", "")
 

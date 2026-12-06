@@ -124,9 +124,15 @@ def addon_of(cid):
     or of a Home row that lists add-ons (addons://sources/..., a tile whose path is the root of an add-on)."""
     import re
     pre = f"Container({cid}).ListItem."
-    aid = xbmc.getInfoLabel(pre + "Property(Addon.ID)")
+    aid = xbmc.getInfoLabel(pre + "Property(lucent.addon)")     # a Home row tile that is an add-on (direct.py)
     if aid:
         return aid
+    # 3.1.12: Addon.ID only on the Add-ons tab: a film or episode in a row carries it too (the add-on it comes from)
+    # and then got the add-on menu instead of the menu for a video
+    if cid in ("9340", "9341"):
+        aid = xbmc.getInfoLabel(pre + "Property(Addon.ID)")
+        if aid:
+            return aid
     for info in ("FileNameAndPath", "FolderPath", "Path"):
         m = re.match(r"^plugin://([\w.\-]+)/?$", xbmc.getInfoLabel(pre + info))
         if m:
