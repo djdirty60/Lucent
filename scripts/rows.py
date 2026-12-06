@@ -363,6 +363,12 @@ def apply(tab, why=""):
         configured = "1" if any(not r.get("hidden") for r in rows_of(tab)) else ""
         if HOME.getProperty("lucent.rows.set") != configured:
             HOME.setProperty("lucent.rows.set", configured)
+        # 3.1.7 (#51): no 'Nothing here yet' while rows of this tab are still being fetched for the first time
+        waiting = any(load_copy(src) is None and not failed_recently(src)
+                      for r in rows_of(tab) if not r.get("hidden") for src in sources_of(r))
+        if HOME.getProperty("lucent.rows.waiting") != ("1" if waiting else ""):
+            HOME.setProperty("lucent.rows.waiting", "1" if waiting else "")
+        HOME.setProperty("lucent.rows.ready", "1")
         os.makedirs(xbmcvfs.translatePath(FINAL), exist_ok=True)
         for slot in range(1, NW + 1):
             pre = f"lucent.slot.{slot}."
@@ -509,6 +515,7 @@ class RowService:
         self.inflight = set()
         self.home_since = None
         self.next_lazy = 0.0
+        self.autofocus = ""
 
     def run(self):
         self.forget_317()
@@ -576,6 +583,7 @@ class RowService:
                 STATE["visit"] = (tab, 0.0)
                 threading.Thread(target=visited, args=(tab,), daemon=True).start()
             self.preload_lazy(now)
+            self.focus_first_row(now)
             focus = label("System.CurrentControlId")
             if focus.isdigit() and (8101 <= int(focus) <= 8110 or 8201 <= int(focus) <= 8210):
                 STATE["focus_row"] = HOME.getProperty(f"lucent.slot.{int(focus) % 100}.id")
@@ -606,6 +614,22 @@ class RowService:
         self.last_round = now
         self.busy = True
         threading.Thread(target=self.round, args=(reasons,), daemon=True).start()
+
+    def focus_first_row(self, now):
+        """3.1.7 (#51): when Kodi starts, the cursor waits on the side menu until the rows are there; as soon as the
+        first row shows it goes there - unless you already moved in the menu, or after a minute."""
+        if self.autofocus is None:
+            return
+        menu = label("Container(9000).CurrentItem")
+        if self.autofocus == "":
+            self.autofocus = menu
+        if now - self.started > 60 or menu != self.autofocus or not cond("Control.HasFocus(9000)"):
+            self.autofocus = None
+            return
+        if cond("Control.IsVisible(9991)"):
+            self.autofocus = None
+            xbmc.executebuiltin("SetFocus(9100)")
+            log("first row there: cursor to the rows (#51)")
 
     def preload_lazy(self, now):
         """3.1.5: rows 4-10 wait until you go near them (setting 'Load rows when you get to them'); now they also load
