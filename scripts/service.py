@@ -171,6 +171,10 @@ class Service(xbmcgui.WindowXMLDialog):
                 log(f"build: {error}")
                 continue
             li.setProperty("svc.n", str(n + 1))
+            # OK opens the title's page (onClick); the card itself must never start playing: on Kodi 22 OK on a
+            # playable card gave "Playback failed" and closed the page (Wilfried, 6 Dec 2026)
+            li.setProperty("IsPlayable", "false")
+            li.setPath("")
             if name.startswith("soon"):
                 li.setProperty("svc.date", nice_date(props_of(entry).get("lucent.soon.date", "")))
                 li.setProperty("svc.label", props_of(entry).get("lucent.soon.label", ""))
@@ -225,7 +229,6 @@ class Service(xbmcgui.WindowXMLDialog):
         if not entry:
             return
         self.row = cid
-        self.setProperty("svc.scrolled", "" if str(cid) == self.getProperty("svc.firstrow") else "1")
         row = next(r for r in ROWS if r[0] == cid)
         try:
             n = self.getControl(cid).getSelectedPosition() + 1

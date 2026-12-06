@@ -14954,7 +14954,7 @@ def svcpage_test():
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
-    xbmc.executebuiltin("RunScript(special://skin/scripts/service.py,8,Netflix,)")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/service.py,8,Netflix,special%3A%2F%2Fskin%2Fmedia%2Fservices%2Fnetflix.png)")
     t0 = time.time()
     while time.time() - t0 < 60:
         mon.waitForAbort(1)
