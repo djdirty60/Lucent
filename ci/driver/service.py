@@ -14844,6 +14844,100 @@ def rows36_test():
     mon.waitForAbort(2)
 
 
+def rows315_test():
+    """3.1.5: rows manager - preview in the row's style, Titles, Refresh, Refresh now, source error status."""
+    out = {}
+    W = "plugin://plugin.video.fakeseren/?list="
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("PlayerControl(Stop)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    slot_free = next((k for k in range(2, 11) if not lab(f"Skin.String(nuvio.tab1.w{k}.path)")), 10)
+    xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w{slot_free}.label,Kapot)")
+    xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w{slot_free}.path,{W}fail&ci315=1)")
+    xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w{slot_free}.style,poster)")
+    xbmc.executebuiltin("Control.SetFocus(9000,3)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    errfile = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/direct/errors.json")
+    t0 = time.time()
+    while time.time() - t0 < 30 and not os.path.exists(errfile):
+        mon.waitForAbort(1)
+    out["errfile"] = [round(time.time() - t0, 1), open(errfile).read()[:200] if os.path.exists(errfile) else ""]
+    t0 = time.time()
+    while time.time() - t0 < 20 and not all(HOME.getProperty(f"lucent.load.{k}") for k in range(4, 11) if HOME.getProperty(f"lucent.slot.{k}.path")):
+        mon.waitForAbort(0.5)
+    out["lazy"] = {k: HOME.getProperty(f"lucent.load.{k}") for k in range(4, 11) if HOME.getProperty(f"lucent.slot.{k}.path")}
+    xbmc.executebuiltin("RunScript(special://skin/scripts/rowsmgr.py,1)")
+    mon.waitForAbort(4)
+    rows = [lab(f"Skin.String(nuvio.tab1.w{k}.label)") for k in range(1, 11)]
+    styles = [lab(f"Skin.String(nuvio.tab1.w{k}.style)") for k in range(1, 11)]
+    rows = [(r, s) for r, s in zip(rows, styles) if r]
+    out["rows"] = rows
+    out["prev"] = []
+    for i, (name, style) in enumerate(rows):
+        xbmc.executebuiltin(f"SetFocus(200,{i},absolute)")
+        mon.waitForAbort(1.5)
+        entry = {"row": name, "style": style, "info": lab("Window(1100).Property(p.info)") or lab("Window.Property(p.info)"),
+                 "poster": lab("Container(400).NumItems"), "land": lab("Container(401).NumItems"),
+                 "badge": lab("Container(200).ListItem.Property(badge)"), "kind": lab("Container(200).ListItem.Property(kind)"),
+                 "limit": lab("Control.GetLabel(513)"), "refresh": lab("Control.GetLabel(522)")}
+        out["prev"].append(entry)
+        if style == "land" and not any(e.get("shot") == "land" for e in out["prev"][:-1]):
+            entry["shot"] = "land"
+            shot("315-manager-land")
+        if name == "Kapot":
+            entry["shot"] = "err"
+            shot("315-manager-error")
+            xbmc.executebuiltin("SetFocus(523)")
+            mon.waitForAbort(0.5)
+            xbmc.executebuiltin("Action(Select)")
+            mon.waitForAbort(4)
+            entry["after_now"] = {"focus": lab("System.CurrentControlID"), "info": lab("Window.Property(p.info)")}
+    # Titles: pick 10 for the first row
+    xbmc.executebuiltin("SetFocus(200,0,absolute)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("SetFocus(513)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(2)
+    out["limitdlg"] = {"dialog": cond("Window.IsActive(selectdialog)"), "item": lab("Container(3).ListItem.Label")}
+    shot("315-manager-titles")
+    for _ in range(3):
+        xbmc.executebuiltin("Action(Up)")
+        mon.waitForAbort(0.3)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(2)
+    out["limit"] = {"skin": lab("Skin.String(nuvio.tab1.w1.limit)"), "pill": lab("Control.GetLabel(513)")}
+    # Refresh: the dialog
+    xbmc.executebuiltin("SetFocus(522)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(2)
+    out["freqdlg"] = {"dialog": cond("Window.IsActive(selectdialog)"), "item": lab("Container(3).ListItem.Label")}
+    shot("315-manager-refresh")
+    xbmc.executebuiltin("Action(Down)")
+    mon.waitForAbort(0.3)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(2)
+    out["freq"] = lab("Control.GetLabel(522)")
+    shot("315-manager-after")
+    xbmc.executebuiltin("Action(Back)")
+    mon.waitForAbort(2)
+    try:
+        out["rowsjson"] = {k: v for k, v in json.load(open(xbmcvfs.translatePath(
+            "special://profile/addon_data/skin.lucent/rows.json")))["rows"].items() if v.get("refresh")}
+    except Exception as error:  # noqa: BLE001
+        out["rowsjson"] = str(error)
+    xbmc.executebuiltin("Skin.Reset(nuvio.tab1.w1.limit)")
+    for k in ("label", "path", "style"):
+        xbmc.executebuiltin(f"Skin.Reset(nuvio.tab1.w{slot_free}.{k})")
+    log("rows315: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15362,6 +15456,7 @@ def main():
     safe(mainsrc_test)
     safe(rows37_test)
     safe(svc37_test)
+    safe(rows315_test)
     safe(season12_test)
     safe(guide32_test)
     safe(dialogs33_test)

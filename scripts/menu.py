@@ -1064,7 +1064,7 @@ def SORTS():
 
 def LIMITS():
     """How many titles a Home row shows. Empty = 25 (fast, also on small boxes); 0 = all the source gives."""
-    return [("", tr(G("25 (standard)", "25 (standaard)"))), ("50", "50"), ("100", "100"),
+    return [("10", "10"), ("15", "15"), ("20", "20"), ("", tr(G("25 (standard)", "25 (standaard)"))), ("50", "50"), ("100", "100"),
             ("0", tr(G("All (can make Home slower)", "Alle (kan Home trager maken)")))]
 
 

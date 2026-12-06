@@ -20,6 +20,7 @@ import direct
 NL = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
 TABS, ROWS, PREVIEW = 100, 200, 400
 B_MOVE, B_STYLE, B_RULE, B_SOURCES, B_HIDE, B_UNSEEN = 501, 502, 503, 511, 512, 521
+B_LIMIT, B_REFRESH, B_NOW = 513, 522, 523             # 3.1.5
 ACTION_MENU = (101, 117)
 NEVER_DAYS = 14
 
@@ -38,6 +39,12 @@ RULES = [("", ("No time rule", "Geen tijdregel")), ("morning", ("On top in the m
 RULE_HINT = {"morning": ("between 6:00 and 12:00", "tussen 6:00 en 12:00"), "afternoon": ("between 12:00 and 18:00", "tussen 12:00 en 18:00"),
              "evening": ("between 18:00 and 23:00", "tussen 18:00 en 23:00"), "night": ("between 23:00 and 6:00", "tussen 23:00 en 6:00"),
              "weekend": ("on Saturday and Sunday", "op zaterdag en zondag")}
+
+
+FREQ = {"often": (("Often", "Vaak"), ("every 5 minutes", "elke 5 minuten"),
+                  ("for Continue watching and Next episodes", "voor Verder kijken en Volgende afleveringen")),
+        "normal": (("Normal", "Normaal"), ("every 3 hours", "elke 3 uur"), None),
+        "rarely": (("Rarely", "Zelden"), ("once a day", "1 keer per dag"), ("for lists that hardly change", "voor lijsten die weinig veranderen"))}
 
 
 def ago(seconds):
@@ -117,7 +124,9 @@ class Manager(xbmcgui.WindowXMLDialog):
             use = t("{0}× this month", "{0}× deze maand", month) if month else (t("never used", "nooit gebruikt") if self.never(rid, extra) else t("not this month", "niet deze maand"))
             li = xbmcgui.ListItem(wd["label"], " · ".join([" + ".join(names), t(*STYLE.get(wd.get("style") or "poster", STYLE["poster"])), use]))
             badge, kind = "", ""
-            if own.get("hidden"):
+            if self.failing(srcs):
+                badge, kind = t("source error", "bron geeft fout"), "err"
+            elif own.get("hidden"):
                 badge, kind = t("hidden", "verborgen"), "grey"
             elif own.get("rule") in R.RULE_TEXT:
                 badge, kind = R.tr(R.RULE_TEXT[own["rule"]]), "rule"
@@ -126,7 +135,7 @@ class Manager(xbmcgui.WindowXMLDialog):
             elif self.never(rid, extra) and not total:
                 badge, kind = t("hide?", "verbergen?"), "warn"
             li.setProperty("badge", badge)
-            li.setProperty("bw", str(next((w for w in (110, 150, 190, 230, 270) if len(badge) * 9 + (52 if kind == "rule" else 30) <= w), 270)))
+            li.setProperty("bw", str(next((w for w in (110, 150, 190, 230, 270) if len(badge) * 9 + (52 if kind in ("rule", "err") else 30) <= w), 270)))
             li.setProperty("kind", kind)
             li.setProperty("hidden", "1" if own.get("hidden") else "")
             items.append(li)
@@ -135,6 +144,12 @@ class Manager(xbmcgui.WindowXMLDialog):
         items.append(add)
         lst.addItems(items)
         lst.selectItem(max(0, min(keep, len(items) - 1)))
+
+    @staticmethod
+    def failing(srcs):
+        """The sources of a row whose last fetch failed (direct.py errors.json)."""
+        errs = direct.errors()
+        return [s for s in srcs if direct.key(s) in errs]
 
     def never(self, rid, extra):
         """No playback from this row for two weeks since the rows service first saw it."""
@@ -152,22 +167,37 @@ class Manager(xbmcgui.WindowXMLDialog):
         pos, wd = self.current()
         lst = self.getControl(PREVIEW)
         lst.reset()
+        self.getControl(PREVIEW + 1).reset()
         if not wd:
-            for k in ("p.title", "p.info", "p.hint", "p.hidden", "p.unseen", "p.row"):
+            for k in ("p.title", "p.info", "p.hint", "p.hidden", "p.unseen", "p.row", "p.err", "p.ok", "p.land", "p.limit", "p.refresh"):
                 self.clearProperty(k)
             return
         extra, rid, own = self.extra_of(wd)
         row = {"path": wd["path"], "sources": own.get("sources") or [], "unwatched": own.get("unwatched")}
         items = R.gather(row)
-        ats = [(direct.load(src) or {}).get("at") for src in R.sources_of(row)]
+        srcs = R.sources_of(row)
+        ats = [(direct.load(src) or {}).get("at") for src in srcs]
         ats = [a for a in ats if a]
+        bad = self.failing(srcs)
         info = []
-        if items is not None:
-            info.append(t("{0} titles", "{0} titels", len(items)))
-        if ats:
-            info.append(t("refreshed {0}", "ververst {0}", ago(time.time() - max(ats))))
-        if items is None:
-            info.append(t("not fetched yet", "nog niet opgehaald"))
+        if bad:                                         # 3.1.5: status of the row
+            info.append(t("Source gives an error", "Bron geeft een fout"))
+            info.append(t("last worked {0}", "laatst gelukt {0}", ago(time.time() - max(ats))) if ats else t("never worked yet", "nog nooit gelukt"))
+        else:
+            if items is not None:
+                info.append(t("{0} titles", "{0} titels", len(items)))
+            if ats:
+                info.append(t("refreshed {0}", "ververst {0}", ago(time.time() - max(ats))))
+                info.append(t("source works", "bron werkt"))
+            if items is None:
+                info.append(t("not fetched yet", "nog niet opgehaald"))
+        self.setProperty("p.err", "1" if bad else "")
+        self.setProperty("p.ok", "1" if ats and not bad else "")
+        land = (wd.get("style") or "poster") == "land"
+        self.setProperty("p.land", "1" if land else "")
+        self.setProperty("p.limit", t("Titles: {0}", "Titels: {0}", self.limit_text(wd)))
+        kind = R.refresh_kind(dict(row, refresh=own.get("refresh")))
+        self.setProperty("p.refresh", t("Refresh: {0}", "Verversen: {0}", t(*FREQ[kind][0]).lower()))
         self.setProperty("p.row", "1")
         self.setProperty("p.title", wd["label"])
         self.setProperty("p.info", " · ".join(info))
@@ -180,7 +210,13 @@ class Manager(xbmcgui.WindowXMLDialog):
             hint.append(t("This row is hidden on Home.", "Deze rij is verborgen op Home."))
         if own.get("unwatched"):
             hint.append(t("Only what you have not seen yet.", "Alleen wat je nog niet gezien hebt."))
-        hint.append(t("Empty rows disappear by themselves.", "Lege rijen verdwijnen vanzelf."))
+        if bad:
+            names = " + ".join(dict.fromkeys(R.source_name(b) for b in bad))
+            hint = [t("You now see the titles of the last time it worked. Check that you are logged in at {0} and choose "
+                      "'Refresh now'.", "Je ziet nu de titels van de laatste keer dat het lukte. Controleer of je bent "
+                      "ingelogd bij {0} en kies ‘Nu verversen’.", names)]
+        else:
+            hint.append(t("Empty rows disappear by themselves.", "Lege rijen verdwijnen vanzelf."))
         self.setProperty("p.hint", " ".join(hint))
         out = []
         for entry in (items or [])[:12]:
@@ -188,7 +224,12 @@ class Manager(xbmcgui.WindowXMLDialog):
                 out.append(direct.build(entry)[1])
             except Exception:  # noqa: BLE001
                 pass
-        lst.addItems(out)
+        (self.getControl(PREVIEW + 1) if land else lst).addItems(out)
+
+    @staticmethod
+    def limit_text(wd):
+        lim = wd.get("limit", "")
+        return "25" if lim in ("", None) else (t("all", "alle") if lim == "0" else lim)
 
     # ----------------------------------------------------------------- actions
     def save_extra(self, wd, **values):
@@ -268,6 +309,42 @@ class Manager(xbmcgui.WindowXMLDialog):
         elif control == B_HIDE:
             _e, _r, own = self.extra_of(wd)
             self.save_extra(wd, hidden=not own.get("hidden"))
+            self.fill_rows()
+        elif control == B_LIMIT:                        # 3.1.5: how many titles the row shows
+            keys = [k for k, _n in M.LIMITS()]
+            pick = xbmcgui.Dialog().select(t("Number of titles", "Aantal titels"), [n for _k, n in M.LIMITS()],
+                                           preselect=keys.index(wd.get("limit", "")) if wd.get("limit", "") in keys else 0)
+            if pick < 0:
+                return
+            wd["limit"] = keys[pick]
+            self.menu.save()
+            M.source_page(wd)
+            xbmcgui.Window(10000).setProperty("lucent.rows.dirty", str(time.time()))
+            self.fill_rows()
+        elif control == B_REFRESH:                      # 3.1.5: how often the row is fetched again
+            _e, _r, own = self.extra_of(wd)
+            row = {"path": wd["path"], "sources": own.get("sources") or [], "refresh": own.get("refresh")}
+            now = R.refresh_kind(row)
+            keys = ["often", "normal", "rarely"]
+            lines = []
+            for k in keys:
+                li = xbmcgui.ListItem(t(*FREQ[k][0]), " · ".join(t(*x) for x in FREQ[k][1:] if x))
+                lines.append(li)
+            pick = xbmcgui.Dialog().select(t("How often to refresh?", "Hoe vaak verversen?"), lines, preselect=keys.index(now),
+                                           useDetails=True)
+            if pick < 0:
+                return
+            auto = R.refresh_kind({"path": wd["path"], "sources": own.get("sources") or []})
+            self.save_extra(wd, refresh="" if keys[pick] == auto else keys[pick])   # the same as by itself: not kept
+        elif control == B_NOW:                          # 3.1.5: fetch the sources of this row now
+            _e, _r, own = self.extra_of(wd)
+            xbmc.executebuiltin("ActivateWindow(busydialognocancel)")
+            try:
+                for src in R.sources_of({"path": wd["path"], "sources": own.get("sources") or []}):
+                    direct.refresh(src, "manager")
+            finally:
+                xbmc.executebuiltin("Dialog.Close(busydialognocancel)")
+            xbmcgui.Window(10000).setProperty("lucent.rows.dirty", str(time.time()))
             self.fill_rows()
         elif control == B_UNSEEN:                       # 3.1.1: only what you have not seen (was a button on Home)
             _e, _r, own = self.extra_of(wd)

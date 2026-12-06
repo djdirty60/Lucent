@@ -26,6 +26,9 @@ if q.get("list") == "rs":                             # 2.1.21: one half-watched
     xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
     sys.exit(0)
 kind = q.get("list", "fast")
+if kind == "fail":                                          # 3.1.5: a source that gives an error (not logged in)
+    xbmcplugin.endOfDirectory(handle, succeeded=False, cacheToDisc=False)
+    sys.exit(0)
 STATE = "/tmp/ci/fake_calls.json"
 try:
     calls = json.load(open(STATE))

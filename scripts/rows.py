@@ -145,7 +145,7 @@ def rows_of(tab):
         if not cfg["path"]:
             continue
         rid = row_id(tab, cfg["path"])
-        cfg.update(id=rid, n=n, tab=tab, **{k: v for k, v in (extra.get(rid) or {}).items() if k in ("hidden", "rule", "sources", "unwatched")})
+        cfg.update(id=rid, n=n, tab=tab, **{k: v for k, v in (extra.get(rid) or {}).items() if k in ("hidden", "rule", "sources", "unwatched", "refresh")})
         out.append(cfg)
     return out
 
@@ -310,6 +310,16 @@ def arrange(items, sort, limit, keep_going=False):
     except ValueError:
         n = 25
     return items[:n] if n > 0 else items
+
+
+REFRESH = {"often": 5 * 60, "normal": 3 * 60 * 60, "rarely": 24 * 60 * 60}   # 3.1.5: rows manager 'Refresh'
+
+
+def refresh_kind(row):
+    """often / normal / rarely: chosen in the rows manager, otherwise by the kind of source (your account: often)."""
+    if row.get("refresh") in REFRESH:
+        return row["refresh"]
+    return "often" if any(direct.is_account(s) for s in sources_of(row)) else "normal"
 
 
 def failed_recently(src):
@@ -585,20 +595,22 @@ class RowService:
         try:
             changed = False
             now = time.time()
-            all_sources = []
+            all_sources, fresh = [], {}
             order = [STATE.get("tab") or ""] + [t for t in tabs() if t != STATE.get("tab")]   # 3.1.5: the tab you see first
             for tab in [t for t in order if t]:
                 for r in rows_of(tab):
+                    age = REFRESH[refresh_kind(r)]
                     for src in sources_of(r):
                         if src not in all_sources:
                             all_sources.append(src)
+                        fresh[src] = min(fresh.get(src, age), age)        # used by two rows: the most often one
             all_sources.sort(key=lambda x: load_copy(x) is not None)   # never fetched first (stable: in row order)
             for src in all_sources:
                 if self.monitor.abortRequested() or self.stop.is_set() or cond("Player.HasVideo"):
                     break
                 data = load_copy(src)
                 account = direct.is_account(src)
-                old = data is None or now - data.get("at", 0) > (direct.FRESH_ACCOUNT if account else direct.FRESH_OTHER)
+                old = data is None or now - data.get("at", 0) > fresh.get(src, direct.FRESH_OTHER)
                 pushed = (("start" in reasons or "pending" in reasons) and data is None) or ("watched" in reasons and account) or \
                     ("lucent.lib.changed" in reasons and src.startswith(("videodb://", "plugin://skin.lucent/"))) or \
                     ("lucent.video.widgets" in reasons and "plugin.video.lucent" in src) or \
