@@ -15089,28 +15089,22 @@ def epinfo_test():
     """3.1.11: the info page of an episode: the buttons are not cut off at the bottom."""
     out = {}
     xbmc.executebuiltin("Dialog.Close(all,true)")
-    xbmc.executebuiltin("ActivateWindow(Videos,videodb://tvshows/titles/,return)")
-    mon.waitForAbort(4)
-    xbmc.executebuiltin("Action(Select)")
-    mon.waitForAbort(3)
-    for _ in range(3):
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://tvshows/titles/901/1/,return)")
+    mon.waitForAbort(5)
+    for _ in range(4):
         if lab("ListItem.DBType") == "episode":
             break
-        if lab("ListItem.Label") == "..":
-            xbmc.executebuiltin("Action(Down)")
-            mon.waitForAbort(1)
-        xbmc.executebuiltin("Action(Select)")
-        mon.waitForAbort(3)
-    out["item"] = {"type": lab("ListItem.DBType"), "label": lab("ListItem.Label"), "path": lab("Container.FolderPath")[-40:]}
+        xbmc.executebuiltin("Action(Down)")
+        mon.waitForAbort(1)
+    out["item"] = {"type": lab("ListItem.DBType"), "label": lab("ListItem.Label")}
     xbmc.executebuiltin("Action(Info)")
-    mon.waitForAbort(5)
+    mon.waitForAbort(6)
     out["page"] = {"open": cond("Window.IsVisible(movieinformation)"), "focus": lab("System.CurrentControlID")}
     shot("epinfo")
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
     log("epinfo: " + json.dumps(out))
-
 
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
