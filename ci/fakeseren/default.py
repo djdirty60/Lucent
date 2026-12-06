@@ -87,7 +87,7 @@ elif kind == "seas":                        # 3.0.32: an add-on's season list of
     xbmcplugin.setContent(handle, "seasons")
     xbmcplugin.addDirectoryItems(handle, items, len(items))
     xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
-elif kind in ("sm", "ss", "se", "th", "thn"):
+elif kind in ("sm", "ss", "se", "th", "thn", "one"):          # one: 3.1.4, the episodes of one season of one series
     TH = kind in ("th", "thn")
     NOID = kind == "thn"                      # 2.1.12: like TMDb Movies, no tvshow.tmdb_id at all                         # #19: episodes like TMDb Helper sends them (tvshow.tmdb_id, no Lucent properties)
     kind = "se" if TH else kind
@@ -105,9 +105,9 @@ elif kind in ("sm", "ss", "se", "th", "thn"):
         tag.setMpaa("12")
         tag.setDuration((95 + i * 7 % 50) * 60)
         tag.setTrailer(f"plugin://plugin.video.youtube/play/?video_id=ci{kind}{i}")
-        if kind == "se":
+        if kind in ("se", "one"):
             tag.setMediaType("episode")
-            tag.setTvShowTitle(title)
+            tag.setTvShowTitle("Show One" if kind == "one" else title)
             tag.setSeason(2)
             tag.setEpisode(7 + i)
             tag.setTitle(f"Chapter {5 + i}")

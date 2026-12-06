@@ -15007,6 +15007,37 @@ def svc37_test():
     log("svc37: " + json.dumps(out))
 
 
+def season12_test():
+    """3.1.4 (#12): a season folder opens in view 58, but a view you pick there is remembered and used next time."""
+    out = {}
+    if not HOME.getProperty("lucent.helper"):
+        xbmc.executebuiltin("RunScript(special://skin/scripts/helper.py)")
+    xbmc.executebuiltin("Skin.Reset(lucent.view.videos.seasonfolder)")
+    path = "plugin://plugin.video.fakeseren/?list=one"
+    def open_it():
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("ActivateWindow(home)")
+        mon.waitForAbort(2)
+        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        mon.waitForAbort(6)
+        return {"58": cond("Control.IsVisible(58)"), "55": cond("Control.IsVisible(55)"), "content": lab("Container.Content"),
+                "season": HOME.getProperty("lucent.seasonfolder") == lab("Container.FolderPath")}
+    out["first"] = open_it()
+    shot("38-season-first")
+    xbmc.executebuiltin("Container.SetViewMode(55)")      # as if picked with a key press
+    key("Down")
+    mon.waitForAbort(0.3)
+    key("Up")
+    mon.waitForAbort(3)
+    out["saved"] = lab("Skin.String(lucent.view.videos.seasonfolder)")
+    out["again"] = open_it()
+    shot("38-season-again")
+    xbmc.executebuiltin("Skin.Reset(lucent.view.videos.seasonfolder)")
+    log("season12: " + json.dumps(out))
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+
+
 def search35_test():
     """3.0.35: the search screen as the example: letters, live results, recent searches."""
     import subprocess
@@ -15329,6 +15360,7 @@ def main():
     safe(mainsrc_test)
     safe(rows37_test)
     safe(svc37_test)
+    safe(season12_test)
     safe(guide32_test)
     safe(dialogs33_test)
     safe(iconstyle_test)

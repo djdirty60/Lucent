@@ -272,8 +272,24 @@ def plan(tab, ruled=None):
     return out
 
 
-def arrange(items, sort, limit):
-    """3.1.1: sort and limit of a row in here (no longer by Kodi), so the 'See all' card stays the last one."""
+def resumed(entry):
+    resume = entry.get("resume") or {}
+    try:
+        return float(resume.get("position") or 0) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def continue_row(row):
+    """A Continue watching / Next episode row (by its sources, or sorted by last played)."""
+    return row.get("sort") == "lastplayed" or any(k in src.lower() for src in sources_of(row)
+                                                   for k in ("continue", "inprogress", "nextup", "next_up", "upnext", "up_next", "resume"))
+
+
+def arrange(items, sort, limit, keep_going=False):
+    """3.1.1: sort and limit of a row in here (no longer by Kodi), so the 'See all' card stays the last one.
+    3.1.4: keep_going (a Continue watching row): what you are in the middle of comes first, then the next episodes,
+    each in their own order."""
     keys = {"title": (lambda e: (e.get("title") or e.get("label") or "").lower(), False),
             "year": (lambda e: int(e.get("year") or 0), True),
             "rating": (lambda e: float(e.get("rating") or 0), True),
@@ -287,6 +303,8 @@ def arrange(items, sort, limit):
     elif sort == "random":
         import random
         random.Random(time.strftime("%Y-%m-%d")).shuffle(items)          # a new order each day, not on every visit
+    if keep_going:
+        items = [e for e in items if resumed(e)] + [e for e in items if not resumed(e)]
     try:
         n = int(limit) if limit not in ("", None) else 25
     except ValueError:
@@ -333,7 +351,7 @@ def apply(tab, why=""):
             rev = "new"
             if items is not None:
                 total = len(items)
-                items = arrange(items, row.get("sort"), row.get("limit"))
+                items = arrange(items, row.get("sort"), row.get("limit"), continue_row(row))
                 more = total - len(items)                       # the source has more than the row shows: See all
                 body = json.dumps({"items": items, "more": more, "total": total}, sort_keys=True)
                 rev = hashlib.md5(body.encode("utf-8")).hexdigest()[:10]
