@@ -53,7 +53,7 @@
             <control type="textbox"><left>90</left><top>346</top><width>840</width><height>64</height><font>font_svc_plot</font><textcolor>FFC8D0D8</textcolor><label>$INFO[Window.Property(svc.h.plot)]</label></control>
         </control>
         <control type="grouplist" id="900"><left>90</left><top>428</top><width>1200</width><height>46</height><orientation>horizontal</orientation><itemgap>14</itemgap>
-            <onup>700</onup><ondown>800</ondown><onleft>noop</onleft><onright>noop</onright>
+            <onup>700</onup><ondown>SetFocus($INFO[Window.Property(svc.row)])</ondown><onleft>noop</onleft><onright>noop</onright>
             <visible>!String.IsEmpty(Window.Property(svc.h.title))</visible>
             <control type="button" id="901"><width>auto</width><height>46</height><font>font_svc_btn</font><textoffsetx>22</textoffsetx><align>center</align><aligny>center</aligny>
                 <textcolor>FF0B1119</textcolor><focusedcolor>FF0B1119</focusedcolor>
@@ -93,6 +93,7 @@
                     <left>0</left><top>40</top><width>1840</width><height>210</height>
                     <orientation>horizontal</orientation>
                     <onleft>noop</onleft><onright>noop</onright>
+                    <onup>900</onup><ondown>812</ondown>
                     <onfocus>SetProperty(svc.row,811)</onfocus>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
                     <itemlayout width="350" height="210"><control type="image"><left>10</left><top>10</top><width>330</width><height>186</height><texture diffuse="mask_landscape.png">default_landscape.png</texture></control><control type="image"><left>10</left><top>10</top><width>330</width><height>186</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control><control type="progress"><left>24</left><top>180</top><width>302</width><height>5</height><texturebg colordiffuse="66000000">white.png</texturebg><midtexture>white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control></itemlayout>
@@ -110,6 +111,7 @@
                     <left>0</left><top>40</top><width>1840</width><height>246</height>
                     <orientation>horizontal</orientation>
                     <onleft>noop</onleft><onright>noop</onright>
+                    <onup>811</onup><ondown>813</ondown>
                     <onfocus>SetProperty(svc.row,812)</onfocus>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
                     <itemlayout width="322" height="246"><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n1.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),1)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n2.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),2)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n3.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),3)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n4.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),4)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n5.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),5)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n6.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),6)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n7.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),7)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n8.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),8)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n9.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),9)</visible></control><control type="image"><left>0</left><top>74</top><width>150</width><height>168</height><aspectratio align="right" aligny="bottom">keep</aspectratio><texture>svc/n10.png</texture><visible>String.IsEqual(ListItem.Property(svc.n),10)</visible></control><control type="image"><left>150</left><top>14</top><width>150</width><height>222</height><texture diffuse="mask_poster.png">default_poster.png</texture></control><control type="image"><left>150</left><top>14</top><width>150</width><height>222</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$INFO[ListItem.Art(poster)]</texture></control></itemlayout>
@@ -127,6 +129,7 @@
                     <left>0</left><top>40</top><width>1840</width><height>246</height>
                     <orientation>horizontal</orientation>
                     <onleft>noop</onleft><onright>noop</onright>
+                    <onup>812</onup><ondown>814</ondown>
                     <onfocus>SetProperty(svc.row,813)</onfocus>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
                     <itemlayout width="168" height="246"><control type="image"><left>10</left><top>14</top><width>150</width><height>222</height><texture diffuse="mask_poster.png">default_poster.png</texture></control><control type="image"><left>10</left><top>14</top><width>150</width><height>222</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$INFO[ListItem.Art(poster)]</texture></control></itemlayout>
@@ -144,6 +147,7 @@
                     <left>0</left><top>40</top><width>1840</width><height>276</height>
                     <orientation>horizontal</orientation>
                     <onleft>noop</onleft><onright>noop</onright>
+                    <onup>813</onup><ondown>815</ondown>
                     <onfocus>SetProperty(svc.row,814)</onfocus>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
                     <itemlayout width="350" height="276"><control type="image"><left>10</left><top>10</top><width>330</width><height>186</height><texture diffuse="mask_landscape.png">default_landscape.png</texture></control><control type="image"><left>10</left><top>10</top><width>330</width><height>186</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control><control type="label"><left>10</left><top>206</top><width>330</width><height>24</height><font>font_svc_k</font><textcolor>$INFO[Window.Property(svc.accent)]</textcolor><label>[UPPERCASE]$INFO[ListItem.Property(svc.date)][/UPPERCASE]</label></control><control type="label"><left>10</left><top>230</top><width>330</width><height>34</height><font>s56_ept</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]$INFO[ListItem.Property(svc.label), · ,]</label></control></itemlayout>
@@ -161,6 +165,7 @@
                     <left>0</left><top>40</top><width>1840</width><height>246</height>
                     <orientation>horizontal</orientation>
                     <onleft>noop</onleft><onright>noop</onright>
+                    <onup>814</onup><ondown>816</ondown>
                     <onfocus>SetProperty(svc.row,815)</onfocus>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
                     <itemlayout width="168" height="246"><control type="image"><left>10</left><top>14</top><width>150</width><height>222</height><texture diffuse="mask_poster.png">default_poster.png</texture></control><control type="image"><left>10</left><top>14</top><width>150</width><height>222</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$INFO[ListItem.Art(poster)]</texture></control></itemlayout>
@@ -178,6 +183,7 @@
                     <left>0</left><top>40</top><width>1840</width><height>246</height>
                     <orientation>horizontal</orientation>
                     <onleft>noop</onleft><onright>noop</onright>
+                    <onup>815</onup><ondown>noop</ondown>
                     <onfocus>SetProperty(svc.row,816)</onfocus>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
                     <itemlayout width="168" height="246"><control type="image"><left>10</left><top>14</top><width>150</width><height>222</height><texture diffuse="mask_poster.png">default_poster.png</texture></control><control type="image"><left>10</left><top>14</top><width>150</width><height>222</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$INFO[ListItem.Art(poster)]</texture></control></itemlayout>

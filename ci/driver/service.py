@@ -14958,11 +14958,11 @@ def svcpage_test():
     t0 = time.time()
     while time.time() - t0 < 40:
         mon.waitForAbort(1)
-        if cond("Window.IsVisible(Lucent_Service.xml)") and not lab("Window(Lucent_Service.xml).Property(svc.loading)") and \
-                lab("Window(Lucent_Service.xml).Property(svc.h.title)"):
+        if cond("Window.IsVisible(Lucent_Service.xml)") and not lab("Window.Property(svc.loading)") and \
+                lab("Window.Property(svc.h.title)"):
             break
     mon.waitForAbort(3)
-    W = "Window(Lucent_Service.xml)."
+    W = "Window."
     def state():
         return {"focus": lab("System.CurrentControlID"), "kick": lab(W + "Property(svc.h.kick)"), "title": lab(W + "Property(svc.h.title)"),
                 "meta": [lab(W + "Property(svc.h.meta)"), lab(W + "Property(svc.h.age)"), lab(W + "Property(svc.h.after)")],
