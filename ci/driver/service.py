@@ -15042,6 +15042,33 @@ def addonctx_test():
         mon.waitForAbort(1)
     for k in ("label", "path", "style"):
         xbmc.executebuiltin(f"Skin.Reset(nuvio.tab1.w9.{k})")
+    # OK on an add-on tile in a Home row: the add-on starts, no 'Playback failed'
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w9.label,Programs)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w9.path,addons://sources/executable/)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w9.style,land)")
+    xbmc.executebuiltin("Control.SetFocus(9000,1)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    slot = 0
+    for _ in range(40):
+        mon.waitForAbort(1)
+        slot = next((k for k in range(1, 11) if HOME.getProperty(f"lucent.slot.{k}.label") == "Programs"), 0)
+        if slot and int(lab(f"Container({8200 + slot}).NumItems") or 0):
+            break
+    if slot:
+        xbmc.executebuiltin(f"SetFocus({8200 + slot},0,absolute)")
+        mon.waitForAbort(1)
+        out["prog"] = {"label": lab(f"Container({8200 + slot}).ListItem.Label"), "addon": lab(f"Container({8200 + slot}).ListItem.Property(lucent.addon)"),
+                       "playable": lab(f"Container({8200 + slot}).ListItem.Property(IsPlayable)"), "path": lab(f"Container({8200 + slot}).ListItem.FileNameAndPath")}
+        xbmc.executebuiltin("Action(Select)")
+        mon.waitForAbort(4)
+        out["prog"]["after"] = {"window": lab("System.CurrentWindow"), "dialog": cond("Window.IsVisible(okdialog)"), "text": lab("Control.GetLabel(9)")}
+        shot("addonctx-prog-ok")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("ActivateWindow(home)")
+        mon.waitForAbort(2)
+    for k in ("label", "path", "style"):
+        xbmc.executebuiltin(f"Skin.Reset(nuvio.tab1.w9.{k})")
     log("addonctx: " + json.dumps(out))
         return
     mon.waitForAbort(2)

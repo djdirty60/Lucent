@@ -195,9 +195,8 @@ class Service(xbmcgui.WindowXMLDialog):
         if self.row:
             return
         for cid in ROW_IDS:
-            if cid not in self.data:
-                return                                    # a row above is still coming
-            if self.data[cid]:
+            if self.data.get(cid):                        # 3.1.9: the first row that is there (a slow row above
+                # it, such as Continue watching, no longer leaves the cursor nowhere with 'Loading ...')
                 self.row = cid
                 self.setProperty("svc.firstrow", str(cid))
                 self.setFocusId(cid)
