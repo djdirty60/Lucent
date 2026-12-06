@@ -90,6 +90,7 @@ class Service(xbmcgui.WindowXMLDialog):
         self.totals = {}
         self.row = 0
         self.seen = None
+        self.lock = threading.Lock()
 
     def onInit(self):
         self.setProperty("svc.name", self.name)
@@ -153,8 +154,11 @@ class Service(xbmcgui.WindowXMLDialog):
                 self.totals.setdefault(x["type"], total)
         self.show_totals()
         self.fill(cid, name, items or [])
-        self.pending -= 1
-        if self.pending <= 0:
+        with self.lock:
+            self.first_row()
+            self.pending -= 1
+            done = self.pending <= 0
+        if done:
             self.clearProperty("svc.loading")
             if not any(self.data.get(c) for c in ROW_IDS):
                 self.setProperty("svc.none", "1")
@@ -182,14 +186,21 @@ class Service(xbmcgui.WindowXMLDialog):
         except RuntimeError:
             return
         self.setProperty(f"svc.has.{cid}", "1")
-        if not self.row:                                  # the first row that has titles: the cursor goes there
-            first = next((c for c in ROW_IDS if self.data.get(c)), cid)
-            if first == cid or not self.getProperty(f"svc.has.{first}"):
+
+    def first_row(self):
+        """When the rows above it are known: the cursor goes to the first row that has titles (in the order of the page,
+        not the one that happened to come in first)."""
+        if self.row:
+            return
+        for cid in ROW_IDS:
+            if cid not in self.data:
+                return                                    # a row above is still coming
+            if self.data[cid]:
                 self.row = cid
-                xbmc.sleep(50)
                 if self.getFocusId() not in (701, 702, 703, 901, 902, 903):
                     self.setFocusId(cid)
                 self.hero(cid)
+                return
 
     def show_totals(self):
         parts = []
