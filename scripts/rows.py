@@ -571,9 +571,15 @@ class RowService:
         if not cond("Window.IsActive(home)"):
             self.home_since = None
         if cond("Window.IsActive(home)") and not cond("System.HasActiveModalDialog"):
-            tab = current_tab()
+            tab = current_tab() if label("Container(9000).ListItem.Property(tab)") or not label("Container(9000).NumItems").strip("0") else None
             dirty = HOME.getProperty("lucent.rows.dirty")
-            if tab != STATE["tab"]:
+            # 3.1.9: a tab change counts when it is seen twice in a row (0.1 s apart): right after a menu closes, Kodi
+            # 22 can report the menu without its item for a moment, and the rows of the start tab flashed up
+            seen_before = getattr(self, "tab_seen", None)
+            self.tab_seen = tab
+            if tab is None or (tab != STATE["tab"] and tab != seen_before):
+                pass
+            elif tab != STATE["tab"]:
                 STATE.update(tab=tab, visit=(tab, now), dirty_seen=dirty)
                 apply(tab, "tab")
             elif dirty != STATE.get("dirty_seen"):

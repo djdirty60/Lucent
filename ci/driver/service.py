@@ -15017,7 +15017,32 @@ def addonctx_test():
             break
     out["idx"] = idx
     if idx is None:
-        log("addonctx: " + json.dumps(out))
+        # a row on Home that lists the video add-ons: the menu key there too
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w9.label,Addons)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w9.path,addons://sources/video/)")
+    xbmc.executebuiltin("Skin.SetString(nuvio.tab1.w9.style,land)")
+    xbmc.executebuiltin("Control.SetFocus(9000,1)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("Control.SetFocus(9000,0)")
+    slot = 0
+    for _ in range(40):
+        mon.waitForAbort(1)
+        slot = next((k for k in range(1, 11) if HOME.getProperty(f"lucent.slot.{k}.label") == "Addons"), 0)
+        if slot and int(lab(f"Container({8200 + slot}).NumItems") or 0):
+            break
+    out["row"] = {"slot": slot, "n": lab(f"Container({8200 + slot}).NumItems"), "path": lab(f"Container({8200 + slot}).ListItem.FileNameAndPath")}
+    if slot:
+        xbmc.executebuiltin(f"SetFocus({8200 + slot},0,absolute)")
+        mon.waitForAbort(1)
+        xbmc.executebuiltin("RunScript(special://skin/scripts/ctx.py)")
+        mon.waitForAbort(2.5)
+        shot("addonctx-row-menu")
+        out["rowmenu"] = lab("System.CurrentWindow")
+        xbmc.executebuiltin("Action(Back)")
+        mon.waitForAbort(1)
+    for k in ("label", "path", "style"):
+        xbmc.executebuiltin(f"Skin.Reset(nuvio.tab1.w9.{k})")
+    log("addonctx: " + json.dumps(out))
         return
     mon.waitForAbort(2)
     xbmc.executebuiltin("Action(Right)")

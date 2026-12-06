@@ -119,11 +119,25 @@ def episode_menu():
         xbmc.executebuiltin("Container.Refresh")
 
 
-def addon_menu(cid):
-    """3.1.8: the menu key on an add-on tile of the Add-ons tab on Home. Kodi 22 only offered 'Add to bookmarks' there
-    (Wilfried); this gives the add-on's own options: open it, its settings, and Kodi's menu for the rest."""
+def addon_of(cid):
+    """The add-on id of the tile under the cursor in container cid, or '': an add-on tile of the Add-ons tab (9340/9341)
+    or of a Home row that lists add-ons (addons://sources/..., a tile whose path is the root of an add-on)."""
+    import re
     pre = f"Container({cid}).ListItem."
     aid = xbmc.getInfoLabel(pre + "Property(Addon.ID)")
+    if aid:
+        return aid
+    for info in ("FileNameAndPath", "FolderPath", "Path"):
+        m = re.match(r"^plugin://([\w.\-]+)/?$", xbmc.getInfoLabel(pre + info))
+        if m:
+            return m.group(1)
+    return ""
+
+
+def addon_menu(cid, aid):
+    """3.1.8: the menu key on an add-on tile on Home. Kodi 22 only offered 'Add to bookmarks' there (Wilfried); this
+    gives the add-on's own options: open it, its settings, and Kodi's menu for the rest."""
+    pre = f"Container({cid}).ListItem."
     name = xbmc.getInfoLabel(pre + "Label") or aid
     nl = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
     rows = [(("Open", "Openen"), f"RunAddon({aid})"),
@@ -151,9 +165,10 @@ def main():
         xbmc.executebuiltin(f"Action(ContextMenu,{dialog})")
         return
     focus = xbmc.getInfoLabel("System.CurrentControlID")
-    if xbmc.getCondVisibility("Window.IsActive(home)") and focus in ("9340", "9341") and \
-            xbmc.getInfoLabel(f"Container({focus}).ListItem.Property(Addon.ID)"):
-        addon_menu(focus)
+    aid = addon_of(focus) if xbmc.getCondVisibility("Window.IsActive(home)") and focus.isdigit() else ""
+    log(f"menu key: window {xbmcgui.getCurrentWindowId()} focus {focus} add-on {aid!r}")
+    if aid:
+        addon_menu(focus, aid)
     elif xbmc.getCondVisibility("Window.IsActive(videos)") and focus == EPISODES:
         episode_menu()
     else:
