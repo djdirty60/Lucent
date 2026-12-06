@@ -15065,6 +15065,18 @@ def addonctx_test():
     log("addonctx: " + json.dumps(out))
 
 
+def dirprobe_test():
+    """3.1.9: what Files.GetDirectory gives for add-on listings and the services row (type, file, filetype, properties)."""
+    out = {}
+    fields = ["title", "art", "file", "customproperties"]
+    for path in ("addons://sources/executable/", "addons://sources/video/", "plugin://plugin.video.lucent/?action=list&name=service_row&widget=1"):
+        res = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Files.GetDirectory",
+                         "params": {"directory": path, "media": "video", "properties": fields}})))
+        files = (res.get("result") or {}).get("files") or []
+        out[path[:40]] = [{k: f.get(k) for k in ("label", "file", "filetype", "type", "customproperties")} for f in files[:3]] or res.get("error")
+    log("dirprobe: " + json.dumps(out)[:6000])
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15584,6 +15596,7 @@ def main():
     safe(rows37_test)
     safe(svc37_test)
     safe(rows315_test)
+    safe(dirprobe_test)
     safe(addonctx_test)
     safe(svcpage_test)
     safe(season12_test)
