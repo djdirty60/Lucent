@@ -15000,6 +15000,8 @@ def svc37_test():
     xbmc.executebuiltin(f"SetFocus({lid},1,absolute)")
     mon.waitForAbort(2)
     shot("37-svc-row-focus")
+    out["order"] = {"slots": [HOME.getProperty(f"lucent.slot.{j}.label") for j in range(1, 11)],
+                    "config": [lab(f"Skin.String(nuvio.tab1.w{j}.label)") for j in range(1, 11)]}
     for k, v in old.items():
         xbmc.executebuiltin(f"Skin.SetString(nuvio.tab1.w1.{k},{v})" if v else f"Skin.Reset(nuvio.tab1.w1.{k})")
     log("svc37: " + json.dumps(out))
