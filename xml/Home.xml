@@ -303,7 +303,7 @@
             <control type="group">
                 <left>160</left>
                 <top>620</top>
-                <visible>!Control.IsVisible(9991) + !String.IsEqual(Container(9000).ListItem.Property(tab),kids) + !$EXP[LucentPanel]</visible>
+                <visible>!Control.IsVisible(9991) + !String.IsEqual(Container(9000).ListItem.Property(tab),kids) + !$EXP[LucentPanel] + !String.IsEmpty(Window(home).Property(lucent.rows.ready)) + String.IsEmpty(Window(home).Property(lucent.rows.waiting))</visible>
                 <animation effect="fade" start="0" end="100" time="300" delay="1500">Visible</animation>
                 <control type="label">
                     <left>0</left>

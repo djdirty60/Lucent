@@ -328,7 +328,9 @@ def sizes():
     for tab in tabs():
         for r in rows_of(tab):
             lim = r.get("limit")
-            want = 25 if lim in ("", None) else (100 if lim == "0" else int(lim) if str(lim).isdigit() else 25)
+            if lim in ("", None) or not str(lim).isdigit():
+                continue                                  # not chosen in the rows manager: the source as it always was
+            want = 100 if lim == "0" else int(lim)
             for src in sources_of(r):
                 out[src] = max(out.get(src, 0), want)
     return out
@@ -361,6 +363,12 @@ def apply(tab, why=""):
         configured = "1" if any(not r.get("hidden") for r in rows_of(tab)) else ""
         if HOME.getProperty("lucent.rows.set") != configured:
             HOME.setProperty("lucent.rows.set", configured)
+        # 3.1.7 (#51): no 'Nothing here yet' while rows of this tab are still being fetched for the first time
+        waiting = any(load_copy(src) is None and not failed_recently(src)
+                      for r in rows_of(tab) if not r.get("hidden") for src in sources_of(r))
+        if HOME.getProperty("lucent.rows.waiting") != ("1" if waiting else ""):
+            HOME.setProperty("lucent.rows.waiting", "1" if waiting else "")
+        HOME.setProperty("lucent.rows.ready", "1")
         os.makedirs(xbmcvfs.translatePath(FINAL), exist_ok=True)
         for slot in range(1, NW + 1):
             pre = f"lucent.slot.{slot}."
@@ -507,8 +515,10 @@ class RowService:
         self.inflight = set()
         self.home_since = None
         self.next_lazy = 0.0
+        self.autofocus = ""
 
     def run(self):
+        self.forget_317()
         while not self.stop.is_set() and not self.monitor.abortRequested():
             try:
                 self.tick()
@@ -517,6 +527,38 @@ class RowService:
             home = cond("Window.IsActive(home)")
             if self.monitor.waitForAbort(0.1 if home else 1.0):
                 break
+
+    @staticmethod
+    def forget_317():
+        """3.1.7: skin 3.1.6 asked the video add-on for every row with &limit=, and those copies lost properties (the
+        streaming service tiles had no logo and OK on them gave 'Playback failed'). Once: the copies of the video
+        add-on are dropped, so they are fetched again the normal way."""
+        if label("Skin.String(lucent.rows.copies)") == "317":
+            return
+        folder = xbmcvfs.translatePath(direct.FOLDER)
+        try:
+            names = os.listdir(folder)
+        except OSError:
+            names = []
+        gone = 0
+        for name in names:
+            if not name.endswith(".json") or name == "errors.json":
+                continue
+            path = os.path.join(folder, name)
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    src = (json.load(fh) or {}).get("src", "")
+            except (OSError, ValueError):
+                continue
+            if src.startswith("plugin://plugin.video.lucent/"):
+                try:
+                    os.remove(path)
+                    gone += 1
+                except OSError:
+                    pass
+        CACHE.clear()
+        log(f"3.1.7: {gone} copies of the video add-on fetched again")
+        xbmc.executebuiltin("Skin.SetString(lucent.rows.copies,317)")
 
     def tick(self):
         now = time.time()
@@ -541,6 +583,7 @@ class RowService:
                 STATE["visit"] = (tab, 0.0)
                 threading.Thread(target=visited, args=(tab,), daemon=True).start()
             self.preload_lazy(now)
+            self.focus_first_row(now)
             focus = label("System.CurrentControlId")
             if focus.isdigit() and (8101 <= int(focus) <= 8110 or 8201 <= int(focus) <= 8210):
                 STATE["focus_row"] = HOME.getProperty(f"lucent.slot.{int(focus) % 100}.id")
@@ -571,6 +614,22 @@ class RowService:
         self.last_round = now
         self.busy = True
         threading.Thread(target=self.round, args=(reasons,), daemon=True).start()
+
+    def focus_first_row(self, now):
+        """3.1.7 (#51): when Kodi starts, the cursor waits on the side menu until the rows are there; as soon as the
+        first row shows it goes there - unless you already moved in the menu, or after a minute."""
+        if self.autofocus is None:
+            return
+        menu = label("Container(9000).CurrentItem")
+        if self.autofocus == "":
+            self.autofocus = menu
+        if now - self.started > 60 or menu != self.autofocus or not cond("Control.HasFocus(9000)"):
+            self.autofocus = None
+            return
+        if cond("Control.IsVisible(9991)"):
+            self.autofocus = None
+            xbmc.executebuiltin("SetFocus(9100)")
+            log("first row there: cursor to the rows (#51)")
 
     def preload_lazy(self, now):
         """3.1.5: rows 4-10 wait until you go near them (setting 'Load rows when you get to them'); now they also load
