@@ -9,6 +9,7 @@ happened; a fetch that fails keeps the last good copy.
 import hashlib
 import json
 import os
+import re
 import threading
 import time
 
@@ -149,6 +150,16 @@ def refresh(src, reason="", size=0):
 
 
 # ------------------------------------------------------------------ the plugin side: list a copy
+def addon_of(entry):
+    """The add-on id when this entry is an add-on itself (a tile of addons://sources/..., or the root of an add-on)."""
+    path = entry.get("file", "") or ""
+    m = re.match(r"^(?:plugin|script)://([\w.\-]+)/?$", path) or re.match(r"^addons://[^?]*/([\w.\-]+\.[\w.\-]+)/?$", path)
+    if m:
+        return m.group(1)
+    props = {k.lower(): v for k, v in (entry.get("customproperties") or {}).items()}
+    return props.get("addon.id", "")
+
+
 def build(entry):
     li = xbmcgui.ListItem(entry.get("label", ""), entry.get("label2", "") or "", offscreen=True)
     art = dict(entry.get("art") or {})
@@ -199,7 +210,16 @@ def build(entry):
                                                   language=a.get("language", "")))
     props = dict(entry.get("customproperties") or {})
     folder = entry.get("filetype") == "directory"
-    if not folder and "IsPlayable" not in props and "isplayable" not in {k.lower() for k in props}:
+    lower = {k.lower(): v for k, v in props.items()}
+    addon = addon_of(entry)
+    if addon:
+        # 3.1.9: an add-on tile (Add-ons rows: video / program add-ons): never 'playable' - OK starts the add-on
+        # (Home: RunAddon via lucent.addon), Kodi gave 'Playback failed' when it tried to play it
+        props["lucent.addon"] = addon
+        props["IsPlayable"] = "false"
+    elif "lucent_open" in lower or "action=service_open" in entry.get("file", ""):
+        props["IsPlayable"] = "false"                 # a streaming service tile of the video add-on: it opens its page
+    elif not folder and "isplayable" not in lower:
         props["IsPlayable"] = "true"
     props["lucent.direct"] = "1"
     li.setProperties({k: str(v) for k, v in props.items()})

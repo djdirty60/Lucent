@@ -571,11 +571,20 @@ class RowService:
         if not cond("Window.IsActive(home)"):
             self.home_since = None
         if cond("Window.IsActive(home)") and not cond("System.HasActiveModalDialog"):
-            tab = current_tab()
+            tab = current_tab() if label("Container(9000).ListItem.Property(tab)") or not label("Container(9000).NumItems").strip("0") else None
             dirty = HOME.getProperty("lucent.rows.dirty")
-            if tab != STATE["tab"]:
+            # 3.1.9: right after a menu closes Kodi 22 can report the menu without its item for a moment (tab None):
+            # nothing changes then. lucent.rows.for says for which menu tab the slots are filled; Home.xml hides
+            # rows that belong to another tab (the rows of the start tab flashed up)
+            menu_tab = label("Container(9000).ListItem.Property(tab)")
+            if tab is None:
+                pass
+            elif tab != STATE["tab"]:
                 STATE.update(tab=tab, visit=(tab, now), dirty_seen=dirty)
                 apply(tab, "tab")
+                HOME.setProperty("lucent.rows.for", menu_tab)
+            elif menu_tab and HOME.getProperty("lucent.rows.for") != menu_tab:
+                HOME.setProperty("lucent.rows.for", menu_tab)       # another menu tab with the same rows (Home)
             elif dirty != STATE.get("dirty_seen"):
                 STATE["dirty_seen"] = dirty
                 apply(tab, "update")
