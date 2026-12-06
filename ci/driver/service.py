@@ -14878,10 +14878,13 @@ def rows315_test():
     rows = [(r, s) for r, s in zip(rows, styles) if r]
     out["rows"] = rows
     out["prev"] = []
+    xbmc.executebuiltin("SetFocus(200,0,absolute)")
+    mon.waitForAbort(1)
     for i, (name, style) in enumerate(rows):
-        xbmc.executebuiltin(f"SetFocus(200,{i},absolute)")
+        if i:
+            xbmc.executebuiltin("Action(Down)")         # the preview follows the remote (onAction)
         mon.waitForAbort(1.5)
-        entry = {"row": name, "style": style, "info": lab("Window(1100).Property(p.info)") or lab("Window.Property(p.info)"),
+        entry = {"row": name, "style": style, "info": lab("Window.Property(p.info)"),
                  "poster": lab("Container(400).NumItems"), "land": lab("Container(401).NumItems"),
                  "badge": lab("Container(200).ListItem.Property(badge)"), "kind": lab("Container(200).ListItem.Property(kind)"),
                  "limit": lab("Control.GetLabel(513)"), "refresh": lab("Control.GetLabel(522)")}
@@ -14899,6 +14902,10 @@ def rows315_test():
             entry["after_now"] = {"focus": lab("System.CurrentControlID"), "info": lab("Window.Property(p.info)")}
     # Titles: pick 10 for the first row
     xbmc.executebuiltin("SetFocus(200,0,absolute)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Down)")
+    mon.waitForAbort(0.5)
+    xbmc.executebuiltin("Action(Up)")
     mon.waitForAbort(1)
     xbmc.executebuiltin("SetFocus(513)")
     mon.waitForAbort(0.5)
