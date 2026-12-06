@@ -15106,6 +15106,17 @@ def epinfo_test():
     mon.waitForAbort(2)
     log("epinfo: " + json.dumps(out))
 
+def artmore_test():
+    """3.1.11: Choose art gets every TMDB picture (Twilight 8966, Lib Show episodes need a TMDB id: only the film)."""
+    import sys as _s
+    _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
+    import options as _o
+    class It:
+        kind, tmdb, show_dbid, season, episode = "movie", "8966", 0, 0, 0
+    out = {k: len(_o.tmdb_more(It, k)) for k in ("poster", "fanart", "clearlogo", "landscape")}
+    log("artmore: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15626,6 +15637,7 @@ def main():
     safe(svc37_test)
     safe(rows315_test)
     safe(epinfo_test)
+    safe(artmore_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)

@@ -463,32 +463,72 @@ def serve(handle, query):
 
 
 # ------------------------------------------------------------------ new titles per tab, stats
+SEEN_MAX = 3000                                                  # titles remembered per tab
+
+
+def _remember(extra, tab, keys, rids):
+    """3.1.11: titles you saw on a tab stay seen (before, 'seen' was replaced by what the rows held at that moment,
+    so a title that went out of a row and came back, or a row that loaded only after the visit, counted as new
+    again: '54 nieuw' while nothing was new)."""
+    old = list(extra["seen"].get(tab) or [])
+    have = set(old)
+    old += sorted(k for k in keys if k not in have)
+    extra["seen"][tab] = old[-SEEN_MAX:]
+    rows = extra.setdefault("seenrows", {})
+    rows[tab] = sorted(set(rows.get(tab) or []) | set(rids))
+
+
 def new_counts():
+    """The red 'N nieuw' in the menu: titles in rows you have looked at before that were not there at your last
+    visits. A row you never saw on that tab (just added, or still loading during your visit) counts as seen."""
     extra = load_extra()
+    changed = False
+    here = STATE.get("tab")
     for tab in tabs():
+        if tab == here and extra["seen"].get(tab):              # the tab you are on: what changes there you see
+            visited(tab)
+            extra = load_extra()
+            continue
         seen = set(extra["seen"].get(tab) or [])
-        keys = set()
+        known = set((extra.get("seenrows") or {}).get(tab) or [])
+        new, absorb, rids = set(), set(), []
         for r in rows_of(tab):
-            for i in gather(r) or []:
-                keys.add(item_key(i))
-        count = len(keys - seen) if seen else 0
+            items = gather(r)
+            if not items:
+                continue
+            keys = {item_key(i) for i in items}
+            if r["id"] in known:
+                new |= keys - seen
+            else:
+                absorb |= keys
+                rids.append(r["id"])
+        if seen and (absorb or rids):
+            _remember(extra, tab, absorb, rids)
+            changed = True
+        count = len(new - absorb) if seen else 0
         prop = f"lucent.tabnew.{tab}"
         value = str(count) if count else ""
         if HOME.getProperty(prop) != value:
             HOME.setProperty(prop, value)
+    if changed:
+        save_extra(extra)
 
 
 def visited(tab):
-    """You stayed on a tab for a while: what is there now counts as seen."""
+    """You stayed on a tab for a while: what is there now counts as seen (added to what you saw before)."""
     extra = load_extra()
-    keys = set()
+    keys, rids = set(), []
     for r in rows_of(tab):
-        for i in gather(r) or []:
-            keys.add(item_key(i))
-    if set(extra["seen"].get(tab) or []) != keys:
-        extra["seen"][tab] = sorted(keys)
+        items = gather(r)
+        if items:
+            keys |= {item_key(i) for i in items}
+            rids.append(r["id"])
+    seen = set(extra["seen"].get(tab) or [])
+    known = set((extra.get("seenrows") or {}).get(tab) or [])
+    if not keys <= seen or not set(rids) <= known:
+        _remember(extra, tab, keys, rids)
         save_extra(extra)
-        HOME.clearProperty(f"lucent.tabnew.{tab}")
+    HOME.clearProperty(f"lucent.tabnew.{tab}")
 
 
 def count_play(rid):

@@ -197,6 +197,53 @@ def edit_text(item, field, heading):
     return save(item, {field: new.strip()})
 
 
+# 3.1.11: TMDB's own picture lists, added under what Kodi has stored (Kodi keeps only what the scraper or the video
+# add-on wrote, often 10 or 20 per kind). Kind -> TMDB list; "w500"/"original" for the picture, "w300" for the preview.
+TMDB_ART = {"poster": "posters", "fanart": "backdrops", "landscape": "backdrops", "clearlogo": "logos", "thumb": "stills"}
+
+
+def tmdb_more(item, kind):
+    """Every TMDB picture of this kind for the film/series (season poster, episode still); [] when unknown or offline."""
+    key = TMDB_ART.get(kind)
+    if not key:
+        return []
+    if item.kind == "movie" and item.tmdb.isdigit():
+        path = f"movie/{item.tmdb}/images"
+    elif item.kind == "tvshow" and item.tmdb.isdigit():
+        path = f"tv/{item.tmdb}/images"
+    else:
+        show = ""
+        if item.show_dbid:
+            details = (rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": item.show_dbid, "properties": ["uniqueid"]}) or {}).get("tvshowdetails") or {}
+            show = str((details.get("uniqueid") or {}).get("tmdb") or "")
+        if not show.isdigit():
+            return []
+        if item.kind == "season" and kind == "poster" and item.season >= 0:
+            path = f"tv/{show}/season/{item.season}/images"
+        elif item.kind == "episode" and kind == "thumb" and item.season >= 0 and item.episode > 0:
+            path = f"tv/{show}/season/{item.season}/episode/{item.episode}/images"
+        else:
+            return []
+    try:
+        import info
+        import urllib.parse
+        data = info.http(info.TMDB + path + "?" + urllib.parse.urlencode({"api_key": info.tmdb_key()}))
+    except Exception as exc:  # noqa: BLE001 - no internet or no TMDB: just Kodi's own list
+        log(f"tmdb art {path}: {exc}")
+        return []
+    rows = [r for r in data.get(key) or [] if r.get("file_path") and not r["file_path"].endswith(".svg")]
+    if kind == "fanart":                                         # backgrounds without text, landscape with text first
+        rows = [r for r in rows if not r.get("iso_639_1")] or rows
+    elif kind == "landscape":
+        rows = [r for r in rows if r.get("iso_639_1")] or rows
+    wanted = "nl" if NL else "en"
+    rank = {wanted: 0, "en": 1, None: 2}
+    rows.sort(key=lambda r: (rank.get(r.get("iso_639_1"), 3), -(r.get("vote_average") or 0)))
+    big = "original" if kind == "clearlogo" else ("w1280" if key in ("backdrops", "stills") else "w780")
+    return [{"url": "https://image.tmdb.org/t/p/%s%s" % (big, r["file_path"]),
+             "previewurl": "https://image.tmdb.org/t/p/w300%s" % r["file_path"]} for r in rows]
+
+
 def choose_art(item):
     """Type list -> pictures of that type. Back from the pictures returns to the type list, back from there to Options."""
     kinds = (rpc("VideoLibrary.GetAvailableArtTypes", {"item": item.ref()}) or {}).get("availablearttypes") or []
@@ -210,6 +257,8 @@ def choose_art(item):
             return False                                         # back: to the Options menu
         kind = kinds[pick]
         found = (rpc("VideoLibrary.GetAvailableArt", {"item": item.ref(), "arttype": kind}) or {}).get("availableart") or []
+        have = {(a.get("url") or "").rsplit("/", 1)[-1] for a in found}
+        found += [a for a in tmdb_more(item, kind) if a["url"].rsplit("/", 1)[-1] not in have]   # 3.1.11: the whole list
         if not found:
             xbmcgui.Dialog().notification(tr("options"), tr("nothing"), xbmcgui.NOTIFICATION_INFO, 3000)
             continue
