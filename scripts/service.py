@@ -85,8 +85,11 @@ class Service(xbmcgui.WindowXMLDialog):
         self.row = 0
         self.seen = None
         self.lock = threading.Lock()
+        self.refocus = 0.0
+        self.dialog_id = 0
 
     def onInit(self):
+        self.dialog_id = xbmcgui.getCurrentWindowDialogId()
         self.setProperty("svc.name", self.name)
         self.setProperty("svc.logo", self.logo)
         low = (self.name or "").lower()
@@ -279,7 +282,9 @@ class Service(xbmcgui.WindowXMLDialog):
                     cid = self.getFocusId()
                 except RuntimeError:                      # 'no control has focus'
                     cid = 0
-                if cid not in ROW_IDS and self.row and self.data.get(self.row):
+                if cid not in ROW_IDS and self.row and self.data.get(self.row) and time.time() - self.refocus > 1 \
+                        and xbmcgui.getCurrentWindowDialogId() == self.dialog_id:      # only when this page is on top
+                    self.refocus = time.time()
                     # 3.1.10: the page has only rows to stand on; on Kodi 22 the first focus could miss (the row was
                     # just made visible) and the cursor stood nowhere, with an empty title at the top
                     self.setFocusId(self.row)
