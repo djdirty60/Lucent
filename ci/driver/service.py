@@ -15114,6 +15114,12 @@ def artmore_test():
     class It:
         kind, tmdb, show_dbid, season, episode = "movie", "8966", 0, 0, 0
     out = {k: len(_o.tmdb_more(It, k)) for k in ("poster", "fanart", "clearlogo", "landscape")}
+    try:
+        import info as _i
+        d = _i.http(_i.TMDB + "movie/8966/images?api_key=" + _i.tmdb_key())
+        out["raw"] = {k: len(v) for k, v in d.items() if isinstance(v, list)}
+    except Exception as exc:  # noqa: BLE001
+        out["err"] = repr(exc)[:200]
     log("artmore: " + json.dumps(out))
 
 
