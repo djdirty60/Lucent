@@ -119,6 +119,26 @@ def episode_menu():
         xbmc.executebuiltin("Container.Refresh")
 
 
+def addon_menu(cid):
+    """3.1.8: the menu key on an add-on tile of the Add-ons tab on Home. Kodi 22 only offered 'Add to bookmarks' there
+    (Wilfried); this gives the add-on's own options: open it, its settings, and Kodi's menu for the rest."""
+    pre = f"Container({cid}).ListItem."
+    aid = xbmc.getInfoLabel(pre + "Property(Addon.ID)")
+    name = xbmc.getInfoLabel(pre + "Label") or aid
+    nl = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
+    rows = [(("Open", "Openen"), f"RunAddon({aid})"),
+            (("Settings", "Instellingen"), f"Addon.OpenSettings({aid})")]
+    if aid == VIDEO:
+        rows.append((("Set up again", "Opnieuw instellen"), "RunPlugin(plugin://plugin.video.lucent/?action=setup)"))
+    rows.append((("More (Kodi)", "Meer (Kodi)"), "Action(ContextMenu)"))
+    pick = xbmcgui.Dialog().contextmenu([r[0][1 if nl else 0] for r in rows]) if hasattr(xbmcgui.Dialog, "contextmenu") \
+        else xbmcgui.Dialog().select(name, [r[0][1 if nl else 0] for r in rows])
+    if pick < 0:
+        return
+    log(f"add-on menu {aid}: {rows[pick][1]}")
+    xbmc.executebuiltin(rows[pick][1])
+
+
 def main():
     if xbmc.getSkinDir() != "skin.lucent":         # 3.0.4 (#37): an old Lucent keymap under another skin
         xbmc.executebuiltin("Action(ContextMenu)")
@@ -130,7 +150,11 @@ def main():
         xbmc.log(f"[skin.lucent] ctx: menu key to dialog {dialog}", xbmc.LOGINFO)
         xbmc.executebuiltin(f"Action(ContextMenu,{dialog})")
         return
-    if xbmc.getCondVisibility("Window.IsActive(videos)") and xbmc.getInfoLabel("System.CurrentControlID") == EPISODES:
+    focus = xbmc.getInfoLabel("System.CurrentControlID")
+    if xbmc.getCondVisibility("Window.IsActive(home)") and focus in ("9340", "9341") and \
+            xbmc.getInfoLabel(f"Container({focus}).ListItem.Property(Addon.ID)"):
+        addon_menu(focus)
+    elif xbmc.getCondVisibility("Window.IsActive(videos)") and focus == EPISODES:
         episode_menu()
     else:
         xbmc.executebuiltin("Action(ContextMenu)")

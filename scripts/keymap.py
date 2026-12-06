@@ -83,6 +83,16 @@ CTX_KEYMAP = """<keymap>
             <select mod="longpress">%(c)s</select>
         </remote>
     </videos>
+    <home>
+        <keyboard>
+            <c>%(c)s</c>
+            <menu>%(c)s</menu>
+        </keyboard>
+        <remote>
+            <menu>%(c)s</menu>
+            <title>%(c)s</title>
+        </remote>
+    </home>
 </keymap>
 """ % {"c": CTX}
 
