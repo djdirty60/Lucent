@@ -138,7 +138,7 @@ elif kind in ("sm", "ss", "se", "th", "thn", "one"):          # one: 3.1.4, the 
             li.setArt({"poster": f"{ART}p{i}.jpg", "thumb": f"{ART}p{i}.jpg", "fanart": f"{ART}f{(i + 3) % 12}.jpg", "landscape": f"{ART}f{(i + 3) % 12}.jpg"})
         li.setProperty("IsPlayable", "true")
         items.append((f"plugin://plugin.video.fakeseren/?play={kind}{i}", li, False))
-    xbmcplugin.setContent(handle, {"sm": "movies", "ss": "tvshows", "se": "episodes"}[kind])
+    xbmcplugin.setContent(handle, {"sm": "movies", "ss": "tvshows", "se": "episodes", "one": "episodes"}[kind])
     if BIG:
         xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_LABEL)
     xbmcplugin.addDirectoryItems(handle, items, len(items))
