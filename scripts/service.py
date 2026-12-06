@@ -120,6 +120,7 @@ class Service(xbmcgui.WindowXMLDialog):
         self.data = {}
         self.setProperty("svc.loading", "1")
         self.clearProperty("svc.none")
+        self.clearProperty("svc.firstrow")
         for cid in ROW_IDS:
             self.clearProperty(f"svc.has.{cid}")
             try:
@@ -197,6 +198,7 @@ class Service(xbmcgui.WindowXMLDialog):
                 return                                    # a row above is still coming
             if self.data[cid]:
                 self.row = cid
+                self.setProperty("svc.firstrow", str(cid))
                 if self.getFocusId() not in (701, 702, 703, 901, 902, 903):
                     self.setFocusId(cid)
                 self.hero(cid)
@@ -225,6 +227,7 @@ class Service(xbmcgui.WindowXMLDialog):
         if not entry:
             return
         self.row = cid
+        self.setProperty("svc.scrolled", "" if str(cid) == self.getProperty("svc.firstrow") else "1")
         row = next(r for r in ROWS if r[0] == cid)
         try:
             n = self.getControl(cid).getSelectedPosition() + 1

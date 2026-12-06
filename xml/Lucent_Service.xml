@@ -50,7 +50,7 @@
                 <control type="button"><width>auto</width><height>32</height><top>2</top><font>s56_age</font><textoffsetx>9</textoffsetx><textcolor>FFDCE2E7</textcolor><disabledcolor>FFDCE2E7</disabledcolor><align>center</align><aligny>center</aligny><texturenofocus border="8">s56_age.png</texturenofocus><texturefocus border="8">s56_age.png</texturefocus><enable>false</enable><label>$INFO[Window.Property(svc.h.age)]</label><visible>!String.IsEmpty(Window.Property(svc.h.age))</visible></control>
                 <control type="label"><width>auto</width><height>36</height><aligny>center</aligny><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(svc.h.after)]</label><visible>!String.IsEmpty(Window.Property(svc.h.after))</visible></control>
             </control>
-            <control type="textbox"><left>90</left><top>346</top><width>840</width><height>64</height><font>font_svc_plot</font><textcolor>FFC8D0D8</textcolor><label>$INFO[Window.Property(svc.h.plot)]</label></control>
+            <control type="textbox"><left>90</left><top>346</top><width>840</width><height>54</height><font>font_svc_plot</font><textcolor>FFC8D0D8</textcolor><label>$INFO[Window.Property(svc.h.plot)]</label></control>
         </control>
         <control type="grouplist" id="900"><left>90</left><top>428</top><width>1200</width><height>46</height><orientation>horizontal</orientation><itemgap>14</itemgap>
             <onup>700</onup><ondown>SetFocus($INFO[Window.Property(svc.row)])</ondown><onleft>noop</onleft><onright>noop</onright>
@@ -72,7 +72,7 @@
                 <texturenofocus border="23" colordiffuse="1FFFFFFF">svc/pill56.png</texturenofocus>
                 <texturefocus border="23" colordiffuse="FFFFFFFF">svc/pill56.png</texturefocus>
                 <animation effect="zoom" start="100" end="106" center="auto" time="150" reversible="true">Focus</animation>
-                <label>＋  $INFO[Window.Property(svc.t.list)]</label></control>
+                <label>+  $INFO[Window.Property(svc.t.list)]</label></control>
         </control>
         <control type="label"><left>90</left><top>600</top><width>1740</width><height>40</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(svc.t.loading)]</label><visible>!String.IsEmpty(Window.Property(svc.loading)) + String.IsEmpty(Window.Property(svc.row))</visible></control>
         <control type="label"><left>90</left><top>600</top><width>1740</width><height>40</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(svc.t.empty)]</label><visible>!String.IsEmpty(Window.Property(svc.none))</visible></control>
@@ -191,5 +191,10 @@
                 </control>
             </control>
         </control>
+        <!-- further down: the row above the cursor is cut off at the top, it fades away under the title -->
+        <control type="image"><left>0</left><top>540</top><width>1920</width><height>150</height><texture>grad_top.png</texture><colordiffuse>FF0B1119</colordiffuse>
+            <visible>!String.IsEmpty(Window.Property(svc.scrolled))</visible></control>
+        <control type="image"><left>0</left><top>500</top><width>1920</width><height>52</height><texture>white.png</texture><colordiffuse>FF0B1119</colordiffuse>
+            <visible>!String.IsEmpty(Window.Property(svc.scrolled))</visible></control>
     </controls>
 </window>
