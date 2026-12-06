@@ -577,7 +577,14 @@ class RowService:
             # nothing changes then. lucent.rows.for says for which menu tab the slots are filled; Home.xml hides
             # rows that belong to another tab (the rows of the start tab flashed up)
             menu_tab = label("Container(9000).ListItem.Property(tab)")
-            if tab is None:
+            if tab is not None and tab != STATE["tab"] and not cond("Control.HasFocus(9000)"):
+                self.odd_since = getattr(self, "odd_since", None) or now       # a tab change outside the menu ...
+            else:
+                self.odd_since = None
+            if tab is None or (STATE["tab"] and self.odd_since and now - self.odd_since < 10):   # ... counts after 10 s
+                # 3.1.10: you change tab in the side menu only. Right after a menu or window closes, Kodi 22 reports
+                # another tab for a moment (the log of 6 Dec: 'tab 2' and then back to 'tab 6' each time); those
+                # moments no longer switch the rows (the rows of Films flashed up)
                 pass
             elif tab != STATE["tab"]:
                 STATE.update(tab=tab, visit=(tab, now), dirty_seen=dirty)

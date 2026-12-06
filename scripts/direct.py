@@ -202,9 +202,16 @@ def build(entry):
         tag.setResumePoint(float(resume["position"]), float(resume.get("total") or 0))
     streams = entry.get("streamdetails") or {}
     for v in streams.get("video") or []:
-        tag.addVideoStream(xbmc.VideoStreamDetail(width=int(v.get("width") or 0), height=int(v.get("height") or 0),
-                                                  codec=v.get("codec", ""), duration=int(v.get("duration") or 0),
-                                                  hdrType=v.get("hdrtype", "")))
+        args = dict(width=int(v.get("width") or 0), height=int(v.get("height") or 0), codec=v.get("codec", ""),
+                    duration=int(v.get("duration") or 0))
+        try:
+            detail = xbmc.VideoStreamDetail(hdrType=v.get("hdrtype", ""), **args)
+        except TypeError:                                 # Kodi 22 renamed it hdrtype (3.1.10: the card was dropped)
+            try:
+                detail = xbmc.VideoStreamDetail(hdrtype=v.get("hdrtype", ""), **args)
+            except TypeError:
+                detail = xbmc.VideoStreamDetail(**args)
+        tag.addVideoStream(detail)
     for a in streams.get("audio") or []:
         tag.addAudioStream(xbmc.AudioStreamDetail(channels=int(a.get("channels") or 0), codec=a.get("codec", ""),
                                                   language=a.get("language", "")))
