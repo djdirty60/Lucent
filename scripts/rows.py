@@ -198,6 +198,14 @@ def watched(entry):
     return int(entry.get("playcount") or 0) > 0
 
 
+def not_a_title(entry):
+    """3.1.4: items a list shows for itself, not titles: '..', and the 'Order: ...' item the video add-on puts on top
+    of a Trakt list when the Videos window is open while the row is fetched (SpecialSort top/bottom)."""
+    props = {str(k).lower(): str(v).lower() for k, v in (entry.get("customproperties") or {}).items()}
+    return entry.get("label") == ".." or props.get("specialsort") in ("top", "bottom") or \
+        "action=traktlist_order" in (entry.get("file") or "")
+
+
 def gather(row):
     """The titles of a row from the copies of its sources, or None when no copy is there yet."""
     lists = []
@@ -215,6 +223,8 @@ def gather(row):
         items = merged
     seen, out = set(), []
     for entry in items:
+        if not_a_title(entry):
+            continue
         key = item_key(entry)
         if key in seen:
             continue
@@ -235,22 +245,18 @@ def rule_now(rule):
     return (start <= now.tm_hour < end) if start < end else (now.tm_hour >= start or now.tm_hour < end)
 
 
-def plan(tab, keep=None):
-    """[(row, items)] in the order of the slots: rule rows first, then rows with something new, then as you set them;
-    doubles out (a title shows in the highest row only); empty rows left out; rows without a copy yet kept (they load)."""
-    extra = load_extra()
-    seen = set(extra["seen"].get(tab) or [])
+def plan(tab, ruled=None):
+    """[(row, items)] in the order of the slots: rows whose time rule fits now first, then the rest exactly as you set
+    them; doubles out (a title shows in the highest row only); empty rows and rows not fetched yet left out.
+    3.1.4: no more moving up of rows with something new (rows did not stay in the order you set), and a row that
+    arrives later takes its own place instead of the last one. ruled: the rows with a fitting time rule, worked out
+    when you came to the tab, so nothing jumps while you stay."""
     rows = [r for r in rows_of(tab) if not r.get("hidden")]
     lists = {r["id"]: gather(r) for r in rows}
-
-    def rank(r):
-        items = lists[r["id"]] or []
-        fresh = bool(seen) and any(item_key(i) not in seen for i in items)
-        return (0 if rule_now(r.get("rule")) else 1, 0 if fresh else 1, r["n"])
-    if keep:                                                    # the same visit: the order stays, rows do not jump
-        rows.sort(key=lambda r: (keep.index(r["id"]) if r["id"] in keep else len(keep), r["n"]))
-    else:
-        rows.sort(key=rank)
+    if ruled is None:
+        ruled = {r["id"] for r in rows if rule_now(r.get("rule"))}
+    STATE.setdefault("ruled", {})[tab] = ruled
+    rows.sort(key=lambda r: (0 if r["id"] in ruled else 1, r["n"]))
     used, out = set(), []
     for r in rows:
         items = lists[r["id"]]
@@ -266,8 +272,24 @@ def plan(tab, keep=None):
     return out
 
 
-def arrange(items, sort, limit):
-    """3.1.1: sort and limit of a row in here (no longer by Kodi), so the 'See all' card stays the last one."""
+def resumed(entry):
+    resume = entry.get("resume") or {}
+    try:
+        return float(resume.get("position") or 0) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def continue_row(row):
+    """A Continue watching / Next episode row (by its sources, or sorted by last played)."""
+    return row.get("sort") == "lastplayed" or any(k in src.lower() for src in sources_of(row)
+                                                   for k in ("continue", "inprogress", "nextup", "next_up", "upnext", "up_next", "resume"))
+
+
+def arrange(items, sort, limit, keep_going=False):
+    """3.1.1: sort and limit of a row in here (no longer by Kodi), so the 'See all' card stays the last one.
+    3.1.4: keep_going (a Continue watching row): what you are in the middle of comes first, then the next episodes,
+    each in their own order."""
     keys = {"title": (lambda e: (e.get("title") or e.get("label") or "").lower(), False),
             "year": (lambda e: int(e.get("year") or 0), True),
             "rating": (lambda e: float(e.get("rating") or 0), True),
@@ -281,6 +303,8 @@ def arrange(items, sort, limit):
     elif sort == "random":
         import random
         random.Random(time.strftime("%Y-%m-%d")).shuffle(items)          # a new order each day, not on every visit
+    if keep_going:
+        items = [e for e in items if resumed(e)] + [e for e in items if not resumed(e)]
     try:
         n = int(limit) if limit not in ("", None) else 25
     except ValueError:
@@ -311,9 +335,7 @@ def apply(tab, why=""):
     """Put the rows of a tab in the slots (and the lists they show in their files). The order is worked out when you
     come to a tab (why='tab'); while you stay, new content only changes the lists, not the order."""
     with STATE["lock"]:
-        orders = STATE.setdefault("order", {})
-        rows = plan(tab, None if why == "tab" else orders.get(tab))
-        orders[tab] = [r["id"] for r, _i in rows]
+        rows = plan(tab, None if why == "tab" else STATE.setdefault("ruled", {}).get(tab))
         configured = "1" if any(not r.get("hidden") for r in rows_of(tab)) else ""
         if HOME.getProperty("lucent.rows.set") != configured:
             HOME.setProperty("lucent.rows.set", configured)
@@ -329,7 +351,7 @@ def apply(tab, why=""):
             rev = "new"
             if items is not None:
                 total = len(items)
-                items = arrange(items, row.get("sort"), row.get("limit"))
+                items = arrange(items, row.get("sort"), row.get("limit"), continue_row(row))
                 more = total - len(items)                       # the source has more than the row shows: See all
                 body = json.dumps({"items": items, "more": more, "total": total}, sort_keys=True)
                 rev = hashlib.md5(body.encode("utf-8")).hexdigest()[:10]

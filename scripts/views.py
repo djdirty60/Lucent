@@ -55,7 +55,8 @@ def tick():
         if path == STATE["path"] and STATE["key"] == SEASON_KEY:
             key = SEASON_KEY
         elif path != STATE["path"] and season_folder(path):
-            key = SEASON_KEY                                  # 3.0.35: one season's episodes always as the series page
+            key = SEASON_KEY                                  # 3.0.35: one season's episodes as the series page (58);
+            # 3.1.4 (#12): 58 is the default, a view you pick yourself there is remembered and used from then on
     view = visible_view(WINDOWS[window])
     now = time.time()
     if view == 58 and key == SEASON_KEY:
@@ -66,7 +67,7 @@ def tick():
         # a new folder: bring the view chosen for this kind, once
         STATE.update(path=path, key=key, since=now, view=view, applied=0, until=0.0, again=0, wait="",
                      restore=POSITIONS.get(path) if opened else None)
-        saved = "58" if key == SEASON_KEY else label(f"Skin.String({key})")
+        saved = (label(f"Skin.String({key})") or "58") if key == SEASON_KEY else label(f"Skin.String({key})")
         if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window]:
             done("")                                          # #44: keep the list hidden until the view is on
             xbmc.executebuiltin(f"Container.SetViewMode({saved})")
@@ -97,13 +98,11 @@ def tick():
         # sometimes sets its own view again on a slow add-on list (it loads in steps or refreshes); that was saved as
         # "your choice" and your view became List (50) again. Then bring the remembered view back instead.
         pressed = not cond(f"System.IdleTime({max(1, int(now - STATE['since']))})")
-        if pressed and key == SEASON_KEY:
-            return                                            # another view for now, the next season opens as the page
         if pressed:
             xbmc.executebuiltin(f"Skin.SetString({key},{view})")
             xbmc.log(f"[skin.lucent] views: {key} = {view}", xbmc.LOGINFO)
             return
-        saved = "58" if key == SEASON_KEY else label(f"Skin.String({key})")
+        saved = (label(f"Skin.String({key})") or "58") if key == SEASON_KEY else label(f"Skin.String({key})")
         if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window] and STATE.get("again", 0) < 3:
             STATE["again"] = STATE.get("again", 0) + 1
             xbmc.executebuiltin(f"Container.SetViewMode({saved})")
