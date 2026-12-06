@@ -3672,7 +3672,7 @@ def mediaflags_test():
     for name, path in (("movie", "videodb://movies/titles/"), ("tvshow", "videodb://tvshows/titles/"), ("episode", "videodb://tvshows/titles/901/1/")):
         xbmc.executebuiltin("ActivateWindow(home)")
         mon.waitForAbort(2)
-        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
         mon.waitForAbort(3)
         xbmc.executebuiltin("Container.SetViewMode(51)")
         mon.waitForAbort(1.5)
@@ -4482,7 +4482,7 @@ def remember_test():
     path = "plugin://plugin.video.fakefen/?mode=showcase"
     for rnd in (1, 2):
         xbmc.executebuiltin("Dialog.Close(all,true)")
-        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
         for _ in range(40):
             if mon.waitForAbort(0.3) or int(lab("Container.NumItems") or 0) > 0:
                 break
@@ -5230,7 +5230,7 @@ def okpage_test():
     for name, path in (("addon", "plugin://plugin.video.fakeseren/?list=sm"), ("addon-ep", "plugin://plugin.video.fakeseren/?list=se"),
                        ("library", "videodb://movies/titles/")):
         xbmc.executebuiltin("Dialog.Close(all,true)")
-        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
         mon.waitForAbort(5)
         for _ in range(3):
             if lab("ListItem.Label") == "..":
@@ -8036,7 +8036,7 @@ def viewflash_test():
         xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Input.Down"}))   # a key press, like the remote
         mon.waitForAbort(0.3)
         out.append(f"idle1-after-key={cond('System.IdleTime(1)')}")
-        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
         start = _t.time()
         seen = []
         bad = 0
@@ -12503,7 +12503,7 @@ def mediaflags_test():
         mon.waitForAbort(2)
         xbmc.executebuiltin("Dialog.Close(all,true)")
         mon.waitForAbort(1)
-        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
         mon.waitForAbort(3)
         xbmc.executebuiltin("Container.SetViewMode(51)")
         mon.waitForAbort(1.5)
@@ -13317,7 +13317,7 @@ def remember_test():
     path = "plugin://plugin.video.fakefen/?mode=showcase"
     for rnd in (1, 2):
         xbmc.executebuiltin("Dialog.Close(all,true)")
-        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
         for _ in range(40):
             if mon.waitForAbort(0.3) or int(lab("Container.NumItems") or 0) > 0:
                 break
@@ -15018,7 +15018,7 @@ def season12_test():
         xbmc.executebuiltin("Dialog.Close(all,true)")
         xbmc.executebuiltin("ActivateWindow(home)")
         mon.waitForAbort(2)
-        xbmc.executebuiltin(f"ActivateWindow(Videos,{path},return)")
+        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
         mon.waitForAbort(6)
         return {"58": cond("Control.IsVisible(58)"), "55": cond("Control.IsVisible(55)"), "content": lab("Container.Content"),
                 "season": HOME.getProperty("lucent.seasonfolder") == lab("Container.FolderPath")}
