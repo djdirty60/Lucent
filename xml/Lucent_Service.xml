@@ -30,7 +30,10 @@
         <control type="group">
             <visible>!String.IsEmpty(Window.Property(svc.h.title))</visible>
             <control type="label"><left>90</left><top>166</top><width>1300</width><height>30</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$INFO[Window.Property(svc.h.kick)][/UPPERCASE]</label></control>
-            <control type="label"><left>86</left><top>194</top><width>1500</width><height>100</height><aligny>center</aligny><font>font_hero</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(svc.h.title)]</label></control>
+            <!-- the title's logo (clearlogo) when it has one, else its name (Wilfried) -->
+            <control type="image"><left>90</left><top>196</top><width>640</width><height>96</height><aspectratio align="left" aligny="center">keep</aspectratio><fadetime>200</fadetime>
+                <texture background="true">$INFO[Window.Property(svc.h.logo)]</texture><visible>!String.IsEmpty(Window.Property(svc.h.logo))</visible></control>
+            <control type="label"><left>86</left><top>194</top><width>1500</width><height>100</height><aligny>center</aligny><font>font_hero</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(svc.h.title)]</label><visible>String.IsEmpty(Window.Property(svc.h.logo))</visible></control>
             <control type="grouplist"><left>90</left><top>298</top><width>1300</width><height>36</height><orientation>horizontal</orientation><itemgap>0</itemgap>
                 <control type="label"><width>auto</width><height>36</height><aligny>center</aligny><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(svc.h.meta)]</label></control>
                 <control type="button"><width>auto</width><height>32</height><top>2</top><font>s56_age</font><textoffsetx>9</textoffsetx><textcolor>FFDCE2E7</textcolor><disabledcolor>FFDCE2E7</disabledcolor><align>center</align><aligny>center</aligny><texturenofocus border="8">s56_age.png</texturenofocus><texturefocus border="8">s56_age.png</texturefocus><enable>false</enable><label>$INFO[Window.Property(svc.h.age)]</label><visible>!String.IsEmpty(Window.Property(svc.h.age))</visible></control>

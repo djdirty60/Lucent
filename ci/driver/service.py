@@ -14966,7 +14966,7 @@ def svcpage_test():
     W = "Window."
     def state():
         return {"focus": lab("System.CurrentControlID"), "kick": lab(W + "Property(svc.h.kick)"), "title": lab(W + "Property(svc.h.title)"),
-                "count": lab(W + "Property(svc.count)")}
+                "count": lab(W + "Property(svc.count)"), "logo": lab(W + "Property(svc.h.logo)")[-40:]}
     out["open"] = dict(state(), first=first, all=round(time.time() - t0, 1),
                        rows={c: lab(f"Container({c}).NumItems") for c in range(811, 850) if lab(f"Container({c}).NumItems") not in ("", "0")},
                        lv=xbmcaddon.Addon("plugin.video.lucent").getAddonInfo("version") if cond("System.HasAddon(plugin.video.lucent)") else "")

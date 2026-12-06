@@ -257,7 +257,8 @@ class Service(xbmcgui.WindowXMLDialog):
             meta, after = (before + " · ") if before else "", (" · " + score) if score else ""
         else:
             meta, after = " · ".join(x for x in (before, score) if x), ""
-        values = {"kick": " · ".join(k for k in kick if k), "title": title, "meta": meta, "age": age, "after": after,
+        logo = art.get("clearlogo") or art.get("tvshow.clearlogo") or art.get("logo") or ""
+        values = {"kick": " · ".join(k for k in kick if k), "title": title, "logo": logo, "meta": meta, "age": age, "after": after,
                   "plot": entry.get("plot") or "",
                   "fan": art.get("fanart") or art.get("tvshow.fanart") or art.get("landscape") or entry.get("fanart") or "",
                   "soon": "1" if row[1].startswith("soon") else ""}
