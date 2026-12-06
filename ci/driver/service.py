@@ -14948,6 +14948,66 @@ def rows315_test():
     log("rows315: " + json.dumps(out))
 
 
+def svcpage_test():
+    """3.2: the streaming service page as the example: big title at the top, rows under each other, All / Films / Series."""
+    out = {}
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("RunScript(special://skin/scripts/service.py,8,Netflix,)")
+    t0 = time.time()
+    while time.time() - t0 < 40:
+        mon.waitForAbort(1)
+        if cond("Window.IsVisible(Lucent_Service.xml)") and not lab("Window(Lucent_Service.xml).Property(svc.loading)") and \
+                lab("Window(Lucent_Service.xml).Property(svc.h.title)"):
+            break
+    mon.waitForAbort(3)
+    W = "Window(Lucent_Service.xml)."
+    def state():
+        return {"focus": lab("System.CurrentControlID"), "kick": lab(W + "Property(svc.h.kick)"), "title": lab(W + "Property(svc.h.title)"),
+                "meta": [lab(W + "Property(svc.h.meta)"), lab(W + "Property(svc.h.age)"), lab(W + "Property(svc.h.after)")],
+                "count": lab(W + "Property(svc.count)"),
+                "rows": {c: lab(f"Container({c}).NumItems") for c in range(811, 817)}}
+    out["open"] = dict(state(), secs=round(time.time() - t0, 1))
+    shot("svcpage-1")
+    xbmc.executebuiltin("Action(Right)")
+    mon.waitForAbort(1)
+    out["right"] = state()
+    xbmc.executebuiltin("Action(Down)")
+    mon.waitForAbort(1.5)
+    out["down1"] = state()
+    shot("svcpage-2")
+    xbmc.executebuiltin("Action(Down)")
+    mon.waitForAbort(1.5)
+    out["down2"] = state()
+    shot("svcpage-3")
+    for _ in range(6):
+        xbmc.executebuiltin("Action(Up)")
+        mon.waitForAbort(0.6)
+    out["up"] = state()
+    xbmc.executebuiltin("Action(Up)")
+    mon.waitForAbort(0.6)
+    out["pills"] = state()
+    xbmc.executebuiltin("Action(Right)")
+    mon.waitForAbort(0.4)
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(8)
+    out["films"] = dict(state(), kind=lab(W + "Property(svc.kind)"))
+    shot("svcpage-films")
+    xbmc.executebuiltin("Action(Down)")
+    mon.waitForAbort(0.6)
+    xbmc.executebuiltin("Action(Down)")
+    mon.waitForAbort(1)
+    out["films_down"] = state()
+    xbmc.executebuiltin("Action(Select)")
+    mon.waitForAbort(6)
+    out["click"] = {"page": cond("Window.IsVisible(movieinformation)"), "videos": cond("Window.IsActive(videos)")}
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    log("svcpage: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15467,6 +15527,7 @@ def main():
     safe(rows37_test)
     safe(svc37_test)
     safe(rows315_test)
+    safe(svcpage_test)
     safe(season12_test)
     safe(guide32_test)
     safe(dialogs33_test)
