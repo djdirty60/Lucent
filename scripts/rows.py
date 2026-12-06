@@ -328,7 +328,9 @@ def sizes():
     for tab in tabs():
         for r in rows_of(tab):
             lim = r.get("limit")
-            want = 25 if lim in ("", None) else (100 if lim == "0" else int(lim) if str(lim).isdigit() else 25)
+            if lim in ("", None) or not str(lim).isdigit():
+                continue                                  # not chosen in the rows manager: the source as it always was
+            want = 100 if lim == "0" else int(lim)
             for src in sources_of(r):
                 out[src] = max(out.get(src, 0), want)
     return out
@@ -509,6 +511,7 @@ class RowService:
         self.next_lazy = 0.0
 
     def run(self):
+        self.forget_317()
         while not self.stop.is_set() and not self.monitor.abortRequested():
             try:
                 self.tick()
@@ -517,6 +520,38 @@ class RowService:
             home = cond("Window.IsActive(home)")
             if self.monitor.waitForAbort(0.1 if home else 1.0):
                 break
+
+    @staticmethod
+    def forget_317():
+        """3.1.7: skin 3.1.6 asked the video add-on for every row with &limit=, and those copies lost properties (the
+        streaming service tiles had no logo and OK on them gave 'Playback failed'). Once: the copies of the video
+        add-on are dropped, so they are fetched again the normal way."""
+        if label("Skin.String(lucent.rows.copies)") == "317":
+            return
+        folder = xbmcvfs.translatePath(direct.FOLDER)
+        try:
+            names = os.listdir(folder)
+        except OSError:
+            names = []
+        gone = 0
+        for name in names:
+            if not name.endswith(".json") or name == "errors.json":
+                continue
+            path = os.path.join(folder, name)
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    src = (json.load(fh) or {}).get("src", "")
+            except (OSError, ValueError):
+                continue
+            if src.startswith("plugin://plugin.video.lucent/"):
+                try:
+                    os.remove(path)
+                    gone += 1
+                except OSError:
+                    pass
+        CACHE.clear()
+        log(f"3.1.7: {gone} copies of the video add-on fetched again")
+        xbmc.executebuiltin("Skin.SetString(lucent.rows.copies,317)")
 
     def tick(self):
         now = time.time()

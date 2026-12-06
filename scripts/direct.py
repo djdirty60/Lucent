@@ -70,7 +70,8 @@ def fetch(src, size=0):
     size: how many titles the row wants (rows manager 'Titles'); the video add-on of the Lucent repository is asked
     for that many (&limit=, 3.1.6), other add-ons decide their own page size."""
     src = clean(src)
-    if size and src.startswith("plugin://plugin.video.lucent/") and "limit=" not in src:
+    if size and src.startswith("plugin://plugin.video.lucent/") and "limit=" not in src and "action=list" in src \
+            and "name=service_row" not in src:          # 3.1.7: never for the streaming services row (its tiles)
         src += ("&" if "?" in src else "?") + f"limit={int(size)}"
     for fields in (FIELDS + ["customproperties"], FIELDS):        # customproperties: Kodi 21 and newer
         req = {"jsonrpc": "2.0", "id": 1, "method": "Files.GetDirectory",
