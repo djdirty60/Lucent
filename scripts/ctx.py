@@ -142,8 +142,6 @@ def addon_menu(cid, aid):
     nl = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
     rows = [(("Open", "Openen"), f"RunAddon({aid})"),
             (("Settings", "Instellingen"), f"Addon.OpenSettings({aid})")]
-    if aid == VIDEO:
-        rows.append((("Set up again", "Opnieuw instellen"), "RunPlugin(plugin://plugin.video.lucent/?action=setup)"))
     rows.append((("More (Kodi)", "Meer (Kodi)"), "Action(ContextMenu)"))
     pick = xbmcgui.Dialog().contextmenu([r[0][1 if nl else 0] for r in rows]) if hasattr(xbmcgui.Dialog, "contextmenu") \
         else xbmcgui.Dialog().select(name, [r[0][1 if nl else 0] for r in rows])

@@ -85,8 +85,11 @@ class Service(xbmcgui.WindowXMLDialog):
         self.row = 0
         self.seen = None
         self.lock = threading.Lock()
+        self.refocus = 0.0
+        self.dialog_id = 0
 
     def onInit(self):
+        self.dialog_id = xbmcgui.getCurrentWindowDialogId()
         self.setProperty("svc.name", self.name)
         self.setProperty("svc.logo", self.logo)
         low = (self.name or "").lower()
@@ -199,8 +202,14 @@ class Service(xbmcgui.WindowXMLDialog):
                 # it, such as Continue watching, no longer leaves the cursor nowhere with 'Loading ...')
                 self.row = cid
                 self.setProperty("svc.firstrow", str(cid))
-                self.setFocusId(cid)
-                self.hero(cid)
+                try:
+                    self.setFocusId(cid)                  # can fail while the row is not visible yet: follow() retries
+                except RuntimeError:
+                    pass
+                try:
+                    self.hero(cid)
+                except Exception as error:  # noqa: BLE001
+                    log(f"hero: {error}")
                 return
 
     def show_totals(self):
@@ -269,7 +278,19 @@ class Service(xbmcgui.WindowXMLDialog):
         mon = xbmc.Monitor()
         while not self.closed and not mon.abortRequested():
             try:
-                cid = self.getFocusId()
+                try:
+                    cid = self.getFocusId()
+                except RuntimeError:                      # 'no control has focus'
+                    cid = 0
+                if cid not in ROW_IDS and self.row and self.data.get(self.row) and time.time() - self.refocus > 1 \
+                        and xbmcgui.getCurrentWindowDialogId() == self.dialog_id:      # only when this page is on top
+                    self.refocus = time.time()
+                    # 3.1.10: the page has only rows to stand on; on Kodi 22 the first focus could miss (the row was
+                    # just made visible) and the cursor stood nowhere, with an empty title at the top
+                    self.setFocusId(self.row)
+                    cid = self.getFocusId()
+                    if cid in ROW_IDS:
+                        log(f"cursor put on row {cid}")
                 if cid in ROW_IDS:
                     spot = (cid, self.getControl(cid).getSelectedPosition())
                     if spot != self.seen:
