@@ -14997,6 +14997,13 @@ def svcpage_test():
 def addonctx_test():
     """3.1.8: the menu key on an add-on tile of the Add-ons tab, and what Home shows when that menu closes."""
     out = {}
+    import sys as _sys
+    _sys.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
+    import menu
+    m = menu.Menu()
+    if not any(t["action"] == "ActivateWindow(AddonBrowser)" for t in m.tabs) and len(m.tabs) < menu.NTABS:
+        m.tabs.append({"label": "Add-ons", "icon": "icons/addons.png", "action": "ActivateWindow(AddonBrowser)", "widgets": [], "actionlabel": ""})
+        m.save()
     xbmc.executebuiltin("Dialog.Close(all,true)")
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(3)
