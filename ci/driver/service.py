@@ -15018,7 +15018,9 @@ def season12_test():
         xbmc.executebuiltin("Dialog.Close(all,true)")
         xbmc.executebuiltin("ActivateWindow(home)")
         mon.waitForAbort(2)
-        xbmc.executebuiltin(f'ActivateWindow(Videos,"{path}",return)')
+        xbmc.executebuiltin("ActivateWindow(Videos)")
+        mon.waitForAbort(2)
+        xbmc.executebuiltin(f"Container.Update({path},replace)")
         mon.waitForAbort(6)
         return {"58": cond("Control.IsVisible(58)"), "55": cond("Control.IsVisible(55)"), "content": lab("Container.Content"),
                 "season": HOME.getProperty("lucent.seasonfolder") == lab("Container.FolderPath")}
