@@ -14994,6 +14994,45 @@ def svcpage_test():
     mon.waitForAbort(2)
     log("svcpage: " + json.dumps(out))
 
+def addonctx_test():
+    """3.1.8: the menu key on an add-on tile of the Add-ons tab, and what Home shows when that menu closes."""
+    out = {}
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(3)
+    count = int(lab("Container(9000).NumItems") or 0)
+    idx = None
+    for i in range(count):
+        xbmc.executebuiltin(f"Control.SetFocus(9000,{i})")
+        mon.waitForAbort(0.4)
+        if "AddonBrowser" in lab("Container(9000).ListItem.Property(act)"):
+            idx = i
+            break
+    out["idx"] = idx
+    if idx is None:
+        log("addonctx: " + json.dumps(out))
+        return
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("Action(Right)")
+    mon.waitForAbort(2)
+    out["in"] = {"focus": lab("System.CurrentControlID"), "label": lab("Container(9340).ListItem.Label"), "id": lab("Container(9340).ListItem.Property(Addon.ID)")}
+    xbmc.executebuiltin("RunScript(special://skin/scripts/ctx.py)")
+    mon.waitForAbort(2.5)
+    out["menu"] = {"dialog": lab("System.CurrentWindow"), "items": [lab(f"Container(996).ListItemAbsolute({k}).Label") for k in range(8)],
+                   "items2": [lab(f"Container(3).ListItemAbsolute({k}).Label") for k in range(8)]}
+    shot("addonctx-menu")
+    xbmc.executebuiltin("Action(Back)")
+    seen = []
+    for k in range(8):
+        mon.waitForAbort(0.25)
+        seen.append([k, lab("System.CurrentControlID"), cond("Control.IsVisible(9100)"), cond("Control.IsVisible(9340)"),
+                     lab("Container(9000).ListItem.Property(act)")[-20:]])
+        if k in (0, 2):
+            shot(f"addonctx-after-{k}")
+    out["after"] = seen
+    log("addonctx: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15513,6 +15552,7 @@ def main():
     safe(rows37_test)
     safe(svc37_test)
     safe(rows315_test)
+    safe(addonctx_test)
     safe(svcpage_test)
     safe(season12_test)
     safe(guide32_test)
