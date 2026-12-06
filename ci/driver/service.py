@@ -15026,7 +15026,7 @@ def addonctx_test():
     xbmc.executebuiltin("RunScript(special://skin/scripts/ctx.py)")
     mon.waitForAbort(2.5)
     out["menu"] = {"dialog": lab("System.CurrentWindow"), "items": [lab(f"Container(996).ListItemAbsolute({k}).Label") for k in range(8)],
-                   "items2": [lab(f"Container(3).ListItemAbsolute({k}).Label") for k in range(8)]}
+                   "items2": [lab(f"Container(3).ListItemAbsolute({k}).Label") for k in range(8)], "items1000": [lab(f"Container(1000).ListItemAbsolute({k}).Label") for k in range(6)]}
     shot("addonctx-menu")
     xbmc.executebuiltin("Action(Back)")
     seen = []
