@@ -81,11 +81,12 @@
                         <texture background="true" diffuse="mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
                     </control>
                 </control>
+                <!-- 3.1.11: 54 px higher and taller (kicker 24, logo 104, episode title 54, meta 56, tech 36, rings 118, story 86, buttons 102 = 580): on an episode (title, rings, two lines of story) the buttons were cut off at the bottom (Ares E3) -->
                 <control type="grouplist">
                     <left>96</left>
-                    <top>110</top>
+                    <top>56</top>
                     <width>1300</width>
-                    <height>530</height>
+                    <height>584</height>
                     <orientation>vertical</orientation>
                     <itemgap>0</itemgap>
                     <usecontrolcoords>true</usecontrolcoords>
@@ -136,12 +137,6 @@
                     <orientation>horizontal</orientation>
                     <itemgap>26</itemgap>
                     <usecontrolcoords>true</usecontrolcoords>
-                    <include content="InfoPill">
-                        <param name="label">$VAR[ItemSE]</param>
-                        <param name="bg">glass_strong</param>
-                        <param name="color">text</param>
-                        <param name="visible">!String.IsEmpty(ListItem.Season) + [String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)]</param>
-                    </include>
                     <include content="LucentScoreRing"><param name="n">1</param></include>
                     <include content="LucentScoreRing"><param name="n">2</param></include>
                     <include content="LucentScoreRing"><param name="n">3</param></include>
@@ -151,18 +146,12 @@
                 </control>
                 <!-- Ratings + season/episode -->
                 <control type="grouplist">
-                    <visible>[!Skin.HasSetting(nuvio.info.hideratings) | !String.IsEmpty(ListItem.Season)] + ![Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
+                    <visible>!Skin.HasSetting(nuvio.info.hideratings) + ![Skin.HasSetting(lucent.scores.rings) + !String.IsEmpty(Window(home).Property(lucent.ring.count))]</visible>
                     <top>18</top>
                     <width>1600</width>
                     <height>44</height>
                     <orientation>horizontal</orientation>
                     <itemgap>12</itemgap>
-                    <include content="InfoPill">
-                        <param name="label">$VAR[ItemSE]</param>
-                        <param name="bg">glass_strong</param>
-                        <param name="color">text</param>
-                        <param name="visible">!String.IsEmpty(ListItem.Season) + [String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)]</param>
-                    </include>
                     <include content="InfoPill">
                         <param name="label">IMDb  $VAR[LucentImdbRating]$VAR[LucentImdbVotes]</param>
                         <param name="bg">1AFFFFFF</param>
