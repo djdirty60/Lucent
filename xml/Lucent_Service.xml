@@ -38,28 +38,6 @@
             </control>
             <control type="textbox"><left>90</left><top>346</top><width>840</width><height>54</height><font>font_svc_plot</font><textcolor>FFC8D0D8</textcolor><label>$INFO[Window.Property(svc.h.plot)]</label></control>
         </control>
-        <control type="grouplist" id="900"><left>90</left><top>428</top><width>1200</width><height>46</height><orientation>horizontal</orientation><itemgap>14</itemgap>
-            <onup>noop</onup><ondown>SetFocus($INFO[Window.Property(svc.row)])</ondown><onleft>noop</onleft><onright>noop</onright>
-            <visible>!String.IsEmpty(Window.Property(svc.h.title))</visible>
-            <control type="button" id="901"><width>auto</width><height>46</height><font>font_svc_btn</font><textoffsetx>22</textoffsetx><align>center</align><aligny>center</aligny>
-                <textcolor>FF0B1119</textcolor><focusedcolor>FF0B1119</focusedcolor>
-                <texturenofocus border="23" colordiffuse="E6FFFFFF">svc/pill56.png</texturenofocus>
-                <texturefocus border="23" colordiffuse="FFFFFFFF">svc/pill56.png</texturefocus>
-                <animation effect="zoom" start="100" end="106" center="auto" time="150" reversible="true">Focus</animation>
-                <label>▶  $INFO[Window.Property(svc.t.watch)]</label><visible>String.IsEmpty(Window.Property(svc.h.soon))</visible></control>
-            <control type="button" id="902"><width>auto</width><height>46</height><font>font_svc_btn</font><textoffsetx>22</textoffsetx><align>center</align><aligny>center</aligny>
-                <textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor>
-                <texturenofocus border="23" colordiffuse="1FFFFFFF">svc/pill56.png</texturenofocus>
-                <texturefocus border="23" colordiffuse="FFFFFFFF">svc/pill56.png</texturefocus>
-                <animation effect="zoom" start="100" end="106" center="auto" time="150" reversible="true">Focus</animation>
-                <label>$INFO[Window.Property(svc.t.trailer)]</label></control>
-            <control type="button" id="903"><width>auto</width><height>46</height><font>font_svc_btn</font><textoffsetx>22</textoffsetx><align>center</align><aligny>center</aligny>
-                <textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor>
-                <texturenofocus border="23" colordiffuse="1FFFFFFF">svc/pill56.png</texturenofocus>
-                <texturefocus border="23" colordiffuse="FFFFFFFF">svc/pill56.png</texturefocus>
-                <animation effect="zoom" start="100" end="106" center="auto" time="150" reversible="true">Focus</animation>
-                <label>+  $INFO[Window.Property(svc.t.list)]</label></control>
-        </control>
         <control type="label"><left>90</left><top>600</top><width>1740</width><height>40</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(svc.t.loading)]</label><visible>!String.IsEmpty(Window.Property(svc.loading)) + String.IsEmpty(Window.Property(svc.row))</visible></control>
         <control type="label"><left>90</left><top>600</top><width>1740</width><height>40</height><font>dlg_small</font><textcolor>FF8A96A3</textcolor><label>$INFO[Window.Property(svc.t.empty)]</label><visible>!String.IsEmpty(Window.Property(svc.none))</visible></control>
         <!-- the rows -->
@@ -79,7 +57,7 @@
                     <left>0</left><top>40</top><width>1840</width><height>294</height>
                     <orientation>horizontal</orientation>
                     <onleft>noop</onleft><onright>noop</onright>
-                    <onup>900</onup><ondown>812</ondown>
+                    <onup>noop</onup><ondown>812</ondown>
                     <onfocus>SetProperty(svc.row,811)</onfocus>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
                     <itemlayout width="504" height="294"><control type="image"><left>10</left><top>12</top><width>480</width><height>270</height><texture diffuse="mask_landscape.png">default_landscape.png</texture></control><control type="image"><left>10</left><top>12</top><width>480</width><height>270</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control><control type="progress"><left>24</left><top>266</top><width>452</width><height>5</height><texturebg colordiffuse="66000000">white.png</texturebg><midtexture>white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control></itemlayout>

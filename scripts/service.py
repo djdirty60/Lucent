@@ -91,8 +91,7 @@ class Service(xbmcgui.WindowXMLDialog):
         self.setProperty("svc.logo", self.logo)
         low = (self.name or "").lower()
         self.setProperty("svc.accent", next((c for k, c in ACCENT if k in low), "FFDCE2E7"))
-        for key, en, nl in (("watch", "Watch", "Kijken"), ("trailer", "Trailer", "Trailer"), ("list", "My list", "Mijn lijst"),
-                            ("empty", "Nothing here (yet) for this service.", "Hier staat (nog) niets voor deze dienst."),
+        for key, en, nl in (("empty", "Nothing here (yet) for this service.", "Hier staat (nog) niets voor deze dienst."),
                             ("loading", "Loading ...", "Bezig met laden ...")):
             self.setProperty(f"svc.t.{key}", t(en, nl))
         for row in ROWS:
@@ -201,8 +200,7 @@ class Service(xbmcgui.WindowXMLDialog):
             if self.data[cid]:
                 self.row = cid
                 self.setProperty("svc.firstrow", str(cid))
-                if self.getFocusId() not in (701, 702, 703, 901, 902, 903):
-                    self.setFocusId(cid)
+                self.setFocusId(cid)
                 self.hero(cid)
                 return
 
@@ -284,17 +282,9 @@ class Service(xbmcgui.WindowXMLDialog):
 
     # ----------------------------------------------------------------- buttons
     def onClick(self, cid):
-        if cid == 902:
-            self.trailer()
+        if cid not in ROW_IDS:
             return
-        if cid == 903:
-            if self.row:
-                xbmc.executebuiltin(f"RunScript(special://skin/scripts/info.py,lists,{self.row})")
-            return
-        if cid not in ROW_IDS and cid != 901:
-            return
-        if cid in ROW_IDS:
-            self.row = cid
+        self.row = cid
         _cid, entry = self.current()
         if not entry:
             return
@@ -306,32 +296,6 @@ class Service(xbmcgui.WindowXMLDialog):
         HOME.setProperty("nuvio.open.type", kind)
         HOME.clearProperty("nuvio.open.trakt")
         xbmc.executebuiltin("RunScript(special://skin/scripts/info.py,open,path)")
-
-    def trailer(self):
-        """The title's trailer from TMDb, played through the YouTube add-on."""
-        _cid, entry = self.current()
-        if not entry:
-            return
-        tmdb_id = tmdb_of(entry)
-        kind = "tv" if entry.get("type") in ("tvshow", "episode", "season") else "movie"
-        key = ""
-        if tmdb_id.isdigit():
-            try:
-                import info
-                lang = "nl" if NL else "en"
-                videos = info.tmdb(f"{kind}/{tmdb_id}/videos", include_video_language=f"{lang},en,null").get("results") or []
-                videos = [v for v in videos if v.get("site") == "YouTube" and v.get("key")]
-                order = ["Trailer", "Teaser", "Clip"]
-                videos.sort(key=lambda v: (order.index(v.get("type")) if v.get("type") in order else 99, not v.get("official")))
-                key = videos[0]["key"] if videos else ""
-            except Exception as error:  # noqa: BLE001
-                xbmc.log(f"[skin.lucent] service.py trailer: {error}", xbmc.LOGINFO)
-        if not key:
-            xbmcgui.Dialog().notification(self.name or "Lucent", t("No trailer found", "Geen trailer gevonden"), xbmcgui.NOTIFICATION_INFO, 3000)
-            return
-        self.close()
-        import info
-        xbmc.executebuiltin(f"PlayMedia({info.trailer_url(key, tmdb_id, kind)})")   # 3.0.24: Lucent Trailers when installed
 
     def watch(self):
         """While the pop-up is open: when a title page opened from it is left with Play, the pop-up goes away.
