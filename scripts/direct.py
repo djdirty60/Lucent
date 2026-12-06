@@ -65,9 +65,13 @@ def save(src, data):
     os.replace(tmp, path_of(src))
 
 
-def fetch(src):
-    """The row as the add-on gives it now (Files.GetDirectory runs the add-on), or None when it failed."""
+def fetch(src, size=0):
+    """The row as the add-on gives it now (Files.GetDirectory runs the add-on), or None when it failed.
+    size: how many titles the row wants (rows manager 'Titles'); the video add-on of the Lucent repository is asked
+    for that many (&limit=, 3.1.6), other add-ons decide their own page size."""
     src = clean(src)
+    if size and src.startswith("plugin://plugin.video.lucent/") and "limit=" not in src:
+        src += ("&" if "?" in src else "?") + f"limit={int(size)}"
     for fields in (FIELDS + ["customproperties"], FIELDS):        # customproperties: Kodi 21 and newer
         req = {"jsonrpc": "2.0", "id": 1, "method": "Files.GetDirectory",
                "params": {"directory": src, "media": "video", "properties": fields}}
@@ -128,9 +132,9 @@ def note_error(src, failed):
             pass
 
 
-def refresh(src, reason=""):
+def refresh(src, reason="", size=0):
     """Fetch one row again and keep the copy; True when it is different from before."""
-    items = fetch(src)
+    items = fetch(src, size)
     note_error(src, items is None)
     if items is None:
         return False

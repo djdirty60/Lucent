@@ -19,20 +19,14 @@ import xbmcaddon
 import xbmcgui
 
 import direct
+from svc_rows import ROWS, ROW_IDS
 
 HOME = xbmcgui.Window(10000)
 NL = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
 CLOSE = (9, 10, 92, 216, 247, 257, 275, 61467, 61448)
-LV = "plugin://plugin.video.lucent/?action=list&name=service_list&provider={0}&kind={1}&widget=1"
+LV = "plugin://plugin.video.lucent/?action=list&name=service_list&provider={0}&kind={1}{2}&widget=1"
 # list id, kind in the video add-on, how many, row title, line above the title of the hero
-ROWS = [(811, "continue", 0, ("Continue watching", "Verder kijken"), ("Continue watching", "Verder kijken")),
-        (812, "top10", 10, ("Top 10 today", "Top 10 vandaag"), ("Number {n} on {s} today", "Nummer {n} op {s} vandaag")),
-        (813, "new", 0, ("New", "Nieuw"), ("New on {s}", "Nieuw op {s}")),
-        (814, "soon", 0, ("Coming soon", "Binnenkort"), ("Coming soon on {s}", "Binnenkort op {s}")),
-        (815, "pop", 0, ("Popular", "Populair"), ("Popular on {s}", "Populair op {s}")),
-        (816, "top", 0, ("Top rated", "Best beoordeeld"), ("Top rated on {s}", "Best beoordeeld op {s}"))]
-ROW_IDS = [r[0] for r in ROWS]
-KIND_IDS = {701: "all", 702: "movie", 703: "tv"}
+WORKERS = 4                                           # rows fetched at the same time (top rows first)
 TYPES = {"movie": ("Film", "Film"), "tvshow": ("Series", "Serie"), "episode": ("Episode", "Aflevering"), "season": ("Season", "Seizoen")}
 ACCENT = [("netflix", "FFE50914"), ("disney", "FF1E6BFF"), ("hbo", "FF8A3FFC"), ("max", "FF2F6BFF"), ("apple", "FFC9CDD2"),
           ("prime", "FF00A8E1"), ("amazon", "FF00A8E1"), ("hulu", "FF1CE783"), ("paramount", "FF0064FF"), ("peacock", "FFF2C94C"),
@@ -97,17 +91,14 @@ class Service(xbmcgui.WindowXMLDialog):
         self.setProperty("svc.logo", self.logo)
         low = (self.name or "").lower()
         self.setProperty("svc.accent", next((c for k, c in ACCENT if k in low), "FFDCE2E7"))
-        for key, en, nl in (("all", "All", "Alles"), ("movies", "Films", "Films"), ("series", "Series", "Series"),
-                            ("watch", "Watch", "Kijken"), ("trailer", "Trailer", "Trailer"), ("list", "My list", "Mijn lijst"),
-                            ("empty", "Nothing here (yet) for this service.", "Hier staat (nog) niets voor deze dienst."),
+        for key, en, nl in (("empty", "Nothing here (yet) for this service.", "Hier staat (nog) niets voor deze dienst."),
                             ("loading", "Loading ...", "Bezig met laden ...")):
             self.setProperty(f"svc.t.{key}", t(en, nl))
-        for cid, _kind, _n, title, _kick in ROWS:
-            self.setProperty(f"svc.title.{cid}", tr(title))
+        for row in ROWS:
+            self.setProperty(f"svc.title.{row[0]}", tr(row[5]))
         self.setProperty("svc.sub.812", t(f"the most popular on {self.name}", f"het populairst op {self.name}"))
-        if not self.getProperty("svc.kind"):
-            self.setProperty("svc.kind", "all")
-        self.load()
+        if not self.data:
+            self.load()
         if not getattr(self, "watching", False):
             self.watching = True
             threading.Thread(target=self.watch, daemon=True).start()
@@ -115,46 +106,52 @@ class Service(xbmcgui.WindowXMLDialog):
 
     # ----------------------------------------------------------------- the rows
     def load(self):
-        """(Again) all rows for All / Films / Series, each in its own thread."""
+        """All rows: a few at a time, the top rows first."""
         self.gen += 1
         self.data = {}
         self.setProperty("svc.loading", "1")
         self.clearProperty("svc.none")
         self.clearProperty("svc.firstrow")
-        for cid in ROW_IDS:
-            self.clearProperty(f"svc.has.{cid}")
-            try:
-                self.getControl(cid).reset()
-            except RuntimeError:
-                pass
         self.pending = len(ROWS)
-        for row in ROWS:
-            threading.Thread(target=self.fetch_row, args=(self.gen, self.getProperty("svc.kind") or "all", row), daemon=True).start()
+        self.queue = list(ROWS)
+        for _ in range(WORKERS):
+            threading.Thread(target=self.worker, args=(self.gen,), daemon=True).start()
 
-    def fetch(self, kind):
-        return direct.fetch(LV.format(self.pid, kind))
+    def worker(self, gen):
+        while not self.closed and gen == self.gen:
+            with self.lock:
+                if not self.queue:
+                    return
+                row = self.queue.pop(0)
+            self.fetch_row(gen, row)
 
-    def fetch_row(self, gen, kind, row):
-        cid, name, most, _title, _kick = row
+    def fetch(self, kind, extra=""):
+        return direct.fetch(LV.format(self.pid, kind, extra))
+
+    def fetch_row(self, gen, row):
+        cid, kind, extra, most = row[0], row[1], row[2], row[3]
         items = None
         try:
-            items = self.fetch(name + kind)
-            if items is None and kind == "all":           # the video add-on has no 'all' list (yet): films and series mixed
-                films, series = self.fetch(name + "movie") or [], self.fetch(name + "tv") or []
-                items = [x for pair in zip(films, series) for x in pair] + films[len(series):] + series[len(films):]
+            items = self.fetch(kind, extra)
+            if items is None and kind.endswith("all"):    # the video add-on has no list with both (yet): films and series mixed
+                base = kind[:-3]
+                films, series = self.fetch(base + "movie", extra), self.fetch(base + "tv", extra)
+                if films is not None or series is not None:
+                    films, series = films or [], series or []
+                    items = [x for pair in zip(films, series) for x in pair] + films[len(series):] + series[len(films):]
             items = [x for x in (items or []) if tmdb_of(x) or x.get("file")]
         except Exception as error:  # noqa: BLE001
-            log(f"{name}{kind}: {type(error).__name__}: {error}")
+            log(f"{kind}{extra}: {type(error).__name__}: {error}")
         if most:
             items = (items or [])[:most]
         if gen != self.gen or self.closed:
             return
         for x in items or []:
             total = props_of(x).get("lucent.total")
-            if name == "pop" and total and x.get("type") in ("movie", "tvshow"):
+            if kind in ("popmovie", "poptv") and total and x.get("type") in ("movie", "tvshow"):
                 self.totals.setdefault(x["type"], total)
         self.show_totals()
-        self.fill(cid, name, items or [])
+        self.fill(cid, kind, items or [])
         with self.lock:
             self.first_row()
             self.pending -= 1
@@ -173,7 +170,11 @@ class Service(xbmcgui.WindowXMLDialog):
                 log(f"build: {error}")
                 continue
             li.setProperty("svc.n", str(n + 1))
-            if name == "soon":
+            # OK opens the title's page (onClick); the card itself must never start playing: on Kodi 22 OK on a
+            # playable card gave "Playback failed" and closed the page (Wilfried, 6 Dec 2026)
+            li.setProperty("IsPlayable", "false")
+            li.setPath("")
+            if name.startswith("soon"):
                 li.setProperty("svc.date", nice_date(props_of(entry).get("lucent.soon.date", "")))
                 li.setProperty("svc.label", props_of(entry).get("lucent.soon.label", ""))
             out.append(li)
@@ -199,8 +200,7 @@ class Service(xbmcgui.WindowXMLDialog):
             if self.data[cid]:
                 self.row = cid
                 self.setProperty("svc.firstrow", str(cid))
-                if self.getFocusId() not in (701, 702, 703, 901, 902, 903):
-                    self.setFocusId(cid)
+                self.setFocusId(cid)
                 self.hero(cid)
                 return
 
@@ -227,20 +227,19 @@ class Service(xbmcgui.WindowXMLDialog):
         if not entry:
             return
         self.row = cid
-        self.setProperty("svc.scrolled", "" if str(cid) == self.getProperty("svc.firstrow") else "1")
         row = next(r for r in ROWS if r[0] == cid)
         try:
             n = self.getControl(cid).getSelectedPosition() + 1
         except RuntimeError:
             n = 1
-        kick = [tr(row[4], n=n, s=self.name)]
-        if row[1] == "soon":
+        kick = [tr(row[6], n=n, s=self.name)]
+        if row[1].startswith("soon"):
             date = nice_date(props_of(entry).get("lucent.soon.date", ""))
             if date:
                 kick.append(date)
         kick.append(tr(TYPES.get(entry.get("type"), ("", ""))) or "")
         resume = entry.get("resume") or {}
-        if row[1] == "continue" and resume.get("total") and resume.get("position"):
+        if row[1].startswith("continue") and resume.get("total") and resume.get("position"):
             left = int((float(resume["total"]) - float(resume["position"])) // 60)
             if left > 0:
                 kick.append(t(f"{left} min left", f"nog {left} min"))
@@ -258,10 +257,11 @@ class Service(xbmcgui.WindowXMLDialog):
             meta, after = (before + " · ") if before else "", (" · " + score) if score else ""
         else:
             meta, after = " · ".join(x for x in (before, score) if x), ""
-        values = {"kick": " · ".join(k for k in kick if k), "title": title, "meta": meta, "age": age, "after": after,
+        logo = art.get("clearlogo") or art.get("tvshow.clearlogo") or art.get("logo") or ""
+        values = {"kick": " · ".join(k for k in kick if k), "title": title, "logo": logo, "meta": meta, "age": age, "after": after,
                   "plot": entry.get("plot") or "",
                   "fan": art.get("fanart") or art.get("tvshow.fanart") or art.get("landscape") or entry.get("fanart") or "",
-                  "soon": "1" if row[1] == "soon" else ""}
+                  "soon": "1" if row[1].startswith("soon") else ""}
         for k, v in values.items():
             self.setProperty(f"svc.h.{k}", v)
 
@@ -283,24 +283,9 @@ class Service(xbmcgui.WindowXMLDialog):
 
     # ----------------------------------------------------------------- buttons
     def onClick(self, cid):
-        if cid in KIND_IDS:
-            if self.getProperty("svc.kind") != KIND_IDS[cid]:
-                self.setProperty("svc.kind", KIND_IDS[cid])
-                self.row = 0
-                self.seen = None
-                self.load()
+        if cid not in ROW_IDS:
             return
-        if cid == 902:
-            self.trailer()
-            return
-        if cid == 903:
-            if self.row:
-                xbmc.executebuiltin(f"RunScript(special://skin/scripts/info.py,lists,{self.row})")
-            return
-        if cid not in ROW_IDS and cid != 901:
-            return
-        if cid in ROW_IDS:
-            self.row = cid
+        self.row = cid
         _cid, entry = self.current()
         if not entry:
             return
@@ -312,32 +297,6 @@ class Service(xbmcgui.WindowXMLDialog):
         HOME.setProperty("nuvio.open.type", kind)
         HOME.clearProperty("nuvio.open.trakt")
         xbmc.executebuiltin("RunScript(special://skin/scripts/info.py,open,path)")
-
-    def trailer(self):
-        """The title's trailer from TMDb, played through the YouTube add-on."""
-        _cid, entry = self.current()
-        if not entry:
-            return
-        tmdb_id = tmdb_of(entry)
-        kind = "tv" if entry.get("type") in ("tvshow", "episode", "season") else "movie"
-        key = ""
-        if tmdb_id.isdigit():
-            try:
-                import info
-                lang = "nl" if NL else "en"
-                videos = info.tmdb(f"{kind}/{tmdb_id}/videos", include_video_language=f"{lang},en,null").get("results") or []
-                videos = [v for v in videos if v.get("site") == "YouTube" and v.get("key")]
-                order = ["Trailer", "Teaser", "Clip"]
-                videos.sort(key=lambda v: (order.index(v.get("type")) if v.get("type") in order else 99, not v.get("official")))
-                key = videos[0]["key"] if videos else ""
-            except Exception as error:  # noqa: BLE001
-                xbmc.log(f"[skin.lucent] service.py trailer: {error}", xbmc.LOGINFO)
-        if not key:
-            xbmcgui.Dialog().notification(self.name or "Lucent", t("No trailer found", "Geen trailer gevonden"), xbmcgui.NOTIFICATION_INFO, 3000)
-            return
-        self.close()
-        import info
-        xbmc.executebuiltin(f"PlayMedia({info.trailer_url(key, tmdb_id, kind)})")   # 3.0.24: Lucent Trailers when installed
 
     def watch(self):
         """While the pop-up is open: when a title page opened from it is left with Play, the pop-up goes away.

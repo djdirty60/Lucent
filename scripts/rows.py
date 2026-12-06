@@ -322,6 +322,18 @@ def refresh_kind(row):
     return "often" if any(direct.is_account(s) for s in sources_of(row)) else "normal"
 
 
+def sizes():
+    """{source: the most titles a row with this source wants} (rows manager 'Titles'; 0 = all -> 100)."""
+    out = {}
+    for tab in tabs():
+        for r in rows_of(tab):
+            lim = r.get("limit")
+            want = 25 if lim in ("", None) else (100 if lim == "0" else int(lim) if str(lim).isdigit() else 25)
+            for src in sources_of(r):
+                out[src] = max(out.get(src, 0), want)
+    return out
+
+
 def failed_recently(src):
     """A source that gave nothing is tried again later: after 2 minutes, then 4, 8 ... up to 30 minutes (an add-on
     without an account answers with an error every time; asking it every few seconds only fills the log)."""
@@ -580,7 +592,7 @@ class RowService:
                     break
                 if load_copy(src) is not None:
                     continue
-                direct.refresh(src, "first")
+                direct.refresh(src, "first", sizes().get(src, 0))
                 note_failure(src, load_copy(src) is not None)
                 if load_copy(src) is not None:
                     HOME.setProperty("lucent.rows.dirty", str(time.time()))  # its row shows at once
@@ -595,7 +607,7 @@ class RowService:
         try:
             changed = False
             now = time.time()
-            all_sources, fresh = [], {}
+            all_sources, fresh, want = [], {}, sizes()
             order = [STATE.get("tab") or ""] + [t for t in tabs() if t != STATE.get("tab")]   # 3.1.5: the tab you see first
             for tab in [t for t in order if t]:
                 for r in rows_of(tab):
@@ -619,7 +631,7 @@ class RowService:
                     continue                                                  # it gave nothing a moment ago
                 if old or pushed:
                     before = data.get("at") if data else None
-                    changed = direct.refresh(src, ",".join(reasons) or "old") or changed
+                    changed = direct.refresh(src, ",".join(reasons) or "old", want.get(src, 0)) or changed
                     after = load_copy(src)
                     note_failure(src, after is not None and after.get("at") != before)
                     if data is None and after is not None:

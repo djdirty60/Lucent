@@ -319,6 +319,13 @@ class Manager(xbmcgui.WindowXMLDialog):
             wd["limit"] = keys[pick]
             self.menu.save()
             M.source_page(wd)
+            for src in R.sources_of({"path": wd["path"], "sources": self.extra_of(wd)[2].get("sources") or []}):
+                if src.startswith("plugin://plugin.video.lucent/"):    # fetched again with the new number (3.1.6)
+                    xbmc.executebuiltin("ActivateWindow(busydialognocancel)")
+                    try:
+                        direct.refresh(src, "manager", R.sizes().get(src, 0))
+                    finally:
+                        xbmc.executebuiltin("Dialog.Close(busydialognocancel)")
             xbmcgui.Window(10000).setProperty("lucent.rows.dirty", str(time.time()))
             self.fill_rows()
         elif control == B_REFRESH:                      # 3.1.5: how often the row is fetched again
@@ -341,7 +348,7 @@ class Manager(xbmcgui.WindowXMLDialog):
             xbmc.executebuiltin("ActivateWindow(busydialognocancel)")
             try:
                 for src in R.sources_of({"path": wd["path"], "sources": own.get("sources") or []}):
-                    direct.refresh(src, "manager")
+                    direct.refresh(src, "manager", R.sizes().get(src, 0))
             finally:
                 xbmc.executebuiltin("Dialog.Close(busydialognocancel)")
             xbmcgui.Window(10000).setProperty("lucent.rows.dirty", str(time.time()))
