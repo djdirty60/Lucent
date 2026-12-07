@@ -100,22 +100,23 @@
             </control>
         </control>
 
-        <!-- what is found -->
+        <!-- what is found (3.1.13, #34: starts 20 px further left with its rows 20 px in, so the frame of the poster in
+             focus is no longer cut off on the left: a grouplist does not draw what lies left of its own edge) -->
         <control type="grouplist" id="9100">
-            <left>720</left><top>96</top><width>1200</width><height>984</height>
+            <left>700</left><top>96</top><width>1220</width><height>984</height>
             <orientation>vertical</orientation><itemgap>0</itemgap>
             <onleft>400</onleft><onup>noop</onup>
             <scrolltime tween="cubic" easing="out">220</scrolltime>
             <visible>String.IsEqual(Window.Property(mode),results)</visible>
             <control type="group">
-                <width>1200</width><height>394</height>
+                <width>1220</width><height>394</height>
                 <defaultcontrol>301</defaultcontrol>
                 <visible>!String.IsEmpty(Window.Property(url.movie)) + String.IsEmpty(Window.Property(empty.movie))</visible>
-                <control type="label"><left>0</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.movie)]</label></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(301).IsUpdating</visible></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(301).NumItems,0) + !Container(301).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.movie)]</label></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(301).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(301).NumItems,0) + !Container(301).IsUpdating</visible></control>
                 <control type="list" id="301">
-                    <left>-9</left><top>42</top><width>1209</width><height>340</height>
+                    <left>11</left><top>42</top><width>1209</width><height>340</height>
                     <orientation>horizontal</orientation>
                     <onup>noop</onup><ondown>noop</ondown><onleft>400</onleft>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
@@ -139,14 +140,14 @@
                 </control>
             </control>
             <control type="group">
-                <width>1200</width><height>394</height>
+                <width>1220</width><height>394</height>
                 <defaultcontrol>302</defaultcontrol>
                 <visible>!String.IsEmpty(Window.Property(url.tvshow)) + String.IsEmpty(Window.Property(empty.tvshow))</visible>
-                <control type="label"><left>0</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.tvshow)]</label></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(302).IsUpdating</visible></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(302).NumItems,0) + !Container(302).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.tvshow)]</label></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(302).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(302).NumItems,0) + !Container(302).IsUpdating</visible></control>
                 <control type="list" id="302">
-                    <left>-9</left><top>42</top><width>1209</width><height>340</height>
+                    <left>11</left><top>42</top><width>1209</width><height>340</height>
                     <orientation>horizontal</orientation>
                     <onup>noop</onup><ondown>noop</ondown><onleft>400</onleft>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
@@ -170,14 +171,14 @@
                 </control>
             </control>
             <control type="group">
-                <width>1200</width><height>290</height>
+                <width>1220</width><height>290</height>
                 <defaultcontrol>303</defaultcontrol>
                 <visible>!String.IsEmpty(Window.Property(url.people)) + String.IsEmpty(Window.Property(empty.people))</visible>
-                <control type="label"><left>0</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.people)]</label></control>
-                <control type="label"><left>0</left><top>90</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>String.IsEqual(Window.Property(wait.people),1)</visible></control>
-                <control type="label"><left>0</left><top>90</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none.people)]</label><visible>Integer.IsEqual(Container(303).NumItems,0) + String.IsEmpty(Window.Property(wait.people))</visible></control>
+                <control type="label"><left>20</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.people)]</label></control>
+                <control type="label"><left>20</left><top>90</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>String.IsEqual(Window.Property(wait.people),1)</visible></control>
+                <control type="label"><left>20</left><top>90</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none.people)]</label><visible>Integer.IsEqual(Container(303).NumItems,0) + String.IsEmpty(Window.Property(wait.people))</visible></control>
                 <control type="list" id="303">
-                    <left>-9</left><top>42</top><width>1209</width><height>240</height>
+                    <left>11</left><top>42</top><width>1209</width><height>240</height>
                     <orientation>horizontal</orientation>
                     <onup>noop</onup><ondown>noop</ondown><onleft>400</onleft>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
@@ -200,14 +201,14 @@
                 </control>
             </control>
             <control type="group">
-                <width>1200</width><height>394</height>
+                <width>1220</width><height>394</height>
                 <defaultcontrol>304</defaultcontrol>
                 <visible>!String.IsEmpty(Window.Property(url.libmovie)) + String.IsEmpty(Window.Property(empty.libmovie))</visible>
-                <control type="label"><left>0</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.libmovie)]</label></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(304).IsUpdating</visible></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(304).NumItems,0) + !Container(304).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.libmovie)]</label></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(304).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(304).NumItems,0) + !Container(304).IsUpdating</visible></control>
                 <control type="list" id="304">
-                    <left>-9</left><top>42</top><width>1209</width><height>340</height>
+                    <left>11</left><top>42</top><width>1209</width><height>340</height>
                     <orientation>horizontal</orientation>
                     <onup>noop</onup><ondown>noop</ondown><onleft>400</onleft>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
@@ -231,14 +232,14 @@
                 </control>
             </control>
             <control type="group">
-                <width>1200</width><height>394</height>
+                <width>1220</width><height>394</height>
                 <defaultcontrol>305</defaultcontrol>
                 <visible>!String.IsEmpty(Window.Property(url.libtvshow)) + String.IsEmpty(Window.Property(empty.libtvshow))</visible>
-                <control type="label"><left>0</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.libtvshow)]</label></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(305).IsUpdating</visible></control>
-                <control type="label"><left>0</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(305).NumItems,0) + !Container(305).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>0</top><width>1100</width><height>32</height><font>s56_metab</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window.Property(title.libtvshow)]</label></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(busy)]</label><visible>Container(305).IsUpdating</visible></control>
+                <control type="label"><left>20</left><top>140</top><width>1100</width><height>40</height><font>wall_meta</font><textcolor>FF9AA6B2</textcolor><label>$INFO[Window.Property(none)]</label><visible>Integer.IsEqual(Container(305).NumItems,0) + !Container(305).IsUpdating</visible></control>
                 <control type="list" id="305">
-                    <left>-9</left><top>42</top><width>1209</width><height>340</height>
+                    <left>11</left><top>42</top><width>1209</width><height>340</height>
                     <orientation>horizontal</orientation>
                     <onup>noop</onup><ondown>noop</ondown><onleft>400</onleft>
                     <scrolltime tween="cubic" easing="out">200</scrolltime>
