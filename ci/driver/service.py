@@ -15123,6 +15123,39 @@ def artmore_test():
     log("artmore: " + json.dumps(out))
 
 
+def moreinfo_test():
+    """3.1.14: 'Meer info' (5613) on the seasons page: library series and an add-on series."""
+    out = {}
+    for name, url in (("lib", "videodb://tvshows/titles/901/"), ("addon", "plugin://plugin.video.fakefen/?mode=showcase_seasons")):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
+        for _ in range(40):
+            if mon.waitForAbort(0.3) or cond("Control.IsVisible(56)"):
+                break
+        xbmc.executebuiltin("Container.SetViewMode(56)")
+        mon.waitForAbort(2)
+        xbmc.executebuiltin("SetFocus(56,1,absolute)")
+        mon.waitForAbort(2)
+        r = {"view56": cond("Control.IsVisible(56)"), "btn": cond("Control.IsVisible(5613)"),
+             "dbid": lab("Container(56).ListItem.TvShowDBID"), "path": lab("Container.FolderPath")[-50:]}
+        xbmc.executebuiltin("SetFocus(5613)")
+        mon.waitForAbort(1)
+        r["focus"] = lab("System.CurrentControlID")
+        xbmc.executebuiltin("Action(Select)")
+        t0 = time.time()
+        while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 8:
+            mon.waitForAbort(0.2)
+        mon.waitForAbort(2)
+        r["info"] = cond("Window.IsVisible(movieinformation)")
+        r["title"] = lab("ListItem.Title")
+        shot("moreinfo-" + name)
+        out[name] = r
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    log("moreinfo: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15644,6 +15677,7 @@ def main():
     safe(rows315_test)
     safe(epinfo_test)
     safe(artmore_test)
+    safe(moreinfo_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)
