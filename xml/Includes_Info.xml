@@ -60,13 +60,14 @@
         <value condition="$EXP[NuvioTab5]">FFFFFFFF</value>
         <value>00FFFFFF</value>
     </variable>
+    <!-- 3.1.14: short names on the info page (Melding, Bekeken, Lijsten): the row of buttons did not fit -->
     <variable name="NuvioAgendaBell">
         <value condition="!String.IsEmpty(Window(home).Property(nuvio.agenda.followed))">$LOCALIZE[31228]</value>
-        <value>$LOCALIZE[31227]</value>
+        <value>$LOCALIZE[31003]</value>
     </variable>
     <variable name="NuvioInfoWatched">
         <value condition="[String.IsEqual(Window(home).Property(nuvio.info.watched),1) | [String.IsEmpty(Window(home).Property(nuvio.info.watched)) + Integer.IsGreater(ListItem.PlayCount,0)]]">✓  $LOCALIZE[31116]</value>
-        <value>$LOCALIZE[31115]</value>
+        <value>$LOCALIZE[31116]</value>
     </variable>
     <!-- Similar titles on the info page: from the video add-on (TMDB recommendations) -->
     <variable name="NuvioInfoRelated">

@@ -561,7 +561,7 @@
                         <width>auto</width>
                         <height>72</height>
                         <font>s56_btn</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx><texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus><texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
-                        <label>+  $LOCALIZE[31114]</label>
+                        <label>+  $LOCALIZE[31001]</label>
                         <onclick>RunScript(special://skin/scripts/info.py,lists)</onclick>
                         <!-- 3.0.32: not for a title in the Kodi library (wish of the maker); in add-on lists it stays -->
                         <visible>String.IsEmpty(ListItem.DBID) + [[[!String.IsEmpty(ListItem.Property(trakt_id)) | !String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.UniqueID(imdb))] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + [!String.IsEmpty(ListItem.Property(trakt_show_id)) | !String.IsEmpty(ListItem.Property(tmdb_id)) | !String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.UniqueID(tmdb))]]] + System.AddonIsEnabled(plugin.video.lucent)</visible>
