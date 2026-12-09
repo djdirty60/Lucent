@@ -9,6 +9,7 @@ The same choices as Kodi's own Manage menu (which Kodi only offers from a list's
 A title the video add-on put in the library is removed through that add-on (and from your account's collection),
 otherwise it would simply come back at its next library run.
 """
+import os
 import json
 import time
 
@@ -23,6 +24,10 @@ T = {
     "saved": ("Saved", "Opgeslagen"),
     "not_saved": ("Not saved: {0}", "Niet opgeslagen: {0}"),
     "none": ("None (remove this picture)", "Geen (deze afbeelding weghalen)"),
+    "local": ("On your device", "Op je apparaat"),
+    "count": ("{0} pictures", "{0} plaatjes"),
+    "count1": ("1 picture", "1 plaatje"),
+    "refresh_all": ("Refresh the whole library", "Hele bibliotheek vernieuwen"),
     "nothing": ("No pictures found for this type", "Geen afbeeldingen gevonden voor dit soort"),
     "remove_q": ("Remove [B]{0}[/B] from the library?", "[B]{0}[/B] uit de bibliotheek halen?"),
     "removed": ("Removed from the library", "Uit de bibliotheek gehaald"),
@@ -156,6 +161,8 @@ class Item:
         if self.kind in ("movie", "tvshow", "episode") or (self.kind == "season" and self.season >= 0):
             out.append(("remove", loc(REMOVE)))
         out.append(("refresh", loc(184)))                  # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
+        if self.kind in ("movie", "tvshow"):
+            out.append(("refreshall", tr("refresh_all")))  # 3.1.17: the whole library at once (librefresh.py)
         return out
 
     def show_tmdb(self):
@@ -244,6 +251,60 @@ def tmdb_more(item, kind):
              "previewurl": "https://image.tmdb.org/t/p/w300%s" % r["file_path"]} for r in rows]
 
 
+def art_source(url):
+    """3.1.15: where a picture comes from, shown under its name in Choose art."""
+    import urllib.parse
+    u = urllib.parse.unquote(url or "").lower()
+    for host, name in (("mediux", "MediUX"), ("fanart.tv", "fanart.tv"), ("tmdb.org", "TMDb"), ("themoviedb", "TMDb"),
+                       ("tvdb", "TheTVDB"), ("imdb", "IMDb"), ("media-amazon", "IMDb")):
+        if host in u:
+            return name
+    if u.startswith(("http://", "https://", "image://http")):
+        return urllib.parse.urlparse(u.replace("image://", "", 1)).netloc
+    return tr("local") if u else ""
+
+
+SOURCE_ORDER = ["MediUX", "fanart.tv", "TMDb"]                  # 3.1.16: order of the sources in Choose art
+
+
+def pick_from(kind, title, entries, preselect):
+    """The picture list: list to the left, big preview beside it (DialogSelect with lucent.artpick)."""
+    home = xbmcgui.Window(10000)
+    home.setProperty("lucent.artpick", kind)
+    try:
+        return xbmcgui.Dialog().select(title, entries, useDetails=True, preselect=preselect)
+    finally:
+        home.clearProperty("lucent.artpick")
+
+
+CHOICES = "special://profile/addon_data/skin.lucent/artchoices.json"
+
+
+def remember_choice(item, kind, value):
+    """3.1.17: the pictures you chose yourself, by the title's file (its library number can change on a refresh).
+    librefresh.py puts them back after refreshing the whole library."""
+    if item.kind not in ("movie", "tvshow"):
+        return
+    details = next(iter((rpc(KIND[item.kind][1], dict(item.ref(), properties=["file"])) or {}).values()), {}) or {}
+    file = details.get("file") or ""
+    if not file:
+        return
+    import xbmcvfs
+    path = xbmcvfs.translatePath(CHOICES)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except Exception:  # noqa: BLE001 - not there yet
+        data = {}
+    data.setdefault(f"{item.kind}|{file}", {})[kind] = value
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+    except Exception as exc:  # noqa: BLE001
+        log(f"choices not saved: {exc}")
+
+
 def choose_art(item):
     """Type list -> pictures of that type. Back from the pictures returns to the type list, back from there to Options."""
     kinds = (rpc("VideoLibrary.GetAvailableArtTypes", {"item": item.ref()}) or {}).get("availablearttypes") or []
@@ -262,23 +323,46 @@ def choose_art(item):
         if not found:
             xbmcgui.Dialog().notification(tr("options"), tr("nothing"), xbmcgui.NOTIFICATION_INFO, 3000)
             continue
-        entries = [xbmcgui.ListItem(tr("none"))]
-        for n, art in enumerate(found, start=1):
-            li = xbmcgui.ListItem(f"{labels[pick]} {n}")
-            thumb = art.get("previewurl") or art.get("url") or ""
-            li.setArt({"thumb": thumb, "icon": thumb})
-            li.setProperty("full", art.get("url") or thumb)      # the big preview next to the list
-            entries.append(li)
-        home = xbmcgui.Window(10000)
-        home.setProperty("lucent.artpick", kind)                 # DialogSelect: list to the left, big preview beside it
-        try:
-            choice = xbmcgui.Dialog().select(labels[pick], entries, useDetails=True, preselect=1)
-        finally:
-            home.clearProperty("lucent.artpick")
-        if choice < 0:
-            continue                                             # back: to the list of picture types
-        value = None if choice == 0 else found[choice - 1].get("url")
-        return save(item, {"art": {kind: value}})
+        # 3.1.16: first the source (MediUX, fanart.tv, TMDb, ...), then its pictures; Back from the pictures returns to
+        # the sources, Back from there to the picture types. With one source the pictures come straight away.
+        groups = {}
+        for art in found:
+            groups.setdefault(art_source(art.get("url")), []).append(art)
+        names = sorted(groups, key=lambda g: (SOURCE_ORDER.index(g) if g in SOURCE_ORDER else len(SOURCE_ORDER), g))
+        src = 0
+        while True:
+            if len(names) > 1:
+                rows = []
+                for g in names:
+                    first = groups[g][0]
+                    li = xbmcgui.ListItem(g, tr("count1") if len(groups[g]) == 1 else tr("count", len(groups[g])))
+                    thumb = first.get("previewurl") or first.get("url") or ""
+                    li.setArt({"thumb": thumb, "icon": thumb})
+                    li.setProperty("full", first.get("url") or thumb)
+                    rows.append(li)
+                src = pick_from(kind, labels[pick], rows, src)
+                if src < 0:
+                    break                                        # back: to the list of picture types
+                title, pics = f"{labels[pick]} · {names[src]}", groups[names[src]]
+            else:
+                title, pics = labels[pick], found
+            entries = [xbmcgui.ListItem(tr("none"))]
+            for n, art in enumerate(pics, start=1):
+                li = xbmcgui.ListItem(f"{labels[pick]} {n}", art_source(art.get("url")))     # 3.1.15: source on line two
+                thumb = art.get("previewurl") or art.get("url") or ""
+                li.setArt({"thumb": thumb, "icon": thumb})
+                li.setProperty("full", art.get("url") or thumb)  # the big preview next to the list
+                entries.append(li)
+            choice = pick_from(kind, title, entries, 1)
+            if choice < 0:
+                if len(names) > 1:
+                    continue                                     # back: to the list of sources
+                break                                            # back: to the list of picture types
+            value = None if choice == 0 else pics[choice - 1].get("url")
+            if save(item, {"art": {kind: value}}):
+                remember_choice(item, kind, value)               # 3.1.17: kept when the whole library is refreshed
+                return True
+            return False
 
 
 def remove(item):
@@ -416,8 +500,19 @@ def run(show=False):
                     xbmc.executebuiltin("Action(ParentDir)")
                 return
             continue
+        elif key == "refreshall":
+            xbmc.executebuiltin("RunScript(special://skin/scripts/librefresh.py)")
+            return
         elif key == "refresh":
-            if item.show_mode:                              # 3.0.31: the seasons page has no info page: refresh the series itself
+            if item.kind in ("movie", "tvshow") and item.lucent():
+                # 3.1.16: a title of the video add-on's library: the add-on first writes its .nfo again (MediUX, TMDb,
+                # fanart.tv pictures), then lets Kodi refresh (refresh_title, Lucent Video 1.0.32); Kodi's own Refresh
+                # would only read the old .nfo
+                if not item.show_mode:
+                    xbmc.executebuiltin("Dialog.Close(movieinformation)")
+                log(f"refresh {item.kind} {item.dbid} via the video add-on")
+                xbmc.executebuiltin(f"RunPlugin(plugin://{LV}/?action=refresh_title&dbtype={item.kind}&dbid={item.dbid})")
+            elif item.show_mode:                              # 3.0.31: the seasons page has no info page: refresh the series itself
                 refresh_show(item)
             else:
                 xbmc.executebuiltin("SendClick(movieinformation,6)")   # the info page's own Refresh (control 6)

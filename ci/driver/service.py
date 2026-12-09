@@ -15156,6 +15156,41 @@ def moreinfo_test():
     log("moreinfo: " + json.dumps(out))
 
 
+def librefresh_test():
+    """3.1.17: refresh the whole library; an own picture choice comes back afterwards."""
+    import sys as _s
+    out = {}
+    _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
+    import librefresh as L
+    def rpc(method, params):
+        return json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}))).get("result") or {}
+    movies = rpc("VideoLibrary.GetMovies", {"properties": ["file", "art"]}).get("movies") or []
+    shows = rpc("VideoLibrary.GetTVShows", {"properties": ["file"]}).get("tvshows") or []
+    out["titles"] = len(movies) + len(shows)
+    if movies:
+        m = movies[0]
+        rpc("VideoLibrary.SetMovieDetails", {"movieid": m["movieid"], "art": {"poster": "http://example.invalid/mine.jpg"}})
+        path = xbmcvfs.translatePath(L.CHOICES)
+        import os as _os
+        _os.makedirs(_os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
+            json.dump({"movie|" + m["file"]: {"poster": "http://example.invalid/mine.jpg"}}, fh)
+    class D:
+        def yesno(self, *a, **k): return True
+        def notification(self, *a, **k): out.setdefault("notes", []).append(a[1] if len(a) > 1 else "")
+    L.xbmcgui.Dialog = D
+    t0 = time.time()
+    L.main()
+    out["secs"] = round(time.time() - t0, 1)
+    after = rpc("VideoLibrary.GetMovies", {"properties": ["file", "art"]}).get("movies") or []
+    if movies:
+        same = [a for a in after if a["file"] == movies[0]["file"]]
+        out["poster_after"] = (same[0].get("art") or {}).get("poster", "") if same else "gone"
+        out["ids"] = [movies[0]["movieid"], same[0]["movieid"] if same else None]
+    out["busy_left"] = HOME.getProperty("lucent.librefresh")
+    log("librefresh: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15678,6 +15713,7 @@ def main():
     safe(epinfo_test)
     safe(artmore_test)
     safe(moreinfo_test)
+    safe(librefresh_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)
