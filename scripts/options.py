@@ -9,6 +9,7 @@ The same choices as Kodi's own Manage menu (which Kodi only offers from a list's
 A title the video add-on put in the library is removed through that add-on (and from your account's collection),
 otherwise it would simply come back at its next library run.
 """
+import os
 import json
 import time
 
@@ -26,6 +27,7 @@ T = {
     "local": ("On your device", "Op je apparaat"),
     "count": ("{0} pictures", "{0} plaatjes"),
     "count1": ("1 picture", "1 plaatje"),
+    "refresh_all": ("Refresh the whole library", "Hele bibliotheek vernieuwen"),
     "nothing": ("No pictures found for this type", "Geen afbeeldingen gevonden voor dit soort"),
     "remove_q": ("Remove [B]{0}[/B] from the library?", "[B]{0}[/B] uit de bibliotheek halen?"),
     "removed": ("Removed from the library", "Uit de bibliotheek gehaald"),
@@ -159,6 +161,8 @@ class Item:
         if self.kind in ("movie", "tvshow", "episode") or (self.kind == "season" and self.season >= 0):
             out.append(("remove", loc(REMOVE)))
         out.append(("refresh", loc(184)))                  # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
+        if self.kind in ("movie", "tvshow"):
+            out.append(("refreshall", tr("refresh_all")))  # 3.1.17: the whole library at once (librefresh.py)
         return out
 
     def show_tmdb(self):
@@ -273,6 +277,34 @@ def pick_from(kind, title, entries, preselect):
         home.clearProperty("lucent.artpick")
 
 
+CHOICES = "special://profile/addon_data/skin.lucent/artchoices.json"
+
+
+def remember_choice(item, kind, value):
+    """3.1.17: the pictures you chose yourself, by the title's file (its library number can change on a refresh).
+    librefresh.py puts them back after refreshing the whole library."""
+    if item.kind not in ("movie", "tvshow"):
+        return
+    details = next(iter((rpc(KIND[item.kind][1], dict(item.ref(), properties=["file"])) or {}).values()), {}) or {}
+    file = details.get("file") or ""
+    if not file:
+        return
+    import xbmcvfs
+    path = xbmcvfs.translatePath(CHOICES)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except Exception:  # noqa: BLE001 - not there yet
+        data = {}
+    data.setdefault(f"{item.kind}|{file}", {})[kind] = value
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+    except Exception as exc:  # noqa: BLE001
+        log(f"choices not saved: {exc}")
+
+
 def choose_art(item):
     """Type list -> pictures of that type. Back from the pictures returns to the type list, back from there to Options."""
     kinds = (rpc("VideoLibrary.GetAvailableArtTypes", {"item": item.ref()}) or {}).get("availablearttypes") or []
@@ -327,7 +359,10 @@ def choose_art(item):
                     continue                                     # back: to the list of sources
                 break                                            # back: to the list of picture types
             value = None if choice == 0 else pics[choice - 1].get("url")
-            return save(item, {"art": {kind: value}})
+            if save(item, {"art": {kind: value}}):
+                remember_choice(item, kind, value)               # 3.1.17: kept when the whole library is refreshed
+                return True
+            return False
 
 
 def remove(item):
@@ -465,6 +500,9 @@ def run(show=False):
                     xbmc.executebuiltin("Action(ParentDir)")
                 return
             continue
+        elif key == "refreshall":
+            xbmc.executebuiltin("RunScript(special://skin/scripts/librefresh.py)")
+            return
         elif key == "refresh":
             if item.kind in ("movie", "tvshow") and item.lucent():
                 # 3.1.16: a title of the video add-on's library: the add-on first writes its .nfo again (MediUX, TMDb,

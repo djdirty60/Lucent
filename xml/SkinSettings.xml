@@ -191,6 +191,14 @@
                     <property name="sub">$LOCALIZE[31629]</property>
                     <onclick>RunScript(special://skin/scripts/kids.py)</onclick>
                 </item>
+                <!-- 3.1.17: the whole library refreshed at once -->
+                <item>
+                    <label>$LOCALIZE[31005]</label>
+                    <icon>icons/refresh.png</icon>
+                    <property name="cat">librefresh</property>
+                    <property name="sub">$LOCALIZE[31007]</property>
+                    <onclick>RunScript(special://skin/scripts/librefresh.py)</onclick>
+                </item>
                 </content>
             </control>
             <control type="image"><left>560</left><top>160</top><width>2</width><height>860</height>
@@ -201,7 +209,7 @@
             <control type="group">
                 <left>620</left>
                 <top>300</top>
-                <visible>[String.IsEqual(Container(9000).ListItem.Property(cat),setup) | String.IsEqual(Container(9000).ListItem.Property(cat),backup) | String.IsEqual(Container(9000).ListItem.Property(cat),kids)]</visible>
+                <visible>[String.IsEqual(Container(9000).ListItem.Property(cat),setup) | String.IsEqual(Container(9000).ListItem.Property(cat),backup) | String.IsEqual(Container(9000).ListItem.Property(cat),kids) | String.IsEqual(Container(9000).ListItem.Property(cat),librefresh)]</visible>
                 <control type="image"><width>1220</width><height>360</height><texture border="20" colordiffuse="card">rr20.png</texture></control>
                 <control type="image"><left>60</left><top>60</top><width>120</width><height>120</height><texture border="20" colordiffuse="glass_strong">rr20.png</texture></control>
                 <control type="image"><left>90</left><top>90</top><width>60</width><height>60</height><texture colordiffuse="lavender">$INFO[Container(9000).ListItem.Icon]</texture></control>
@@ -212,6 +220,7 @@
                     <onclick condition="String.IsEqual(Container(9000).ListItem.Property(cat),setup)">RunScript(special://skin/scripts/setup.py)</onclick>
                     <onclick condition="String.IsEqual(Container(9000).ListItem.Property(cat),backup)">RunScript(special://skin/scripts/backup.py)</onclick>
                     <onclick condition="String.IsEqual(Container(9000).ListItem.Property(cat),kids)">RunScript(special://skin/scripts/kids.py)</onclick>
+                    <onclick condition="String.IsEqual(Container(9000).ListItem.Property(cat),librefresh)">RunScript(special://skin/scripts/librefresh.py)</onclick>
                 </control>
             </control><control type="image"><left>620</left><top>254</top><width>48</width><height>5</height>
                     <texture border="2">white.png</texture><colordiffuse>focus</colordiffuse></control><control type="grouplist" id="9101">
