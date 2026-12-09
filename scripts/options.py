@@ -23,6 +23,7 @@ T = {
     "saved": ("Saved", "Opgeslagen"),
     "not_saved": ("Not saved: {0}", "Niet opgeslagen: {0}"),
     "none": ("None (remove this picture)", "Geen (deze afbeelding weghalen)"),
+    "local": ("On your device", "Op je apparaat"),
     "nothing": ("No pictures found for this type", "Geen afbeeldingen gevonden voor dit soort"),
     "remove_q": ("Remove [B]{0}[/B] from the library?", "[B]{0}[/B] uit de bibliotheek halen?"),
     "removed": ("Removed from the library", "Uit de bibliotheek gehaald"),
@@ -244,6 +245,19 @@ def tmdb_more(item, kind):
              "previewurl": "https://image.tmdb.org/t/p/w300%s" % r["file_path"]} for r in rows]
 
 
+def art_source(url):
+    """3.1.15: where a picture comes from, shown under its name in Choose art."""
+    import urllib.parse
+    u = urllib.parse.unquote(url or "").lower()
+    for host, name in (("mediux", "MediUX"), ("fanart.tv", "fanart.tv"), ("tmdb.org", "TMDb"), ("themoviedb", "TMDb"),
+                       ("tvdb", "TheTVDB"), ("imdb", "IMDb"), ("media-amazon", "IMDb")):
+        if host in u:
+            return name
+    if u.startswith(("http://", "https://", "image://http")):
+        return urllib.parse.urlparse(u.replace("image://", "", 1)).netloc
+    return tr("local") if u else ""
+
+
 def choose_art(item):
     """Type list -> pictures of that type. Back from the pictures returns to the type list, back from there to Options."""
     kinds = (rpc("VideoLibrary.GetAvailableArtTypes", {"item": item.ref()}) or {}).get("availablearttypes") or []
@@ -264,7 +278,7 @@ def choose_art(item):
             continue
         entries = [xbmcgui.ListItem(tr("none"))]
         for n, art in enumerate(found, start=1):
-            li = xbmcgui.ListItem(f"{labels[pick]} {n}")
+            li = xbmcgui.ListItem(f"{labels[pick]} {n}", art_source(art.get("url")))     # 3.1.15: source on line two
             thumb = art.get("previewurl") or art.get("url") or ""
             li.setArt({"thumb": thumb, "icon": thumb})
             li.setProperty("full", art.get("url") or thumb)      # the big preview next to the list
