@@ -62,6 +62,7 @@ def tick():
     if view == 58 and key == SEASON_KEY:
         season_focus(path)
     if path != STATE["path"] or key != STATE["key"]:
+        xbmc.log(f"[skin.lucent] viewsdbg: new folder {path} key={key} view={view} items={label('Container.NumItems')}", xbmc.LOGINFO)
         if not int(label("Container.NumItems") or 0):
             return                                            # #44: not filled yet, so its kind is not known yet
         # a new folder: bring the view chosen for this kind, once
@@ -87,6 +88,8 @@ def tick():
         restore(view)
     elif view and now - STATE["since"] > 1.0:
         remember(path)
+    if view != STATE["view"]:
+        xbmc.log(f"[skin.lucent] viewsdbg: key={key} view={view} state={STATE['view']} applied={STATE['applied']} since={now-STATE['since']:.1f} idle={label('System.IdleTime(1)')}", xbmc.LOGINFO)
     if view and view != STATE["view"]:
         if STATE["applied"] and view == STATE["applied"] and now < STATE["until"]:
             STATE["view"] = view                              # our own change
