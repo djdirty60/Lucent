@@ -15194,6 +15194,10 @@ def librefresh_test():
 def viewstick_test():
     """3.1.18: a view chosen with the side menu's view button (2) stays for Movies and Series."""
     out = {}
+    for _ in range(30):                                        # wait out the first-start questions
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        if mon.waitForAbort(1):
+            return
     def vis():
         for v in (56, 58, 51, 52, 57, 55, 53, 50, 71, 73, 74, 75, 76, 77, 78, 79, 80, 86, 87):
             if cond(f"Control.IsVisible({v})"):
@@ -15206,6 +15210,8 @@ def viewstick_test():
         xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
         mon.waitForAbort(5)
         r["start"] = vis(); r["saved0"] = lab(f"Skin.String({key})")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        r["modal"] = cond("System.HasActiveModalDialog")
         xbmc.executebuiltin("SetFocus(2)")
         mon.waitForAbort(1)
         r["focus"] = lab("System.CurrentControlID")
