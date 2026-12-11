@@ -1833,6 +1833,38 @@ def film_is_out(item):
     return year.isdigit() and int(year) < today.year
 
 
+def load_set():
+    """3.1.19: a collection (set): the Details tab shows its films, years, total running time, genres and directors
+    (Kodi gives a set none of the fields the tab shows for a film)."""
+    for key in ("count", "years", "runtime", "genre", "director", "studio"):
+        HOME.clearProperty(f"nuvio.info.set.{key}")
+    if xbmc.getInfoLabel("ListItem.DBType") != "set" or not xbmc.getInfoLabel("ListItem.DBID").isdigit():
+        return
+    request = {"jsonrpc": "2.0", "id": 1, "method": "VideoLibrary.GetMovieSetDetails",
+               "params": {"setid": int(xbmc.getInfoLabel("ListItem.DBID")),
+                          "movies": {"properties": ["year", "runtime", "genre", "director", "studio"]}}}
+    movies = ((json.loads(xbmc.executeJSONRPC(json.dumps(request))).get("result") or {}).get("setdetails") or {}).get("movies") or []
+    if not movies:
+        return
+    years = sorted(m["year"] for m in movies if m.get("year"))
+    minutes = sum(int(m.get("runtime") or 0) for m in movies) // 60
+
+    def most(field, n=3):
+        count = {}
+        for m in movies:
+            for v in m.get(field) or []:
+                count[v] = count.get(v, 0) + 1
+        return " / ".join(sorted(count, key=lambda v: -count[v])[:n])
+    HOME.setProperty("nuvio.info.set.count", str(len(movies)))
+    if years:
+        HOME.setProperty("nuvio.info.set.years", str(years[0]) if years[0] == years[-1] else f"{years[0]} – {years[-1]}")
+    if minutes:
+        HOME.setProperty("nuvio.info.set.runtime", f"{minutes // 60} u {minutes % 60} min" if _NL else f"{minutes // 60} h {minutes % 60} min")
+    HOME.setProperty("nuvio.info.set.genre", most("genre"))
+    HOME.setProperty("nuvio.info.set.director", most("director", 4))
+    HOME.setProperty("nuvio.info.set.studio", most("studio", 2))
+
+
 def load():
     # 2.1.20: the bell (follow in the calendar) is set here too, in a thread next to the rest - before this the info
     # page started a second Python script for it (agenda.py,state)
@@ -1858,6 +1890,7 @@ def load():
             log(f"{name} failed: " + traceback.format_exc().replace("\n", " | "))
 
     step("logos", load_logos)
+    step("set", load_set)
     step("identity", remember_identity, item)
     if not tmdb_key() and not HOME.getProperty("nuvio.tmdb.warned"):
         HOME.setProperty("nuvio.tmdb.warned", "1")   # once per Kodi session

@@ -101,7 +101,7 @@ def tick():
         # 3.1.18: only when it came from the view button of the side menu (2, it sets lucent.view.picked). Any key counted before: after
         # Choose art on the info page Kodi reloads the list and sometimes shows it as List (50); the Back press you
         # made just then made that "your choice", and the list stayed List until you picked Posters again.
-        pressed = bool(label("Window(home).Property(lucent.view.picked)")) or cond("Control.HasFocus(2)")
+        pressed = bool(label("Window(home).Property(lucent.view.picked)"))
         if pressed:
             xbmc.executebuiltin("ClearProperty(lucent.view.picked,home)")
             xbmc.executebuiltin(f"Skin.SetString({key},{view})")
