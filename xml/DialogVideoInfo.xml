@@ -806,7 +806,7 @@
                         <control type="group"><left>9</left><top>9</top>
                             
                             <control type="image"><width>200</width><height>240</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
-                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Art(thumb)]</texture></control>
+                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$VAR[InfoCastTile]</texture></control>
                             <control type="label"><left>0</left><top>254</top><width>200</width><height>30</height><font>info_cast</font><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
                             <control type="label"><left>0</left><top>286</top><width>200</width><height>26</height><font>info_role</font><textcolor>FF9AA6B2</textcolor><label>$INFO[ListItem.Label2]</label></control>
                         </control>
@@ -815,7 +815,7 @@
                         <control type="group"><left>9</left><top>9</top>
                             <control type="image"><left>-9</left><top>-9</top><width>218</width><height>258</height><texture border="24">pst51_outline.png</texture><visible>Control.HasFocus(50)</visible></control>
                             <control type="image"><width>200</width><height>240</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
-                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$INFO[ListItem.Art(thumb)]</texture></control>
+                            <control type="image"><width>200</width><height>240</height><aspectratio scalediffuse="false" aligny="top">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultActor.png" background="true">$VAR[InfoCastTile]</texture></control>
                             <control type="label"><left>0</left><top>254</top><width>200</width><height>30</height><font>info_cast</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
                             <control type="label"><left>0</left><top>286</top><width>200</width><height>26</height><font>info_role</font><textcolor>FF9AA6B2</textcolor><label>$INFO[ListItem.Label2]</label></control>
                         </control>
@@ -1667,12 +1667,12 @@
                     <control type="textbox">
                         <left>0</left><top>0</top><width>820</width><height>300</height>
                         <font>pst51_plot</font><textcolor>FFDCE2E7</textcolor>
-                        <label>$INFO[ListItem.Genre,[COLOR FF9AA6B2]$LOCALIZE[515]:[/COLOR]  ,[CR]]$INFO[ListItem.Premiered,[COLOR FF9AA6B2]$LOCALIZE[31995]:[/COLOR]  ,[CR]]$INFO[ListItem.Country,[COLOR FF9AA6B2]$LOCALIZE[574]:[/COLOR]  ,[CR]]$INFO[ListItem.Status,[COLOR FF9AA6B2]$LOCALIZE[126]:[/COLOR]  ,[CR]]$INFO[Window(home).Property(nuvio.info.next),[COLOR FF9AA6B2]$LOCALIZE[31996]:[/COLOR]  ,]</label>
+                        <label>$INFO[ListItem.Genre,[COLOR FF9AA6B2]$LOCALIZE[515]:[/COLOR]  ,[CR]]$INFO[ListItem.Premiered,[COLOR FF9AA6B2]$LOCALIZE[31995]:[/COLOR]  ,[CR]]$INFO[ListItem.Country,[COLOR FF9AA6B2]$LOCALIZE[574]:[/COLOR]  ,[CR]]$INFO[ListItem.Status,[COLOR FF9AA6B2]$LOCALIZE[126]:[/COLOR]  ,[CR]]$INFO[Window(home).Property(nuvio.info.next),[COLOR FF9AA6B2]$LOCALIZE[31996]:[/COLOR]  ,]$INFO[Window(home).Property(nuvio.info.set.count),[COLOR FF9AA6B2]$LOCALIZE[31008]:[/COLOR]  ,[CR]]$INFO[Window(home).Property(nuvio.info.set.years),[COLOR FF9AA6B2]$LOCALIZE[31010]:[/COLOR]  ,[CR]]$INFO[Window(home).Property(nuvio.info.set.runtime),[COLOR FF9AA6B2]$LOCALIZE[2050]:[/COLOR]  ,[CR]]$INFO[Window(home).Property(nuvio.info.set.genre),[COLOR FF9AA6B2]$LOCALIZE[515]:[/COLOR]  ,[CR]]</label>
                     </control>
                     <control type="textbox">
                         <left>880</left><top>0</top><width>820</width><height>300</height>
                         <font>pst51_plot</font><textcolor>FFDCE2E7</textcolor>
-                        <label>$INFO[ListItem.Director,[COLOR FF9AA6B2]$LOCALIZE[20339]:[/COLOR]  ,[CR]]$INFO[ListItem.Writer,[COLOR FF9AA6B2]$LOCALIZE[20417]:[/COLOR]  ,[CR]]$INFO[ListItem.Studio,[COLOR FF9AA6B2]$LOCALIZE[572]:[/COLOR]  ,[CR]]$INFO[ListItem.Duration,[COLOR FF9AA6B2]$LOCALIZE[180]:[/COLOR]  , min[CR]]$INFO[ListItem.OriginalTitle,[COLOR FF9AA6B2]$LOCALIZE[20376]:[/COLOR]  ,]</label>
+                        <label>$INFO[ListItem.Director,[COLOR FF9AA6B2]$LOCALIZE[20339]:[/COLOR]  ,[CR]]$INFO[ListItem.Writer,[COLOR FF9AA6B2]$LOCALIZE[20417]:[/COLOR]  ,[CR]]$INFO[ListItem.Studio,[COLOR FF9AA6B2]$LOCALIZE[572]:[/COLOR]  ,[CR]]$INFO[ListItem.Duration,[COLOR FF9AA6B2]$LOCALIZE[180]:[/COLOR]  , min[CR]]$INFO[ListItem.OriginalTitle,[COLOR FF9AA6B2]$LOCALIZE[20376]:[/COLOR]  ,]$INFO[Window(home).Property(nuvio.info.set.director),[COLOR FF9AA6B2]$LOCALIZE[20339]:[/COLOR]  ,[CR]]$INFO[Window(home).Property(nuvio.info.set.studio),[COLOR FF9AA6B2]$LOCALIZE[572]:[/COLOR]  ,[CR]]</label>
                     </control>
                 </control>
             </control>

@@ -8,7 +8,13 @@
     <expression name="NuvioTab4">String.IsEqual(Window(home).Property(nuvio.info.tab),4) | [String.IsEmpty(Window(home).Property(nuvio.info.tab)) + ![Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] + !$EXP[NuvioHasRelated] + !Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + Integer.IsGreater(Window(home).Property(nuvio.info.rev.count),0)]</expression>
     <!-- 3.0.35: Details -->
     <expression name="NuvioTab5">String.IsEqual(Window(home).Property(nuvio.info.tab),5) | [String.IsEmpty(Window(home).Property(nuvio.info.tab)) + ![Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] + !$EXP[NuvioHasRelated] + !Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + !Integer.IsGreater(Window(home).Property(nuvio.info.rev.count),0)]</expression>
+    <!-- 3.1.19: on a collection the first tab holds its films: name it Collectie and show their posters -->
+    <variable name="InfoCastTile">
+        <value condition="String.IsEqual(Window(home).Property(lucent.page.dbtype),set)">$INFO[ListItem.Art(poster)]</value>
+        <value>$INFO[ListItem.Art(thumb)]</value>
+    </variable>
     <variable name="NuvioTabLabel1">
+        <value condition="String.IsEqual(Window(home).Property(lucent.page.dbtype),set)">$LOCALIZE[31035]</value>
         <value>$LOCALIZE[31111]</value>
     </variable>
     <variable name="NuvioTabLabel2">

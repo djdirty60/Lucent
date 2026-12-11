@@ -15309,6 +15309,41 @@ def sidemenu_test():
     log("sidemenu: " + json.dumps(out))
 
 
+def setinfo_test():
+    """3.1.19: info page of a collection: tab 'Collectie', film posters, details filled."""
+    out = {}
+    for _ in range(30):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        if mon.waitForAbort(1):
+            return
+    def rpc(method, params):
+        return json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}))).get("result") or {}
+    movies = rpc("VideoLibrary.GetMovies", {"properties": ["title"]}).get("movies") or []
+    for m in movies[:3]:
+        rpc("VideoLibrary.SetMovieDetails", {"movieid": m["movieid"], "set": "Test Collection",
+                                            "art": {"poster": "special://skin/media/icons/movies.png"}})
+    sets = rpc("VideoLibrary.GetMovieSets", {}).get("sets") or []
+    out["sets"] = len(sets)
+    if sets:
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/sets/,return)")
+        mon.waitForAbort(5)
+        xbmc.executebuiltin("Action(Info)")
+        mon.waitForAbort(6)
+        out["page"] = [cond("Window.IsVisible(movieinformation)"), lab("ListItem.DBType"), lab("Window(home).Property(lucent.page.dbtype)")]
+        out["tab1"] = lab("Control.GetLabel(6001)")
+        out["props"] = {k: lab("Window(home).Property(nuvio.info.set.%s)" % k) for k in ("count", "years", "runtime", "genre", "director")}
+        xbmc.executebuiltin("SetFocus(6001)")
+        mon.waitForAbort(1.5)
+        shot("setinfo-tab1")
+        xbmc.executebuiltin("SetFocus(6005)")
+        mon.waitForAbort(1.5)
+        shot("setinfo-details")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    log("setinfo: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15835,6 +15870,7 @@ def main():
     safe(viewstick_test)
     safe(viewkeep_test)
     safe(sidemenu_test)
+    safe(setinfo_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)
