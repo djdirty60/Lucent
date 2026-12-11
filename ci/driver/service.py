@@ -15327,6 +15327,12 @@ def setinfo_test():
     if sets:
         xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/sets/,return)")
         mon.waitForAbort(5)
+        for _ in range(4):
+            if lab("ListItem.DBType") == "set":
+                break
+            xbmc.executebuiltin("Action(Down)")
+            mon.waitForAbort(1)
+        out["item"] = [lab("ListItem.DBType"), lab("ListItem.Label"), lab("Container.FolderPath")]
         xbmc.executebuiltin("Action(Info)")
         mon.waitForAbort(6)
         out["page"] = [cond("Window.IsVisible(movieinformation)"), lab("ListItem.DBType"), lab("Window(home).Property(lucent.page.dbtype)")]
