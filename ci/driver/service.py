@@ -15249,6 +15249,10 @@ def viewkeep_test():
         xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m}))
     k = "lucent.view.videos.tvshows"
     xbmc.executebuiltin("Skin.Reset(%s)" % k)
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")   # warm up: a first folder
+    mon.waitForAbort(6)
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(3)
     xbmc.executebuiltin("ActivateWindow(Videos,videodb://tvshows/titles/,return)")
     mon.waitForAbort(5)
     out["start"] = vis()
@@ -15256,6 +15260,7 @@ def viewkeep_test():
     mon.waitForAbort(1)
     key_("Input.Select")
     mon.waitForAbort(0.3)
+    out["prop"] = lab("Window(home).Property(lucent.view.picked)")
     key_("Input.Right")                                        # straight back to the list, before the skin looks
     mon.waitForAbort(3)
     out["picked"] = vis(); out["saved_pick"] = lab("Skin.String(%s)" % k)
