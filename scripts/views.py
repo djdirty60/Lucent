@@ -109,8 +109,8 @@ def tick():
             return
         saved = (label(f"Skin.String({key})") or "58") if key == SEASON_KEY else label(f"Skin.String({key})")
         recent = [t for t in STATE.get("reverts") or [] if now - t < 10]
-        if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window] and len(recent) < 3:
-            STATE["reverts"] = recent + [now]                    # 3.1.18: at most 3 times in 10 s (was 3 per folder)
+        if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window] and len(recent) < 5:
+            STATE["reverts"] = recent + [now]                    # 3.1.18: at most 5 times in 10 s (was 3 per folder)
             xbmc.executebuiltin(f"Container.SetViewMode({saved})")
             STATE.update(applied=int(saved), until=now + 2.0)
             xbmc.log(f"[skin.lucent] views: Kodi set {view} by itself, back to {saved}", xbmc.LOGINFO)

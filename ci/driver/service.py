@@ -15275,6 +15275,40 @@ def viewkeep_test():
     log("viewkeep: " + json.dumps(out))
 
 
+def sidemenu_test():
+    """3.1.19: side menu rows with their icon inside: walk down and up, take pictures at the bottom."""
+    out = {}
+    for _ in range(30):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        if mon.waitForAbort(1):
+            return
+    def key_(m):
+        xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m}))
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+    mon.waitForAbort(6)
+    xbmc.executebuiltin("SetFocus(9050)")
+    mon.waitForAbort(1.5)
+    shot("sidemenu-top")
+    seq = [lab("System.CurrentControlID")]
+    for _ in range(22):
+        key_("Input.Down")
+        mon.waitForAbort(0.5)
+        seq.append(lab("System.CurrentControlID"))
+    shot("sidemenu-bottom")
+    up = []
+    for _ in range(22):
+        key_("Input.Up")
+        mon.waitForAbort(0.4)
+        up.append(lab("System.CurrentControlID"))
+    out["down"] = seq; out["up"] = up
+    key_("Input.Back")
+    mon.waitForAbort(1.5)
+    out["after_back"] = [lab("System.CurrentControlID"), lab("System.CurrentWindow")]
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    log("sidemenu: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15800,6 +15834,7 @@ def main():
     safe(librefresh_test)
     safe(viewstick_test)
     safe(viewkeep_test)
+    safe(sidemenu_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)
