@@ -15233,6 +15233,43 @@ def viewstick_test():
     log("viewstick: " + json.dumps(out))
 
 
+def viewkeep_test():
+    """3.1.18: the view button saves your pick; Kodi setting List by itself while you press keys is undone."""
+    out = {}
+    for _ in range(30):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        if mon.waitForAbort(1):
+            return
+    def vis():
+        for v in (56, 58, 51, 52, 57, 55, 53, 50, 71, 73, 74, 75, 76, 77, 78, 79, 80, 86, 87):
+            if cond(f"Control.IsVisible({v})"):
+                return v
+        return 0
+    def key_(m):
+        xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m}))
+    k = "lucent.view.videos.tvshows"
+    xbmc.executebuiltin("Skin.Reset(%s)" % k)
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://tvshows/titles/,return)")
+    mon.waitForAbort(5)
+    out["start"] = vis()
+    xbmc.executebuiltin("SetFocus(2)")
+    mon.waitForAbort(1)
+    key_("Input.Select")
+    mon.waitForAbort(0.3)
+    key_("Input.Right")                                        # straight back to the list, before the skin looks
+    mon.waitForAbort(3)
+    out["picked"] = vis(); out["saved_pick"] = lab("Skin.String(%s)" % k)
+    for n in range(4):                                         # Kodi shows List by itself while you press keys
+        xbmc.executebuiltin("Container.SetViewMode(50)")
+        key_("Input.Down")
+        mon.waitForAbort(3)
+        out["round%d" % n] = [vis(), lab("Skin.String(%s)" % k)]
+    shot("viewkeep")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    log("viewkeep: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15757,6 +15794,7 @@ def main():
     safe(moreinfo_test)
     safe(librefresh_test)
     safe(viewstick_test)
+    safe(viewkeep_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)

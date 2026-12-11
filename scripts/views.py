@@ -62,10 +62,10 @@ def tick():
     if view == 58 and key == SEASON_KEY:
         season_focus(path)
     if path != STATE["path"] or key != STATE["key"]:
-        xbmc.log(f"[skin.lucent] viewsdbg: new folder {path} key={key} view={view} items={label('Container.NumItems')}", xbmc.LOGINFO)
         if not int(label("Container.NumItems") or 0):
             return                                            # #44: not filled yet, so its kind is not known yet
         # a new folder: bring the view chosen for this kind, once
+        xbmc.executebuiltin("ClearProperty(lucent.view.picked,home)")   # 3.1.18: a pick counts for its own folder only
         STATE.update(path=path, key=key, since=now, view=view, applied=0, until=0.0, again=0, wait="",
                      restore=POSITIONS.get(path) if opened else None)
         saved = (label(f"Skin.String({key})") or "58") if key == SEASON_KEY else label(f"Skin.String({key})")
@@ -88,8 +88,6 @@ def tick():
         restore(view)
     elif view and now - STATE["since"] > 1.0:
         remember(path)
-    if view != STATE["view"]:
-        xbmc.log(f"[skin.lucent] viewsdbg: key={key} view={view} state={STATE['view']} applied={STATE['applied']} since={now-STATE['since']:.1f} idle={label('System.IdleTime(1)')}", xbmc.LOGINFO)
     if view and view != STATE["view"]:
         if STATE["applied"] and view == STATE["applied"] and now < STATE["until"]:
             STATE["view"] = view                              # our own change
@@ -100,14 +98,19 @@ def tick():
         # 3.0.24: only a view you picked yourself is remembered: a key press after the folder opened. Kodi itself
         # sometimes sets its own view again on a slow add-on list (it loads in steps or refreshes); that was saved as
         # "your choice" and your view became List (50) again. Then bring the remembered view back instead.
-        pressed = not cond(f"System.IdleTime({max(1, int(now - STATE['since']))})")
+        # 3.1.18: only when it came from the view button of the side menu (2, it sets lucent.view.picked). Any key counted before: after
+        # Choose art on the info page Kodi reloads the list and sometimes shows it as List (50); the Back press you
+        # made just then made that "your choice", and the list stayed List until you picked Posters again.
+        pressed = bool(label("Window(home).Property(lucent.view.picked)")) or cond("Control.HasFocus(2)")
         if pressed:
+            xbmc.executebuiltin("ClearProperty(lucent.view.picked,home)")
             xbmc.executebuiltin(f"Skin.SetString({key},{view})")
             xbmc.log(f"[skin.lucent] views: {key} = {view}", xbmc.LOGINFO)
             return
         saved = (label(f"Skin.String({key})") or "58") if key == SEASON_KEY else label(f"Skin.String({key})")
-        if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window] and STATE.get("again", 0) < 3:
-            STATE["again"] = STATE.get("again", 0) + 1
+        recent = [t for t in STATE.get("reverts") or [] if now - t < 10]
+        if saved.isdigit() and int(saved) != view and int(saved) in WINDOWS[window] and len(recent) < 3:
+            STATE["reverts"] = recent + [now]                    # 3.1.18: at most 3 times in 10 s (was 3 per folder)
             xbmc.executebuiltin(f"Container.SetViewMode({saved})")
             STATE.update(applied=int(saved), until=now + 2.0)
             xbmc.log(f"[skin.lucent] views: Kodi set {view} by itself, back to {saved}", xbmc.LOGINFO)
