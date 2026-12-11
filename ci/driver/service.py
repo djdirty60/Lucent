@@ -15327,13 +15327,18 @@ def setinfo_test():
     if sets:
         xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/sets/,return)")
         mon.waitForAbort(5)
+        for v in (50, 51, 52, 53, 55, 56, 57, 71, 73):
+            if cond("Control.IsVisible(%d)" % v):
+                xbmc.executebuiltin("SetFocus(%d,1,absolute)" % v)
+                break
+        mon.waitForAbort(1.5)
         for _ in range(4):
             if lab("ListItem.DBType") == "set":
                 break
-            xbmc.executebuiltin("Action(Down)")
+            xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Input.Down"}))
             mon.waitForAbort(1)
         out["item"] = [lab("ListItem.DBType"), lab("ListItem.Label"), lab("Container.FolderPath")]
-        xbmc.executebuiltin("Action(Info)")
+        xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Input.Info"}))
         mon.waitForAbort(6)
         out["page"] = [cond("Window.IsVisible(movieinformation)"), lab("ListItem.DBType"), lab("Window(home).Property(lucent.page.dbtype)")]
         out["tab1"] = lab("Control.GetLabel(6001)")
