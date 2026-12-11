@@ -15191,6 +15191,39 @@ def librefresh_test():
     log("librefresh: " + json.dumps(out))
 
 
+def viewstick_test():
+    """3.1.18: a view chosen with the side menu's view button (2) stays for Movies and Series."""
+    out = {}
+    def vis():
+        for v in (56, 58, 51, 52, 57, 55, 53, 50, 71, 73, 74, 75, 76, 77, 78, 79, 80, 86, 87):
+            if cond(f"Control.IsVisible({v})"):
+                return v
+        return 0
+    for name, url, key in (("movies", "videodb://movies/titles/", "lucent.view.videos.movies"),
+                           ("tvshows", "videodb://tvshows/titles/", "lucent.view.videos.tvshows")):
+        r = {}
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
+        mon.waitForAbort(5)
+        r["start"] = vis(); r["saved0"] = lab(f"Skin.String({key})")
+        xbmc.executebuiltin("SetFocus(2)")
+        mon.waitForAbort(1)
+        r["focus"] = lab("System.CurrentControlID")
+        xbmc.executebuiltin("Action(Select)")
+        mon.waitForAbort(3)
+        r["after_click"] = vis(); r["saved1"] = lab(f"Skin.String({key})")
+        xbmc.executebuiltin("ActivateWindow(home)")
+        mon.waitForAbort(3)
+        xbmc.executebuiltin(f"ActivateWindow(Videos,{url},return)")
+        mon.waitForAbort(6)
+        r["reopen"] = vis(); r["saved2"] = lab(f"Skin.String({key})")
+        shot("viewstick-" + name)
+        out[name] = r
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    log("viewstick: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15714,6 +15747,7 @@ def main():
     safe(artmore_test)
     safe(moreinfo_test)
     safe(librefresh_test)
+    safe(viewstick_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)
