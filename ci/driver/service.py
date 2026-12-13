@@ -15356,37 +15356,35 @@ def setinfo_test():
 
 
 def advisory_test():
-    """3.1.21: IMDb parents guide answers; a film with an IMDb number shows the advisory at the top left."""
+    """3.1.21: a film with a known Kijkwijzer shows the red bar at the top left; gone during a pause, back after."""
     out = {}
-    import sys as _s
-    _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
-    import advisory as A
-    for tt in ("tt0137523", "tt1375666"):
-        try:
-            out[tt] = A.guide(tt)
-        except Exception as exc:  # noqa: BLE001
-            out[tt] = repr(exc)[:200]
+    import os as _os
+    path = xbmcvfs.translatePath("special://profile/addon_data/skin.lucent/advisory.json")
+    _os.makedirs(_os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as fh:
+        json.dump({"movie:550": {"guide": ["12", ["Geweld", "Angst", "Grof taalgebruik", "Drugs/alcohol"]], "at": time.time()}}, fh)
     li = xbmcgui.ListItem("Test film")
     tag = li.getVideoInfoTag()
-    tag.setMediaType("movie"); tag.setTitle("Test film"); tag.setIMDBNumber("tt0137523")
+    tag.setMediaType("movie"); tag.setTitle("Test film"); tag.setUniqueIDs({"tmdb": "550"}, "tmdb")
     xbmc.Player().play("/tmp/ci/test.mkv", li)
     for _ in range(40):
         if mon.waitForAbort(0.5) or HOME.getProperty("lucent.advisory.show"):
             break
     mon.waitForAbort(1.5)
-    out["props"] = {k: HOME.getProperty("lucent.advisory." + k) for k in ("show", "count", "1", "2", "3")}
-    out["imdb_seen"] = lab("VideoPlayer.IMDBNumber")
+    out["props"] = {k: HOME.getProperty("lucent.advisory." + k) for k in ("show", "count", "1", "2", "5")}
+    out["tmdb_seen"] = lab("VideoPlayer.UniqueID(tmdb)")
     shot("advisory")
-    xbmc.executebuiltin("PlayerControl(Play)")                 # pause
+    xbmc.executebuiltin("PlayerControl(Play)")
     mon.waitForAbort(2)
     out["paused_show"] = HOME.getProperty("lucent.advisory.show")
-    xbmc.executebuiltin("PlayerControl(Play)")                 # go on
+    xbmc.executebuiltin("PlayerControl(Play)")
     mon.waitForAbort(2)
     out["resumed_show"] = HOME.getProperty("lucent.advisory.show")
+    mon.waitForAbort(13)
+    out["after_12s"] = HOME.getProperty("lucent.advisory.show")
     xbmc.Player().stop()
     mon.waitForAbort(2)
     log("advisory: " + json.dumps(out))
-
 
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
