@@ -156,8 +156,7 @@ class Watcher(xbmc.Player):
 
     def wanted(self):
         return (not xbmc.getCondVisibility("Skin.HasSetting(lucent.advisory.off)") and self.isPlayingVideo()
-                and xbmc.getInfoLabel("VideoPlayer.Content") in ("movies", "episodes", "")
-                and not xbmc.getCondVisibility("VideoPlayer.HasEpg | Pvr.IsPlayingTv"))
+                and not xbmc.getCondVisibility("VideoPlayer.Content(musicvideos) | VideoPlayer.HasEpg | Pvr.IsPlayingTv"))
 
     def onAVStarted(self):  # noqa: N802 - Kodi callback name
         self.lines = []
