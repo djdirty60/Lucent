@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-    <visible>![Window.IsActive(videoosd) | Window.IsActive(fullscreeninfo)] + [Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching + !$EXP[LucentPauseClean]] | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric)] + !Window.IsActive(sliderdialog) + !Window.IsActive(subtitlesearch) + !Window.IsActive(Lucent_Subtitles.xml) + !System.HasActiveModalDialog + Window.IsActive(fullscreenvideo)</visible>
+    <visible>![Window.IsActive(videoosd) | Window.IsActive(fullscreeninfo)] + [[Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching + !$EXP[LucentPauseClean]] | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric)] | !String.IsEmpty(Window(home).Property(lucent.advisory.show))] + !Window.IsActive(sliderdialog) + !Window.IsActive(subtitlesearch) + !Window.IsActive(Lucent_Subtitles.xml) + !System.HasActiveModalDialog + Window.IsActive(fullscreenvideo)</visible>
     <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
     <controls>
+        <!-- 3.1.21: the seek bar and pause screen as before; this dialog now also opens for the content advisory -->
+        <control type="group">
+            <visible>[Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching + !$EXP[LucentPauseClean]] | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric)]</visible>
         <control type="image">
             <left>0</left>
             <top>560</top>
@@ -225,6 +228,26 @@
                 </control>
                 </control>
             </control>
+        </control>
+            </control>
+        <!-- 3.1.21: content advisory (scripts/advisory.py): red bar with the Kijkwijzer age and its descriptors, 12 s after
+             the start of a film or episode and after a pause. It lives in this dialog (Kodi shows it by its condition
+             above, without taking the remote); in VideoFullScreen.xml controls with a condition were not drawn. -->
+        <control type="group">
+            <visible>!String.IsEmpty(Window(home).Property(lucent.advisory.show)) + !Player.Paused</visible>
+            <animation effect="fade" start="0" end="100" time="400">Visible</animation><animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+            <control type="image"><left>96</left><top>84</top><width>6</width><height>40</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),1)</visible></control>
+            <control type="image"><left>96</left><top>84</top><width>6</width><height>88</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),2)</visible></control>
+            <control type="image"><left>96</left><top>84</top><width>6</width><height>136</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),3)</visible></control>
+            <control type="image"><left>96</left><top>84</top><width>6</width><height>184</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),4)</visible></control>
+            <control type="image"><left>96</left><top>84</top><width>6</width><height>232</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),5)</visible></control>
+            <control type="image"><left>96</left><top>84</top><width>6</width><height>280</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),6)</visible></control>
+            <control type="label"><left>126</left><top>80</top><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.1)]</label></control>
+            <control type="label"><left>126</left><top>128</top><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.2)]</label></control>
+            <control type="label"><left>126</left><top>176</top><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.3)]</label></control>
+            <control type="label"><left>126</left><top>224</top><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.4)]</label></control>
+            <control type="label"><left>126</left><top>272</top><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.5)]</label></control>
+            <control type="label"><left>126</left><top>320</top><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.6)]</label></control>
         </control>
     </controls>
 </window>
