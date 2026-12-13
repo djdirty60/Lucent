@@ -72,8 +72,7 @@
             <width>1000</width>
             <height>320</height>
             <visible>!String.IsEmpty(Window(home).Property(lucent.advisory.show)) + !Window.IsVisible(videoosd) + !Player.Paused</visible>
-            <animation effect="fade" start="0" end="100" time="400">Visible</animation>
-            <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+
                 <control type="image"><left>0</left><top>4</top><width>6</width><height>40</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),1)</visible></control>
                 <control type="image"><left>0</left><top>4</top><width>6</width><height>88</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),2)</visible></control>
                 <control type="image"><left>0</left><top>4</top><width>6</width><height>136</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),3)</visible></control>
@@ -94,5 +93,6 @@
                     <control type="label"><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.6)]</label><visible>!String.IsEmpty(Window(home).Property(lucent.advisory.6))</visible></control>
             </control>
         </control>
-    </controls>
+    <control type="label" id="4998"><left>96</left><top>500</top><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><label>PROBE $INFO[Window(home).Property(lucent.advisory.2)] / $INFO[Window(home).Property(lucent.advisory.show)]</label></control>
+</controls>
 </window>
