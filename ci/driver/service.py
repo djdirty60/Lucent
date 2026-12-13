@@ -15385,7 +15385,7 @@ def advisory_test():
     xbmc.executebuiltin("Dialog.Close(all,true)")
     mon.waitForAbort(1)
     out["fullscreen"] = cond("Window.IsVisible(fullscreenvideo)")
-    out["vis"] = {"group": cond("Control.IsVisible(4901)"), "osd": cond("Window.IsVisible(videoosd)"), "paused": cond("Player.Paused"),
+    out["vis"] = { "osd": cond("Window.IsVisible(videoosd)"), "paused": cond("Player.Paused"),
                   "prop": cond("!String.IsEmpty(Window(home).Property(lucent.advisory.show))"), "win": xbmcgui.getCurrentWindowId(),
                   "dlg": xbmcgui.getCurrentWindowDialogId()}
     shot("advisory")
