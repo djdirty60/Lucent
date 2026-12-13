@@ -15363,6 +15363,10 @@ def advisory_test():
     _os.makedirs(_os.path.dirname(path), exist_ok=True)
     with open(path, "w") as fh:
         json.dump({"movie:550": {"guide": ["12", ["Geweld", "Angst", "Grof taalgebruik", "Drugs/alcohol"]], "at": time.time()}}, fh)
+    import sys as _s
+    _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
+    import advisory as A
+    watcher = A.Watcher()                                      # the helper starts late in CI: listen ourselves
     li = xbmcgui.ListItem("Test film")
     tag = li.getVideoInfoTag()
     tag.setMediaType("movie"); tag.setTitle("Test film"); tag.setUniqueIDs({"tmdb": "550"}, "tmdb")
@@ -15384,6 +15388,7 @@ def advisory_test():
     out["after_12s"] = HOME.getProperty("lucent.advisory.show")
     xbmc.Player().stop()
     mon.waitForAbort(2)
+    out["watcher_lines"] = watcher.lines
     log("advisory: " + json.dumps(out))
 
 def mainsrc_test():
