@@ -69,6 +69,8 @@
         <control type="group" id="4901">
             <left>96</left>
             <top>80</top>
+            <width>1000</width>
+            <height>320</height>
             <visible>!String.IsEmpty(Window(home).Property(lucent.advisory.show)) + !Window.IsVisible(videoosd) + !Player.Paused</visible>
             <animation effect="fade" start="0" end="100" time="400">Visible</animation>
             <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
@@ -92,6 +94,5 @@
                     <control type="label"><width>900</width><height>48</height><font>font14_bold</font><textcolor>FFFFFFFF</textcolor><shadowcolor>AA000000</shadowcolor><aligny>center</aligny><label>$INFO[Window(home).Property(lucent.advisory.6)]</label><visible>!String.IsEmpty(Window(home).Property(lucent.advisory.6))</visible></control>
             </control>
         </control>
-    <control type="image" id="4999"><left>1500</left><top>700</top><width>300</width><height>300</height><texture colordiffuse="FF00FF00">white.png</texture></control>
-</controls>
+    </controls>
 </window>
