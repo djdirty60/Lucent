@@ -15382,6 +15382,9 @@ def advisory_test():
         mon.waitForAbort(1)
     out["props"] = {k: HOME.getProperty("lucent.advisory." + k) for k in ("show", "count", "1", "2", "5")}
     out["tmdb_seen"] = lab("VideoPlayer.UniqueID(tmdb)")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    mon.waitForAbort(1)
+    out["fullscreen"] = cond("Window.IsVisible(fullscreenvideo)")
     shot("advisory")
     xbmc.executebuiltin("PlayerControl(Play)")
     mon.waitForAbort(2)
