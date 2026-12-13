@@ -15375,6 +15375,11 @@ def advisory_test():
         if mon.waitForAbort(0.5) or HOME.getProperty("lucent.advisory.show"):
             break
     mon.waitForAbort(1.5)
+    out["dbg"] = {"wanted": watcher.wanted(), "tmdb_of": A.tmdb_of(), "content": lab("VideoPlayer.Content"),
+                  "off": cond("Skin.HasSetting(lucent.advisory.off)"), "video": watcher.isPlayingVideo()}
+    if not HOME.getProperty("lucent.advisory.show"):
+        watcher.onAVStarted()                                  # callbacks may not reach the driver's own listener
+        mon.waitForAbort(1)
     out["props"] = {k: HOME.getProperty("lucent.advisory." + k) for k in ("show", "count", "1", "2", "5")}
     out["tmdb_seen"] = lab("VideoPlayer.UniqueID(tmdb)")
     shot("advisory")
