@@ -15355,6 +15355,39 @@ def setinfo_test():
     log("setinfo: " + json.dumps(out))
 
 
+def advisory_test():
+    """3.1.21: IMDb parents guide answers; a film with an IMDb number shows the advisory at the top left."""
+    out = {}
+    import sys as _s
+    _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
+    import advisory as A
+    for tt in ("tt0137523", "tt1375666"):
+        try:
+            out[tt] = A.guide(tt)
+        except Exception as exc:  # noqa: BLE001
+            out[tt] = repr(exc)[:200]
+    li = xbmcgui.ListItem("Test film")
+    tag = li.getVideoInfoTag()
+    tag.setMediaType("movie"); tag.setTitle("Test film"); tag.setIMDBNumber("tt0137523")
+    xbmc.Player().play("/tmp/ci/test.mkv", li)
+    for _ in range(40):
+        if mon.waitForAbort(0.5) or HOME.getProperty("lucent.advisory.show"):
+            break
+    mon.waitForAbort(1.5)
+    out["props"] = {k: HOME.getProperty("lucent.advisory." + k) for k in ("show", "count", "1", "2", "3")}
+    out["imdb_seen"] = lab("VideoPlayer.IMDBNumber")
+    shot("advisory")
+    xbmc.executebuiltin("PlayerControl(Play)")                 # pause
+    mon.waitForAbort(2)
+    out["paused_show"] = HOME.getProperty("lucent.advisory.show")
+    xbmc.executebuiltin("PlayerControl(Play)")                 # go on
+    mon.waitForAbort(2)
+    out["resumed_show"] = HOME.getProperty("lucent.advisory.show")
+    xbmc.Player().stop()
+    mon.waitForAbort(2)
+    log("advisory: " + json.dumps(out))
+
+
 def mainsrc_test():
     """3.1.2: the rows manager: the main source of a row can be removed; the extra source then becomes the main one."""
     out = {}
@@ -15882,6 +15915,7 @@ def main():
     safe(viewkeep_test)
     safe(sidemenu_test)
     safe(setinfo_test)
+    safe(advisory_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)

@@ -186,11 +186,16 @@ def run():
             else:
                 HOME.clearProperty(prop)
 
+    def advisory_tick():
+        if subs.get("advisory") is None:                 # 3.1.21: content advisory when a film or episode starts
+            import advisory
+            subs["advisory"] = advisory.Watcher()       # a Kodi player listener; it checks the setting itself
+
     def fanart_tick():
         import fanartcycle                          # 3.0.26: the extra backgrounds on the info page take turns
         fanartcycle.tick()
 
-    quick = [Job("video add-on", 300, 6, lv_features), Job("tv reminders", 20, 15, tv_reminders), Job("replay position", 10, 12, catchup_tick, lambda: cond("Pvr.HasTVChannels")), Job("fanart cycle", 1, 3, fanart_tick)]
+    quick = [Job("video add-on", 300, 6, lv_features), Job("tv reminders", 20, 15, tv_reminders), Job("replay position", 10, 12, catchup_tick, lambda: cond("Pvr.HasTVChannels")), Job("fanart cycle", 1, 3, fanart_tick), Job("content advisory", 60, 4, advisory_tick)]
     stop = threading.Event()
 
     def beat():

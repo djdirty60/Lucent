@@ -802,7 +802,21 @@
                     <onup>6001</onup>
                     <ondown>5200</ondown>
                     <animation effect="fade" start="100" end="0" time="0" condition="!$EXP[NuvioTab1]">Conditional</animation>
-                                        <itemlayout width="230" height="340">
+                                        <!-- 3.1.20: a collection: its films as whole, larger posters (2:3), no title under them (Wilfried chose B) -->
+                    <itemlayout width="244" height="340" condition="String.IsEqual(Window(home).Property(lucent.page.dbtype),set)">
+                        <control type="group"><left>9</left><top>9</top>
+                            <control type="image"><width>214</width><height>321</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                            <control type="image"><width>214</width><height>321</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultVideo.png" background="true">$INFO[ListItem.Art(poster)]</texture></control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="244" height="340" condition="String.IsEqual(Window(home).Property(lucent.page.dbtype),set)">
+                        <control type="group"><left>9</left><top>9</top>
+                            <control type="image"><left>-9</left><top>-9</top><width>232</width><height>339</height><texture border="24">pst51_outline.png</texture><visible>Control.HasFocus(50)</visible></control>
+                            <control type="image"><width>214</width><height>321</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
+                            <control type="image"><width>214</width><height>321</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="pst51_mask.png" fallback="DefaultVideo.png" background="true">$INFO[ListItem.Art(poster)]</texture></control>
+                        </control>
+                    </focusedlayout>
+                    <itemlayout width="230" height="340">
                         <control type="group"><left>9</left><top>9</top>
                             
                             <control type="image"><width>200</width><height>240</height><texture diffuse="pst51_mask.png">white.png</texture><colordiffuse>1AFFFFFF</colordiffuse></control>
