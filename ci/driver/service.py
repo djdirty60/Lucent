@@ -13955,6 +13955,13 @@ def sort_test():
 
 
 def homeextra_test():
+    import sys as _s
+    log("PROBE53 sys.path=" + repr(_s.path))
+    try:
+        import updater as _u
+        log("PROBE53 updater from " + getattr(_u, "__file__", "?"))
+    except Exception as _e:
+        log("PROBE53 updater error " + repr(_e))
     """2.1.3 (Reddit): on Home the OMDb / MDBList scores of the title under the cursor, episodes left in the season and a
     season premiere / finale badge. Lib Show season 1 has two episodes: E1 = premiere, 1 left; E2 = finale, last one."""
     out = {}
