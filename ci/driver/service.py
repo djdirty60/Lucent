@@ -15930,6 +15930,7 @@ def main():
     safe(sidemenu_test)
     safe(setinfo_test)
     safe(advisory_test)
+    safe(pinfo_test)
     safe(dirprobe_test)
     safe(addonctx_test)
     safe(addonrow_test)
