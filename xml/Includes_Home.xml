@@ -720,7 +720,7 @@
             <onleft>9000</onleft>
             <onup>9000</onup>
             <visible>$EXP[LucentNowBar]</visible>
-            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
         </control>
         <control type="group">
             <right>96</right>
@@ -728,7 +728,7 @@
             <width>470</width>
             <height>84</height>
             <visible>$EXP[LucentNowBar]</visible>
-            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
             <control type="image">
                 <left>16</left>
                 <top>16</top>
@@ -8910,7 +8910,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8101).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -8948,7 +8948,7 @@
                     <onfocus>SetProperty(nuvio.row,8101,home)</onfocus><onfocus>SetProperty(lucent.load.2,1,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8101)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8101)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -9548,7 +9548,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8201).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -9580,11 +9580,11 @@
                     <onback condition="!Integer.IsGreater(Container(8201).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8201)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8201).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8201)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8201,home)</onfocus><onfocus>SetProperty(lucent.load.2,1,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.1.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8201)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.1.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8201)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.1.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8201)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8201)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8201)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8201)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -10066,7 +10066,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8102).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -10104,7 +10104,7 @@
                     <onfocus>SetProperty(nuvio.row,8102,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8102)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8102)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -10703,7 +10703,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8202).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -10735,11 +10735,11 @@
                     <onback condition="!Integer.IsGreater(Container(8202).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8202)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8202).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8202)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8202,home)</onfocus><onfocus>SetProperty(lucent.load.3,1,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.2.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8202)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.2.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8202)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.2.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8202)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8202)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8202)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8202)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -11221,7 +11221,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8103).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -11259,7 +11259,7 @@
                     <onfocus>SetProperty(nuvio.row,8103,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8103)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8103)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -11858,7 +11858,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8203).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -11890,11 +11890,11 @@
                     <onback condition="!Integer.IsGreater(Container(8203).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8203)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8203).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8203)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8203,home)</onfocus><onfocus>SetProperty(lucent.load.4,1,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.3.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8203)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.3.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8203)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.3.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8203)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8203)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8203)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8203)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -12376,7 +12376,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8104).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -12414,7 +12414,7 @@
                     <onfocus>SetProperty(nuvio.row,8104,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8104)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8104)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -13013,7 +13013,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8204).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -13045,11 +13045,11 @@
                     <onback condition="!Integer.IsGreater(Container(8204).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8204)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8204).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8204)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8204,home)</onfocus><onfocus>SetProperty(lucent.load.5,1,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.4.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8204)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.4.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8204)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.4.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8204)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8204)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8204)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8204)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -13531,7 +13531,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8105).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -13569,7 +13569,7 @@
                     <onfocus>SetProperty(nuvio.row,8105,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8105)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8105)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -14168,7 +14168,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8205).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -14200,11 +14200,11 @@
                     <onback condition="!Integer.IsGreater(Container(8205).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8205)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8205).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8205)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8205,home)</onfocus><onfocus>SetProperty(lucent.load.6,1,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.5.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8205)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.5.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8205)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.5.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8205)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8205)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8205)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8205)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -14686,7 +14686,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8106).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -14724,7 +14724,7 @@
                     <onfocus>SetProperty(nuvio.row,8106,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8106)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8106)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -15323,7 +15323,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8206).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -15356,11 +15356,11 @@
                     <onback condition="!Integer.IsGreater(Container(8206).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8206)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8206).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8206)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8206,home)</onfocus><onfocus>SetProperty(lucent.load.7,1,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.6.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8206)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.6.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8206)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.6.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8206)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8206)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8206)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8206)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -15846,7 +15846,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8107).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -15884,7 +15884,7 @@
                     <onfocus>SetProperty(nuvio.row,8107,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8107)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8107)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -16483,7 +16483,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8207).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -16515,11 +16515,11 @@
                     <onback condition="!Integer.IsGreater(Container(8207).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8207)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8207).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8207)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8207,home)</onfocus><onfocus>SetProperty(lucent.load.8,1,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.7.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8207)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.7.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8207)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.7.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8207)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8207)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8207)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8207)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -17001,7 +17001,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8108).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -17039,7 +17039,7 @@
                     <onfocus>SetProperty(nuvio.row,8108,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8108)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8108)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -17638,7 +17638,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8208).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -17670,11 +17670,11 @@
                     <onback condition="!Integer.IsGreater(Container(8208).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8208)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8208).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8208)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8208,home)</onfocus><onfocus>SetProperty(lucent.load.9,1,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.8.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8208)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.8.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8208)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.8.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8208)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8208)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8208)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8208)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -18156,7 +18156,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8109).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -18194,7 +18194,7 @@
                     <onfocus>SetProperty(nuvio.row,8109,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8109)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8109)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -18793,7 +18793,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8209).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -18825,11 +18825,11 @@
                     <onback condition="!Integer.IsGreater(Container(8209).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8209)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8209).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8209)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8209,home)</onfocus><onfocus>SetProperty(lucent.load.10,1,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.9.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8209)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.9.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8209)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.9.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8209)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8209)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8209)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8209)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -19311,7 +19311,7 @@
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8110).NumItems,0)</visible>
                     <animation effect="zoom" start="115" end="115" center="0,40" time="0" condition="!Skin.HasSetting(lucent.posters.small)">Conditional</animation>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>288</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>536</left><top>16</top><width>220</width><height>330</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -19349,7 +19349,7 @@
                     <onfocus>SetProperty(nuvio.row,8110,home)</onfocus>
                     <itemlayout width="248" height="370">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8110)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8110)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -19948,7 +19948,7 @@
                     <left>-40</left>
                     <top>40</top>
                     <visible>Integer.IsEqual(Container(8210).NumItems,0)</visible>
-                    <animation effect="fade" start="100" end="45" time="600" tween="sine" pulse="true" condition="true">Conditional</animation>
+                    <animation effect="fade" start="100" end="45" time="900" tween="sine" pulse="true" condition="true">Conditional</animation>
                     <control type="image"><left>40</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>468</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
                     <control type="image"><left>896</left><top>16</top><width>400</width><height>225</height><texture border="14">rr14.png</texture><colordiffuse>14FFFFFF</colordiffuse></control>
@@ -19980,11 +19980,11 @@
                     <onback condition="!Integer.IsGreater(Container(8210).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8210)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8210).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8210)]">SetFocus(9000)</onback>
                     <onfocus>SetProperty(nuvio.row,8210,home)</onfocus>
-                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.10.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8210)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <itemlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.10.style),icon)]"><control type="group"><animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8210)">Conditional</animation><left>40</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="222" height="289" condition="[String.IsEqual(Window(home).Property(lucent.slot.10.style),icon)]"><control type="group"><animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lucent.focus.calm)">Focus</animation><left>40</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(8210)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(8210)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse><visible>!String.IsEmpty(ListItem.Property(Addon.ID)) | String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                     <itemlayout width="428" height="289">
                         <control type="group">
-                            <animation effect="fade" start="100" end="45" time="300" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8210)">Conditional</animation>
+                            <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(lucent.focus.calm) + Control.HasFocus(8210)">Conditional</animation>
                             <left>40</left>
             <control type="group">
                 <left>0</left>
@@ -20613,7 +20613,7 @@
         <control type="group">
             <visible>$EXP[LucentPanel]</visible>
             <animation effect="fade" start="0" end="100" time="300">Visible</animation>
-            <animation effect="fade" start="100" end="0" time="300">Hidden</animation>
+            <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
             <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>white.png</texture><colordiffuse>bg</colordiffuse></control>
             <control type="group"><visible>$EXP[LucentPCal]</visible>
                 <control type="image"><left>640</left><top>0</top><width>1280</width><height>720</height><aspectratio>scale</aspectratio><fadetime>300</fadetime><texture background="true">$INFO[Container(9310).ListItem.Property(art)]</texture><colordiffuse>B3FFFFFF</colordiffuse></control>
