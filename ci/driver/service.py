@@ -11259,9 +11259,8 @@ def pinfo_test():
             break
         xbmc.executebuiltin("Dialog.Close(all,true)")
         mon.waitForAbort(1.5)
-    xbmc.executebuiltin("Skin.SetBool(nuvio.osdstats)")
-    xbmc.executebuiltin("ActivateWindow(videoosd)")
-    mon.waitForAbort(6)
+    xbmc.executebuiltin("RunScript(special://skin/scripts/playerinfo.py,open)")
+    mon.waitForAbort(7)
     keys = ["title", "time", "b.res", "b.vc", "b.ac", "b.ch", "b.sub", "t1.big", "t1.sub", "t3.big", "t4.big", "t4.sub", "spark", "t5.big", "t5.bar",
             "t6.big", "t6.sub", "r.file", "r.loc", "r.cont", "r.rate", "r.res", "r.hdr", "r.fmt", "r.vdec", "r.disp", "r.vq", "r.atrack",
             "r.afmt", "r.aq", "r.adec", "r.sub", "r.buf", "r.type", "cores", "cores.label", "core0", "m.ct", "m.mem", "m.clk", "m.fps", "m.vq"]
