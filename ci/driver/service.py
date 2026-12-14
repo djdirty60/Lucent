@@ -1797,7 +1797,7 @@ def updater_test():
     """The update check reads the newest list (cache-busting address) and the new zip can be downloaded."""
     import sys as _sys
     _sys.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
-    import updater
+    import lucent_updater as updater
     try:
         found = updater.fetch_available()
         log(f"upd: skin={found.get('skin.lucent', ('?',))[0]} library={found.get('script.lucent.library', ('?',))[0]}")
@@ -5712,7 +5712,7 @@ def placeholder_test():
 def updnews_test():
     """2.1.8: the update window takes <news lang="nl_NL"> when Kodi is Dutch, else <news>."""
     sys.path.insert(0, xbmcvfs.translatePath("special://skin/scripts/"))
-    import updater as _u
+    import lucent_updater as _u
     out = {"lang": xbmc.getLanguage(xbmc.ISO_639_1)}
     try:
         found = _u.fetch_available()
@@ -5759,7 +5759,7 @@ def restartask_test():
     """2.1.8: the question after an update that brought new texts (Restart now / Later)."""
     import threading
     sys.path.insert(0, xbmcvfs.translatePath("special://skin/scripts/"))
-    import updater as _u
+    import lucent_updater as _u
     res = {}
     threading.Thread(target=lambda: res.setdefault("a", _u.ask_restart(["Lucent Video"])), daemon=True).start()
     mon.waitForAbort(3)
@@ -8986,7 +8986,7 @@ def updtext_test():
     an add-on without a repository origin is still unpacked by the updater itself (new texts only after a restart)."""
     import sys as _s
     _s.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
-    import updater
+    import lucent_updater as updater
     out = {}
     for aid in ("plugin.citest", "plugin.citest2"):
         out[aid + " before"] = [updater.installed_version(aid), updater.origin(aid), updater.kodi_updates(aid)]
@@ -10618,7 +10618,7 @@ def updater_test():
     """The update check reads the newest list (cache-busting address) and the new zip can be downloaded."""
     import sys as _sys
     _sys.path.insert(0, xbmcvfs.translatePath("special://skin/scripts"))
-    import updater
+    import lucent_updater as updater
     try:
         found = updater.fetch_available()
         log(f"upd: skin={found.get('skin.lucent', ('?',))[0]} library={found.get('script.lucent.library', ('?',))[0]}")
@@ -13955,13 +13955,6 @@ def sort_test():
 
 
 def homeextra_test():
-    import sys as _s
-    log("PROBE53 sys.path=" + repr(_s.path))
-    try:
-        import updater as _u
-        log("PROBE53 updater from " + getattr(_u, "__file__", "?"))
-    except Exception as _e:
-        log("PROBE53 updater error " + repr(_e))
     """2.1.3 (Reddit): on Home the OMDb / MDBList scores of the title under the cursor, episodes left in the season and a
     season premiere / finale badge. Lib Show season 1 has two episodes: E1 = premiere, 1 left; E2 = finale, last one."""
     out = {}

@@ -24,7 +24,8 @@ FRESH_OTHER = 3 * 60 * 60       # other rows (popular, new ...): after 3 hours
 ERRORS = FOLDER + "errors.json"  # 3.1.5: sources whose last fetch failed (rows manager: 'source gives an error')
 _LOCK = threading.Lock()
 ACCOUNT_WORDS = ("continue", "nextup", "next_up", "watching", "watchlist", "progress", "inprogress", "tonight",
-                 "history", "collection", "trakt", "simkl", "lib_", "recent", "resume", "upnext", "up_next")
+                 "history", "collection", "trakt", "simkl", "lib_", "recent", "resume", "upnext", "up_next",
+                 "next_episode", "nextepisode")   # 3.1.23 (#54): Red Light/POV 'build_next_episode' is your account too
 FIELDS = ["title", "genre", "year", "rating", "playcount", "director", "trailer", "tagline", "plot", "plotoutline",
           "originaltitle", "lastplayed", "writer", "studio", "mpaa", "country", "premiered", "runtime", "votes",
           "firstaired", "season", "episode", "showtitle", "file", "resume", "tvshowid", "art", "uniqueid", "dateadded",

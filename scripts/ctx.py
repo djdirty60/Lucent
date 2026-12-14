@@ -157,6 +157,23 @@ def addon_menu(cid, aid):
     xbmc.executebuiltin(rows[pick][1])
 
 
+def video_item(cid):
+    """3.1.22: a film, series, season or episode of the video add-on in a Home row: (type, tmdb, season, episode).
+    The rows are the skin's own copies, so Kodi's menu lacks the add-on's buttons; its item_menu (1.0.37) shows them."""
+    pre = f"Container({cid}).ListItem."
+    if not any(xbmc.getInfoLabel(pre + k).startswith(f"plugin://{VIDEO}/") for k in ("FileNameAndPath", "Path", "FolderPath")):
+        return None
+    kind = xbmc.getInfoLabel(pre + "DBType")
+    if kind not in ("movie", "tvshow", "season", "episode"):
+        return None
+    tmdb = xbmc.getInfoLabel(pre + ("UniqueID(tmdb)" if kind in ("movie", "tvshow") else "Property(tvshow.tmdb_id)"))
+    if not tmdb.isdigit() and kind == "tvshow":
+        tmdb = xbmc.getInfoLabel(pre + "Property(tvshow.tmdb_id)")
+    if not tmdb.isdigit():
+        return None
+    return kind, tmdb, xbmc.getInfoLabel(pre + "Season"), xbmc.getInfoLabel(pre + "Episode")
+
+
 def main():
     if xbmc.getSkinDir() != "skin.lucent":         # 3.0.4 (#37): an old Lucent keymap under another skin
         xbmc.executebuiltin("Action(ContextMenu)")
@@ -171,8 +188,18 @@ def main():
     focus = xbmc.getInfoLabel("System.CurrentControlID")
     aid = addon_of(focus) if xbmc.getCondVisibility("Window.IsActive(home)") and focus.isdigit() else ""
     log(f"menu key: window {xbmcgui.getCurrentWindowId()} focus {focus} add-on {aid!r}")
+    video = video_item(focus) if not aid and xbmc.getCondVisibility("Window.IsActive(home)") and focus.isdigit() else None
     if aid:
         addon_menu(focus, aid)
+    elif video and xbmc.getCondVisibility(f"System.HasAddon({VIDEO})"):
+        kind, tmdb, season, episode = video
+        query = {"action": "item_menu", "type": kind, "tmdb": tmdb, "kodi": 1}
+        if kind in ("season", "episode") and season.isdigit():
+            query["season"] = season
+        if kind == "episode" and episode.isdigit():
+            query["episode"] = episode
+        log(f"video add-on menu: {query}")
+        xbmc.executebuiltin(f"RunPlugin(plugin://{VIDEO}/?{urllib.parse.urlencode(query)})")
     elif xbmc.getCondVisibility("Window.IsActive(videos)") and focus == EPISODES:
         episode_menu()
     else:

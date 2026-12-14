@@ -8,6 +8,14 @@ Sport tabs, the helper). Every one of them is its own Python interpreter, and on
 the video add-on and the widgets that load at that moment. Now the quick jobs run here after each other, and the long-running
 helper is started last, in this same interpreter.
 """
+import os
+import sys
+
+# 3.1.25 (#53): our own scripts first, so a module of another add-on with the same name (Jacktook has lib/updater.py)
+# is never loaded in place of ours.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if sys.path[:1] != [_HERE]:
+    sys.path.insert(0, _HERE)
 import xbmc
 
 

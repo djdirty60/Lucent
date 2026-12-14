@@ -17,6 +17,14 @@ The slow jobs (they ask the internet) run one after another in a worker thread, 
 never waits for them. A small heartbeat thread tells a new start that this helper is still alive,
 also while a job takes long. After a skin update (lucent.helper.stop) this helper stops so the new one can start.
 """
+import os
+import sys
+
+# 3.1.25 (#53): our own scripts first, so a module of another add-on with the same name (Jacktook has lib/updater.py)
+# is never loaded in place of ours.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if sys.path[:1] != [_HERE]:
+    sys.path.insert(0, _HERE)
 import threading
 import time
 
@@ -94,7 +102,7 @@ def run():
     import views
     import mediaflags
     import rows
-    import updater
+    import lucent_updater
 
     sport_state = {}
     colour = tint.TintJob()
@@ -161,7 +169,7 @@ def run():
         Job("solis", 3, 4, solis_tab, lambda: cond("System.AddonIsEnabled(script.solis.dashboard) + Window.IsVisible(home)")),
         Job("live sport", 20, 8, live_sport, lambda: cond("Pvr.IsPlayingTV") or bool(HOME.getProperty("live.sc.on"))),   # the score in the TV player               # Calendar / Sport / TV tabs on Home without rows of their own
         Job("youtube fix", 3 * 3600, 25, youtube_fix, lambda: cond("System.HasAddon(plugin.video.youtube)")),   # trailers stopped at ~1:05 (ytfix.py)
-        Job("update", 6 * 3600, 90, updater.check, lambda: not cond("Skin.HasSetting(nuvio.update.off)")),
+        Job("update", 6 * 3600, 90, lucent_updater.check, lambda: not cond("Skin.HasSetting(nuvio.update.off)")),
         Job("auto backup", 3600, 600, auto_backup),         # a weekly backup into the folder you chose (checked every hour)
         Job("maintenance", 6 * 3600, 1500, maintenance, lambda: cond("Skin.HasSetting(lucent.maint.auto)")),   # once a month
         Job("xtream list", 24 * 3600, 300, xtream_list),             # the channel list Lucent builds itself: once a day
