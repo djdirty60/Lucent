@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
     <visible>![Window.IsActive(videoosd) | Window.IsActive(fullscreeninfo)] + [[Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching + !$EXP[LucentPauseClean]] | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric)] | !String.IsEmpty(Window(home).Property(lucent.advisory.show))] + !Window.IsActive(sliderdialog) + !Window.IsActive(subtitlesearch) + !Window.IsActive(Lucent_Subtitles.xml) + !System.HasActiveModalDialog + Window.IsActive(fullscreenvideo)</visible>
-    <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+    <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
     <controls>
         <!-- 3.1.21: the seek bar and pause screen as before; this dialog now also opens for the content advisory -->
@@ -102,8 +102,8 @@
         <!-- ============ What you are watching + picture / sound ============ -->
         <control type="group">
             <visible>$EXP[NuvioPauseInfo]</visible>
-            <animation effect="fade" start="0" end="100" time="500">Visible</animation>
-            <animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="300">Hidden</animation>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -235,7 +235,7 @@
              above, without taking the remote); in VideoFullScreen.xml controls with a condition were not drawn. -->
         <control type="group">
             <visible>!String.IsEmpty(Window(home).Property(lucent.advisory.show)) + !Player.Paused</visible>
-            <animation effect="fade" start="0" end="100" time="400">Visible</animation><animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation><animation effect="fade" start="100" end="0" time="600">Hidden</animation>
             <control type="image"><left>96</left><top>84</top><width>6</width><height>40</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),1)</visible></control>
             <control type="image"><left>96</left><top>84</top><width>6</width><height>88</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),2)</visible></control>
             <control type="image"><left>96</left><top>84</top><width>6</width><height>136</height><texture colordiffuse="FFE50914">white.png</texture><visible>String.IsEqual(Window(home).Property(lucent.advisory.count),3)</visible></control>
