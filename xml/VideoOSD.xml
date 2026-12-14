@@ -7,8 +7,8 @@
     <onload condition="Pvr.IsPlayingTV + String.IsEmpty(Window(Home).Property(live.sc.on))">SetFocus(460)</onload>
     <onload condition="Pvr.IsPlayingTV + !String.IsEmpty(Window(Home).Property(live.sc.on))">SetFocus(480)</onload>
     <onload condition="Pvr.IsPlayingTV + String.IsEmpty(Window(Home).Property(live.sc.on)) + !Control.HasFocus(460)">SetFocus(471)</onload>
-    <animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
-    <animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
+    <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
     <controls>
         <!-- live TV keeps its own shading -->
         <control type="image">
