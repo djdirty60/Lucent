@@ -617,8 +617,8 @@
             <!-- 2.1.37 (#30): while closed, the panel's (hidden) buttons sat on the left of the screen, so a tap or a click
                  there opened it on touch screens. Closed, it is moved far off screen; the remote still opens it -->
             <animation effect="slide" start="0,0" end="-3000,0" time="0" condition="!ControlGroup(9050).HasFocus">Conditional</animation>
-            <animation effect="fade" start="0" end="100" time="200">Visible</animation>
-            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="150">Hidden</animation>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -1147,7 +1147,7 @@
                 <right>96</right><top>44</top><width>1500</width><height>44</height>
                 <orientation>horizontal</orientation><align>right</align><itemgap>28</itemgap>
                 <visible>[Control.HasFocus($PARAM[id]) | Control.HasFocus(60$PARAM[id])] + !Skin.HasSetting(lucent.rowhint.off)</visible>
-                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <animation effect="fade" start="0" end="100" time="300">Visible</animation>
                 <control type="label">
                     <width>auto</width><height>44</height>
                     <font>font_tiny</font><aligny>center</aligny><textcolor>text3</textcolor>
@@ -1337,7 +1337,7 @@
                         <texture border="20">rr20.png</texture>
                         <colordiffuse>focus</colordiffuse>
                         <visible>Control.HasFocus(50)</visible>
-                        <animation effect="fade" start="70" end="100" time="160">Focus</animation>
+                        <animation effect="fade" start="70" end="100" time="150">Focus</animation>
                     </control>
                     <control type="image">
                         <left>0</left>
