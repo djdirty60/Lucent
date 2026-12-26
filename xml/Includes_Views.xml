@@ -1231,6 +1231,17 @@
                     <font>font12</font>
                     <textcolor>text3</textcolor>
                     <label>$INFO[ListItem.Artist,,   ]$VAR[ItemSE]$INFO[ListItem.Year,   ,]$INFO[ListItem.Rating,   ★ ,]$VAR[LucentListScores]$INFO[ListItem.Genre,   ,]</label>
+                    <visible>!Skin.HasSetting(lucent.biglist)</visible>
+                </control>
+                <control type="label">
+                    <left>0</left>
+                    <top>466</top>
+                    <width>660</width>
+                    <height>44</height>
+                    <font>font_big_sub</font>
+                    <textcolor>text3</textcolor>
+                    <label>$INFO[ListItem.Artist,,   ]$VAR[ItemSE]$INFO[ListItem.Year,   ,]$INFO[ListItem.Rating,   ★ ,]$VAR[LucentListScores]$INFO[ListItem.Genre,   ,]</label>
+                    <visible>Skin.HasSetting(lucent.biglist)</visible>
                 </control>
                 <control type="textbox">
                     <left>0</left>
@@ -1241,6 +1252,18 @@
                     <textcolor>text3</textcolor>
                     <include>TextAutoScroll</include>
                     <label>$INFO[ListItem.Plot]</label>
+                    <visible>!Skin.HasSetting(lucent.biglist)</visible>
+                </control>
+                <control type="textbox">
+                    <left>0</left>
+                    <top>528</top>
+                    <width>660</width>
+                    <height>440</height>
+                    <font>font_big_body</font>
+                    <textcolor>text3</textcolor>
+                    <include>TextAutoScroll</include>
+                    <label>$INFO[ListItem.Plot]</label>
+                    <visible>Skin.HasSetting(lucent.biglist)</visible>
                 </control>
             </control>
         </control>
@@ -1259,6 +1282,193 @@
                 <visible>!Container.Content(seasons) | Skin.HasSetting(lucent.seasontabs.off)</visible>
                 <viewtype label="$LOCALIZE[31031]">list</viewtype>
                 <include>Anim_SlideLeft</include>
+                <!-- 3.1.26 (#56): large text in lists -->
+                <itemlayout height="135" width="980" condition="Skin.HasSetting(lucent.biglist)">
+                    <control type="image">
+                        <left>0</left>
+                        <top>8</top>
+                        <width>980</width>
+                        <height>119</height>
+                        <texture border="20">card_soft.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>20</top>
+                        <width>96</width>
+                        <height>96</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>136</left>
+                        <top>8</top>
+                        <width>520</width>
+                        <height>119</height>
+                        <font>font_big_title</font>
+                        <textcolor>text2</textcolor>
+                        <selectedcolor>text2</selectedcolor>
+                        <label>$INFO[ListItem.Label]$VAR[LucentRowArtist]</label>
+                    </control>
+                    <control type="label">
+                        <left>660</left>
+                        <top>8</top>
+                        <width>250</width>
+                        <height>119</height>
+                        <font>font_big_sub</font>
+                        <align>right</align>
+                        <textcolor>text4</textcolor>
+                        <selectedcolor>text4</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="image">
+                        <left>912</left>
+                        <top>43</top>
+                        <width>48</width>
+                        <height>48</height>
+                        <texture colordiffuse="$VAR[LucentWatchedColour]">$VAR[LucentWatchedTick]</texture>
+                        <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(lucent.watched.size))">Conditional</animation>
+                        <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                    </control>
+                    <!-- lucent-newbadge: a series you watch with episodes you have not seen yet -->
+                    <control type="image">
+                        <left>812</left>
+                        <top>45</top>
+                        <width>148</width>
+                        <height>44</height>
+                        <texture border="18" colordiffuse="red">pill44.png</texture>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                    <control type="label">
+                        <left>812</left>
+                        <top>45</top>
+                        <width>148</width>
+                        <height>44</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font12_bold</font>
+                        <textcolor>white</textcolor>
+                        <selectedcolor>white</selectedcolor>
+                        <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="135" width="980" condition="Skin.HasSetting(lucent.biglist)">
+                    <control type="image">
+                        <left>0</left>
+                        <top>8</top>
+                        <width>980</width>
+                        <height>119</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                        <visible>Control.HasFocus(50)</visible>
+                        <animation effect="fade" start="70" end="100" time="150">Focus</animation>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>8</top>
+                        <width>980</width>
+                        <height>119</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>glass_strong</colordiffuse>
+                        <visible>!Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>20</top>
+                        <width>96</width>
+                        <height>96</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true" colordiffuse="on_focus">$INFO[ListItem.Icon]</texture>
+                        <visible>$EXP[NuvioGlyphIcon] + Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>20</top>
+                        <width>96</width>
+                        <height>96</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                        <visible>![$EXP[NuvioGlyphIcon] + Control.HasFocus(50)]</visible>
+                    </control>
+                    <control type="label">
+                        <left>136</left>
+                        <top>8</top>
+                        <width>520</width>
+                        <height>119</height>
+                        <font>font_big_title</font>
+                        <textcolor>on_focus</textcolor>
+                        <scroll>true</scroll>
+                        <selectedcolor>on_focus</selectedcolor>
+                        <label>$INFO[ListItem.Label]$VAR[LucentRowArtist]</label>
+                        <visible>Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="label">
+                        <left>136</left>
+                        <top>8</top>
+                        <width>520</width>
+                        <height>119</height>
+                        <font>font_big_title</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$INFO[ListItem.Label]$VAR[LucentRowArtist]</label>
+                        <visible>!Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="label">
+                        <left>660</left>
+                        <top>8</top>
+                        <width>250</width>
+                        <height>119</height>
+                        <font>font_big_sub</font>
+                        <align>right</align>
+                        <textcolor>on_focus2</textcolor>
+                        <selectedcolor>on_focus2</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                        <visible>Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="label">
+                        <left>660</left>
+                        <top>8</top>
+                        <width>250</width>
+                        <height>119</height>
+                        <font>font_big_sub</font>
+                        <align>right</align>
+                        <textcolor>text3</textcolor>
+                        <selectedcolor>text3</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                        <visible>!Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="image">
+                        <left>912</left>
+                        <top>43</top>
+                        <width>48</width>
+                        <height>48</height>
+                        <texture colordiffuse="$VAR[LucentWatchedColour]">$VAR[LucentWatchedTick]</texture>
+                        <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(lucent.watched.size))">Conditional</animation>
+                        <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                    </control>
+                    <!-- lucent-newbadge: a series you watch with episodes you have not seen yet -->
+                    <control type="image">
+                        <left>812</left>
+                        <top>45</top>
+                        <width>148</width>
+                        <height>44</height>
+                        <texture border="18" colordiffuse="red">pill44.png</texture>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                    <control type="label">
+                        <left>812</left>
+                        <top>45</top>
+                        <width>148</width>
+                        <height>44</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font12_bold</font>
+                        <textcolor>white</textcolor>
+                        <selectedcolor>white</selectedcolor>
+                        <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                </focusedlayout>
                 <itemlayout height="90" width="980">
                     <control type="image">
                         <left>0</left>

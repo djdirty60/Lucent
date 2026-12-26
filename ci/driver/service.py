@@ -2422,6 +2422,52 @@ def serentheme_test():
     mon.waitForAbort(2)
 
 
+
+def biglist_test():
+    """3.1.26 (#56): Large text in lists - the List view (50) off/on, the info text beside it, and the settings row."""
+    fid = lambda: lab("System.CurrentControlID")  # noqa: E731
+    xbmc.executebuiltin("Skin.Reset(lucent.biglist)")
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+    mon.waitForAbort(4)
+    xbmc.executebuiltin("Container.SetViewMode(50)")
+    mon.waitForAbort(1.5)
+    xbmc.executebuiltin("SetFocus(50)")
+    mon.waitForAbort(1)
+    key("Down")
+    mon.waitForAbort(1.5)
+    log(f"biglist: view={lab('Container.ViewMode')!r} items={lab('Container.NumItems')} focus={fid()}")
+    shot("biglist-off")
+    xbmc.executebuiltin("Skin.SetBool(lucent.biglist)")
+    mon.waitForAbort(2)
+    shot("biglist-on")
+    for _ in range(6):
+        key("Down")
+        mon.waitForAbort(0.6)
+    mon.waitForAbort(1)
+    log(f"biglist: after 6 down item={lab('ListItem.Label')!r} pos={lab('Container(50).Position')} focus={fid()}")
+    shot("biglist-on-scrolled")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("ActivateWindow(SkinSettings)")
+    mon.waitForAbort(3)
+    xbmc.executebuiltin("SetFocus(9000,0,absolute)")
+    mon.waitForAbort(1.5)
+    xbmc.executebuiltin("SetFocus(1103)")
+    mon.waitForAbort(1)
+    path = [fid()]
+    for _ in range(2):
+        key("Down")
+        mon.waitForAbort(0.8)
+        path.append(fid())
+    key("Up")
+    mon.waitForAbort(0.8)
+    path.append(fid())
+    log(f"biglist: settings path {path} cat={lab('Container(9000).ListItem.Label')!r}")
+    shot("biglist-setting")
+    xbmc.executebuiltin("Skin.Reset(lucent.biglist)")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
 def pinfo_test():
     """Speler-info (example 3) over a playing video."""
     xbmc.executebuiltin("Skin.Reset(nuvio.autosubs)")
@@ -15929,6 +15975,7 @@ def main():
     safe(sidemenu_test)
     safe(setinfo_test)
     safe(advisory_test)
+    safe(biglist_test)
     safe(pinfo_test)
     safe(dirprobe_test)
     safe(addonctx_test)
