@@ -2488,6 +2488,62 @@ def biglist_test():
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
 
+
+def tagline_test():
+    """3.1.27: tagline on the info page (film), and the extra shading of the player menu during HDR (forced with ci.hdr)."""
+    def rpc(method, params):
+        return json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
+    mon.waitForAbort(8)
+    for _ in range(5):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+        if cond("Window.IsActive(home)") and lab("System.CurrentControlID") not in ("10", "11"):
+            break
+        key("Escape")
+        mon.waitForAbort(2)
+    for m in (rpc("VideoLibrary.GetMovies", {}).get("result") or {}).get("movies") or []:
+        rpc("VideoLibrary.SetMovieDetails", {"movieid": m["movieid"], "tagline": "Some secrets are better left buried.",
+                                               "genre": ["Thriller"], "plot": "A detective returns to her home town.", "year": 2024})
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+    mon.waitForAbort(4)
+    xbmc.executebuiltin("Container.SetViewMode(51)")
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("SetFocus(51)")
+    mon.waitForAbort(1)
+    if lab("ListItem.Label") == "..":
+        key("Right")
+        mon.waitForAbort(1)
+    xbmc.executebuiltin("Action(Info)")
+    t0 = time.time()
+    while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 10:
+        mon.waitForAbort(0.2)
+    mon.waitForAbort(4)
+    log(f"tagline: open={cond('Window.IsVisible(movieinformation)')} tagline={lab('ListItem.Tagline')!r} focus={lab('System.CurrentControlID')}")
+    shot("tagline-film")
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+    # player menu, normal and with the HDR shading forced on
+    xbmc.Player().play("/tmp/ci/audio.mkv")
+    mon.waitForAbort(6)
+    xbmc.executebuiltin("Dialog.Close(all,true)")
+    xbmc.executebuiltin("Action(Pause)")
+    mon.waitForAbort(1)
+    xbmc.executebuiltin("ActivateWindow(videoosd)")
+    mon.waitForAbort(3)
+    log(f"tagline: osd={cond('Window.IsVisible(videoosd)')} hdr={lab('VideoPlayer.HdrType')!r}")
+    shot("hdr-off")
+    xbmc.executebuiltin("Skin.SetBool(ci.hdr)")
+    mon.waitForAbort(2)
+    shot("hdr-on")
+    xbmc.executebuiltin("Skin.Reset(ci.hdr)")
+    xbmc.Player().stop()
+    mon.waitForAbort(2)
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
 def pinfo_test():
     """Speler-info (example 3) over a playing video."""
     xbmc.executebuiltin("Skin.Reset(nuvio.autosubs)")
@@ -15996,6 +16052,7 @@ def main():
     safe(setinfo_test)
     safe(advisory_test)
     safe(biglist_test)
+    safe(tagline_test)
     safe(pinfo_test)
     safe(dirprobe_test)
     safe(addonctx_test)

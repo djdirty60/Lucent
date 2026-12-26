@@ -39,6 +39,26 @@
             <texture>osd32_shade.png</texture>
             <visible>!Pvr.IsPlayingTV</visible>
         </control>
+        <!-- 3.1.27: during HDR video Kodi on Linux (CoreELEC, LibreELEC) can draw the player menu paler; extra shading
+             top and bottom keeps the text readable -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>360</height>
+            <texture>osd_grad_top.png</texture>
+            <colordiffuse>99000000</colordiffuse>
+            <visible>!Pvr.IsPlayingTV + [!String.IsEmpty(VideoPlayer.HdrType) | Skin.HasSetting(ci.hdr)]</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>520</top>
+            <width>1920</width>
+            <height>560</height>
+            <texture>osd_grad_bottom.png</texture>
+            <colordiffuse>B3000000</colordiffuse>
+            <visible>!Pvr.IsPlayingTV + [!String.IsEmpty(VideoPlayer.HdrType) | Skin.HasSetting(ci.hdr)]</visible>
+        </control>
         <control type="group">
             <visible>!Pvr.IsPlayingTV</visible>
             <animation effect="slide" start="0,-40" end="0,0" time="300" tween="cubic" easing="out">WindowOpen</animation>
