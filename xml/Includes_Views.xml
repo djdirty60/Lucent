@@ -1151,7 +1151,7 @@
                 <control type="label">
                     <width>auto</width><height>44</height>
                     <font>font_tiny</font><aligny>center</aligny><textcolor>text3</textcolor>
-                    <label>$LOCALIZE[31897]</label>
+                    <label>$VAR[LucentUpHint]</label>
                 </control>
                 <control type="label">
                     <width>auto</width><height>44</height>
@@ -1725,7 +1725,7 @@
                 <orientation>horizontal</orientation>
                 <focusposition>0</focusposition>
                 <preloaditems>2</preloaditems>
-                <onup>9050</onup>
+                <onup condition="$EXP[LucentTop]">9500</onup><onup>9050</onup>
                 <onleft>Action(LastPage)</onleft>
                 <onright>Action(FirstPage)</onright>
                 <ondown condition="Control.IsVisible(51) + Integer.IsGreater(Container(51).NumItems,12) + Container.SortDirection(ascending) + [Container.SortMethod(1) | Container.SortMethod(7) | Container.SortMethod(29)] + !String.IsEmpty(Container(51).ListItem.SortLetter) + !String.IsEqual(Container(51).ListItem.SortLetter,A) + !String.IsEqual(Container(51).ListItem.SortLetter,B) + !String.IsEqual(Container(51).ListItem.SortLetter,C) + !String.IsEqual(Container(51).ListItem.SortLetter,D) + !String.IsEqual(Container(51).ListItem.SortLetter,E) + !String.IsEqual(Container(51).ListItem.SortLetter,F) + !String.IsEqual(Container(51).ListItem.SortLetter,G) + !String.IsEqual(Container(51).ListItem.SortLetter,H) + !String.IsEqual(Container(51).ListItem.SortLetter,I) + !String.IsEqual(Container(51).ListItem.SortLetter,J) + !String.IsEqual(Container(51).ListItem.SortLetter,K) + !String.IsEqual(Container(51).ListItem.SortLetter,L) + !String.IsEqual(Container(51).ListItem.SortLetter,M) + !String.IsEqual(Container(51).ListItem.SortLetter,N) + !String.IsEqual(Container(51).ListItem.SortLetter,O) + !String.IsEqual(Container(51).ListItem.SortLetter,P) + !String.IsEqual(Container(51).ListItem.SortLetter,Q) + !String.IsEqual(Container(51).ListItem.SortLetter,R) + !String.IsEqual(Container(51).ListItem.SortLetter,S) + !String.IsEqual(Container(51).ListItem.SortLetter,T) + !String.IsEqual(Container(51).ListItem.SortLetter,U) + !String.IsEqual(Container(51).ListItem.SortLetter,V) + !String.IsEqual(Container(51).ListItem.SortLetter,W) + !String.IsEqual(Container(51).ListItem.SortLetter,X) + !String.IsEqual(Container(51).ListItem.SortLetter,Y) + !String.IsEqual(Container(51).ListItem.SortLetter,Z)">5151</ondown>
@@ -2651,7 +2651,7 @@
                 <focusposition>0</focusposition>
                 <preloaditems>2</preloaditems>
                 <!-- 2.1.34 (#27): Up always opens the menu (view, search, sort, filter); fast scrolling is the slider below -->
-                <onup>9050</onup>
+                <onup condition="$EXP[LucentTop]">9500</onup><onup>9050</onup>
                 <!-- 2.1.41 (#27): the row goes round: Left on the first title goes to the last, Right on the last goes to the first -->
                 <onleft>Action(LastPage)</onleft>
                 <onright>Action(FirstPage)</onright>
@@ -4461,7 +4461,7 @@
                 <orientation>horizontal</orientation>
                 <focusposition>0</focusposition>
                 <preloaditems>2</preloaditems>
-                <onup>9050</onup>
+                <onup condition="$EXP[LucentTop]">9500</onup><onup>9050</onup>
                 <onleft condition="Integer.IsEqual(Container(57).CurrentItem,1)">9050</onleft>
                 <ondown>Action(PageDown)</ondown>
                 <pagecontrol>60</pagecontrol>
