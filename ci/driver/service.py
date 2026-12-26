@@ -2533,11 +2533,17 @@ def tagline_test():
         if xbmc.Player().isPlayingVideo():
             break
     mon.waitForAbort(4)
-    xbmc.executebuiltin("Dialog.Close(all,true)")
-    mon.waitForAbort(1)
+    mon.waitForAbort(6)
+    for _ in range(3):                                    # the subtitle list of the video add-on may pop up
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+        if not cond("System.HasVisibleModalDialog") and cond("Window.IsActive(fullscreenvideo)"):
+            break
+        key("Escape")
+        mon.waitForAbort(2)
     xbmc.executebuiltin("ActivateWindow(videoosd)")
     mon.waitForAbort(3)
-    log(f"tagline: osd={cond('Window.IsVisible(videoosd)')} hdr={lab('VideoPlayer.HdrType')!r}")
+    log(f"tagline: win={lab('System.CurrentWindow')!r} modal={cond('System.HasVisibleModalDialog')} osd={cond('Window.IsVisible(videoosd)')} hdr={lab('VideoPlayer.HdrType')!r}")
     shot("hdr-off")
     xbmc.executebuiltin("Skin.SetBool(ci.hdr)")
     mon.waitForAbort(2)
