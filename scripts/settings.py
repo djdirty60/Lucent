@@ -40,7 +40,7 @@ ACCENTS = [  # id, (en, nl)   — names as in Nuvio
     ("rosegold", ("Rose Gold", "Roségoud")), ("copper", ("Copper", "Koper")), ("jade", ("Jade", "Jade")),
     ("arcticblue", ("Arctic Blue", "Arctisch blauw")), ("graphite", ("Graphite", "Grafiet")),
 ]
-ZOOM = [-10, -6, -4, -2, 0, 2, 4, 6, 10]
+ZOOM = [-10, -6, -4, -2, 0, 2, 4, 6, 10, 15, 20]  # 3.1.26 (#56): +15 and +20 (Kodi goes up to +20)
 SS_TIMES = [1, 2, 3, 5, 10, 15, 30]
 SS_LEVELS = [(60, ("Gentle – the screen stays clearly visible", "Zacht – scherm blijft goed zichtbaar")),
              (30, ("Balanced – dark but readable", "Gebalanceerd – donker maar leesbaar")),
