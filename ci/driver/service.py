@@ -2555,7 +2555,7 @@ def tagline_test():
     mon.waitForAbort(2)
 
 
-def themes_test():
+def themes_test():  # media changes need a ci change to start a run
     """3.1.28: themes Lucent / Banner / Studios / Calm: Home with the rows, the menu at the top, and the settings row."""
     fid = lambda: lab("System.CurrentControlID")  # noqa: E731
     mon.waitForAbort(8)
