@@ -717,7 +717,7 @@
             <onclick condition="Player.HasVideo">ActivateWindow(fullscreenvideo)</onclick>
             <onclick condition="!Player.HasVideo">ActivateWindow(visualisation)</onclick>
             <ondown>9000</ondown>
-            <onleft>9000</onleft>
+            <onleft condition="!$EXP[LucentTop]">9000</onleft>
             <onup>9000</onup>
             <visible>$EXP[LucentNowBar]</visible>
             <animation effect="fade" start="0" end="100" time="300">Visible</animation>
@@ -8468,11 +8468,12 @@
                     <width>1800</width>
                     <height>250</height>
                     <orientation>horizontal</orientation>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onback condition="Integer.IsGreater(Container(8090).CurrentItem,1)">SetFocus(8090,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8090).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8090)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8090).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8090)]">SetFocus(9000)</onback>
                     <ondown>8091</ondown>
+                    <onup condition="$EXP[LucentTop]">9000</onup>
                     <onup condition="Skin.HasSetting(lucent.lite)">8206</onup>
                     <onup>8210</onup>
                     <onfocus>SetProperty(nuvio.row,8090,home)</onfocus>
@@ -8647,7 +8648,7 @@
                     <orientation>horizontal</orientation>
                     <focusposition>0</focusposition>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onback condition="Integer.IsGreater(Container(8091).CurrentItem,1)">SetFocus(8091,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8091).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8091)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
                     <onback condition="!Integer.IsGreater(Container(8091).CurrentItem,1) + [String.IsEmpty(Window(home).Property(lucent.toprow)) | String.IsEqual(Window(home).Property(lucent.toprow),8091)]">SetFocus(9000)</onback>
@@ -8940,7 +8941,7 @@
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
                     <onup>8091</onup>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <ondown>8201</ondown>
                     <onback condition="Integer.IsGreater(Container(8101).CurrentItem,1)">SetFocus(8101,0,absolute)</onback>
                     <onback condition="!Integer.IsGreater(Container(8101).CurrentItem,1) + !String.IsEmpty(Window(home).Property(lucent.toprow)) + !String.IsEqual(Window(home).Property(lucent.toprow),8101)">SetFocus($INFO[Window(home).Property(lucent.toprow)])</onback>
@@ -9573,7 +9574,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8101</onup>
                     <ondown>8102</ondown>
                     <onback condition="Integer.IsGreater(Container(8201).CurrentItem,1)">SetFocus(8201,0,absolute)</onback>
@@ -10095,7 +10096,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8201</onup>
                     <ondown>8202</ondown>
                     <onback condition="Integer.IsGreater(Container(8102).CurrentItem,1)">SetFocus(8102,0,absolute)</onback>
@@ -10728,7 +10729,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8102</onup>
                     <ondown>8103</ondown>
                     <onback condition="Integer.IsGreater(Container(8202).CurrentItem,1)">SetFocus(8202,0,absolute)</onback>
@@ -11250,7 +11251,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8202</onup>
                     <ondown>8203</ondown>
                     <onback condition="Integer.IsGreater(Container(8103).CurrentItem,1)">SetFocus(8103,0,absolute)</onback>
@@ -11883,7 +11884,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8103</onup>
                     <ondown>8104</ondown>
                     <onback condition="Integer.IsGreater(Container(8203).CurrentItem,1)">SetFocus(8203,0,absolute)</onback>
@@ -12405,7 +12406,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8203</onup>
                     <ondown>8204</ondown>
                     <onback condition="Integer.IsGreater(Container(8104).CurrentItem,1)">SetFocus(8104,0,absolute)</onback>
@@ -13038,7 +13039,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8104</onup>
                     <ondown>8105</ondown>
                     <onback condition="Integer.IsGreater(Container(8204).CurrentItem,1)">SetFocus(8204,0,absolute)</onback>
@@ -13560,7 +13561,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8204</onup>
                     <ondown>8205</ondown>
                     <onback condition="Integer.IsGreater(Container(8105).CurrentItem,1)">SetFocus(8105,0,absolute)</onback>
@@ -14193,7 +14194,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8105</onup>
                     <ondown>8106</ondown>
                     <onback condition="Integer.IsGreater(Container(8205).CurrentItem,1)">SetFocus(8205,0,absolute)</onback>
@@ -14715,7 +14716,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8205</onup>
                     <ondown>8206</ondown>
                     <onback condition="Integer.IsGreater(Container(8106).CurrentItem,1)">SetFocus(8106,0,absolute)</onback>
@@ -15348,7 +15349,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8106</onup>
                     <ondown condition="Skin.HasSetting(lucent.lite)">8090</ondown>
                     <ondown>8107</ondown>
@@ -15875,7 +15876,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8206</onup>
                     <ondown>8207</ondown>
                     <onback condition="Integer.IsGreater(Container(8107).CurrentItem,1)">SetFocus(8107,0,absolute)</onback>
@@ -16508,7 +16509,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8107</onup>
                     <ondown>8108</ondown>
                     <onback condition="Integer.IsGreater(Container(8207).CurrentItem,1)">SetFocus(8207,0,absolute)</onback>
@@ -17030,7 +17031,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8207</onup>
                     <ondown>8208</ondown>
                     <onback condition="Integer.IsGreater(Container(8108).CurrentItem,1)">SetFocus(8108,0,absolute)</onback>
@@ -17663,7 +17664,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8108</onup>
                     <ondown>8109</ondown>
                     <onback condition="Integer.IsGreater(Container(8208).CurrentItem,1)">SetFocus(8208,0,absolute)</onback>
@@ -18185,7 +18186,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8208</onup>
                     <ondown>8209</ondown>
                     <onback condition="Integer.IsGreater(Container(8109).CurrentItem,1)">SetFocus(8109,0,absolute)</onback>
@@ -18818,7 +18819,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8109</onup>
                     <ondown>8110</ondown>
                     <onback condition="Integer.IsGreater(Container(8209).CurrentItem,1)">SetFocus(8209,0,absolute)</onback>
@@ -19340,7 +19341,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8209</onup>
                     <ondown>8210</ondown>
                     <onback condition="Integer.IsGreater(Container(8110).CurrentItem,1)">SetFocus(8110,0,absolute)</onback>
@@ -19973,7 +19974,7 @@
                     <focusposition>0</focusposition>
                     <preloaditems>2</preloaditems>
                     <scrolltime tween="cubic" easing="out">260</scrolltime>
-                    <onleft>9000</onleft>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft>
                     <onup>8110</onup>
                     <ondown>8090</ondown>
                     <onback condition="Integer.IsGreater(Container(8210).CurrentItem,1)">SetFocus(8210,0,absolute)</onback>
@@ -20649,7 +20650,7 @@
                         <left>0</left><top>52</top><width>1760</width><height>300</height>
                         <orientation>horizontal</orientation>
                         <scrolltime tween="cubic" easing="out">220</scrolltime>
-                        <onleft>9000</onleft><onback>9000</onback><onup>9000</onup>
+                        <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9000</onup>
                         <itemlayout width="446" height="290"><control type="group"><left>0</left><top>18</top><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20.png</texture><colordiffuse>glass</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$INFO[ListItem.Property(art)]</texture></control><control type="image"><left>0</left><top>110</top><width>420</width><height>126</height><texture>grad_bottom.png</texture><colordiffuse>E6000000</colordiffuse></control><control type="image"><left>14</left><top>14</top><width>210</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>B3000000</colordiffuse><visible>String.IsEmpty(ListItem.Property(today))</visible></control><control type="image"><left>14</left><top>14</top><width>210</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>red</colordiffuse><visible>!String.IsEmpty(ListItem.Property(today))</visible></control><control type="label"><left>14</left><top>14</top><width>210</width><height>36</height><font>font10_bold</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Property(day)]</label></control><control type="label"><left>18</left><top>160</top><width>384</width><height>36</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control><control type="label"><left>18</left><top>194</top><width>384</width><height>30</height><font>font_tiny</font><textcolor>text2</textcolor><label>$INFO[ListItem.Property(sub)]$INFO[ListItem.Property(net),  ·  ]</label></control></control></itemlayout>
                         <focusedlayout width="446" height="290"><control type="group"><left>0</left><top>18</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>468</width><height>284</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9310)</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9310)</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20.png</texture><colordiffuse>glass</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$INFO[ListItem.Property(art)]</texture></control><control type="image"><left>0</left><top>110</top><width>420</width><height>126</height><texture>grad_bottom.png</texture><colordiffuse>E6000000</colordiffuse></control><control type="image"><left>14</left><top>14</top><width>210</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>B3000000</colordiffuse><visible>String.IsEmpty(ListItem.Property(today))</visible></control><control type="image"><left>14</left><top>14</top><width>210</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>red</colordiffuse><visible>!String.IsEmpty(ListItem.Property(today))</visible></control><control type="label"><left>14</left><top>14</top><width>210</width><height>36</height><font>font10_bold</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Property(day)]</label></control><control type="label"><left>18</left><top>160</top><width>384</width><height>36</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control><control type="label"><left>18</left><top>194</top><width>384</width><height>30</height><font>font_tiny</font><textcolor>text2</textcolor><label>$INFO[ListItem.Property(sub)]$INFO[ListItem.Property(net),  ·  ]</label></control></control></focusedlayout>
                         <content>
@@ -20698,7 +20699,7 @@
                         <left>0</left><top>52</top><width>1760</width><height>300</height>
                         <orientation>horizontal</orientation>
                         <scrolltime tween="cubic" easing="out">220</scrolltime>
-                        <onleft>9000</onleft><onback>9000</onback><onup>9000</onup>
+                        <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9000</onup>
                         <itemlayout width="446" height="290"><control type="group"><left>0</left><top>18</top><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>100</left><top>24</top><width>220</width><height>110</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>18</left><top>146</top><width>384</width><height>36</height><font>font12_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.EpgEventTitle]</label></control><control type="label"><left>18</left><top>180</top><width>384</width><height>28</height><font>font_tiny</font><textcolor>text3</textcolor><label>$INFO[ListItem.ChannelNumberLabel,, · ]$INFO[ListItem.ChannelName]</label></control><control type="image"><left>18</left><top>214</top><width>384</width><height>6</height><texture border="3">pill6.png</texture><colordiffuse>33FFFFFF</colordiffuse></control><control type="progress"><left>18</left><top>214</top><width>384</width><height>6</height><info>ListItem.Progress</info><texturebg border="3" colordiffuse="transparent">pill6.png</texturebg><midtexture border="3" colordiffuse="red">pill6.png</midtexture></control></control></itemlayout>
                         <focusedlayout width="446" height="290"><control type="group"><left>0</left><top>18</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>468</width><height>284</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9320)</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9320)</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>100</left><top>24</top><width>220</width><height>110</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>18</left><top>146</top><width>384</width><height>36</height><font>font12_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.EpgEventTitle]</label><scroll>true</scroll></control><control type="label"><left>18</left><top>180</top><width>384</width><height>28</height><font>font_tiny</font><textcolor>text3</textcolor><label>$INFO[ListItem.ChannelNumberLabel,, · ]$INFO[ListItem.ChannelName]</label></control><control type="image"><left>18</left><top>214</top><width>384</width><height>6</height><texture border="3">pill6.png</texture><colordiffuse>33FFFFFF</colordiffuse></control><control type="progress"><left>18</left><top>214</top><width>384</width><height>6</height><info>ListItem.Progress</info><texturebg border="3" colordiffuse="transparent">pill6.png</texturebg><midtexture border="3" colordiffuse="red">pill6.png</midtexture></control></control></focusedlayout>
                         <content>$INFO[Window(home).Property(lucent.ptv.path)]</content>
@@ -20732,7 +20733,7 @@
                         <left>0</left><top>52</top><width>1760</width><height>300</height>
                         <orientation>horizontal</orientation>
                         <scrolltime tween="cubic" easing="out">220</scrolltime>
-                        <onleft>9000</onleft><onback>9000</onback><onup>9000</onup>
+                        <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9000</onup>
                         <itemlayout width="446" height="290"><control type="group"><left>0</left><top>18</top><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20.png</texture><colordiffuse>FF151522</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">hero_full.png</texture><colordiffuse>$INFO[ListItem.Property(hcol),66,]</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">hero_blend.png</texture><colordiffuse>$INFO[ListItem.Property(acol),66,]</colordiffuse></control><control type="image"><left>14</left><top>14</top><width>150</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>B3000000</colordiffuse><visible>String.IsEmpty(ListItem.Property(live))</visible></control><control type="image"><left>14</left><top>14</top><width>150</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>red</colordiffuse><visible>!String.IsEmpty(ListItem.Property(live))</visible></control><control type="label"><left>14</left><top>14</top><width>150</width><height>36</height><font>font10_bold</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Property(when)]</label></control><control type="image"><left>18</left><top>84</top><width>44</width><height>44</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Property(hlogo)]</texture></control><control type="label"><left>76</left><top>84</top><width>270</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny><label>$INFO[ListItem.Property(hname)]</label></control><control type="label"><left>340</left><top>84</top><width>62</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Property(hs)]</label></control><control type="image"><left>18</left><top>140</top><width>44</width><height>44</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Property(alogo)]</texture></control><control type="label"><left>76</left><top>140</top><width>270</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny><label>$INFO[ListItem.Property(aname)]</label></control><control type="label"><left>340</left><top>140</top><width>62</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Property(as)]</label></control><control type="label"><left>18</left><top>196</top><width>384</width><height>30</height><font>font_tiny</font><textcolor>text3</textcolor><label>$INFO[ListItem.Property(league)]</label></control></control></itemlayout>
                         <focusedlayout width="446" height="290"><control type="group"><left>0</left><top>18</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>468</width><height>284</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9330)</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9330)</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture border="20">rr20.png</texture><colordiffuse>FF151522</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">hero_full.png</texture><colordiffuse>$INFO[ListItem.Property(hcol),66,]</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">hero_blend.png</texture><colordiffuse>$INFO[ListItem.Property(acol),66,]</colordiffuse></control><control type="image"><left>14</left><top>14</top><width>150</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>B3000000</colordiffuse><visible>String.IsEmpty(ListItem.Property(live))</visible></control><control type="image"><left>14</left><top>14</top><width>150</width><height>36</height><texture border="12">rr14.png</texture><colordiffuse>red</colordiffuse><visible>!String.IsEmpty(ListItem.Property(live))</visible></control><control type="label"><left>14</left><top>14</top><width>150</width><height>36</height><font>font10_bold</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Property(when)]</label></control><control type="image"><left>18</left><top>84</top><width>44</width><height>44</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Property(hlogo)]</texture></control><control type="label"><left>76</left><top>84</top><width>270</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny><label>$INFO[ListItem.Property(hname)]</label></control><control type="label"><left>340</left><top>84</top><width>62</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Property(hs)]</label></control><control type="image"><left>18</left><top>140</top><width>44</width><height>44</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Property(alogo)]</texture></control><control type="label"><left>76</left><top>140</top><width>270</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny><label>$INFO[ListItem.Property(aname)]</label></control><control type="label"><left>340</left><top>140</top><width>62</width><height>44</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Property(as)]</label></control><control type="label"><left>18</left><top>196</top><width>384</width><height>30</height><font>font_tiny</font><textcolor>text3</textcolor><label>$INFO[ListItem.Property(league)]</label></control></control></focusedlayout>
                         <content>
@@ -20767,7 +20768,7 @@
                         <left>0</left><top>40</top><width>1760</width><height>232</height>
                         <orientation>horizontal</orientation>
                         <scrolltime tween="cubic" easing="out">220</scrolltime>
-                        <onleft>9000</onleft><onback>9000</onback><onup>9000</onup><ondown>9341</ondown>
+                        <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9000</onup><ondown>9341</ondown>
                         <itemlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                         <focusedlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9340)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9340)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                         <content>addons://sources/video/</content>
@@ -20780,7 +20781,7 @@
                         <left>0</left><top>40</top><width>1760</width><height>232</height>
                         <orientation>horizontal</orientation>
                         <scrolltime tween="cubic" easing="out">220</scrolltime>
-                        <onleft>9000</onleft><onback>9000</onback><onup>9340</onup><ondown>9341</ondown>
+                        <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9340</onup><ondown>9341</ondown>
                         <itemlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                         <focusedlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9341)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9341)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
                         <content>addons://sources/executable/</content>
@@ -20799,7 +20800,7 @@
                 <control type="panel" id="9350">
                     <left>160</left><top>690</top><width>1468</width><height>344</height>
                     <orientation>vertical</orientation>
-                    <onleft>9000</onleft><onback>9000</onback><onup>9000</onup><ondown>9350</ondown>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9000</onup><ondown>9350</ondown>
                     <itemlayout width="367" height="172"><control type="group"><left>0</left><top>0</top><control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20.png</texture><colordiffuse>glass</colordiffuse></control><control type="image"><left>24</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">$INFO[ListItem.Icon]</texture></control><control type="label"><left>82</left><top>26</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control><control type="textbox"><left>82</left><top>68</top><width>249</width><height>56</height><font>font10</font><textcolor>text3</textcolor><label>$INFO[ListItem.Label2]</label></control></control></itemlayout>
                     <focusedlayout width="367" height="172"><control type="group"><left>0</left><top>0</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9350)</visible></control><control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9350)</visible></control><control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>24</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">$INFO[ListItem.Icon]</texture></control><control type="label"><left>82</left><top>26</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control><control type="textbox"><left>82</left><top>68</top><width>249</width><height>56</height><font>font10</font><textcolor>text3</textcolor><label>$INFO[ListItem.Label2]</label></control></control></focusedlayout>
                     <content>
@@ -20827,7 +20828,7 @@
                 <control type="list" id="9360">
                     <left>160</left><top>760</top><width>1600</width><height>260</height>
                     <orientation>horizontal</orientation>
-                    <onleft>9000</onleft><onback>9000</onback><onup>9000</onup>
+                    <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9000</onup>
                     <itemlayout width="258" height="250"><control type="group"><left>0</left><top>20</top><control type="image"><left>0</left><top>0</top><width>236</width><height>200</height><texture border="20">rr20.png</texture><colordiffuse>glass</colordiffuse></control><control type="image"><left>88</left><top>44</top><width>60</width><height>60</height><aspectratio>keep</aspectratio><texture colordiffuse="text">$INFO[ListItem.Icon]</texture></control><control type="label"><left>8</left><top>124</top><width>220</width><height>40</height><font>font12_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
                     <focusedlayout width="258" height="250"><control type="group"><left>0</left><top>20</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>284</width><height>248</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9360)</visible></control><control type="image"><left>0</left><top>0</top><width>236</width><height>200</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9360)</visible></control><control type="image"><left>0</left><top>0</top><width>236</width><height>200</height><texture border="20">rr20.png</texture><colordiffuse>$VAR[LucentPowBg]</colordiffuse></control><control type="image"><left>88</left><top>44</top><width>60</width><height>60</height><aspectratio>keep</aspectratio><texture colordiffuse="$VAR[LucentPowIcon]">$INFO[ListItem.Icon]</texture></control><control type="label"><left>8</left><top>124</top><width>220</width><height>40</height><font>font12_bold</font><textcolor>$VAR[LucentPowText]</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></focusedlayout>
                     <content>
@@ -21210,7 +21211,7 @@
                         <left>0</left><top>40</top><width>1760</width><height>260</height>
                         <orientation>horizontal</orientation>
                         <scrolltime tween="cubic" easing="out">220</scrolltime>
-                        <onleft>9000</onleft><onback>9000</onback><onup>9000</onup>
+                        <onleft condition="!$EXP[LucentTop]">9000</onleft><onback>9000</onback><onup>9000</onup>
                         <itemlayout width="300" height="250"><control type="group"><left>0</left><top>18</top><control type="image"><left>0</left><top>0</top><width>280</width><height>200</height><texture border="20">rr20.png</texture><colordiffuse>glass</colordiffuse></control><control type="image"><left>24</left><top>22</top><width>40</width><height>6</height><texture border="3">pill6.png</texture><colordiffuse>$INFO[ListItem.Property(c)]</colordiffuse></control><control type="label"><left>24</left><top>44</top><width>236</width><height>30</height><font>font_sol_ct</font><textcolor>text3</textcolor><label>$INFO[ListItem.Label]</label></control><control type="label"><left>24</left><top>76</top><width>240</width><height>56</height><font>font_sol_val</font><textcolor>text</textcolor><aligny>center</aligny><label>$INFO[ListItem.Property(v)]</label></control><control type="label"><left>24</left><top>134</top><width>236</width><height>28</height><font>font_sol_sub</font><textcolor>text3</textcolor><label>$INFO[ListItem.Property(s)]</label></control></control></itemlayout>
                         <focusedlayout width="300" height="250"><control type="group"><left>0</left><top>18</top><animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="out">Focus</animation><control type="image"><left>-24</left><top>-24</top><width>328</width><height>248</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9370)</visible></control><control type="image"><left>0</left><top>0</top><width>280</width><height>200</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9370)</visible></control><control type="image"><left>0</left><top>0</top><width>280</width><height>200</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>24</left><top>22</top><width>40</width><height>6</height><texture border="3">pill6.png</texture><colordiffuse>$INFO[ListItem.Property(c)]</colordiffuse></control><control type="label"><left>24</left><top>44</top><width>236</width><height>30</height><font>font_sol_ct</font><textcolor>text3</textcolor><label>$INFO[ListItem.Label]</label></control><control type="label"><left>24</left><top>76</top><width>240</width><height>56</height><font>font_sol_val</font><textcolor>text</textcolor><aligny>center</aligny><label>$INFO[ListItem.Property(v)]</label></control><control type="label"><left>24</left><top>134</top><width>236</width><height>28</height><font>font_sol_sub</font><textcolor>text3</textcolor><label>$INFO[ListItem.Property(s)]</label></control></control></focusedlayout>
                         <content>

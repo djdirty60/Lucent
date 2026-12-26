@@ -153,7 +153,7 @@
             <visible>String.IsEqual(Skin.String(nuvio.posterfocus),window) + !String.IsEmpty(Window(home).Property(nuvio.trailer.playing)) + Player.HasVideo</visible>
         </control>
         <control type="group">
-            <visible>!$EXP[NuvioTrailerBg]</visible>
+            <visible>!$EXP[NuvioTrailerBg] + !$EXP[LucentThemeStudios]</visible>
             <animation effect="fade" start="0" end="100" time="300">Visible</animation>
             <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="600">WindowOpen</animation>
@@ -162,7 +162,7 @@
             <include>HomeBackdrops</include>
         </control>
         <control type="group">
-            <visible>Skin.HasSetting(nuvio.fullbackdrop) + [!String.IsEqual(Skin.String(nuvio.posterfocus),window) | !$EXP[NuvioTrailerBg]]</visible>
+            <visible>Skin.HasSetting(nuvio.fullbackdrop) + !$EXP[LucentThemeRust] + [!String.IsEqual(Skin.String(nuvio.posterfocus),window) | !$EXP[NuvioTrailerBg]]</visible>
             <include>BackdropFades</include>
         </control>
         <control type="group">
@@ -219,6 +219,7 @@
                 <colordiffuse>bg_60</colordiffuse>
             </control>
         </control>
+        <include>HomeThemeBackdrop</include>
         <!-- Poster focus "trailer window with soft edge" -->
         <control type="group">
             <visible>String.IsEqual(Skin.String(nuvio.posterfocus),window) + !String.IsEmpty(Window(home).Property(nuvio.trailer.playing)) + Player.HasVideo</visible>
@@ -271,14 +272,19 @@
         <include>SeasonDecor</include>
         <!-- ============ Hero + rows (slide right while the side menu is open) ============ -->
         <control type="group">
-            <animation effect="slide" start="0,0" end="230,0" time="300" tween="cubic" easing="out" condition="Control.HasFocus(9000) + !System.HasVisibleModalDialog">Conditional</animation>
-            <animation effect="fade" start="100" end="45" time="300" condition="Control.HasFocus(9000) + !System.HasVisibleModalDialog">Conditional</animation>
+            <animation effect="slide" start="0,0" end="230,0" time="300" tween="cubic" easing="out" condition="Control.HasFocus(9000) + !System.HasVisibleModalDialog + !$EXP[LucentTop]">Conditional</animation>
+            <animation effect="fade" start="100" end="45" time="300" condition="Control.HasFocus(9000) + !System.HasVisibleModalDialog + !$EXP[LucentTop]">Conditional</animation>
             <!-- 3.1.9: the rows (and their picture at the top) of another tab are never shown: while the rows service has
                  not yet put this tab's rows in (a moment after switching tab), they are invisible, not the old ones -->
             <animation effect="fade" start="100" end="0" time="0" condition="!$EXP[LucentRowsMatch]">Conditional</animation>
+            <!-- 3.1.28: themes with the menu at the top have no icon rail on the left -->
+            <animation effect="slide" start="0,0" end="-64,0" time="0" condition="$EXP[LucentTop] + !$EXP[LucentThemeStudios]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="-14,40" time="0" condition="$EXP[LucentThemeStudios]">Conditional</animation>
 
             <control type="group">
                 <visible>!$EXP[LucentPanel]</visible>
+                <!-- 3.1.28: below the menu at the top -->
+                <animation effect="slide" start="0,0" end="0,56" time="0" condition="$EXP[LucentThemeBanner] | $EXP[LucentThemeRust]">Conditional</animation>
                 <include>Anim_SlideLeft</include>
                 <include>HomeHeroes</include>
             </control>
@@ -292,7 +298,8 @@
                 <orientation>vertical</orientation>
                 <itemgap>0</itemgap>
                 <scrolltime tween="cubic" easing="out">320</scrolltime>
-                <onleft>9000</onleft>
+                <onleft condition="!$EXP[LucentTop]">9000</onleft>
+                <onup condition="$EXP[LucentTop]">9000</onup>
                 <onup>9100</onup>
                 <ondown>9100</ondown>
                 <visible>!$EXP[LucentPanel]</visible>
@@ -349,146 +356,10 @@
             </control>
         </control>
 
-        <!-- ============ Side menu ============ -->
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>820</width>
-            <height>1080</height>
-            <texture>grad_left.png</texture>
-            <colordiffuse>bg_98</colordiffuse>
-            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
-            <animation effect="fade" start="100" end="0" time="300">Hidden</animation>
-            <visible>Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
-        </control>
-        <control type="group">
-            <include>Anim_Window</include>
-            <control type="image">
-                <left>36</left>
-                <top>64</top>
-                <width>48</width>
-                <height>48</height>
-                <texture colordiffuse="text">icons/logo.png</texture>
-            </control>
-            <include>SeasonBadge</include>
-            <control type="label">
-                <left>100</left>
-                <top>62</top>
-                <width>280</width>
-                <height>52</height>
-                <font>font27_title</font>
-                <label>[B]Lucent[/B]</label>
-                <visible>Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
-            </control>
-            <control type="list" id="9000">
-                <onup condition="$EXP[LucentNowBar] + Integer.IsEqual(Container(9000).CurrentItem,1)">9400</onup>
-                <onup>9000</onup>
-                <ondown>9000</ondown>
-                <left>24</left>
-                <top>180</top>
-                <width>360</width>
-                <height>870</height>
-                <!-- issue #13: a mouse only opens the menu over the icon rail, not over the first posters of a row -->
-                <hitrect x="24" y="180" w="116" h="870" />
-                <orientation>vertical</orientation>
-                <scrolltime tween="cubic" easing="out">200</scrolltime>
-                <onright condition="$EXP[LucentPCal]">9310</onright>
-                <onright condition="$EXP[LucentPTv]">9320</onright>
-                <onright condition="$EXP[LucentPSport] + !String.IsEmpty(Window(home).Property(lucent.ps.1.id))">9330</onright>
-                <onright condition="$EXP[LucentPAdd]">9340</onright>
-                <onright condition="$EXP[LucentPSet]">9350</onright>
-                <onright condition="$EXP[LucentPPow]">9360</onright>
-                <onright condition="$EXP[LucentPSolis] + !String.IsEmpty(Window(home).Property(lucent.sol.1.t))">9370</onright>
-                <onright condition="Control.IsVisible(9991) + !$EXP[LucentPanel]">9100</onright>
-                <onback condition="Control.IsVisible(9991)">9100</onback>
-                <itemlayout width="360" height="84">
-                    <control type="image">
-                        <left>18</left>
-                        <top>24</top>
-                        <width>36</width>
-                        <height>36</height>
-                        <aspectratio>keep</aspectratio><texture colordiffuse="$VAR[MenuIconText3]">$INFO[ListItem.Icon]</texture>
-                        <visible>Control.HasFocus(9000) | !Skin.HasSetting(nuvio.sideicons.hide)</visible>
-                    </control>
-                    <control type="label">
-                        <left>76</left>
-                        <top>8</top>
-                        <width>250</width>
-                        <height>68</height>
-                        <font>font_mainmenu_small</font>
-                        <textcolor>text2</textcolor>
-                        <selectedcolor>text2</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
-                    </control>
-                    <control type="group">
-                        <left>230</left>
-                        <top>25</top>
-                        <visible>!String.IsEmpty(ListItem.Property(new)) + Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
-                        <!-- 3.1.0: new titles in the rows of this tab since your last visit (scripts/rows.py) -->
-                        <control type="image"><width>96</width><height>34</height><texture border="14">rr14.png</texture><colordiffuse>FFE5484D</colordiffuse></control>
-                        <control type="label"><width>96</width><height>34</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(new)] $LOCALIZE[31012]</label></control>
-                    </control>
-                </itemlayout>
-                <focusedlayout width="360" height="84">
-                    <control type="image">
-                        <left>0</left>
-                        <top>10</top>
-                        <width>340</width>
-                        <height>64</height>
-                        <texture border="32" colordiffuse="focus">pill64.png</texture>
-                        <visible>Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
-                    </control>
-                    <control type="image">
-                        <left>2</left>
-                        <top>28</top>
-                        <width>4</width>
-                        <height>28</height>
-                        <texture>white.png</texture>
-                        <colordiffuse>text</colordiffuse>
-                        <visible>!Control.HasFocus(9000)</visible>
-                    </control>
-                    <control type="image">
-                        <left>18</left>
-                        <top>24</top>
-                        <width>36</width>
-                        <height>36</height>
-                        <aspectratio>keep</aspectratio><texture colordiffuse="$VAR[MenuIconOnFocus]">$INFO[ListItem.Icon]</texture>
-                        <visible>Control.HasFocus(9000)</visible>
-                    </control>
-                    <control type="image">
-                        <left>18</left>
-                        <top>24</top>
-                        <width>36</width>
-                        <height>36</height>
-                        <aspectratio>keep</aspectratio><texture colordiffuse="$VAR[MenuIconText]">$INFO[ListItem.Icon]</texture>
-                        <visible>!Control.HasFocus(9000) + [Control.HasFocus(9000) | !Skin.HasSetting(nuvio.sideicons.hide)]</visible>
-                    </control>
-                    <control type="label">
-                        <left>76</left>
-                        <top>8</top>
-                        <width>250</width>
-                        <height>68</height>
-                        <font>font_mainmenu_small</font>
-                        <textcolor>on_focus</textcolor>
-                        <selectedcolor>on_focus</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                        <visible>Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
-                    </control>
-                    <control type="group">
-                        <left>230</left>
-                        <top>25</top>
-                        <visible>!String.IsEmpty(ListItem.Property(new)) + Control.HasFocus(9000) + !System.HasVisibleModalDialog</visible>
-                        <!-- 3.1.0: new titles in the rows of this tab since your last visit (scripts/rows.py) -->
-                        <control type="image"><width>96</width><height>34</height><texture border="14">rr14.png</texture><colordiffuse>FF0B1119</colordiffuse></control>
-                        <control type="label"><width>96</width><height>34</height><align>center</align><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(new)] $LOCALIZE[31012]</label></control>
-                    </control>
-                </focusedlayout>
-                <content>
-                    <include>HomeMenuItems</include>
-                </content>
-            </control>
-        </control>
+        <!-- 3.1.28: theme (Skin settings > Appearance > Theme): Lucent keeps the side menu, Banner / Studios / Rust have
+             the menu at the top. Chosen when the skin loads; a new theme reloads the skin. -->
+        <include condition="String.IsEmpty(Skin.String(lucent.theme)) | String.IsEqual(Skin.String(lucent.theme),lucent)">HomeSideMenu</include>
+        <include condition="!String.IsEmpty(Skin.String(lucent.theme)) + !String.IsEqual(Skin.String(lucent.theme),lucent)">HomeTopMenu</include>
 
         <!-- TEST (only with the trailer test switch): what Kodi thinks about the video -->
         <control type="label">

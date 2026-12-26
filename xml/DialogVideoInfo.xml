@@ -19,7 +19,14 @@
     <onload>SetProperty(lucent.page.dbtype,$INFO[ListItem.DBType],home)</onload>
     <onload>RunScript(special://skin/scripts/info.py,load)</onload>
     <controls>
-        <include content="Backdrop">
+        <!-- 3.1.28: the picture per theme: Lucent and Banner as before, Studios in a rounded card, Calm light -->
+        <include content="Backdrop" condition="String.IsEmpty(Skin.String(lucent.theme)) | String.IsEqual(Skin.String(lucent.theme),lucent) | String.IsEqual(Skin.String(lucent.theme),banner)">
+            <param name="fanart">$VAR[ItemFanart]</param>
+        </include>
+        <include content="BackdropStudios" condition="String.IsEqual(Skin.String(lucent.theme),studios)">
+            <param name="fanart">$VAR[ItemFanart]</param>
+        </include>
+        <include content="BackdropCalm" condition="String.IsEqual(Skin.String(lucent.theme),rust)">
             <param name="fanart">$VAR[ItemFanart]</param>
         </include>
         <!-- darker backdrop once you scroll down -->
