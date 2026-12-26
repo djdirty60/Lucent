@@ -2526,10 +2526,14 @@ def tagline_test():
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
     # player menu, normal and with the HDR shading forced on
-    xbmc.Player().play("/tmp/ci/audio.mkv")
-    mon.waitForAbort(6)
+    xbmc.executebuiltin("Skin.Reset(nuvio.autosubs)")
+    xbmc.executebuiltin("PlayMedia(/tmp/ci/test.mkv)")
+    for _ in range(30):
+        mon.waitForAbort(1)
+        if xbmc.Player().isPlayingVideo():
+            break
+    mon.waitForAbort(4)
     xbmc.executebuiltin("Dialog.Close(all,true)")
-    xbmc.executebuiltin("Action(Pause)")
     mon.waitForAbort(1)
     xbmc.executebuiltin("ActivateWindow(videoosd)")
     mon.waitForAbort(3)
