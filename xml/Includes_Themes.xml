@@ -379,9 +379,9 @@
                 <include content="ListTopMenuList" condition="String.IsEqual(Skin.String(lucent.theme),rust)"><param name="left">548</param><param name="width">824</param></include>
                 <include content="ListTopMenuList" condition="!String.IsEqual(Skin.String(lucent.theme),rust)"><param name="left">96</param><param name="width">1380</param></include>
                 <control type="button" id="9510">
-                    <left>1500</left><top>34</top><width>300</width><height>60</height>
+                    <left>1496</left><top>34</top><width>auto</width><height>60</height><textoffsetx>28</textoffsetx>
                     <label>$LOCALIZE[31059]</label>
-                    <font>font_mainmenu_small</font><align>center</align><aligny>center</aligny>
+                    <font>font_mainmenu_small</font><aligny>center</aligny>
                     <textcolor>text3</textcolor><focusedcolor>on_focus</focusedcolor>
                     <texturefocus border="26" colordiffuse="focus">pill60.png</texturefocus>
                     <texturenofocus border="26" colordiffuse="glass">pill60.png</texturenofocus>
@@ -389,6 +389,8 @@
                     <ondown>50</ondown>
                     <onup>50</onup>
                     <onback>50</onback>
+                    <!-- 4.0.2: first back to the list, then the side menu: the same way Up in a list opens it -->
+                    <onclick>SetFocus(50)</onclick>
                     <onclick>SetFocus(9050)</onclick>
                 </control>
             </control>
