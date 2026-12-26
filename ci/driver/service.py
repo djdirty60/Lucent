@@ -2606,6 +2606,32 @@ def themes_test():  # media changes need a ci change to start a run
         mon.waitForAbort(4)
         log(f"themes: {name} info open={cond('Window.IsVisible(movieinformation)')}")
         shot(f"theme-{name}-info")
+        if name in ("banner", "rust"):
+            xbmc.executebuiltin("Dialog.Close(all,true)")
+            mon.waitForAbort(1)
+            xbmc.executebuiltin("ActivateWindow(SkinSettings)")
+            mon.waitForAbort(3)
+            shot(f"theme-{name}-settings")
+            xbmc.executebuiltin("ActivateWindow(home)")
+            mon.waitForAbort(2)
+            xbmc.executebuiltin("PlayMedia(/tmp/ci/test.mkv)")
+            for _ in range(20):
+                mon.waitForAbort(1)
+                if xbmc.Player().isPlayingVideo():
+                    break
+            mon.waitForAbort(6)
+            for _ in range(3):
+                xbmc.executebuiltin("Dialog.Close(all,true)")
+                mon.waitForAbort(1)
+                if not cond("System.HasVisibleModalDialog"):
+                    break
+                key("Escape")
+                mon.waitForAbort(2)
+            xbmc.executebuiltin("ActivateWindow(videoosd)")
+            mon.waitForAbort(3)
+            shot(f"theme-{name}-osd")
+            xbmc.Player().stop()
+            mon.waitForAbort(3)
         xbmc.executebuiltin("Dialog.Close(all,true)")
         mon.waitForAbort(1)
         xbmc.executebuiltin("ActivateWindow(home)")
