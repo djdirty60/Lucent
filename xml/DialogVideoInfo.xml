@@ -105,6 +105,8 @@
                         <control type="label"><left>0</left><top>0</top><width>1300</width><height>96</height><font>s56_title</font><textcolor>FFFFFFFF</textcolor><label>$VAR[ItemTitle]</label><visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible></control>
                     </control>
                     <control type="label"><top>14</top><width>1300</width><height>40</height><font>s56_ept</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Title]</label><visible>String.IsEqual(ListItem.DBType,episode)</visible></control>
+                    <!-- 3.1.27: tagline of the film or series (Kodi 22 also stores one for series) -->
+                    <control type="label"><top>10</top><width>1300</width><height>36</height><font>s56_tagline</font><textcolor>FFC9D1D9</textcolor><label>[I]$INFO[ListItem.Tagline][/I]</label><visible>!String.IsEmpty(ListItem.Tagline) + !String.IsEqual(ListItem.DBType,episode)</visible></control>
                     <control type="grouplist">
                         <top>22</top>
                         <visible>[String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Year)] | !String.IsEmpty(ListItem.Genre) | [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))] | [!String.IsEmpty(ListItem.Director) + !String.IsEqual(ListItem.DBType,tvshow)] | $EXP[LucentShowEndTime] | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)] | !String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
