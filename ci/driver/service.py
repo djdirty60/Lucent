@@ -2603,6 +2603,19 @@ def themes_test():
     mon.waitForAbort(1)
     log(f"themes: settings focus={fid()} label={lab('Skin.String(lucent.theme.label)')!r}")
     shot("theme-setting")
+    key("Return")                                         # the theme list: Lucent, Banner, Studios, Calm
+    mon.waitForAbort(2)
+    shot("theme-picker")
+    key("Down")
+    mon.waitForAbort(0.6)
+    key("Return")
+    mon.waitForAbort(14)
+    rpc = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Settings.GetSettingValue", "params": {"setting": "lookandfeel.skincolors"}})))
+    log(f"themes: picked theme={lab('Skin.String(lucent.theme)')!r} label={lab('Skin.String(lucent.theme.label)')!r} accent={lab('Skin.String(nuvio.accent)')!r} "
+        f"full={cond('Skin.HasSetting(nuvio.fullbackdrop)')} colours={rpc.get('result')} prev={lab('Skin.String(lucent.theme.prev.accent)')!r} win={lab('System.CurrentWindow')!r}")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(4)
+    shot("theme-after-pick")
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
 
