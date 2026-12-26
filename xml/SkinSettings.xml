@@ -244,12 +244,20 @@
                     <aligny>bottom</aligny>
                     <label>$LOCALIZE[31140]</label>
                 </control>
+                <!-- 3.1.28: theme -->
+                <control type="group" id="21114"><width>1248</width><height>108</height><control type="image"><left>2</left><top>-16</top><width>1244</width><height>140</height><texture colordiffuse="glow" border="44">rr20_glow.png</texture><visible>Control.HasFocus(1114)</visible></control><control type="button" id="1114">
+                    <left>24</left><top>6</top><width>1200</width><height>96</height><label/><textcolor>text3</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <label2>$INFO[Skin.String(lucent.theme.label)]</label2>
+                    <onclick>RunScript(special://skin/scripts/settings.py,theme)</onclick>
+                <font>font10</font><textoffsetx>36</textoffsetx><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus border="20" colordiffuse="card">rr20.png</texturenofocus><onup>2101</onup><ondown>21101</ondown><onleft>9000</onleft><onright condition="Control.IsVisible(60)">60</onright><onright>9101</onright></control>
+                <control type="image"><left>54</left><top>34</top><width>40</width><height>40</height><texture colordiffuse="$VAR[SSF1114_text3]">icons/view.png</texture></control><control type="label"><left>124</left><top>20</top><width>740</width><height>36</height><font>font12_bold</font><textcolor>$VAR[SSF1114_text]</textcolor><aligny>center</aligny><label>$LOCALIZE[31057]</label></control><control type="label"><left>124</left><top>56</top><width>740</width><height>30</height><font>font_tiny</font><textcolor>$VAR[SSF1114_text4]</textcolor><aligny>center</aligny><label>$LOCALIZE[31058]</label></control></control>
                 <control type="group" id="21101"><width>1248</width><height>108</height><control type="image"><left>2</left><top>-16</top><width>1244</width><height>140</height><texture colordiffuse="glow" border="44">rr20_glow.png</texture><visible>Control.HasFocus(1101)</visible></control><control type="button" id="1101">
                     <left>24</left><top>6</top><width>1200</width><height>96</height><label/><textcolor>text3</textcolor>
                     <focusedcolor>on_focus</focusedcolor>
                     <label2>$INFO[Skin.String(nuvio.accent.label)]</label2>
                     <onclick>RunScript(special://skin/scripts/settings.py,accent)</onclick>
-                <font>font10</font><textoffsetx>36</textoffsetx><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus border="20" colordiffuse="card">rr20.png</texturenofocus><onup>2101</onup><ondown>21102</ondown><onleft>9000</onleft><onright condition="Control.IsVisible(60)">60</onright><onright>9101</onright></control>
+                <font>font10</font><textoffsetx>36</textoffsetx><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus border="20" colordiffuse="card">rr20.png</texturenofocus><onup>21114</onup><ondown>21102</ondown><onleft>9000</onleft><onright condition="Control.IsVisible(60)">60</onright><onright>9101</onright></control>
                 <control type="image"><left>54</left><top>34</top><width>40</width><height>40</height><texture colordiffuse="$VAR[SSF1101_text3]">icons/palette.png</texture></control><control type="label"><left>124</left><top>20</top><width>740</width><height>36</height><font>font12_bold</font><textcolor>$VAR[SSF1101_text]</textcolor><aligny>center</aligny><label>$LOCALIZE[31141]</label></control><control type="label"><left>124</left><top>56</top><width>740</width><height>30</height><font>font_tiny</font><textcolor>$VAR[SSF1101_text4]</textcolor><aligny>center</aligny><label>$LOCALIZE[31412]</label></control></control>
                 <control type="group" id="21102"><width>1248</width><height>108</height><control type="image"><left>2</left><top>-16</top><width>1244</width><height>140</height><texture colordiffuse="glow" border="44">rr20_glow.png</texture><visible>Control.HasFocus(1102)</visible></control><control type="radiobutton" id="1102">
                     <left>24</left><top>6</top><width>1200</width><height>96</height><label/><selected>Skin.HasSetting(nuvio.amoled)</selected>

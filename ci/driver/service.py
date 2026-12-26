@@ -2554,6 +2554,58 @@ def tagline_test():
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
 
+
+def themes_test():
+    """3.1.28: themes Lucent / Banner / Studios / Calm: Home with the rows, the menu at the top, and the settings row."""
+    fid = lambda: lab("System.CurrentControlID")  # noqa: E731
+    mon.waitForAbort(8)
+    for _ in range(5):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+        if cond("Window.IsActive(home)") and fid() not in ("10", "11"):
+            break
+        key("Escape")
+        mon.waitForAbort(2)
+    for theme, full in (("banner", True), ("studios", False), ("rust", True), ("", False)):
+        xbmc.executebuiltin(f"Skin.SetString(lucent.theme,{theme})" if theme else "Skin.Reset(lucent.theme)")
+        xbmc.executebuiltin("Skin.SetBool(nuvio.fullbackdrop)" if full else "Skin.Reset(nuvio.fullbackdrop)")
+        mon.waitForAbort(1)
+        xbmc.executebuiltin("ReloadSkin()")
+        mon.waitForAbort(10)
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        xbmc.executebuiltin("ActivateWindow(home)")
+        mon.waitForAbort(4)
+        xbmc.executebuiltin("SetFocus(9100)")
+        mon.waitForAbort(4)
+        name = theme or "lucent"
+        log(f"themes: {name} focus={fid()} rows={cond('Control.IsVisible(9991)')} menu={lab('Container(9000).NumItems')} tab={lab('Container(9000).ListItem.Label')!r}")
+        shot(f"theme-{name}-rows")
+        for _ in range(6):
+            if fid() == "9000":
+                break
+            key("Up")
+            mon.waitForAbort(0.8)
+        mon.waitForAbort(1)
+        key("Right")
+        mon.waitForAbort(1.5)
+        log(f"themes: {name} up -> focus={fid()} item={lab('Container(9000).ListItem.Label')!r}")
+        shot(f"theme-{name}-menu")
+        key("Left")
+        mon.waitForAbort(1)
+        key("Down")
+        mon.waitForAbort(1.5)
+        log(f"themes: {name} down -> focus={fid()}")
+    xbmc.executebuiltin("ActivateWindow(SkinSettings)")
+    mon.waitForAbort(3)
+    xbmc.executebuiltin("SetFocus(9000,0,absolute)")
+    mon.waitForAbort(1.5)
+    xbmc.executebuiltin("SetFocus(1114)")
+    mon.waitForAbort(1)
+    log(f"themes: settings focus={fid()} label={lab('Skin.String(lucent.theme.label)')!r}")
+    shot("theme-setting")
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(2)
+
 def pinfo_test():
     """Speler-info (example 3) over a playing video."""
     xbmc.executebuiltin("Skin.Reset(nuvio.autosubs)")
@@ -16063,6 +16115,7 @@ def main():
     safe(advisory_test)
     safe(biglist_test)
     safe(tagline_test)
+    safe(themes_test)
     safe(pinfo_test)
     safe(dirprobe_test)
     safe(addonctx_test)

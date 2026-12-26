@@ -48,7 +48,7 @@
             <height>360</height>
             <texture>osd_grad_top.png</texture>
             <colordiffuse>99000000</colordiffuse>
-            <visible>!Pvr.IsPlayingTV + [!String.IsEmpty(VideoPlayer.HdrType) | Skin.HasSetting(ci.hdr)]</visible>
+            <visible>!Pvr.IsPlayingTV + !String.IsEmpty(VideoPlayer.HdrType)</visible>
         </control>
         <control type="image">
             <left>0</left>
@@ -57,7 +57,7 @@
             <height>560</height>
             <texture>osd_grad_bottom.png</texture>
             <colordiffuse>B3000000</colordiffuse>
-            <visible>!Pvr.IsPlayingTV + [!String.IsEmpty(VideoPlayer.HdrType) | Skin.HasSetting(ci.hdr)]</visible>
+            <visible>!Pvr.IsPlayingTV + !String.IsEmpty(VideoPlayer.HdrType)</visible>
         </control>
         <control type="group">
             <visible>!Pvr.IsPlayingTV</visible>
