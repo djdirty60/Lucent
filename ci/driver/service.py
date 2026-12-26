@@ -2566,6 +2566,10 @@ def themes_test():
             break
         key("Escape")
         mon.waitForAbort(2)
+    rpc = lambda m, p: json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p})))  # noqa: E731
+    for m in (rpc("VideoLibrary.GetMovies", {}).get("result") or {}).get("movies") or []:
+        rpc("VideoLibrary.SetMovieDetails", {"movieid": m["movieid"], "art": {"fanart": "/tmp/ci/fanart/fanart2.jpg", "poster": "/tmp/ci/fanart/poster.jpg"},
+                                               "plot": "A detective returns to her home town to solve the case that broke her family.", "genre": ["Thriller"]})
     for theme, full in (("banner", True), ("studios", False), ("rust", True), ("", False)):
         xbmc.executebuiltin(f"Skin.SetString(lucent.theme,{theme})" if theme else "Skin.Reset(lucent.theme)")
         xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Settings.SetSettingValue",
