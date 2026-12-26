@@ -2436,7 +2436,7 @@ def biglist_test():
         key("Escape")
         mon.waitForAbort(2)
     log(f"biglist: start window={lab('System.CurrentWindow')!r} focus={fid()}")
-    xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://plugin.video.fakeseren/?list=sm,return)")
     mon.waitForAbort(4)
     xbmc.executebuiltin("Container.SetViewMode(50)")
     mon.waitForAbort(1.5)
