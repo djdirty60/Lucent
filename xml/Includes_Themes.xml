@@ -307,4 +307,54 @@
             </control>
         </control>
     </include>
+
+    <!-- ===== the picture of the info page per theme ===== -->
+    <!-- Studios: plain background, the picture in a rounded 16:9 card at the top right, melting into the text side -->
+    <include name="BackdropStudios">
+        <param name="fanart">$INFO[ListItem.Art(fanart)]</param>
+        <definition>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture>white.png</texture><colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>760</left><top>40</top><width>1120</width><height>630</height>
+                <aspectratio scalediffuse="false">scale</aspectratio>
+                <fadetime>400</fadetime>
+                <texture background="true" diffuse="masks/card1120x630.png">$PARAM[fanart]</texture>
+            </control>
+            <control type="image">
+                <left>760</left><top>40</top><width>1120</width><height>630</height>
+                <texture diffuse="masks/card1120x630.png">grad_left.png</texture><colordiffuse>bg_90</colordiffuse>
+            </control>
+            <control type="image">
+                <left>760</left><top>40</top><width>1120</width><height>630</height>
+                <texture diffuse="masks/card1120x630.png">grad_bottom.png</texture><colordiffuse>bg_60</colordiffuse>
+            </control>
+        </definition>
+    </include>
+    <!-- Calm: the picture over the whole screen and light; only soft shade on the left and low on the screen -->
+    <include name="BackdropCalm">
+        <param name="fanart">$INFO[ListItem.Art(fanart)]</param>
+        <definition>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <texture>white.png</texture><colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                <aspectratio scalediffuse="false">scale</aspectratio>
+                <fadetime>400</fadetime>
+                <texture background="true">$PARAM[fanart]</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1250</width><height>1080</height>
+                <texture>grad_left.png</texture><colordiffuse>bg_80</colordiffuse>
+            </control>
+            <control type="image">
+                <left>0</left><top>460</top><width>1920</width><height>620</height>
+                <texture>grad_bottom.png</texture><colordiffuse>bg_90</colordiffuse>
+            </control>
+        </definition>
+    </include>
 </includes>

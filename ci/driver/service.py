@@ -2585,6 +2585,29 @@ def themes_test():
         log(f"themes: {name} skintheme={st.get('result')}")
         log(f"themes: {name} focus={fid()} rows={cond('Control.IsVisible(9991)')} menu={lab('Container(9000).NumItems')} tab={lab('Container(9000).ListItem.Label')!r}")
         shot(f"theme-{name}-rows")
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+        mon.waitForAbort(4)
+        xbmc.executebuiltin("Container.SetViewMode(51)")
+        mon.waitForAbort(2)
+        xbmc.executebuiltin("SetFocus(51)")
+        mon.waitForAbort(1)
+        if lab("ListItem.Label") == "..":
+            key("Right")
+            mon.waitForAbort(1)
+        shot(f"theme-{name}-list")
+        xbmc.executebuiltin("Action(Info)")
+        t0 = time.time()
+        while not cond("Window.IsVisible(movieinformation)") and time.time() - t0 < 10:
+            mon.waitForAbort(0.2)
+        mon.waitForAbort(4)
+        log(f"themes: {name} info open={cond('Window.IsVisible(movieinformation)')}")
+        shot(f"theme-{name}-info")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+        xbmc.executebuiltin("ActivateWindow(home)")
+        mon.waitForAbort(3)
+        xbmc.executebuiltin("SetFocus(9100)")
+        mon.waitForAbort(2)
         for _ in range(6):
             if fid() == "9000":
                 break
