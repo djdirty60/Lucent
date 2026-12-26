@@ -180,7 +180,7 @@
     <!-- Banner: words, the one you are on white with a line under it in the focus colour -->
     <include name="HomeTopMenuBanner">
         <control type="list" id="9000">
-            <left>80</left><top>30</top><width>1560</width><height>80</height>
+            <left>80</left><top>30</top><width>1400</width><height>80</height>
             <orientation>horizontal</orientation>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
                 <ondown condition="$EXP[LucentPCal]">9310</ondown>
@@ -214,7 +214,7 @@
     <!-- Studios: words; the one you are on gets a soft rounded field -->
     <include name="HomeTopMenuStudios">
         <control type="list" id="9000">
-            <left>150</left><top>32</top><width>1490</width><height>68</height>
+            <left>150</left><top>32</top><width>1330</width><height>68</height>
             <orientation>horizontal</orientation>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
                 <ondown condition="$EXP[LucentPCal]">9310</ondown>
@@ -357,4 +357,77 @@
             </control>
         </definition>
     </include>
+
+    <!-- ===== the menu at the top in lists (4.0.1) ===== -->
+    <!-- comes in from the top when you press Up in a list; OK on a tab opens Home on that tab (scripts/gototab.py);
+         the button on the right opens View · Sort · Filter -->
+    <include name="ListTopMenu">
+        <control type="group">
+            <visible allowhiddenfocus="true">ControlGroup(9499).HasFocus</visible>
+            <animation effect="slide" start="0,-140" end="0,0" time="300" tween="cubic" easing="out">Visible</animation>
+            <animation effect="slide" start="0,0" end="0,-140" time="300" tween="cubic" easing="out">Hidden</animation>
+            <control type="image">
+                <left>0</left><top>0</top><width>1920</width><height>200</height>
+                <texture>grad_top.png</texture><colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>540</left><top>34</top><width>840</width><height>68</height>
+                <texture border="34">pill64.png</texture><colordiffuse>33FFFFFF</colordiffuse>
+                <visible>$EXP[LucentThemeRust]</visible>
+            </control>
+            <control type="group" id="9499">
+                <include content="ListTopMenuList" condition="String.IsEqual(Skin.String(lucent.theme),rust)"><param name="left">548</param><param name="width">824</param></include>
+                <include content="ListTopMenuList" condition="!String.IsEqual(Skin.String(lucent.theme),rust)"><param name="left">96</param><param name="width">1380</param></include>
+                <control type="button" id="9510">
+                    <left>1500</left><top>34</top><width>300</width><height>60</height>
+                    <label>$LOCALIZE[31059]</label>
+                    <font>font_mainmenu_small</font><align>center</align><aligny>center</aligny>
+                    <textcolor>text3</textcolor><focusedcolor>on_focus</focusedcolor>
+                    <texturefocus border="26" colordiffuse="focus">pill60.png</texturefocus>
+                    <texturenofocus border="26" colordiffuse="glass">pill60.png</texturenofocus>
+                    <onleft>9500</onleft>
+                    <ondown>50</ondown>
+                    <onup>50</onup>
+                    <onback>50</onback>
+                    <onclick>SetFocus(9050)</onclick>
+                </control>
+            </control>
+        </control>
+    </include>
+    <include name="ListTopMenuList">
+        <param name="left">96</param>
+        <param name="width">1380</param>
+        <definition>
+                <control type="list" id="9500">
+                    <left>$PARAM[left]</left><top>30</top><width>$PARAM[width]</width><height>80</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">200</scrolltime>
+                    <ondown>50</ondown>
+                    <onup>50</onup>
+                    <onback>50</onback>
+                    <onright>9510</onright>
+                    <onclick condition="String.IsEmpty(ListItem.Property(act))">SetProperty(lucent.gototab,$INFO[ListItem.Property(tab)],home)</onclick>
+                    <onclick condition="String.IsEmpty(ListItem.Property(act))">RunScript(special://skin/scripts/gototab.py)</onclick>
+                    <itemlayout width="190" height="80">
+                        <control type="label"><left>0</left><top>8</top><width>190</width><height>56</height><align>center</align><font>font13</font><textcolor>text3</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    </itemlayout>
+                    <focusedlayout width="190" height="80">
+                        <control type="image"><left>71</left><top>62</top><width>48</width><height>5</height><texture>white.png</texture><colordiffuse>focus</colordiffuse><visible>$EXP[LucentThemeBanner] + Control.HasFocus(9500)</visible></control>
+                        <control type="image"><left>6</left><top>10</top><width>178</width><height>56</height><texture border="14">rr14.png</texture><colordiffuse>glass_strong</colordiffuse><visible>$EXP[LucentThemeStudios] + Control.HasFocus(9500)</visible></control>
+                        <control type="image"><left>6</left><top>10</top><width>178</width><height>56</height><texture border="14">rr14_edge.png</texture><colordiffuse>focus</colordiffuse><visible>$EXP[LucentThemeStudios] + Control.HasFocus(9500)</visible></control>
+                        <control type="image"><left>10</left><top>12</top><width>170</width><height>52</height><texture border="26">pill60.png</texture><colordiffuse>focus</colordiffuse><visible>$EXP[LucentThemeRust] + Control.HasFocus(9500)</visible></control>
+                        <control type="label"><left>0</left><top>8</top><width>190</width><height>56</height><align>center</align><font>font13_bold</font><textcolor>$VAR[ListTopText]</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    </focusedlayout>
+                    <content><include>HomeMenuItems</include></content>
+                </control>
+        </definition>
+    </include>
+    <variable name="LucentUpHint">
+        <value condition="$EXP[LucentTop] + Window.IsActive(videos)">$LOCALIZE[31051]</value>
+        <value>$LOCALIZE[31897]</value>
+    </variable>
+    <variable name="ListTopText">
+        <value condition="$EXP[LucentThemeRust] + Control.HasFocus(9500)">on_focus</value>
+        <value>text</value>
+    </variable>
 </includes>
