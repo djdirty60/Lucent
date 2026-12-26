@@ -2427,6 +2427,15 @@ def biglist_test():
     """3.1.26 (#56): Large text in lists - the List view (50) off/on, the info text beside it, and the settings row."""
     fid = lambda: lab("System.CurrentControlID")  # noqa: E731
     xbmc.executebuiltin("Skin.Reset(lucent.biglist)")
+    mon.waitForAbort(8)
+    for _ in range(5):                                   # first-start questions of the video add-on
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+        if xbmc.getCondVisibility("Window.IsActive(home)") and fid() not in ("10", "11"):
+            break
+        key("Escape")
+        mon.waitForAbort(2)
+    log(f"biglist: start window={lab('System.CurrentWindow')!r} focus={fid()}")
     xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
     mon.waitForAbort(4)
     xbmc.executebuiltin("Container.SetViewMode(50)")
