@@ -2568,6 +2568,9 @@ def themes_test():
         mon.waitForAbort(2)
     for theme, full in (("banner", True), ("studios", False), ("rust", True), ("", False)):
         xbmc.executebuiltin(f"Skin.SetString(lucent.theme,{theme})" if theme else "Skin.Reset(lucent.theme)")
+        xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Settings.SetSettingValue",
+                                        "params": {"setting": "lookandfeel.skintheme", "value": theme or "SKINDEFAULT"}}))
+        mon.waitForAbort(6)
         xbmc.executebuiltin("Skin.SetBool(nuvio.fullbackdrop)" if full else "Skin.Reset(nuvio.fullbackdrop)")
         mon.waitForAbort(1)
         xbmc.executebuiltin("ReloadSkin()")
@@ -2578,6 +2581,8 @@ def themes_test():
         xbmc.executebuiltin("SetFocus(9100)")
         mon.waitForAbort(4)
         name = theme or "lucent"
+        st = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Settings.GetSettingValue", "params": {"setting": "lookandfeel.skintheme"}})))
+        log(f"themes: {name} skintheme={st.get('result')}")
         log(f"themes: {name} focus={fid()} rows={cond('Control.IsVisible(9991)')} menu={lab('Container(9000).NumItems')} tab={lab('Container(9000).ListItem.Label')!r}")
         shot(f"theme-{name}-rows")
         for _ in range(6):

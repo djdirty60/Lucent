@@ -566,6 +566,11 @@ def pick_theme():
     set_string("nuvio.accent.label", tr(dict(ACCENTS).get(accent, ACCENTS[0][1])))
     set_bool("nuvio.fullbackdrop", full)
     theme_label()
+    # corners, edge and glow of the theme come from media/<theme>.xbt (Kodi's skin theme)
+    texture = "SKINDEFAULT" if new == "lucent" else new
+    if kodi_get("lookandfeel.skintheme") != texture:
+        kodi_set("lookandfeel.skintheme", texture)
+        xbmc.sleep(500)
     before = kodi_get("lookandfeel.skincolors")
     apply_colours()
     if kodi_get("lookandfeel.skincolors") == before:   # same colours: Kodi does not reload by itself
