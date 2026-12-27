@@ -26,7 +26,7 @@ Lucent works with **every video add-on**. Any folder of any add-on (Emby, Jellyf
 - **Each theme fits everywhere** – the corners, edge and glow change in the whole skin: rows, lists, buttons, menus, settings and dialogs. A theme also picks a matching colour theme (you can still change it); going back to Lucent restores your own colour theme.
 - **Menu at the top in lists too** – with Banner, Studios and Calm, Up in a film or series list brings in the menu; OK on a tab opens Home on that tab, and the button on the right opens *View · Sort · Filter*.
 - **Info page and lists** follow the theme: with Studios the picture sits in a rounded card at the top right, with Calm it stays light.
-- **Large text in lists** (*Skin settings → Appearance*) – the List view gets bigger letters and 6 rows per screen, with a bigger description beside it; *Interface scale* now goes up to +20%.
+- **Large text** (*Skin settings → Appearance*) – the List view gets bigger letters and 6 rows per screen, and the settings screen, choice lists, options menu, side menus and the clock get bigger too (in the settings the explanation only shows on the row you are on); *Interface scale* now goes up to +20%.
 - **Also new** – the tagline of a film or series under the title on the info page, extra shade behind the player menu during HDR video, the content advisory (Kijkwijzer) when a film starts.
 
 > Themes use Kodi's own *skin theme* texture packs. Tested on Kodi 21; if your Kodi does not load them you simply see the Lucent shapes, the rest of the theme still works.
@@ -293,7 +293,7 @@ A tab without widgets shows the widgets of the start tab.
 
 ### Skin settings
 
-**Settings → Lucent → Skin settings** has categories on the left and options on the right: **Appearance** (theme, colour theme, AMOLED black, scale, large text in lists, clock, intro, screensaver), **Home and menu** (menu and widgets, streaming services, Home rows and posters, trailers on focus), **Lists and info page** (media flags, views, the details page), **Search**, **Playback** (what OK does, pause screen, subtitles), **Accounts** (Trakt, TMDB key and account, scores), **Calendar**, **Profiles** and **System** (screen, Kodi, maintenance). The full list is in [SETTINGS.md](SETTINGS.md).
+**Settings → Lucent → Skin settings** has categories on the left and options on the right: **Appearance** (theme, colour theme, AMOLED black, scale, large text, clock, intro, screensaver), **Home and menu** (menu and widgets, streaming services, Home rows and posters, trailers on focus), **Lists and info page** (media flags, views, the details page), **Search**, **Playback** (what OK does, pause screen, subtitles), **Accounts** (Trakt, TMDB key and account, scores), **Calendar**, **Profiles** and **System** (screen, Kodi, maintenance). The full list is in [SETTINGS.md](SETTINGS.md).
 
 **Rating logos:** *Skin settings → Rating logos → Fetch* copies the logos of the `logos` folder of this page to your box; the lists and the info page then show IMDb, TMDB, Trakt, Rotten Tomatoes (fresh or rotten), the RT audience (full or spilt popcorn), Metacritic and Letterboxd with their logo instead of a coloured dot and name. You can also put your own `imdb.png`, `tmdb.png`, `trakt.png`, `rt.png`, `rt_rotten.png`, `rta.png`, `rta_spilt.png`, `mc.png`, `mcu.png` and `lb.png` in `userdata/addon_data/skin.lucent/logos/`. The logos are trademarks of their owners; Lucent is not affiliated with or endorsed by them.
 

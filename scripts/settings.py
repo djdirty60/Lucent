@@ -577,10 +577,24 @@ def pick_theme():
         xbmc.sleep(300)
         xbmc.executebuiltin("ReloadSkin()")
 
+
+# ----------------------------------------------------------------------------- large text (4.1.0, #56)
+def big_text():
+    """Large text: the List view, the settings screen and the clock get their big layouts, and Kodi's fontset
+    "Large" makes the dialogs, menus and side menus bigger. The skin reloads, so every window picks it up."""
+    on = not has("lucent.biglist")
+    set_bool("lucent.biglist", on)
+    fontset = "Large" if on else "Default"
+    if kodi_get("lookandfeel.font") != fontset:
+        kodi_set("lookandfeel.font", fontset)        # Kodi reloads the skin by itself
+    else:
+        xbmc.sleep(200)
+        xbmc.executebuiltin("ReloadSkin()")
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "sync"
     {
-        "sync": sync, "theme": pick_theme, "accent": pick_accent, "amoled": toggle_amoled, "zoom": pick_zoom,
+        "sync": sync, "theme": pick_theme, "bigtext": big_text, "accent": pick_accent, "amoled": toggle_amoled, "zoom": pick_zoom,
         "ssdim": toggle_dim, "sstime": pick_time, "sslevel": pick_level, "logos": explain_logos,
         "landscape": lambda: pick_option("nuvio.landscape", LANDSCAPE, tr(("Landscape posters", "Liggende posters"))),
         "watched": pick_watched,
