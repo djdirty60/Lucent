@@ -555,7 +555,7 @@
             <right>96</right>
             <top>44</top>
             <width>700</width>
-            <height>44</height>
+            <height>56</height>
             <orientation>horizontal</orientation>
             <align>right</align>
             <itemgap>12</itemgap>
@@ -575,7 +575,15 @@
                 <font>font_clock</font>
                 <textcolor>text3</textcolor>
                 <label>$INFO[Weather.Temperature]</label>
-                <visible>Weather.IsFetched + !String.IsEmpty(Weather.Temperature)</visible>
+                <visible>Weather.IsFetched + !String.IsEmpty(Weather.Temperature) + !Skin.HasSetting(lucent.biglist)</visible>
+            </control>
+            <control type="label">
+                <width>auto</width>
+                <height>56</height>
+                <font>font_clock_big</font>
+                <textcolor>text3</textcolor>
+                <label>$INFO[Weather.Temperature]</label>
+                <visible>Weather.IsFetched + !String.IsEmpty(Weather.Temperature) + Skin.HasSetting(lucent.biglist)</visible>
             </control>
             <control type="image">
                 <top>12</top>
@@ -591,6 +599,15 @@
                 <font>font_clock</font>
                 <textcolor>text2</textcolor>
                 <label>$INFO[System.Time]</label>
+                <visible>!Skin.HasSetting(lucent.biglist)</visible>
+            </control>
+            <control type="label">
+                <width>auto</width>
+                <height>56</height>
+                <font>font_clock_big</font>
+                <textcolor>text2</textcolor>
+                <label>$INFO[System.Time]</label>
+                <visible>Skin.HasSetting(lucent.biglist)</visible>
             </control>
         </control>
     </include>
