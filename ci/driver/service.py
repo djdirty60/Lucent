@@ -2469,6 +2469,9 @@ def biglist_test():
     # 4.1.0: the settings screen and the clock with Large text
     for big in (False, True):
         xbmc.executebuiltin("Skin.SetBool(lucent.biglist)" if big else "Skin.Reset(lucent.biglist)")
+        xbmc.executebuiltin("ReloadSkin()")                 # what the switch in the skin settings does (4.1.0)
+        mon.waitForAbort(8)
+        xbmc.executebuiltin("Dialog.Close(all,true)")
         xbmc.executebuiltin("ActivateWindow(settings)")
         mon.waitForAbort(3)
         xbmc.executebuiltin("SetFocus(9000,0,absolute)")
