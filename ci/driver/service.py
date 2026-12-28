@@ -2769,6 +2769,53 @@ def themes_test():  # media changes need a ci change to start a run
     xbmc.executebuiltin("ActivateWindow(home)")
     mon.waitForAbort(2)
 
+
+def rowspeed_test():
+    """Speed check (Dec 28): how fast the rows on Home fill, per tab, and how much CPU Kodi uses while idle on Home."""
+    out = {"home_ready_uptime": HOME_READY.get("uptime")}
+    def cpu():
+        try:
+            parts = open("/proc/self/stat").read().rsplit(")", 1)[1].split()
+            return (int(parts[11]) + int(parts[12])) / os.sysconf(os.sysconf_names["SC_CLK_TCK"])
+        except Exception:  # noqa: BLE001
+            return -1
+    mon.waitForAbort(8)
+    for _ in range(4):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+        mon.waitForAbort(1)
+        if cond("Window.IsActive(home)") and lab("System.CurrentControlID") not in ("10", "11"):
+            break
+        key("Escape")
+        mon.waitForAbort(2)
+    xbmc.executebuiltin("ActivateWindow(home)")
+    mon.waitForAbort(20)
+    c0, t0 = cpu(), time.time()
+    mon.waitForAbort(30)
+    out["idle_cpu_percent"] = round(100 * (cpu() - c0) / (time.time() - t0), 1)
+    tabs = []
+    xbmc.executebuiltin("SetFocus(9000,0,absolute)")
+    mon.waitForAbort(3)
+    count = int(lab("Container(9000).NumItems") or 0)
+    for i in range(min(count, 6)):
+        xbmc.executebuiltin(f"SetFocus(9000,{i},absolute)")
+        t = time.time()
+        filled = None
+        while time.time() - t < 20:
+            if cond("Integer.IsGreater(Container(8101).NumItems,0) + !Container(8101).IsUpdating") or cond("Integer.IsGreater(Container(8090).NumItems,0)"):
+                filled = round(time.time() - t, 2)
+                break
+            mon.waitForAbort(0.05)
+        tabs.append({"tab": lab("Container(9000).ListItem.Label"), "first_row_s": filled})
+        mon.waitForAbort(3)
+    out["tabs"] = tabs
+    c0, t0 = cpu(), time.time()
+    xbmc.executebuiltin("SetFocus(9100)")
+    for _ in range(20):
+        key("Right")
+        mon.waitForAbort(0.25)
+    out["scroll_cpu_percent"] = round(100 * (cpu() - c0) / (time.time() - t0), 1)
+    log("rowspeed: " + json.dumps(out))
+
 def pinfo_test():
     """Speler-info (example 3) over a playing video."""
     xbmc.executebuiltin("Skin.Reset(nuvio.autosubs)")
@@ -16356,6 +16403,7 @@ def main():
     safe(remember_test)
     safe(firststart_test)
     safe(perf_test)
+    safe(rowspeed_test)
     safe(cwrow_test)
     safe(litesetup_test)
     safe(owntrakt_test)
