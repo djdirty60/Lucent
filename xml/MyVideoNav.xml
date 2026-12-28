@@ -4,7 +4,14 @@
     <backgroundcolor>bg</backgroundcolor>
     <views>56,58,51,52,57,55,53,50,71,73,74,75,76,77,78,79,80,86,87</views>
     <controls>
-        <include content="Backdrop">
+        <!-- 4.0.1: the picture per theme, as on the info page -->
+        <include content="Backdrop" condition="String.IsEmpty(Skin.String(lucent.theme)) | String.IsEqual(Skin.String(lucent.theme),lucent) | String.IsEqual(Skin.String(lucent.theme),banner)">
+            <param name="fanart">$VAR[ItemFanart]</param>
+        </include>
+        <include content="BackdropStudios" condition="String.IsEqual(Skin.String(lucent.theme),studios)">
+            <param name="fanart">$VAR[ItemFanart]</param>
+        </include>
+        <include content="BackdropCalm" condition="String.IsEqual(Skin.String(lucent.theme),rust)">
             <param name="fanart">$VAR[ItemFanart]</param>
         </include>
         <include>MediaTopBar</include>
@@ -28,5 +35,7 @@
             <include content="Spinner"><param name="size">64</param></include>
         </control>
         <include>MediaSideMenu</include>
+        <!-- 4.0.1: themes with the menu at the top: the same menu, shown when you press Up -->
+        <include condition="!String.IsEmpty(Skin.String(lucent.theme)) + !String.IsEqual(Skin.String(lucent.theme),lucent)">ListTopMenu</include>
     </controls>
 </window>

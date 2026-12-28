@@ -40,7 +40,7 @@ ACCENTS = [  # id, (en, nl)   — names as in Nuvio
     ("rosegold", ("Rose Gold", "Roségoud")), ("copper", ("Copper", "Koper")), ("jade", ("Jade", "Jade")),
     ("arcticblue", ("Arctic Blue", "Arctisch blauw")), ("graphite", ("Graphite", "Grafiet")),
 ]
-ZOOM = [-10, -6, -4, -2, 0, 2, 4, 6, 10]
+ZOOM = [-10, -6, -4, -2, 0, 2, 4, 6, 10, 15, 20]  # 3.1.26 (#56): +15 and +20 (Kodi goes up to +20)
 SS_TIMES = [1, 2, 3, 5, 10, 15, 30]
 SS_LEVELS = [(60, ("Gentle – the screen stays clearly visible", "Zacht – scherm blijft goed zichtbaar")),
              (30, ("Balanced – dark but readable", "Gebalanceerd – donker maar leesbaar")),
@@ -360,6 +360,7 @@ def sync():
         pass
     accent = skin_string("nuvio.accent") or "glass"
     set_string("nuvio.accent.label", tr(dict(ACCENTS).get(accent, ACCENTS[0][1])))
+    theme_label()
     scan_flags()
     for name, options in (("nuvio.landscape", LANDSCAPE), ("nuvio.watched", WATCHED), ("nuvio.glow", GLOW),
                           ("nuvio.pauseinfo", PAUSE), ("nuvio.posterfocus", POSTERFOCUS), ("lucent.osdclose", OSDCLOSE),
@@ -526,10 +527,74 @@ def kodi_more():
         xbmc.executebuiltin(f"ActivateWindow({pages[pick][1]})")
 
 
+
+# ----------------------------------------------------------------------------- theme (3.1.28)
+THEMES = [  # id, (en, nl), matching colour theme
+    ("lucent", ("Lucent", "Lucent"), None),
+    ("banner", ("Banner", "Banner"), "amber"),
+    ("studios", ("Studios", "Studio's"), "violet"),
+    ("rust", ("Calm", "Rust"), "glass"),
+]
+
+
+def theme_label():
+    current = skin_string("lucent.theme") or "lucent"
+    names = {t: n for t, n, _c in THEMES}
+    set_string("lucent.theme.label", tr(names.get(current, THEMES[0][1])))
+
+
+def pick_theme():
+    """Lucent keeps the side menu; Banner, Studios and Calm have the menu at the top and their own Home picture.
+    A theme also picks its colour theme (still free to change), and Banner / Calm show the picture over the whole
+    screen; going back to Lucent restores the colour theme and picture setting you had."""
+    ids = [t for t, _n, _c in THEMES]
+    current = skin_string("lucent.theme") or "lucent"
+    choice = choose(tr(("Theme", "Thema")), [tr(n) for _t, n, _c in THEMES], ids.index(current) if current in ids else 0)
+    if choice < 0 or ids[choice] == current:
+        return
+    new, _name, colour = THEMES[choice]
+    if current == "lucent":                      # remember the Lucent settings once, when leaving Lucent
+        set_string("lucent.theme.prev.accent", skin_string("nuvio.accent") or "glass")
+        set_string("lucent.theme.prev.full", "1" if has("nuvio.fullbackdrop") else "0")
+    if new == "lucent":
+        accent = skin_string("lucent.theme.prev.accent") or "glass"
+        full = skin_string("lucent.theme.prev.full") == "1"
+    else:
+        accent, full = colour, new in ("banner", "rust")
+    set_string("lucent.theme", "" if new == "lucent" else new)
+    set_string("nuvio.accent", "" if accent == "glass" else accent)
+    set_string("nuvio.accent.label", tr(dict(ACCENTS).get(accent, ACCENTS[0][1])))
+    set_bool("nuvio.fullbackdrop", full)
+    theme_label()
+    # corners, edge and glow of the theme come from media/<theme>.xbt (Kodi's skin theme)
+    texture = "SKINDEFAULT" if new == "lucent" else new
+    if kodi_get("lookandfeel.skintheme") != texture:
+        kodi_set("lookandfeel.skintheme", texture)
+        xbmc.sleep(500)
+    before = kodi_get("lookandfeel.skincolors")
+    apply_colours()
+    if kodi_get("lookandfeel.skincolors") == before:   # same colours: Kodi does not reload by itself
+        xbmc.sleep(300)
+        xbmc.executebuiltin("ReloadSkin()")
+
+
+# ----------------------------------------------------------------------------- large text (4.1.0, #56)
+def big_text():
+    """Large text: the List view, the settings screen and the clock get their big layouts, and Kodi's fontset
+    "Large" makes the dialogs, menus and side menus bigger. The skin reloads, so every window picks it up."""
+    on = not has("lucent.biglist")
+    set_bool("lucent.biglist", on)
+    fontset = "Large" if on else "Default"
+    if kodi_get("lookandfeel.font") != fontset:
+        kodi_set("lookandfeel.font", fontset)        # Kodi reloads the skin by itself
+    else:
+        xbmc.sleep(200)
+        xbmc.executebuiltin("ReloadSkin()")
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "sync"
     {
-        "sync": sync, "accent": pick_accent, "amoled": toggle_amoled, "zoom": pick_zoom,
+        "sync": sync, "theme": pick_theme, "bigtext": big_text, "accent": pick_accent, "amoled": toggle_amoled, "zoom": pick_zoom,
         "ssdim": toggle_dim, "sstime": pick_time, "sslevel": pick_level, "logos": explain_logos,
         "landscape": lambda: pick_option("nuvio.landscape", LANDSCAPE, tr(("Landscape posters", "Liggende posters"))),
         "watched": pick_watched,

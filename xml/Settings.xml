@@ -36,6 +36,92 @@
             <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),about)">SetFocus(9101,0,absolute)</onright>
             <scrolltime tween="cubic" easing="out">200</scrolltime>
             <include>Anim_SlideRight</include>
+            <!-- 4.1.0 (#56): Large text -->
+            <itemlayout width="460" height="88" condition="Skin.HasSetting(lucent.biglist)">
+                <control type="image">
+                    <left>32</left>
+                    <top>24</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <texture colordiffuse="text4">$INFO[ListItem.Icon]</texture>
+                </control>
+                <control type="label">
+                    <left>92</left>
+                    <top>0</top>
+                    <width>352</width>
+                    <height>88</height>
+                    <font>font_big_menu</font>
+                    <textcolor>text3</textcolor>
+                    <selectedcolor>text3</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </itemlayout>
+            <focusedlayout width="460" height="88" condition="Skin.HasSetting(lucent.biglist)">
+                <control type="group">
+                    <visible>Control.HasFocus(9000)</visible>
+                    <control type="image">
+                        <left>-6</left>
+                        <top>-10</top>
+                        <width>440</width>
+                        <height>108</height>
+                        <texture border="44">rr20_glow.png</texture>
+                        <colordiffuse>glow</colordiffuse>
+                    </control>
+                    <control type="image">
+                        <left>16</left>
+                        <top>5</top>
+                        <width>396</width>
+                        <height>78</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                    </control>
+                    <control type="image">
+                        <left>32</left>
+                        <top>24</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture colordiffuse="on_focus">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>92</left>
+                        <top>0</top>
+                        <width>322</width>
+                        <height>88</height>
+                        <font>font_big_menu_bold</font>
+                        <textcolor>on_focus</textcolor>
+                        <selectedcolor>on_focus</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </control>
+                <control type="group">
+                    <visible>!Control.HasFocus(9000)</visible>
+                    <control type="image">
+                        <left>16</left>
+                        <top>26</top>
+                        <width>5</width>
+                        <height>36</height>
+                        <texture border="2">white.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                    </control>
+                    <control type="image">
+                        <left>32</left>
+                        <top>24</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture colordiffuse="text">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>92</left>
+                        <top>0</top>
+                        <width>352</width>
+                        <height>88</height>
+                        <font>font_big_menu_bold</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </control>
+            </focusedlayout>
             <itemlayout width="460" height="70">
                 <control type="image">
                     <left>36</left>
@@ -277,6 +363,178 @@
                 <ondown>9100</ondown>
                 <onleft>9000</onleft>
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
+                <!-- 4.1.0 (#56): Large text: bigger name, the explanation only on the row you are on -->
+                <itemlayout width="1270" height="104" condition="Skin.HasSetting(lucent.biglist)">
+                    <control type="image">
+                        <left>24</left>
+                        <top>6</top>
+                        <width>1220</width>
+                        <height>92</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>card</colordiffuse>
+                    </control>
+                    <control type="image">
+                        <left>54</left>
+                        <top>32</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture colordiffuse="text3">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>122</left>
+                        <top>26</top>
+                        <width>1000</width>
+                        <height>52</height>
+                        <font>font_big_set</font>
+                        <textcolor>text</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>1194</left>
+                        <top>40</top>
+                        <width>24</width>
+                        <height>24</height>
+                        <texture colordiffuse="text4">icons/chevron_right.png</texture>
+                        <visible>String.IsEmpty(ListItem.Property(switch))</visible>
+                    </control>
+                    <control type="image">
+                        <left>1142</left>
+                        <top>32</top>
+                        <width>76</width>
+                        <height>40</height>
+                        <texture colordiffuse="text">toggle_on.png</texture>
+                        <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                    </control>
+                    <control type="image">
+                        <left>1142</left>
+                        <top>32</top>
+                        <width>76</width>
+                        <height>40</height>
+                        <texture colordiffuse="text">toggle_off.png</texture>
+                        <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="1270" height="104" condition="Skin.HasSetting(lucent.biglist)">
+                    <control type="group">
+                        <visible>Control.HasFocus(9100)</visible>
+                        <control type="image">
+                            <left>2</left>
+                            <top>-16</top>
+                            <width>1264</width>
+                            <height>136</height>
+                            <texture border="44">rr20_glow.png</texture>
+                            <colordiffuse>glow</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>24</left>
+                            <top>6</top>
+                            <width>1220</width>
+                            <height>92</height>
+                            <texture border="20">rr20.png</texture>
+                            <colordiffuse>focus</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>54</left>
+                            <top>32</top>
+                            <width>40</width>
+                            <height>40</height>
+                            <texture colordiffuse="on_focus">$INFO[ListItem.Icon]</texture>
+                        </control>
+                        <control type="label">
+                            <left>122</left>
+                            <top>8</top>
+                            <width>1000</width>
+                            <height>50</height>
+                            <font>font_big_set</font>
+                            <textcolor>on_focus</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <left>122</left>
+                            <top>58</top>
+                            <width>1000</width>
+                            <height>36</height>
+                            <font>font_big_hint</font>
+                            <textcolor>on_focus</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                        </control>
+                        <control type="image">
+                            <left>1194</left>
+                            <top>40</top>
+                            <width>24</width>
+                            <height>24</height>
+                            <texture colordiffuse="on_focus">icons/chevron_right.png</texture>
+                            <visible>String.IsEmpty(ListItem.Property(switch))</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="on_focus">toggle_on_fo.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="on_focus">toggle_off.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <visible>!Control.HasFocus(9100)</visible>
+                        <control type="image">
+                            <left>24</left>
+                            <top>6</top>
+                            <width>1220</width>
+                            <height>92</height>
+                            <texture border="20">rr20.png</texture>
+                            <colordiffuse>card</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>54</left>
+                            <top>32</top>
+                            <width>40</width>
+                            <height>40</height>
+                            <texture colordiffuse="text3">$INFO[ListItem.Icon]</texture>
+                        </control>
+                        <control type="label">
+                            <left>122</left>
+                            <top>26</top>
+                            <width>1000</width>
+                            <height>52</height>
+                            <font>font_big_set</font>
+                            <textcolor>text</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="image">
+                            <left>1194</left>
+                            <top>40</top>
+                            <width>24</width>
+                            <height>24</height>
+                            <texture colordiffuse="text4">icons/chevron_right.png</texture>
+                            <visible>String.IsEmpty(ListItem.Property(switch))</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="text">toggle_on.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="text">toggle_off.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                        </control>
+                    </control>
+                </focusedlayout>
                 <itemlayout width="1270" height="104">
                     <control type="image">
                         <left>24</left>
@@ -903,6 +1161,178 @@
                 <onright>9101</onright>
                 <pagecontrol>61</pagecontrol>
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
+                <!-- 4.1.0 (#56): Large text: bigger name, the explanation only on the row you are on -->
+                <itemlayout width="1270" height="104" condition="Skin.HasSetting(lucent.biglist)">
+                    <control type="image">
+                        <left>24</left>
+                        <top>6</top>
+                        <width>1220</width>
+                        <height>92</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>card</colordiffuse>
+                    </control>
+                    <control type="image">
+                        <left>54</left>
+                        <top>32</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture colordiffuse="text3">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>122</left>
+                        <top>26</top>
+                        <width>1000</width>
+                        <height>52</height>
+                        <font>font_big_set</font>
+                        <textcolor>text</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>1194</left>
+                        <top>40</top>
+                        <width>24</width>
+                        <height>24</height>
+                        <texture colordiffuse="text4">icons/chevron_right.png</texture>
+                        <visible>String.IsEmpty(ListItem.Property(switch))</visible>
+                    </control>
+                    <control type="image">
+                        <left>1142</left>
+                        <top>32</top>
+                        <width>76</width>
+                        <height>40</height>
+                        <texture colordiffuse="text">toggle_on.png</texture>
+                        <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                    </control>
+                    <control type="image">
+                        <left>1142</left>
+                        <top>32</top>
+                        <width>76</width>
+                        <height>40</height>
+                        <texture colordiffuse="text">toggle_off.png</texture>
+                        <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="1270" height="104" condition="Skin.HasSetting(lucent.biglist)">
+                    <control type="group">
+                        <visible>Control.HasFocus(9101)</visible>
+                        <control type="image">
+                            <left>2</left>
+                            <top>-16</top>
+                            <width>1264</width>
+                            <height>136</height>
+                            <texture border="44">rr20_glow.png</texture>
+                            <colordiffuse>glow</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>24</left>
+                            <top>6</top>
+                            <width>1220</width>
+                            <height>92</height>
+                            <texture border="20">rr20.png</texture>
+                            <colordiffuse>focus</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>54</left>
+                            <top>32</top>
+                            <width>40</width>
+                            <height>40</height>
+                            <texture colordiffuse="on_focus">$INFO[ListItem.Icon]</texture>
+                        </control>
+                        <control type="label">
+                            <left>122</left>
+                            <top>8</top>
+                            <width>1000</width>
+                            <height>50</height>
+                            <font>font_big_set</font>
+                            <textcolor>on_focus</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <left>122</left>
+                            <top>58</top>
+                            <width>1000</width>
+                            <height>36</height>
+                            <font>font_big_hint</font>
+                            <textcolor>on_focus</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                        </control>
+                        <control type="image">
+                            <left>1194</left>
+                            <top>40</top>
+                            <width>24</width>
+                            <height>24</height>
+                            <texture colordiffuse="on_focus">icons/chevron_right.png</texture>
+                            <visible>String.IsEmpty(ListItem.Property(switch))</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="on_focus">toggle_on_fo.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="on_focus">toggle_off.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <visible>!Control.HasFocus(9101)</visible>
+                        <control type="image">
+                            <left>24</left>
+                            <top>6</top>
+                            <width>1220</width>
+                            <height>92</height>
+                            <texture border="20">rr20.png</texture>
+                            <colordiffuse>card</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>54</left>
+                            <top>32</top>
+                            <width>40</width>
+                            <height>40</height>
+                            <texture colordiffuse="text3">$INFO[ListItem.Icon]</texture>
+                        </control>
+                        <control type="label">
+                            <left>122</left>
+                            <top>26</top>
+                            <width>1000</width>
+                            <height>52</height>
+                            <font>font_big_set</font>
+                            <textcolor>text</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="image">
+                            <left>1194</left>
+                            <top>40</top>
+                            <width>24</width>
+                            <height>24</height>
+                            <texture colordiffuse="text4">icons/chevron_right.png</texture>
+                            <visible>String.IsEmpty(ListItem.Property(switch))</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="text">toggle_on.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                        </control>
+                        <control type="image">
+                            <left>1142</left>
+                            <top>32</top>
+                            <width>76</width>
+                            <height>40</height>
+                            <texture colordiffuse="text">toggle_off.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                        </control>
+                    </control>
+                </focusedlayout>
                 <itemlayout width="1270" height="104">
                     <control type="image">
                         <left>24</left>
@@ -1111,7 +1541,7 @@
                         <label>$LOCALIZE[31332]</label>
                         <label2>$LOCALIZE[31333]</label2>
                         <icon>icons/refresh.png</icon>
-                        <onclick>RunScript(special://skin/scripts/updater.py,check)</onclick>
+                        <onclick>RunScript(special://skin/scripts/lucent_updater.py,check)</onclick>
                         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),about)</visible>
                     </item>
                     <item>

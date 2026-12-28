@@ -3,7 +3,7 @@
  the repository add-on, and whatever is added there later - when it is installed here).
 
 The Lucent helper (helper.py) calls check() every 6 hours.
-RunScript(special://skin/scripts/updater.py,check)     look now (Skin settings > Add-ons > Check for updates)
+RunScript(special://skin/scripts/lucent_updater.py,check)     look now (Skin settings > Add-ons > Check for updates)
 
 All updates come in one pop-up: Update now / Later / Skip these versions. "Update now" refreshes the repositories and installs the new version.
 """
