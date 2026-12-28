@@ -19,14 +19,7 @@
     <onload>SetProperty(lucent.page.dbtype,$INFO[ListItem.DBType],home)</onload>
     <onload>RunScript(special://skin/scripts/info.py,load)</onload>
     <controls>
-        <!-- 3.1.28: the picture per theme: Lucent and Banner as before, Studios in a rounded card, Calm light -->
-        <include content="Backdrop" condition="String.IsEmpty(Skin.String(lucent.theme)) | String.IsEqual(Skin.String(lucent.theme),lucent) | String.IsEqual(Skin.String(lucent.theme),banner)">
-            <param name="fanart">$VAR[ItemFanart]</param>
-        </include>
-        <include content="BackdropStudios" condition="String.IsEqual(Skin.String(lucent.theme),studios)">
-            <param name="fanart">$VAR[ItemFanart]</param>
-        </include>
-        <include content="BackdropCalm" condition="String.IsEqual(Skin.String(lucent.theme),rust)">
+        <include content="Backdrop">
             <param name="fanart">$VAR[ItemFanart]</param>
         </include>
         <!-- darker backdrop once you scroll down -->
@@ -65,7 +58,7 @@
                     <width>500</width>
                     <height>400</height>
                     <visible>!String.IsEmpty(ListItem.Art(discart)) + !String.IsEmpty(ListItem.Art(poster)) + !Skin.HasSetting(lucent.discart.off)</visible>
-                    <animation effect="fade" start="0" end="100" time="300" delay="200">Visible</animation>
+                    <animation effect="fade" start="0" end="100" time="400" delay="200">Visible</animation>
                     <control type="group">
                         <left>40</left>
                         <top>24</top>
@@ -112,8 +105,6 @@
                         <control type="label"><left>0</left><top>0</top><width>1300</width><height>96</height><font>s56_title</font><textcolor>FFFFFFFF</textcolor><label>$VAR[ItemTitle]</label><visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible></control>
                     </control>
                     <control type="label"><top>14</top><width>1300</width><height>40</height><font>s56_ept</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Title]</label><visible>String.IsEqual(ListItem.DBType,episode)</visible></control>
-                    <!-- 3.1.27: tagline of the film or series (Kodi 22 also stores one for series) -->
-                    <control type="label"><top>10</top><width>1300</width><height>36</height><font>s56_tagline</font><textcolor>FFC9D1D9</textcolor><label>[I]$INFO[ListItem.Tagline][/I]</label><visible>!String.IsEmpty(ListItem.Tagline) + !String.IsEqual(ListItem.DBType,episode)</visible></control>
                     <control type="grouplist">
                         <top>22</top>
                         <visible>[String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Year)] | !String.IsEmpty(ListItem.Genre) | [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(Window(home).Property(nuvio.info.mpaa))] | [!String.IsEmpty(ListItem.Director) + !String.IsEqual(ListItem.DBType,tvshow)] | $EXP[LucentShowEndTime] | [String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)] | !String.IsEmpty(Window(home).Property(nuvio.info.next))</visible>
