@@ -89,9 +89,13 @@ def load_copy(src):
     return cached(direct.path_of(src), read_json)
 
 
-def load_extra():
+def load_extra(copy=True):
+    """rows.json. copy=False gives the cached object itself, for code that only reads it (4.1.1: a full copy on every
+    call made tab switches slow on small boxes once the 'seen' lists had grown)."""
     try:
-        data = json.loads(json.dumps(cached(xbmcvfs.translatePath(EXTRA), read_json)))
+        data = cached(xbmcvfs.translatePath(EXTRA), read_json)
+        if copy:
+            data = json.loads(json.dumps(data))
         if isinstance(data, dict):
             data.setdefault("rows", {})
             data.setdefault("stats", {})
@@ -136,9 +140,22 @@ def current_tab():
     return "home"
 
 
+ROWS_CACHE = {}
+ROWS_TTL = 2.0                                                   # 4.1.1: one round of Skin.String look-ups per tab switch
+
+
 def rows_of(tab):
+    hit = ROWS_CACHE.get(tab)
+    if hit and time.time() - hit[0] < ROWS_TTL:
+        return [dict(r) for r in hit[1]]
+    out = _rows_of(tab)
+    ROWS_CACHE[tab] = (time.time(), out)
+    return [dict(r) for r in out]
+
+
+def _rows_of(tab):
     base = "nuvio.home" if tab == "home" else f"nuvio.tab{tab}"
-    extra = load_extra()["rows"]
+    extra = (load_extra(copy=False) or {}).get("rows") or {}
     out = []
     for n in range(1, NW + 1):
         cfg = {k: label(f"Skin.String({base}.w{n}.{k})") for k in KEYS}
@@ -463,7 +480,7 @@ def serve(handle, query):
 
 
 # ------------------------------------------------------------------ new titles per tab, stats
-SEEN_MAX = 3000                                                  # titles remembered per tab
+SEEN_MAX = 1000                                                  # titles remembered per tab (4.1.1: was 3000)
 
 
 def _remember(extra, tab, keys, rids):
@@ -565,7 +582,10 @@ class RowService:
             except Exception as error:  # noqa: BLE001
                 log(f"tick: {type(error).__name__}: {error}")
             home = cond("Window.IsActive(home)")
-            if self.monitor.waitForAbort(0.1 if home else 1.0):
+            # 4.1.1: quick (0.1 s) while you are in the menu, so a tab switch shows its rows at once; 0.25 s on the
+            # rest of Home; 1 s elsewhere
+            wait = (0.1 if cond("Control.HasFocus(9000)") else 0.25) if home else 1.0
+            if self.monitor.waitForAbort(wait):
                 break
 
     @staticmethod
