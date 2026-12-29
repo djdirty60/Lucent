@@ -119,3 +119,4 @@ cp /tmp/ci/first.txt ci-results/$VARIANT-$RUN-first.txt; cp /tmp/ci/second.txt c
 tail -300 $K/temp/kodi.log > ci-results/$VARIANT-$RUN-tail.log 2>/dev/null
 ls -la ci-results
 # rerun 1794430986
+# herhaling 1 Tue Dec 29 15:50:52 CET 2026
