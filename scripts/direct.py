@@ -19,7 +19,6 @@ import xbmcvfs
 
 HOME = xbmcgui.Window(10000)
 FOLDER = "special://profile/addon_data/skin.lucent/direct/"
-FRESH_ACCOUNT = 5 * 60          # rows of your account (continue, next up, watchlist ...): fetched again after 5 minutes
 FRESH_OTHER = 3 * 60 * 60       # other rows (popular, new ...): after 3 hours
 ERRORS = FOLDER + "errors.json"  # 3.1.5: sources whose last fetch failed (rows manager: 'source gives an error')
 _LOCK = threading.Lock()

@@ -2,10 +2,10 @@
 
 English: [SETTINGS.md](SETTINGS.md)
 
-Alle instellingen van de Lucent-skin (versie 2.1.36) met het pad ernaartoe. Zoek een woord met de zoekfunctie van je browser (Ctrl+F).
+Alle instellingen van de Lucent-skin (versie 4.1.2) met het pad ernaartoe. Zoek een woord met de zoekfunctie van je browser (Ctrl+F).
 
 **Zo kom je er**
-- **Instellingen**: kies op Home in het zijmenu het tandwiel **Instellingen**. Links de rubrieken, rechts de regels.
+- **Instellingen**: kies op Home in het menu het tandwiel **Instellingen** (links bij het thema Lucent, bovenaan bij Banner, Studio's en Rust). Links de rubrieken, rechts de regels.
 - **Skin-instellingen**: Instellingen › **Lucent** › **Skin-instellingen**.
 - *(soms)* = verschijnt alleen als het van toepassing is (bijvoorbeeld alleen met Lucent Video of IPTV).
 - Ingesprongen regels staan in een uitklapblok: druk eerst op de regel erboven.
@@ -112,9 +112,11 @@ _Wat is er nieuw, updates, zelftest en systeeminformatie_
 
 **Thema**
 
+- **Thema** – Uiterlijk van Home en het menu: Lucent, Banner, Studio's of Rust
 - **Kleurthema** – Accentkleur van de focus, knoppen en gloed
 - **AMOLED-modus** – Puur zwarte vlakken, zuiniger op OLED-schermen
 - **Schaal van de interface** – Alles iets groter of kleiner maken
+- **Grote tekst** – Grotere letters in lijsten, instellingen, menu's en de klok
 - **Klok tonen** – Klok rechtsboven in elk scherm
 - **Kleur van de poster** – De achtergrond gloeit mee in de kleur van de poster waar je op staat
 - **Leesbare tekst op lichte plaatjes** – Een donkere rand om de teksten en een donkerdere overloop erachter
@@ -151,6 +153,9 @@ _Wat is er nieuw, updates, zelftest en systeeminformatie_
   - **Sport op het startscherm** – Een kaart met de wedstrijd van vandaag van een team dat je volgt, OK om te kijken
   - **Vanavond voor jou** – Een rij op het startscherm met titels zoals wat je laatst keek, passend bij het moment van de dag
   - **Rijen laden als je ernaartoe gaat** – Alleen de bovenste drie rijen laden bij het starten, de rest als je naar beneden gaat
+  - **Nu-bezig-balk** – Speelt er iets op de achtergrond, dan staat onder de klok op Home een balk met wat er speelt; omhoog vanaf de bovenkant van het menu en OK gaan ernaartoe terug
+  - **Bewegende achtergrond** – De achtergrond op Home zoomt en schuift heel langzaam (niet in de lichte modus)
+  - **Rustige focus** – In de rijen op Home worden de andere posters donkerder en wordt de gekozen poster iets groter
 - **Posterfocus** – Trailer op een poster met focus
   - **Trailer bij focus** – Een trailer spelen als een poster even focus houdt
   - **Trailer starten na** – Hoe lang wachten voordat de trailer start
@@ -170,9 +175,12 @@ _Wat is er nieuw, updates, zelftest en systeeminformatie_
   - **Beoordelingen tonen** – Scores van IMDb, TMDB en Trakt op de infopagina
   - **Beoordelingslogo's** – Eigen logo-afbeeldingen in plaats van de namen
   - **Series: seizoenen als tabs** – Een serie openen toont de seizoenen als tabs boven de afleveringen
-  - **Trailerknop tonen** – Trailerknop op de infopagina
   - **Studiologo's installeren** – Logopakket voor de studio's op de infopagina
   - **Gekleurde studiologo's** – Studiologo's op de infopagina in hun eigen kleuren in plaats van wit
+  - **Wisselende achtergronden** – Op de infopagina wisselen de extra achtergronden van een titel elke 10 seconden
+  - **Klaar om** – Op de infopagina naast de speelduur: hoe laat de film of aflevering klaar is als je nu begint
+  - **Scores als ringen** – Op de infopagina staan de scores als ringen die vollopen, in plaats van logo's
+  - **Disc-plaatje** – Een titel met een disc-plaatje (fanart.tv) toont de disc naast de poster op de infopagina, langzaam draaiend
 
 ### Skin-instellingen › Zoeken
 
@@ -206,6 +214,7 @@ _Wat is er nieuw, updates, zelftest en systeeminformatie_
 **Ondertitels**
 
 - **Ondertitels en audiotaal** – Voorkeurstaal voor audio en ondertitels
+- **Melding over de inhoud bij het starten** – Toont 12 seconden linksboven de Kijkwijzer: leeftijd en wat er in zit (geweld, angst …), ook na een pauze
 - **Lucent Ondertitels: accounts en sleutels** – Accounts en sleutels (OpenSubtitles, SubDL), bronnen
 - **Ondertitels en intro overslaan** – In je video-add-on: ondertitels zoeken, gesproken taal, AI-vertaling en intro overslaan
 

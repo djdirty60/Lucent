@@ -27,9 +27,7 @@ ACTION_STOP = 13
 VIEW_BUTTONS = {101: "mine", 102: "all", 103: "tables", 104: "follow"}
 F_CHIPS, F_SEARCH, F_ORDER, F_MORE, F_SPORTS, F_COMPS, F_BTN, F_TEAMS = 570, 571, 522, 523, 530, 540, 550, 560
 F_TABS, F_QUERY, F_RESULTS, F_COUNTRIES, F_NAMEBTN, F_NAMES = 575, 581, 582, 590, 595, 596
-F_TAB_KEYS = ("search", "browse", "countries", "names")
 SPORT_ORDER = ("soccer", "basketball", "football", "hockey", "baseball", "rugby", "racing", "golf", "tennis", "mma", "aussie")
-FOLLOW_BUTTON = 104
 LIST = 200
 LIVE_STRIP = 205        # All games: the games that are on now, as cards above the list
 DAY_BUTTONS = range(111, 118)
@@ -45,7 +43,6 @@ FOLLOW_HOME, FOLLOW_AWAY, SHOW_TABLE = 321, 322, 323
 FIX_BUTTON, REMIND_BUTTON, RECORD_BUTTON = 331, 332, 333
 LEAGUE_LIST, TABLE_LIST, T_SPORTS = 400, 410, 395
 EPG_LEAGUE = "tv"
-ACTION_MOVE_LEFT, ACTION_MOVE_RIGHT = 1, 2
 HERO_MAX = 6
 SPORT_ICON = "special://skin/media/icons/sport.png"
 SPORT_ICONS = {"soccer", "basketball", "football", "hockey", "baseball", "rugby", "aussie", "racing", "tennis", "golf", "mma"}
@@ -1489,23 +1486,6 @@ class Sport(xbmcgui.WindowXML):
                                       xbmcgui.NOTIFICATION_INFO, 2000, False)
         self.f_dirty = True
         self.refresh_follow_lists()
-
-    def unfollow_chip(self):
-        item = self.getControl(F_CHIPS).getSelectedItem()
-        if not item:
-            return
-        kind, ident = item.getProperty("kind"), item.getProperty("ident")
-        follow = sc.load_follow()
-        if kind == "team":
-            follow["teams"] = [t for t in follow["teams"] if sc.team_ident(t) != ident]
-        elif kind == "league":
-            follow["leagues"] = [k for k in follow["leagues"] if k != ident]
-        else:
-            follow["names"] = [n for n in follow["names"] if n != ident]
-        sc.save_follow(follow)
-        self.f_dirty = True
-        self.refresh_follow_lists()
-        self.fill_teams_marks()
 
     def fill_teams_marks(self):
         follow = sc.load_follow()

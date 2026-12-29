@@ -1,6 +1,6 @@
 <p align="center"><img src="screenshots/banner.jpg" alt="Lucent" width="720"></p>
 
-# Lucent – Kodi skin (4.0)
+# Lucent – Kodi skin (4.1)
 
 > **Lucent 4.0 brings themes:** next to the Lucent look you can now pick Banner, Studios or Calm. Thanks to everyone who tested and sent ideas. Found something odd or have an idea? Please open an issue on the [issues page](https://github.com/djdirty60/Lucent/issues/new/choose).
 
@@ -10,7 +10,7 @@ Lucent works with **every video add-on**. Any folder of any add-on (Emby, Jellyf
 
 ![Home screen](screenshots/home.jpg)
 
-> The images are previews with placeholder artwork, rendered from the skin files. In Kodi you will see the real backdrops, posters and logos.
+> The titles and pictures in the screenshots are placeholders. In Kodi you see the real backdrops, posters and logos.
 
 **Works with:** Kodi 21 (Omega) and Kodi 22 (Piers) · 1080p
 
@@ -24,7 +24,7 @@ Lucent works with **every video add-on**. Any folder of any add-on (Emby, Jellyf
   - **Studios** – the menu at the top, the picture in a large rounded card, rounder corners and a strong glow in the colour of the theme.
   - **Calm** – the menu in a glass bar in the middle, a light picture, round corners without an edge and a soft shadow; the card you are on comes forward.
 - **Each theme fits everywhere** – the corners, edge and glow change in the whole skin: rows, lists, buttons, menus, settings and dialogs. A theme also picks a matching colour theme (you can still change it); going back to Lucent restores your own colour theme.
-- **Menu at the top in lists too** – with Banner, Studios and Calm, Up in a film or series list brings in the menu; OK on a tab opens Home on that tab, and the button on the right opens *View · Sort · Filter*.
+- **Menu at the top in lists too** – with Banner, Studios and Calm, Up at the top of a list brings in the menu; OK on a tab opens Home on that tab, and the button on the right opens *View · Sort · Filter*.
 - **Info page and lists** follow the theme: with Studios the picture sits in a rounded card at the top right, with Calm it stays light.
 - **Large text** (*Skin settings → Appearance*) – the List view gets bigger letters and 6 rows per screen, and the settings screen, choice lists, options menu, side menus and the clock get bigger too (in the settings the explanation only shows on the row you are on); *Interface scale* now goes up to +20%.
 - **Also new** – the tagline of a film or series under the title on the info page, extra shade behind the player menu during HDR video, the content advisory (Kijkwijzer) when a film starts.
@@ -127,13 +127,13 @@ Everything on one page. At the top: logo, buttons, director, scores, plot, genre
 - **Library and lists** – one window with ticks: your watchlist, collection and your own Trakt lists.
 - **Mark as watched** – on Trakt, through your video add-on.
 - **Click a cast member, the director or a studio** for their page (photo, biography, films, logo); **click a title** on any of those pages to open its own info page. **Back walks the whole way back.**
-- **Trailer** plays the trailer and brings you back to the page afterwards.
+- The **Trailers** tab plays a trailer and brings you back to the page afterwards.
 - **Options** (titles in the Kodi library): edit title, sort title, art, remove from library, refresh.
 
 Cast, collections and studios need a free **TMDB API key**: Lucent uses the one of your video add-on, or enter your own in **Skin settings → Accounts → TMDB API key** (free at [themoviedb.org](https://www.themoviedb.org/settings/api)).
 
 ### Calendar
-A **Calendar** tab (Week, List and Month) for the series and films of your Trakt collection. Switch the bell on for a title (in the calendar or on its info page) and a pop-up tells you when a new episode is out (*Watch now / Later*) or when a film is released digitally. Uses Lucent's own Trakt login (*Skin settings → Follow → Trakt login*).
+A **Calendar** tab (Week, List and Month) for the series and films of your Trakt collection. Switch the bell on for a title (in the calendar or on its info page) and a pop-up tells you when a new episode is out (*Watch now / Later*) or when a film is released digitally. Uses Lucent's own Trakt login (*Skin settings → Accounts → Trakt login*).
 
 ### Sport (needs IPTV channels)
 A **Sport** tab with games from almost 200 competitions (football worldwide, NBA, NFL, NHL, MLB, rugby, Formula 1, IndyCar, NASCAR, golf, tennis, UFC and more), fetched from ESPN. It only appears when Kodi has TV channels.
@@ -269,7 +269,7 @@ Installing from zip needs **Settings → System → Add-ons → Unknown sources*
 5. Kodi asks whether you want to use the new skin. Choose **Yes**.
    (Later: **Settings → Interface → Skin → Lucent**.)
 
-Kodi also installs the YouTube add-on (for trailers) and the white and coloured studio logo packs. Then the setup assistant opens and helps you pick a video add-on.
+Kodi also installs the white and coloured studio logo packs. For trailers you need the YouTube add-on or Lucent Trailers; install one of them yourself. Then the setup assistant opens and helps you pick a video add-on.
 
 ### Automatic updates
 

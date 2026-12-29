@@ -1275,7 +1275,7 @@
                 <height>810</height>
                 <orientation>vertical</orientation>
                 <ondown>50</ondown>
-                <onup>50</onup>
+                <onup condition="$EXP[LucentTopList]">9500</onup><onup>50</onup>
                 <onright>60</onright>
                 <onleft>9050</onleft>
                 <pagecontrol>60</pagecontrol>
@@ -1725,7 +1725,7 @@
                 <orientation>horizontal</orientation>
                 <focusposition>0</focusposition>
                 <preloaditems>2</preloaditems>
-                <onup condition="$EXP[LucentTop]">9500</onup><onup>9050</onup>
+                <onup condition="$EXP[LucentTopList]">9500</onup><onup>9050</onup>
                 <onleft>Action(LastPage)</onleft>
                 <onright>Action(FirstPage)</onright>
                 <ondown condition="Control.IsVisible(51) + Integer.IsGreater(Container(51).NumItems,12) + Container.SortDirection(ascending) + [Container.SortMethod(1) | Container.SortMethod(7) | Container.SortMethod(29)] + !String.IsEmpty(Container(51).ListItem.SortLetter) + !String.IsEqual(Container(51).ListItem.SortLetter,A) + !String.IsEqual(Container(51).ListItem.SortLetter,B) + !String.IsEqual(Container(51).ListItem.SortLetter,C) + !String.IsEqual(Container(51).ListItem.SortLetter,D) + !String.IsEqual(Container(51).ListItem.SortLetter,E) + !String.IsEqual(Container(51).ListItem.SortLetter,F) + !String.IsEqual(Container(51).ListItem.SortLetter,G) + !String.IsEqual(Container(51).ListItem.SortLetter,H) + !String.IsEqual(Container(51).ListItem.SortLetter,I) + !String.IsEqual(Container(51).ListItem.SortLetter,J) + !String.IsEqual(Container(51).ListItem.SortLetter,K) + !String.IsEqual(Container(51).ListItem.SortLetter,L) + !String.IsEqual(Container(51).ListItem.SortLetter,M) + !String.IsEqual(Container(51).ListItem.SortLetter,N) + !String.IsEqual(Container(51).ListItem.SortLetter,O) + !String.IsEqual(Container(51).ListItem.SortLetter,P) + !String.IsEqual(Container(51).ListItem.SortLetter,Q) + !String.IsEqual(Container(51).ListItem.SortLetter,R) + !String.IsEqual(Container(51).ListItem.SortLetter,S) + !String.IsEqual(Container(51).ListItem.SortLetter,T) + !String.IsEqual(Container(51).ListItem.SortLetter,U) + !String.IsEqual(Container(51).ListItem.SortLetter,V) + !String.IsEqual(Container(51).ListItem.SortLetter,W) + !String.IsEqual(Container(51).ListItem.SortLetter,X) + !String.IsEqual(Container(51).ListItem.SortLetter,Y) + !String.IsEqual(Container(51).ListItem.SortLetter,Z)">5151</ondown>
@@ -2351,6 +2351,7 @@
             <height>48</height>
             <orientation>horizontal</orientation>
             <itemgap>12</itemgap>
+            <onup condition="$EXP[LucentTopList]">9500</onup>
             <ondown>52</ondown>
             <onleft>9050</onleft>
             <visible>Control.IsVisible(52) + [String.StartsWith(Container.FolderPath,videodb://movies/titles) | String.StartsWith(Container.FolderPath,videodb://tvshows/titles)]</visible>
@@ -2545,7 +2546,8 @@
                 <preloaditems>2</preloaditems>
                 <ondown>52</ondown>
                 <onup condition="Control.IsVisible(5200)">5200</onup>
-                <onup condition="!Control.IsVisible(5200)">52</onup>
+                <onup condition="!Control.IsVisible(5200) + $EXP[LucentTopList]">9500</onup>
+                <onup condition="!Control.IsVisible(5200) + !$EXP[LucentTopList]">52</onup>
                 <onright>52</onright>
                 <onleft>9050</onleft>
                 <pagecontrol>6052</pagecontrol>
@@ -2651,7 +2653,7 @@
                 <focusposition>0</focusposition>
                 <preloaditems>2</preloaditems>
                 <!-- 2.1.34 (#27): Up always opens the menu (view, search, sort, filter); fast scrolling is the slider below -->
-                <onup condition="$EXP[LucentTop]">9500</onup><onup>9050</onup>
+                <onup condition="$EXP[LucentTopList]">9500</onup><onup>9050</onup>
                 <!-- 2.1.41 (#27): the row goes round: Left on the first title goes to the last, Right on the last goes to the first -->
                 <onleft>Action(LastPage)</onleft>
                 <onright>Action(FirstPage)</onright>
@@ -2965,7 +2967,7 @@
                 <height>724</height>
                 <orientation>vertical</orientation>
                 <ondown>55</ondown>
-                <onup>55</onup>
+                <onup condition="$EXP[LucentTopList]">9500</onup><onup>55</onup>
                 <onright>60</onright>
                 <onleft>9050</onleft>
                 <pagecontrol>60</pagecontrol>
@@ -3200,7 +3202,7 @@
             <control type="grouplist" id="5810">
                 <left>96</left><top>381</top><width>1728</width><height>72</height>
                 <orientation>horizontal</orientation><itemgap>14</itemgap>
-                <ondown>58</ondown><onleft>9050</onleft><onup>noop</onup>
+                <ondown>58</ondown><onleft>9050</onleft><onup condition="$EXP[LucentTopList]">9500</onup><onup>noop</onup>
                 <control type="button" id="5811">
                     <width>auto</width><height>72</height><font>s56_btn</font>
                     <textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx>
@@ -3776,6 +3778,7 @@
                 <itemgap>14</itemgap>
                 <ondown>56</ondown>
                 <onleft>9050</onleft>
+                <onup condition="$EXP[LucentTopList]">9500</onup>
                 <onup>5610</onup>
                     <control type="button" id="5611">
                         <onback>SetFocus(56)</onback>
@@ -4322,16 +4325,6 @@
                 <visible>Container(5601).IsUpdating</visible>
                 <include content="Spinner"><param name="size">48</param></include>
             </control>
-            <control type="label">
-                <left>96</left>
-                <top>1030</top>
-                <width>1700</width>
-                <height>30</height>
-                <font>font_tiny</font>
-                <textcolor>text5</textcolor>
-                <label>$LOCALIZE[31568]</label>
-                <visible>false</visible>
-            </control>
         </control>
     </include>
     <!-- View 57: Showcase - big 16:9 cards with the title logo over the picture, info of the chosen title below -->
@@ -4461,7 +4454,7 @@
                 <orientation>horizontal</orientation>
                 <focusposition>0</focusposition>
                 <preloaditems>2</preloaditems>
-                <onup condition="$EXP[LucentTop]">9500</onup><onup>9050</onup>
+                <onup condition="$EXP[LucentTopList]">9500</onup><onup>9050</onup>
                 <onleft condition="Integer.IsEqual(Container(57).CurrentItem,1)">9050</onleft>
                 <ondown>Action(PageDown)</ondown>
                 <pagecontrol>60</pagecontrol>
@@ -4816,6 +4809,7 @@
                 <top>170</top>
                 <width>1776</width>
                 <height>880</height>
+                <onup condition="$EXP[LucentTopList]">9500</onup>
                 <orientation>vertical</orientation>
                 <onleft>9050</onleft>
                 <scrolltime tween="quadratic">250</scrolltime>

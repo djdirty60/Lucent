@@ -2,10 +2,10 @@
 
 Nederlands: [INSTELLINGEN.md](INSTELLINGEN.md)
 
-Every setting of the Lucent skin (version 2.1.36) with the path to it. Use your browser's search (Ctrl+F) to find a word.
+Every setting of the Lucent skin (version 4.1.2) with the path to it. Use your browser's search (Ctrl+F) to find a word.
 
 **How to get there**
-- **Settings**: on Home, pick the gear **Settings** in the side menu. Sections on the left, rows on the right.
+- **Settings**: on Home, pick the gear **Settings** in the menu (on the left with the Lucent theme, at the top with Banner, Studios and Calm). Sections on the left, rows on the right.
 - **Skin settings**: Settings › **Lucent** › **Skin settings**.
 - *(sometimes)* = only shows up when it applies (for example only with Lucent Video or IPTV).
 - Indented rows are inside a fold-out block: press the row above them first.
@@ -112,9 +112,11 @@ _What's new, updates, self-test and system information_
 
 **Theme**
 
+- **Theme** – Look of Home and the menu: Lucent, Banner, Studios or Calm
 - **Colour theme** – Accent colour of the focus, buttons and glow
 - **AMOLED mode** – Pure black surfaces, saves power on OLED screens
 - **Interface scale** – Make everything a bit larger or smaller
+- **Large text** – Larger letters in lists, settings, menus and the clock
 - **Show clock** – Clock at the top right of every screen
 - **Colour from the poster** – The background glows in the colour of the poster you are on
 - **Readable text on light pictures** – A dark edge around the texts and a darker fade behind them
@@ -151,6 +153,9 @@ _What's new, updates, self-test and system information_
   - **Sport on the home screen** – A card with today's game of a team you follow, OK to watch
   - **Tonight for you** – A row on Home with titles like what you watched last, fitting the time of day
   - **Load rows as you go** – Only the top three rows load at start, the rest when you scroll down
+  - **Now playing bar** – When something plays on in the background, a bar under the clock on Home shows what it is; Up from the top of the menu and OK go back to it
+  - **Moving background** – The background on Home zooms and drifts very slowly (not in light mode)
+  - **Calm focus** – In the rows on Home the other posters go darker and the one you are on gets a little bigger
 - **Poster focus** – Trailer on a poster that has the focus
   - **Trailer on focus** – Play a trailer when a poster keeps the focus
   - **Start trailer after** – How long to wait before the trailer starts
@@ -170,9 +175,12 @@ _What's new, updates, self-test and system information_
   - **Show ratings** – IMDb, TMDB and Trakt scores on the info page
   - **Rating logos** – Your own logo images instead of the names
   - **Series: seasons as tabs** – Opening a series shows the seasons as tabs above the episodes
-  - **Show trailer button** – Trailer button on the info page
   - **Install studio logos** – Logo pack for the studios on the info page
   - **Coloured studio logos** – Studio logos on the info page in their own colours instead of white
+  - **Changing backgrounds** – On the info page the extra backgrounds of a title take turns every 10 seconds
+  - **End time** – On the info page, next to the running time: when the film or episode ends if you start it now
+  - **Scores as rings** – On the info page the scores show as rings that fill up, instead of logos
+  - **Disc picture** – A title with a disc picture (fanart.tv) shows the disc next to the poster on the info page, turning slowly
 
 ### Skin settings › Search
 
@@ -206,6 +214,7 @@ _What's new, updates, self-test and system information_
 **Subtitles**
 
 - **Subtitles and audio language** – Preferred language for audio and subtitles
+- **Content advisory at the start** – Shows the age rating and what is in it (violence, fear …) at the top left for 12 seconds, also after a pause
 - **Lucent Subtitles: accounts and keys** – Accounts and keys (OpenSubtitles, SubDL), sources
 - **Subtitles and skip intro** – In your video add-on: subtitle search, spoken language, AI translation and skip intro
 

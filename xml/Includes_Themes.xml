@@ -4,6 +4,8 @@
      condition); scripts/settings.py theme reloads the skin. -->
 <includes>
     <expression name="LucentTop">!String.IsEmpty(Skin.String(lucent.theme)) + !String.IsEqual(Skin.String(lucent.theme),lucent)</expression>
+    <!-- 4.1.2: a list in a window that has the menu at the top (ListTopMenu): Up at the first line goes there -->
+    <expression name="LucentTopList">!String.IsEmpty(Skin.String(lucent.theme)) + !String.IsEqual(Skin.String(lucent.theme),lucent) + [Window.IsActive(videos) | Window.IsActive(music)]</expression>
     <expression name="LucentThemeBanner">String.IsEqual(Skin.String(lucent.theme),banner)</expression>
     <expression name="LucentThemeStudios">String.IsEqual(Skin.String(lucent.theme),studios)</expression>
     <expression name="LucentThemeRust">String.IsEqual(Skin.String(lucent.theme),rust)</expression>
@@ -191,6 +193,7 @@
                 <ondown condition="$EXP[LucentPPow]">9360</ondown>
                 <ondown condition="$EXP[LucentPSolis] + !String.IsEmpty(Window(home).Property(lucent.sol.1.t))">9370</ondown>
                 <ondown condition="Control.IsVisible(9991) + !$EXP[LucentPanel]">9100</ondown>
+                <onup condition="$EXP[LucentNowBar]">9400</onup>
                 <onup>9000</onup>
                 <onback condition="Control.IsVisible(9991)">9100</onback>
             <itemlayout width="200" height="80">
@@ -201,7 +204,7 @@
                         <control type="image"><width>18</width><height>18</height><texture>mask_circle.png</texture><colordiffuse>focus</colordiffuse></control></control>
             </itemlayout>
             <focusedlayout width="200" height="80">
-                <control type="label"><left>16</left><top>8</top><width>168</width><height>56</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control>
+                <control type="label"><left>16</left><top>8</top><width>168</width><height>56</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control>
                 <control type="image"><left>16</left><top>62</top><width>48</width><height>5</height><texture>white.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9000)</visible></control>
                 <control type="image"><left>16</left><top>62</top><width>48</width><height>4</height><texture>white.png</texture><colordiffuse>text3</colordiffuse><visible>!Control.HasFocus(9000)</visible></control>
                 <control type="group"><left>178</left><top>14</top><visible>!String.IsEmpty(ListItem.Property(new))</visible>
@@ -225,6 +228,7 @@
                 <ondown condition="$EXP[LucentPPow]">9360</ondown>
                 <ondown condition="$EXP[LucentPSolis] + !String.IsEmpty(Window(home).Property(lucent.sol.1.t))">9370</ondown>
                 <ondown condition="Control.IsVisible(9991) + !$EXP[LucentPanel]">9100</ondown>
+                <onup condition="$EXP[LucentNowBar]">9400</onup>
                 <onup>9000</onup>
                 <onback condition="Control.IsVisible(9991)">9100</onback>
             <itemlayout width="190" height="68">
@@ -236,7 +240,7 @@
             <focusedlayout width="190" height="68">
                 <control type="image"><left>6</left><top>6</top><width>178</width><height>56</height><texture border="14">rr14.png</texture><colordiffuse>glass_strong</colordiffuse><visible>Control.HasFocus(9000)</visible></control>
                 <control type="image"><left>6</left><top>6</top><width>178</width><height>56</height><texture border="14">rr14_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9000)</visible></control>
-                <control type="label"><left>0</left><top>0</top><width>190</width><height>68</height><align>center</align><aligny>center</aligny><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control>
+                <control type="label"><left>0</left><top>0</top><width>190</width><height>68</height><align>center</align><aligny>center</aligny><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control>
                 <control type="group"><left>170</left><top>6</top><visible>!String.IsEmpty(ListItem.Property(new))</visible>
                         <control type="image"><width>18</width><height>18</height><texture>mask_circle.png</texture><colordiffuse>focus</colordiffuse></control></control>
             </focusedlayout>
@@ -258,17 +262,24 @@
                 <ondown condition="$EXP[LucentPPow]">9360</ondown>
                 <ondown condition="$EXP[LucentPSolis] + !String.IsEmpty(Window(home).Property(lucent.sol.1.t))">9370</ondown>
                 <ondown condition="Control.IsVisible(9991) + !$EXP[LucentPanel]">9100</ondown>
+                <onup condition="$EXP[LucentNowBar]">9400</onup>
                 <onup>9000</onup>
                 <onback condition="Control.IsVisible(9991)">9100</onback>
             <itemlayout width="164" height="56">
                 <control type="label"><left>0</left><top>0</top><width>164</width><height>56</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>text2</textcolor><label>$INFO[ListItem.Label]</label><visible>!ListItem.IsSelected</visible></control>
                 <control type="image"><left>4</left><top>2</top><width>156</width><height>52</height><texture border="26">pill60.png</texture><colordiffuse>4DFFFFFF</colordiffuse><visible>ListItem.IsSelected</visible></control>
                 <control type="label"><left>0</left><top>0</top><width>164</width><height>56</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label><visible>ListItem.IsSelected</visible></control>
+                <control type="group"><left>142</left><top>4</top><visible>!String.IsEmpty(ListItem.Property(new))</visible>
+                        <control type="image"><width>16</width><height>16</height><texture>mask_circle.png</texture><colordiffuse>focus</colordiffuse></control></control>
             </itemlayout>
             <focusedlayout width="164" height="56">
                 <control type="image"><left>4</left><top>2</top><width>156</width><height>52</height><texture border="26">pill60.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9000)</visible></control>
                 <control type="image"><left>4</left><top>2</top><width>156</width><height>52</height><texture border="26">pill60.png</texture><colordiffuse>4DFFFFFF</colordiffuse><visible>!Control.HasFocus(9000)</visible></control>
-                <control type="label"><left>0</left><top>0</top><width>164</width><height>56</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>$VAR[LucentTopRustText]</textcolor><label>$INFO[ListItem.Label]</label></control>
+                <control type="label"><left>0</left><top>0</top><width>164</width><height>56</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>$VAR[LucentTopRustText]</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control>
+                <control type="group"><left>142</left><top>4</top><visible>!String.IsEmpty(ListItem.Property(new)) + !Control.HasFocus(9000)</visible>
+                        <control type="image"><width>16</width><height>16</height><texture>mask_circle.png</texture><colordiffuse>focus</colordiffuse></control></control>
+                <control type="group"><left>142</left><top>4</top><visible>!String.IsEmpty(ListItem.Property(new)) + Control.HasFocus(9000)</visible>
+                        <control type="image"><width>16</width><height>16</height><texture>mask_circle.png</texture><colordiffuse>on_focus</colordiffuse></control></control>
             </focusedlayout>
             <content><include>HomeMenuItems</include></content>
         </control>
@@ -306,6 +317,22 @@
                 <texture diffuse="masks/card1728x460.png">grad_left.png</texture><colordiffuse>bg</colordiffuse>
             </control>
         </control>
+    </include>
+
+    <!-- 4.1.2: the picture of the theme, for every window that shows one -->
+    <include name="ThemeBackdrop">
+        <param name="fanart">$INFO[ListItem.Art(fanart)]</param>
+        <definition>
+            <include content="Backdrop" condition="String.IsEmpty(Skin.String(lucent.theme)) | String.IsEqual(Skin.String(lucent.theme),lucent) | String.IsEqual(Skin.String(lucent.theme),banner)">
+                <param name="fanart">$PARAM[fanart]</param>
+            </include>
+            <include content="BackdropStudios" condition="String.IsEqual(Skin.String(lucent.theme),studios)">
+                <param name="fanart">$PARAM[fanart]</param>
+            </include>
+            <include content="BackdropCalm" condition="String.IsEqual(Skin.String(lucent.theme),rust)">
+                <param name="fanart">$PARAM[fanart]</param>
+            </include>
+        </definition>
     </include>
 
     <!-- ===== the picture of the info page per theme ===== -->
@@ -418,7 +445,7 @@
                         <control type="image"><left>6</left><top>10</top><width>178</width><height>56</height><texture border="14">rr14.png</texture><colordiffuse>glass_strong</colordiffuse><visible>$EXP[LucentThemeStudios] + Control.HasFocus(9500)</visible></control>
                         <control type="image"><left>6</left><top>10</top><width>178</width><height>56</height><texture border="14">rr14_edge.png</texture><colordiffuse>focus</colordiffuse><visible>$EXP[LucentThemeStudios] + Control.HasFocus(9500)</visible></control>
                         <control type="image"><left>10</left><top>12</top><width>170</width><height>52</height><texture border="26">pill60.png</texture><colordiffuse>focus</colordiffuse><visible>$EXP[LucentThemeRust] + Control.HasFocus(9500)</visible></control>
-                        <control type="label"><left>0</left><top>8</top><width>190</width><height>56</height><align>center</align><font>font13_bold</font><textcolor>$VAR[ListTopText]</textcolor><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>0</left><top>8</top><width>190</width><height>56</height><align>center</align><font>font13_bold</font><textcolor>$VAR[ListTopText]</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control>
                     </focusedlayout>
                     <content><include>HomeMenuItems</include></content>
                 </control>

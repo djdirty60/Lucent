@@ -235,7 +235,6 @@ BLOCKS = (("soccer", "teams", _SOCCER), ("basketball", "teams", _BASKETBALL), ("
           ("hockey", "teams", _HOCKEY), ("baseball", "teams", _BASEBALL), ("australian-football", "teams", _AUSSIE),
           ("rugby", "teams", _RUGBY), ("racing", "event", _RACING), ("golf", "event", _GOLF),
           ("tennis", "event", _TENNIS), ("mma", "event", _MMA))
-SPORT_OF_PATH = {"australian-football": "aussie"}
 
 
 def build():
