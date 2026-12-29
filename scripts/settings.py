@@ -182,6 +182,18 @@ def apply_colours():
         kodi_set("lookandfeel.skincolors", value)  # Kodi reloads the skin by itself
 
 
+def apply_kodi_look():
+    """4.1.2: corners and glow of the theme, the letter size and the colours are settings of Kodi itself: make them fit
+    the skin settings (after 'Restore all skin settings' and after putting back a backup on another box)."""
+    theme = skin_string("lucent.theme")
+    for setting, value in (("lookandfeel.skintheme", theme if theme in ("banner", "studios", "rust") else "SKINDEFAULT"),
+                           ("lookandfeel.font", "Large" if has("lucent.biglist") else "Default")):
+        if kodi_get(setting) != value:
+            kodi_set(setting, value)
+            xbmc.sleep(500)
+    apply_colours()
+
+
 def pick_accent():
     ids = [a for a, _n in ACCENTS]
     current = skin_string("nuvio.accent") or "glass"
@@ -473,9 +485,14 @@ def reset_all():
                      "nuvio.fullbackdrop", "nuvio.info.hideratings", "nuvio.info.hidetrailer", "nuvio.hideclock",
                      "nuvio.pauseinfo.hideflags") + tuple(f"lucent.osd.hide.{k}" for k, _n in OSD_BUTTONS):
             set_bool(name, False)
+        for name in ("lucent.theme", "lucent.theme.prev.accent", "lucent.theme.prev.full"):    # 4.1.2: the theme and
+            set_string(name, "")                                                              # Large text go back too
+        set_bool("lucent.biglist", False)
         kodi_set("lookandfeel.skinzoom", 0)
-        apply_colours()
         sync()
+        xbmc.sleep(300)
+        apply_kodi_look()
+        xbmc.executebuiltin("ReloadSkin()")
 
 
 def total_memory_mb():

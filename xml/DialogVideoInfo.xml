@@ -724,14 +724,6 @@
                         <ondown condition="Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0)">5050</ondown><ondown>50</ondown>
                         <visible>[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)]</visible>
                     </control>
-                    <control type="label" id="6012">
-                        <width>auto</width>
-                        <height>60</height>
-                        <font>font_mainmenu_small</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>false + $EXP[NuvioHasRelated] + [Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)]</visible>
-                    </control>
                     <control type="button" id="6002">
                         <width>auto</width>
                         <height>52</height>
@@ -741,14 +733,6 @@
                         <onup>9000</onup>
                         <ondown>5100</ondown>
                         <visible>$EXP[NuvioHasRelated]</visible>
-                    </control>
-                    <control type="label" id="6013">
-                        <width>auto</width>
-                        <height>60</height>
-                        <font>font_mainmenu_small</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>false + Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)] + [[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] | $EXP[NuvioHasRelated]]</visible>
                     </control>
                     <control type="button" id="6003">
                         <width>auto</width>
@@ -761,14 +745,6 @@
                         <visible>Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)]</visible>
                     </control>
                     <!-- 2.1.30: Reviews (TMDB and Trakt, scripts/info.py load_reviews); OK on a card opens the reviews screen -->
-                    <control type="label" id="6014">
-                        <width>auto</width>
-                        <height>60</height>
-                        <font>font_mainmenu_small</font>
-                        <textcolor>text5</textcolor>
-                        <label>|</label>
-                        <visible>false + Integer.IsGreater(Window(home).Property(nuvio.info.rev.count),0) + [[Integer.IsGreater(Window(home).Property(nuvio.info.cast.count),0) | Integer.IsGreater(Container(50).NumItems,0)] | $EXP[NuvioHasRelated] | [Integer.IsGreater(Window(home).Property(nuvio.info.vid.count),0) + [System.HasAddon(plugin.video.youtube) | System.HasAddon(plugin.video.lucent.trailers)]]]</visible>
-                    </control>
                     <control type="button" id="6004">
                         <width>auto</width>
                         <height>52</height>

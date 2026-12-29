@@ -1609,7 +1609,6 @@ def league_name_of(key):
 RESULTS_DAYS = 70
 RESULTS_TTL = 60 * 60
 FORM_COLOURS = {"W": "FF3FB950", "D": "FF8B949E", "L": "FFE5534B"}
-GOLD = "FFD4A83A"
 
 
 def results(key, force=False):

@@ -142,14 +142,28 @@ def current_tab():
 
 ROWS_CACHE = {}
 ROWS_TTL = 2.0                                                   # 4.1.1: one round of Skin.String look-ups per tab switch
+ROWS_GEN = [0]                                                   # goes up when the cache is emptied
+
+
+def forget_rows():
+    """4.1.2: the settings of a row changed (rows manager, menu editor): read them again. In 4.1.1 a change within
+    2 seconds of the last look was missed and the row kept its old state."""
+    ROWS_GEN[0] += 1
+    ROWS_CACHE.clear()
 
 
 def rows_of(tab):
+    try:
+        stamp = os.stat(xbmcvfs.translatePath(EXTRA)).st_mtime_ns
+    except OSError:
+        stamp = 0
     hit = ROWS_CACHE.get(tab)
-    if hit and time.time() - hit[0] < ROWS_TTL:
-        return [dict(r) for r in hit[1]]
+    if hit and time.time() - hit[0] < ROWS_TTL and hit[1] == stamp:
+        return [dict(r) for r in hit[2]]
+    gen = ROWS_GEN[0]
     out = _rows_of(tab)
-    ROWS_CACHE[tab] = (time.time(), out)
+    if gen == ROWS_GEN[0]:                                       # not when it was emptied while another thread read
+        ROWS_CACHE[tab] = (time.time(), stamp, out)
     return [dict(r) for r in out]
 
 
@@ -376,6 +390,7 @@ def apply(tab, why=""):
     """Put the rows of a tab in the slots (and the lists they show in their files). The order is worked out when you
     come to a tab (why='tab'); while you stay, new content only changes the lists, not the order."""
     with STATE["lock"]:
+        forget_rows()
         rows = plan(tab, None if why == "tab" else STATE.setdefault("ruled", {}).get(tab))
         configured = "1" if any(not r.get("hidden") for r in rows_of(tab)) else ""
         if HOME.getProperty("lucent.rows.set") != configured:
@@ -483,14 +498,19 @@ def serve(handle, query):
 SEEN_MAX = 1000                                                  # titles remembered per tab (4.1.1: was 3000)
 
 
-def _remember(extra, tab, keys, rids):
+def _remember(extra, tab, keys, rids, present=None):
     """3.1.11: titles you saw on a tab stay seen (before, 'seen' was replaced by what the rows held at that moment,
     so a title that went out of a row and came back, or a row that loaded only after the visit, counted as new
-    again: '54 nieuw' while nothing was new)."""
+    again: '54 nieuw' while nothing was new).
+    4.1.2: what is in the rows now (present) is never forgotten, also with more than SEEN_MAX titles on a tab; only
+    the oldest titles that are no longer there go."""
     old = list(extra["seen"].get(tab) or [])
     have = set(old)
-    old += sorted(k for k in keys if k not in have)
-    extra["seen"][tab] = old[-SEEN_MAX:]
+    present = set(present if present is not None else keys)
+    gone = [k for k in old if k not in present] + sorted(k for k in keys if k not in have and k not in present)
+    here = [k for k in old if k in present] + sorted(k for k in keys if k not in have and k in present)
+    room = max(0, SEEN_MAX - len(here))
+    extra["seen"][tab] = (gone[-room:] if room else []) + here
     rows = extra.setdefault("seenrows", {})
     rows[tab] = sorted(set(rows.get(tab) or []) | set(rids))
 
@@ -508,19 +528,20 @@ def new_counts():
             continue
         seen = set(extra["seen"].get(tab) or [])
         known = set((extra.get("seenrows") or {}).get(tab) or [])
-        new, absorb, rids = set(), set(), []
+        new, absorb, rids, present = set(), set(), [], set()
         for r in rows_of(tab):
             items = gather(r)
             if not items:
                 continue
             keys = {item_key(i) for i in items}
+            present |= keys
             if r["id"] in known:
                 new |= keys - seen
             else:
                 absorb |= keys
                 rids.append(r["id"])
         if seen and (absorb or rids):
-            _remember(extra, tab, absorb, rids)
+            _remember(extra, tab, absorb, rids, present)
             changed = True
         count = len(new - absorb) if seen else 0
         prop = f"lucent.tabnew.{tab}"
@@ -784,28 +805,3 @@ class RowService:
             log(f"round: {type(error).__name__}: {error}")
         finally:
             self.busy = False
-
-
-# ------------------------------------------------------------------ buttons on Home
-def action(what, slot):
-    """RunScript(special://skin/scripts/rows.py,<what>,<slot>): 'all' opens the source, 'unwatched' switches the
-    row to only what you have not seen (and back)."""
-    rid = HOME.getProperty(f"lucent.slot.{slot}.id")
-    if not rid:
-        return
-    if what == "all":
-        src = HOME.getProperty(f"lucent.slot.{slot}.src")
-        if src:
-            xbmc.executebuiltin(f'ActivateWindow(Videos,"{src}",return)')
-    elif what == "unwatched":
-        extra = load_extra()
-        row = extra["rows"].setdefault(rid, {})
-        row["unwatched"] = not row.get("unwatched")
-        save_extra(extra)
-        HOME.setProperty("lucent.rows.dirty", str(time.time()))
-
-
-if __name__ == "__main__":
-    import sys
-    if len(sys.argv) > 2:
-        action(sys.argv[1], sys.argv[2])

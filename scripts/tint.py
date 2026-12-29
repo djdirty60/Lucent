@@ -160,7 +160,7 @@ def block_colours(data):
                 cid, t = seg[1 + 2 * k], seg[2 + 2 * k]
                 comp = next(c for c in comps if c["id"] == cid)
                 scomps.append((comp, t >> 4, t & 15))
-            ss, se, ah_al = seg[1 + 2 * ns], seg[2 + 2 * ns], seg[3 + 2 * ns]
+            ss, ah_al = seg[1 + 2 * ns], seg[3 + 2 * ns]
             ah, al = ah_al >> 4, ah_al & 15
             bits = _Bits(data, pos + length)
             if frame == "progressive" and not (ss == 0 and ah == 0):

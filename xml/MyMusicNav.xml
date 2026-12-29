@@ -4,7 +4,7 @@
     <backgroundcolor>bg</backgroundcolor>
     <views>50,54,52,81,82,83,84,85</views>
     <controls>
-        <include content="Backdrop">
+        <include content="ThemeBackdrop">
             <param name="fanart">$VAR[ItemFanart]</param>
         </include>
         <include>MediaTopBar</include>
@@ -31,5 +31,6 @@
             <include content="Spinner"><param name="size">64</param></include>
         </control>
         <include>MediaSideMenu</include>
+        <include condition="!String.IsEmpty(Skin.String(lucent.theme)) + !String.IsEqual(Skin.String(lucent.theme),lucent)">ListTopMenu</include>
     </controls>
 </window>

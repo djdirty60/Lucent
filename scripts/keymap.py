@@ -67,6 +67,7 @@ OK_KEYMAP = """<keymap>
 
 # 2.1.51: the menu key / holding OK in the video lists goes through ctx.py: on the episodes row of the series page
 # (view 56) Kodi would show the menu of the selected season; ctx.py shows the episode's own menu there, Kodi's elsewhere
+# 4.1.2: also holding OK on Home; before, only the menu key went through ctx.py there and holding OK gave Kodi's own menu
 CTX_PATH = DIR + "lucent-ctx.xml"
 CTX = "RunScript(" + SCRIPTS + "ctx.py)"
 CTX_KEYMAP = """<keymap>
@@ -87,10 +88,13 @@ CTX_KEYMAP = """<keymap>
         <keyboard>
             <c>%(c)s</c>
             <menu>%(c)s</menu>
+            <return mod="longpress">%(c)s</return>
+            <enter mod="longpress">%(c)s</enter>
         </keyboard>
         <remote>
             <menu>%(c)s</menu>
             <title>%(c)s</title>
+            <select mod="longpress">%(c)s</select>
         </remote>
     </home>
 </keymap>

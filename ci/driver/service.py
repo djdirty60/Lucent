@@ -16235,6 +16235,81 @@ def safe(test):
         xbmc.executebuiltin("Dialog.Close(all,true)")
 
 
+def audit_test():
+    fid = lambda: lab("System.CurrentControlID")  # noqa: E731
+    def setk(k, v):
+        xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Settings.SetSettingValue", "params": {"setting": k, "value": v}}))
+    def getk(k):
+        return json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Settings.GetSettingValue", "params": {"setting": k}})))["result"]["value"]
+    def home():
+        xbmc.executebuiltin("Dialog.Close(all,true)"); xbmc.executebuiltin("ActivateWindow(home)"); mon.waitForAbort(4)
+    def ups(v, n=3):
+        path = [fid()]
+        for _ in range(n):
+            key("Up"); mon.waitForAbort(0.8); path.append(fid())
+        return path
+    xbmc.executebuiltin("Dialog.Close(all,true)"); xbmc.executebuiltin("ReloadSkin()"); mon.waitForAbort(35); home()
+    xbmc.executebuiltin("SetFocus(9100)"); mon.waitForAbort(3)
+    log(f"audit focus={fid()} rows={HOME.getProperty('lucent.slot.1.label')!r}")
+    log("audit HOLD start"); key("Return", 1.3); mon.waitForAbort(3); log(f"audit HOLD end: ctx={cond('Window.IsVisible(contextmenu)')}"); shot("a-hold"); key("Escape"); mon.waitForAbort(2); home()
+    xbmc.executebuiltin("SetFocus(9000)"); mon.waitForAbort(1); xbmc.executebuiltin("SetFocus(9100)"); mon.waitForAbort(1)
+    key("Return"); mon.waitForAbort(4); log(f"audit short OK: win={lab('System.CurrentWindow')} ctx={cond('Window.IsVisible(contextmenu)')}"); home()
+    xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"AudioLibrary.Scan","params":{"directory":"/tmp/ci/music/"}}'); mon.waitForAbort(12)
+    for theme in ("banner", "studios", "rust", ""):
+        name = theme or "lucent"
+        xbmc.executebuiltin(f"Skin.SetString(lucent.theme,{theme})" if theme else "Skin.Reset(lucent.theme)")
+        setk("lookandfeel.skintheme", theme or "SKINDEFAULT"); mon.waitForAbort(5)
+        xbmc.executebuiltin("ReloadSkin()"); mon.waitForAbort(8); home()
+        for t in range(1, 8):
+            HOME.setProperty(f"lucent.tabnew.{t}", "3")
+        xbmc.Player().play("/tmp/ci/audio.mkv", windowed=True); mon.waitForAbort(5); home()
+        xbmc.executebuiltin("SetFocus(9000,0,absolute)"); mon.waitForAbort(2); p = ups(0, 1); shot(f"a-{name}-nowbar"); key("Down"); mon.waitForAbort(1)
+        log(f"audit {name} nowbar {p} Down -> {fid()}")
+        xbmc.executebuiltin("PlayerControl(Stop)"); mon.waitForAbort(3)
+        xbmc.executebuiltin("SetFocus(9000,1,absolute)"); mon.waitForAbort(1.5); shot(f"a-{name}-menu")
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)"); mon.waitForAbort(4)
+        for v in (50, 51, 52, 53):
+            xbmc.executebuiltin(f"Container.SetViewMode({v})"); mon.waitForAbort(2); xbmc.executebuiltin(f"SetFocus({v})"); mon.waitForAbort(1)
+            log(f"audit {name} video {v} Up: {ups(v)}")
+            if v == 50: shot(f"a-{name}-list50")
+            xbmc.executebuiltin(f"SetFocus({v})")
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://tvshows/titles/1/,return)"); mon.waitForAbort(5)
+        log(f"audit {name} serie view={lab('Container.ViewMode')} Up: {ups(0, 4)} n={lab('Container.NumItems')}")
+        xbmc.executebuiltin("ActivateWindow(Music,musicdb://albums/,return)"); mon.waitForAbort(4)
+        for v in (50, 54, 52):
+            xbmc.executebuiltin(f"Container.SetViewMode({v})"); mon.waitForAbort(2); xbmc.executebuiltin(f"SetFocus({v})"); mon.waitForAbort(1)
+            log(f"audit {name} music {v} vis={cond(f'Control.IsVisible({v})')} Up: {ups(v, 2)}")
+            xbmc.executebuiltin(f"SetFocus({v})")
+            if v == 54: mon.waitForAbort(1); shot(f"a-{name}-music")
+        xbmc.executebuiltin("ActivateWindow(Programs)"); mon.waitForAbort(3); log(f"audit {name} programs Up: {ups(0, 2)}")
+        home()
+    # reset: theme + large text on, then the real reset
+    xbmc.executebuiltin("Skin.SetString(lucent.theme,studios)"); xbmc.executebuiltin("Skin.SetBool(lucent.biglist)")
+    setk("lookandfeel.skintheme", "studios"); setk("lookandfeel.font", "Large"); mon.waitForAbort(6); xbmc.executebuiltin("ReloadSkin()"); mon.waitForAbort(8); home()
+    for win in ("skinsettings", "playersettings", "settings", "tvchannels"):
+        xbmc.executebuiltin(f"ActivateWindow({win})"); mon.waitForAbort(4); shot(f"b-{win}")
+        if win == "skinsettings":
+            key("Right"); mon.waitForAbort(1)
+            for _ in range(5): key("Down"); mon.waitForAbort(0.4)
+            shot("b-skinsettings2")
+            xbmc.executebuiltin("SetFocus(9000,1,absolute)"); mon.waitForAbort(1.5); shot("b-skinsettings3")
+            xbmc.executebuiltin("SetFocus(9000,2,absolute)"); mon.waitForAbort(1); key("Right"); mon.waitForAbort(1); key("Return"); mon.waitForAbort(1); shot("b-skinsettings4")
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+    home()
+    import threading
+    ll = [xbmcgui.ListItem(f"Regel {i} met een wat langere tekst erbij", "Uitleg bij deze regel die ook lang is") for i in range(12)]
+    for nm, fn in (("select", lambda: xbmcgui.Dialog().select("Kies een kwaliteit", [f"Regel {i} met een wat langere tekst erbij" for i in range(12)])),
+                   ("select2", lambda: xbmcgui.Dialog().select("Kies een kwaliteit", ll, useDetails=True))):
+        threading.Thread(target=fn, daemon=True).start(); mon.waitForAbort(3); shot(f"b-{nm}"); xbmc.executebuiltin("Dialog.Close(all,true)"); mon.waitForAbort(1)
+    log(f"audit before reset: theme={lab('Skin.String(lucent.theme)')} tex={getk('lookandfeel.skintheme')} font={getk('lookandfeel.font')}")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/settings.py,reset)"); mon.waitForAbort(4)
+    log(f"audit reset dialog={cond('Window.IsVisible(yesnodialog)')} focus={fid()}"); xbmc.executebuiltin("SendClick(yesnodialog,11)"); mon.waitForAbort(12)
+    log(f"audit after reset: theme={lab('Skin.String(lucent.theme)')!r} big={cond('Skin.HasSetting(lucent.biglist)')} tex={getk('lookandfeel.skintheme')} font={getk('lookandfeel.font')} colors={getk('lookandfeel.skincolors')}")
+    home(); shot("c-afterreset")
+    threading.Thread(target=lambda: xbmcgui.Dialog().select("Kies een kwaliteit", [f"Regel {i} normaal" for i in range(12)]), daemon=True).start(); mon.waitForAbort(3); shot("c-select"); xbmc.executebuiltin("Dialog.Close(all,true)")
+    log("audit done")
+
+
 def main():
     for _ in range(180):
         if cond("Window.IsActive(home)") and HOME.getProperty("nuvio.started"):
@@ -16254,6 +16329,7 @@ def main():
     xbmc.executebuiltin("Control.SetFocus(9000,0)")
     watch("home1", 40)
     shot("1-home")
+    safe(audit_test)
     safe(svctiles_test)
     safe(sideicons_test)
     safe(cwjump_test)

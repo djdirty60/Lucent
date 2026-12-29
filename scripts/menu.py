@@ -922,27 +922,6 @@ def pick_widget():
     return {"label": label, "path": path, "style": style}
 
 
-def edit_widgets(menu, tab):
-    while True:
-        widgets = tab["widgets"]
-        labels = [f"{w['label']}" for w in widgets] + [tr("add_widget")]
-        label2s = [tr(w["style"]) for w in widgets] + [""]
-        choice = select(f"{tab['label']} · {tr('manage_widgets')}", labels, True,
-                        ["icons/list.png"] * len(widgets) + ["icons/plus.png"], label2s)
-        if choice < 0:
-            return
-        if choice == len(widgets):
-            if len(widgets) >= NWIDGETS:
-                xbmcgui.Dialog().ok(HEADING, tr("max_widgets", NWIDGETS))
-                continue
-            new = pick_widget()
-            if new:
-                widgets.append(new)
-                menu.save()
-            continue
-        edit_widget(menu, tab, choice)
-
-
 def edit_widget(menu, tab, choice):
     """The options of one row (also from the rows manager, rowsmgr.py, with the menu key)."""
     widgets = tab["widgets"]

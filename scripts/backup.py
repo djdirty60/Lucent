@@ -261,6 +261,11 @@ def restore():
     xbmcgui.Dialog().ok(t("Restore", "Herstellen"),
                         t(f"Done: {skin} Lucent settings and {written} files are back. Kodi restarts now.",
                           f"Klaar: {skin} Lucent-instellingen en {written} bestanden staan terug. Kodi start nu opnieuw."))
+    try:
+        import settings                                       # 4.1.2: theme corners, letter size and colours (Kodi's own)
+        settings.apply_kodi_look()
+    except Exception as error:  # noqa: BLE001
+        log(f"look: {error}")
     xbmc.sleep(1500)                                          # the skin settings are saved before Kodi goes down
     xbmc.executebuiltin("RestartApp")
 
